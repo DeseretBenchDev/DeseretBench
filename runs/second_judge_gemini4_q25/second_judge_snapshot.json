@@ -1,0 +1,17 @@
+{
+ "run": "runs/v0_1",
+ "judge": {
+  "model": "gemini-4-carbon-medium",
+  "backend": "agy"
+ },
+ "personas": [
+  "seminary_teacher",
+  "byu_religion_professor",
+  "bishop"
+ ],
+ "effort": "medium",
+ "n_answers": 690,
+ "n_calls": 2070,
+ "n_failed": 4,
+ "n_unparsed": 2
+}

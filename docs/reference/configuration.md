@@ -33,8 +33,9 @@ A list of model entries. Each entry has four required keys plus one optional:
 | `label` | string | Human-readable name used in tables and figure legends (e.g. `"Opus 4.8"`). |
 | `generation` | number | Model generation (e.g. `4.6`, `5.0`), used to order models within a tier. For local families this is the parameter count in billions, so per-tier report lines read as scaling curves. |
 | `backend` *(optional)* | string | Pins this entry to a specific backend (e.g. `ollama`). Entries without it use `runner.backend` from `run_config.yaml`. The effective backend is part of the cache key ([ADR-0011](../adr/0011-local-open-weights-backend.md)). |
+| `quantization` *(optional)* | string | The quantization of a local build as Ollama reports it (e.g. `Q4_K_M`). Recorded for provenance; no code reads it. |
 
-The current cohort is thirty models over three serving paths.
+The current cohort is forty models over four serving paths.
 
 Twelve are Claude models reached through the authenticated `claude` CLI: two `fable`,
 five `opus`, three `sonnet`, two `haiku`, spanning generations 4.5–5.5. Per the
@@ -53,12 +54,27 @@ is the model family and `generation` is the parameter count in billions, so each
 per-tier report line reads as a within-family scaling curve
 ([ADR-0011](../adr/0011-local-open-weights-backend.md)).
 
+Eight more are larger local models (4B–12B), added 2026-11-08 and served by Ollama on a
+single consumer GPU: tiers `gemma4` (E4B, 12B), `granite` (8B), `olmo-3` and `olmo-3-think` (7B),
+`falcon` (7B), `apertus` (8B) and `lfm` (8B). Each records its `quantization`. A comment
+beside them lists the pulled models that were not run, with the reason.
+
+One more, Phi-4 14B (tier `phi`, 14.7B), added 2026-11-11, runs multiple choice only under its
+own `backend_opts: {ollama_num_ctx: 2048}`; its rows carry the window
+([ADR-0014](../adr/0014-local-generation-caps.md)).
+
 Five are hosted models from other labs pinned with `backend: openai_compat` and reached
 through an OpenCode Go subscription: `kimi-k3`, `qwen3.8-max`, `glm-5.3`, and (with
 `backend_opts: {openai_api_shape: responses}`) `grok-4.6` and `gpt-5.6-luna`. Their `tier`
 is the vendor family and `generation` the version number. Reasoning effort is not
 mapped for them (`openai_map_effort: false`), so they run at the provider default
 ([run-any-model](../how-to/run-any-model.md)).
+
+One is a local model served by llama.cpp's `llama-server` on loopback and reached with
+`backend: openai_compat`: `inkling-2-mini` (tier `inkling`), multiple choice only. Its
+`backend_opts` point `openai_base_url` at the local server, set `openai_no_auth: true` (no
+key; refused for any host that is not loopback) and `openai_map_effort: true`, because its chat
+template thinks at a high effort unless the request names one.
 
 `run_benchmark.py` runs the whole cohort by default; its `--models` flag takes a
 comma-separated subset of ids, and an unknown id is a hard error
@@ -73,6 +89,7 @@ judge model prompted as three personas, not three independent judge models.
 |---|---|---|
 | `primary_model` | `claude-sonnet-4-6` | The single judge model. Every open-ended response is scored three times by this model, once per persona. |
 | `crosscheck_model` | `claude-opus-4-8` | A second judge model used only when `run_benchmark.py open --judge-crosscheck` is passed: it re-judges a seeded subset to measure judge-model sensitivity. Implemented but not yet run for v0.1. Required (hard error) if `--judge-crosscheck` is set and the key is absent. |
+| `second` *(optional)* | — | A judge from another model family for `python -m deseretbench.second_judge`: `model`, `backend`, `backend_opts`. It re-scores stored answers in its own directory and never changes the standings. Must not share the primary judge's family. |
 | `personas` | `[seminary_teacher, byu_religion_professor, bishop]` | The three judging personas the primary model is prompted as. |
 | `crosscheck_fraction` | `0.25` | Fraction of (model, item, run) triples the crosscheck model re-judges. Default if absent: `0.25` (`run_benchmark.py:334`). The subset is selected with the seed from `stats.rng_seed` (default `0` if absent on that path). |
 
@@ -126,7 +143,7 @@ by `run_benchmark.py:139,231`; the `--runs` CLI flag overrides either value.
 
 | Key | Current value | Default if absent |
 |---|---|---|
-| `multiple_choice` | `5` | required |
+| `multiple_choice` | `2` (v0.1 ran `5`; pass `--runs 5` to reproduce it) | required |
 | `open_ended` | `3` | required |
 
 ### `system_prompt`

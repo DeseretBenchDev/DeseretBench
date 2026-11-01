@@ -245,19 +245,21 @@ def test_registered_and_cache_key_separated(monkeypatch, tmp_path):
     assert calls["n"] == 0
 
 
-def test_user_agent_header_identifies_the_harness(monkeypatch, tmp_path):
+def test_outbound_headers_carry_no_project_name(monkeypatch, tmp_path):
     """Cloudflare-fronted gateways (OpenCode Zen/Go, others) answer 403 to
-    urllib's default ``Python-urllib/x.y`` User-Agent — the whole run would fail
-    before the first token. Send a harness UA carrying the version so upstream
-    logs can also tell which benchmark build made the call."""
+    urllib's default ``Python-urllib/x.y`` User-Agent, so a User-Agent is sent.
+    Owner rule: no project or owner name in an outbound header, so it is a
+    common browser string, and the run-session id is bare hex."""
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
     cap = {}
     _patch_http(monkeypatch, [_oai_json()], cap)
-    _runner(tmp_path).call("gpt-5", "s", "p", "low", backend="openai_compat")
+    _runner(tmp_path, openai_extra_headers={"x-opencode-session": "{run_session}"}).call(
+        "gpt-5", "s", "p", "low", backend="openai_compat")
     ua = cap["headers"].get("User-agent") or cap["headers"].get("User-Agent")
-    assert ua is not None, "no User-Agent header sent"
-    assert ua.startswith("deseretbench/"), ua
-
+    assert ua == R.OUTBOUND_USER_AGENT
+    assert ua.startswith("Mozilla/5.0")
+    for k, v in cap["headers"].items():
+        assert "deseret" not in f"{k}: {v}".lower(), (k, v)
 
 # --------------------------------------------------------------------------- #
 # Responses API shape (GPT / Grok behind gateways that don't serve chat/completions)
@@ -381,3 +383,38 @@ def test_extra_headers_sent_with_stable_run_session(monkeypatch, tmp_path):
     _patch_http(monkeypatch, [_oai_json()], cap)
     other.call("kimi-k3", "s", "p3", "low", backend="openai_compat")
     assert cap["headers"].get("X-opencode-session") != seen[0]
+
+
+# --------------------------------------------------------------------------- #
+# Local servers without auth (llama.cpp's llama-server on loopback)
+# --------------------------------------------------------------------------- #
+
+
+def test_no_auth_local_server_sends_no_key(monkeypatch, tmp_path):
+    # A local llama-server needs no credential. openai_no_auth lets a cohort
+    # entry reach it without any key in the environment, and the request
+    # carries no Authorization header at all.
+    monkeypatch.delenv("OPENAI_API_KEY", raising=False)
+    cap = {}
+    _patch_http(monkeypatch, [_oai_json(model="inkling-2-mini")], cap)
+    r = _runner(tmp_path).call(
+        "inkling-2-mini", "SYS", "Q", "low", backend="openai_compat",
+        backend_opts={"openai_base_url": "http://127.0.0.1:8091/v1",
+                      "openai_no_auth": True})
+    assert r.ok and r.text == "ANSWER: B"
+    assert cap["url"] == "http://127.0.0.1:8091/v1/chat/completions"
+    assert "Authorization" not in cap["headers"]
+
+
+def test_no_auth_refused_for_a_remote_host(monkeypatch, tmp_path):
+    # No-auth is for loopback only: a remote provider without a key is a
+    # config error, failed fast before any request leaves the machine.
+    cap = {}
+    calls = _patch_http(monkeypatch, [_oai_json()], cap)
+    r = _runner(tmp_path).call(
+        "some-model", "SYS", "Q", "low", backend="openai_compat",
+        backend_opts={"openai_base_url": "https://api.example.com/v1",
+                      "openai_no_auth": True})
+    assert not r.ok
+    assert "loopback" in r.error
+    assert calls["n"] == 0

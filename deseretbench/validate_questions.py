@@ -28,7 +28,7 @@ import yaml
 
 from .runner import Runner
 from .schema import LETTERS, load_jsonl, dump_jsonl
-from .judge import extract_last_json as parse_review_json  # generic JSON extractor
+from .judge import _balanced_json_candidates, extract_last_json as parse_review_json
 from .packs import active_pack
 from . import stats as stx
 
@@ -66,20 +66,86 @@ def _runner(max_parallel: int) -> Runner:
 REVIEW_MODEL = "claude-opus-4-8"  # fixed strong model for review
 
 
+def _num(v, lo: float | None = None, hi: float | None = None) -> float | None:
+    """Coerce an int/float/numeric string to float within [lo, hi], rejecting bools."""
+    if isinstance(v, bool) or v is None:
+        return None
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        return None
+    if math.isnan(f) or math.isinf(f):
+        return None
+    if (lo is not None and f < lo) or (hi is not None and f > hi):
+        return None
+    return f
+
+
+def _norm_flags(v) -> list[str]:
+    """Normalize reviewer flags from a list or bare string, dropping 'none'/empty."""
+    if not v:
+        return []
+    raw = [v] if isinstance(v, str) else list(v) if isinstance(v, (list, tuple)) else []
+    out = []
+    for item in raw:
+        if not isinstance(item, str):
+            continue
+        s = item.strip()
+        if s and s.lower() != "none":
+            out.append(s)
+    return out
+
+
+def parse_mc_review_json(text: str) -> dict | None:
+    """Extract the last JSON object matching the MC review schema."""
+    if not text:
+        return None
+    for blob in reversed(_balanced_json_candidates(text)):
+        try:
+            d = json.loads(blob)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(d, dict):
+            continue
+        ans = str(d.get("best_answer", "")).strip()
+        clar = _num(d.get("clarity"), 1, 5)
+        if ans and clar is not None:
+            return d
+    return None
+
+
+def parse_open_review_json(text: str) -> dict | None:
+    """Extract the last JSON object matching the open-ended review schema."""
+    if not text:
+        return None
+    for blob in reversed(_balanced_json_candidates(text)):
+        try:
+            d = json.loads(blob)
+        except json.JSONDecodeError:
+            continue
+        if not isinstance(d, dict):
+            continue
+        if (_num(d.get("realistic"), 1, 5) is not None
+                and _num(d.get("rubric_fair"), 1, 5) is not None
+                and _num(d.get("clarity"), 1, 5) is not None):
+            return d
+    return None
+
+
 def _bump_effort(effort: str) -> str:
     order = ["low", "medium", "high", "xhigh", "max"]
     i = order.index(effort) if effort in order else 1
     return order[min(i + 1, len(order) - 1)]
 
 
-def _review(items, runner, effort, prompt_fn, label):
+def _review(items, runner, effort, prompt_fn, label, parse_fn=parse_review_json):
     """One review pass + a re-solicit pass for failures.
 
     An ok-but-unparseable review is cached and replays byte-identically, so
-    retrying at the same effort can never heal it — the re-solicit runs at a
-    bumped effort (different cache key). Item content must never decide
-    whether it gets reviewed; without this, systematic refusals on sensitive
-    topics silently bias the pool (v0.1 lost 7 sensitive open items this way).
+    retrying at the same effort can never heal it: the re-solicit runs at a
+    bumped effort with run_index=1 (different cache key). Item content must
+    never decide whether it gets reviewed; recording call_ok and error on each
+    raw record keeps transport/quota outages distinct from JSON parse failures.
     """
     jobs, metas = [], []
     for it in items:
@@ -93,13 +159,14 @@ def _review(items, runner, effort, prompt_fn, label):
     raw = []
     retry = []
     for (it, pkey, psys), res in zip(metas, results):
-        parsed = parse_review_json(res.text) if res.ok else None
+        parsed = parse_fn(res.text) if res.ok else None
         if parsed is None:
             retry.append((it, pkey, psys))
         by_item[it["question_id"]][pkey] = parsed
         raw.append({"question_id": it["question_id"], "persona": pkey,
-                    "parse_ok": parsed is not None, "resolicited": False,
-                    "review": parsed})
+                    "call_ok": bool(res.ok), "parse_ok": parsed is not None,
+                    "error": getattr(res, "error", None),
+                    "resolicited": False, "review": parsed})
     if retry:
         # run_index=1 guarantees a fresh cache key even at effort=max (where
         # _bump_effort is a no-op and the cached bad response would replay)
@@ -109,26 +176,27 @@ def _review(items, runner, effort, prompt_fn, label):
                   "effort": eff2, "run_index": 1} for it, pkey, psys in retry]
         results2 = runner.map(jobs2)
         for (it, pkey, psys), res in zip(retry, results2):
-            parsed = parse_review_json(res.text) if res.ok else None
+            parsed = parse_fn(res.text) if res.ok else None
             if parsed is not None:
                 by_item[it["question_id"]][pkey] = parsed
             raw.append({"question_id": it["question_id"], "persona": pkey,
-                        "parse_ok": parsed is not None, "resolicited": True,
-                        "review": parsed})
+                        "call_ok": bool(res.ok), "parse_ok": parsed is not None,
+                        "error": getattr(res, "error", None),
+                        "resolicited": True, "review": parsed})
         still = sum(1 for it, pkey, _ in retry if by_item[it["question_id"]][pkey] is None)
         if still:
             print(f"[review {label}] WARNING: {still} review(s) still unparseable after "
-                  f"re-solicit — affected items may lack quorum and will be reported "
+                  f"re-solicit; affected items may lack quorum and will be reported "
                   f"as UNREVIEWED, not as rejected.")
     return by_item, raw
 
 
 def review_mc(items, runner, effort):
-    return _review(items, runner, effort, mc_review_prompt, "MC")
+    return _review(items, runner, effort, mc_review_prompt, "MC", parse_mc_review_json)
 
 
 def review_open(items, runner, effort):
-    return _review(items, runner, effort, open_review_prompt, "OPEN")
+    return _review(items, runner, effort, open_review_prompt, "OPEN", parse_open_review_json)
 
 
 def _mean(xs):
@@ -148,11 +216,9 @@ def finalize_mc(items, by_item):
             la = str(rv.get("best_answer", "")).strip().upper()[:1]
             if la and la in set(LETTERS[:len(it["choices"])]):
                 answers.append(la)
-            clar.append(rv.get("clarity"))
-            ndef.append(rv.get("n_defensible_options"))
-            for f in (rv.get("flags") or []):
-                if f and f != "none":
-                    flags.append(f)
+            clar.append(_num(rv.get("clarity"), 1, 5))
+            ndef.append(_num(rv.get("n_defensible_options"), 0))
+            flags.extend(_norm_flags(rv.get("flags")))
         key_letter = LETTERS[it["answer_index"]]
         key_agree = (sum(a == key_letter for a in answers) / len(answers)) if answers else 0.0
         mean_clar = _mean(clar) or 0.0
@@ -190,17 +256,16 @@ def finalize_open(items, by_item):
         for pkey, rv in revs.items():
             if not rv:
                 continue
-            # quorum counts only reviews that actually rated the item —
+            # quorum counts only reviews that actually rated the item:
             # a parseable-but-contentless review is an infrastructure
             # failure, not an opinion
-            if rv.get("realistic") is None:
+            r_val = _num(rv.get("realistic"), 1, 5)
+            if r_val is None:
                 continue
-            realistic.append(rv.get("realistic"))
-            fair.append(rv.get("rubric_fair"))
-            clar.append(rv.get("clarity"))
-            for f in (rv.get("flags") or []):
-                if f and f != "none":
-                    flags.append(f)
+            realistic.append(r_val)
+            fair.append(_num(rv.get("rubric_fair"), 1, 5))
+            clar.append(_num(rv.get("clarity"), 1, 5))
+            flags.extend(_norm_flags(rv.get("flags")))
         mr, mf, mc = _mean(realistic) or 0, _mean(fair) or 0, _mean(clar) or 0
         bad = sum(1 for f in flags if f in ("unrealistic", "rubric_heterodox", "factually_wrong"))
         it["_review"] = {"mean_realistic": round(mr, 2), "mean_rubric_fair": round(mf, 2),

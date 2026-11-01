@@ -64,6 +64,20 @@ def test_excluded_open_models_are_dropped_from_open_files_only(tmp_path):
     assert "partial" not in scores and "full" in scores
 
 
+def test_excluded_mc_models_are_dropped_from_mc_file_only(tmp_path):
+    a = tmp_path / "a"
+    _write(a, "mc_responses.jsonl", [_rec("capped", "q1", 0), _rec("full", "q1", 0)])
+    _write(a, "open_scores.jsonl", [_rec("capped", "q1", 0)])
+    _snap(a, ["mc", "open"])
+    out = tmp_path / "out"
+    merge_runs([a], out, exclude_mc={"capped"})
+    mc = (out / "mc_responses.jsonl").read_text()
+    assert "capped" not in mc and "full" in mc
+    assert "capped" in (out / "open_scores.jsonl").read_text()
+    snap = json.loads((out / "config_snapshot.json").read_text())
+    assert snap["merged_from"]["excluded_mc"] == ["capped"]
+
+
 def test_snapshot_keeps_first_source_and_records_every_source(tmp_path):
     a, b = tmp_path / "a", tmp_path / "b"
     _write(a, "mc_responses.jsonl", [_rec("m1", "q1", 0)])

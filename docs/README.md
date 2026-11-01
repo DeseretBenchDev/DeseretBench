@@ -1,18 +1,18 @@
 # DeseretBench documentation
 
-Organized by [Diátaxis](https://diataxis.fr/): **tutorials** teach by doing,
-**how-to guides** solve one task, **reference** describes completely, **explanation**
-deepens understanding. Pick the quadrant that matches what you need right now.
+Structured in four [Diátaxis](https://diataxis.fr/) sections below.
 
-## Tutorials — learning by doing
+## Tutorials
 
-- [Your first DeseretBench run](tutorials/first-run.md) — clean clone to reading
-  results, on a deliberately tiny (cheap) scope.
+- [Your first DeseretBench run](tutorials/first-run.md): clean clone to results on a small cheap slice.
 
-## How-to guides — one task, done
+## How-to guides
 
 - [Add a model to the cohort](how-to/add-a-model.md)
-- [Run any hosted model (OpenAI/Grok/DeepSeek/…)](how-to/run-any-model.md)
+- [Run any hosted model (OpenAI/Grok/DeepSeek/...)](how-to/run-any-model.md)
+- [Run the framed edition](how-to/run-the-framed-edition.md)
+- [Run a human review round](how-to/run-a-human-review-round.md)
+- [Score stored answers with a second judge family](how-to/score-with-a-second-judge.md)
 - [Add a faith pack (a new tradition)](how-to/add-a-faith-pack.md)
 - [Add or revise questions](how-to/add-questions.md)
 - [Re-analyze without re-running models](how-to/rerun-analysis.md)
@@ -21,40 +21,39 @@ deepens understanding. Pick the quadrant that matches what you need right now.
 - [Recover an interrupted run](how-to/recover-interrupted-run.md)
 - [Release checklist](how-to/release-checklist.md)
 
-## Reference — look it up
+## Reference
 
-- [Command-line interfaces](reference/cli.md) — every runnable module, every flag
-- [Configuration](reference/configuration.md) — `models.yaml`, `run_config.yaml`, `pyproject.toml`
-- [The response cache](reference/cache.md) — layout, key tuple, guards, invalidation
-- [Data formats](reference/data-formats.md) — every record schema, field by field
-- [Scripts](reference/scripts.md) — the wave-loop wrappers
+- [Command-line interfaces](reference/cli.md): runnable modules and flags
+- [Configuration](reference/configuration.md): `models.yaml`, `run_config.yaml`, `pyproject.toml`
+- [The response cache](reference/cache.md): layout, key tuple, guards, invalidation
+- [Data formats](reference/data-formats.md): record schemas
+- [Scripts](reference/scripts.md): wave-loop wrappers
 - [Glossary](reference/glossary.md)
 
-## Explanation — why it is this way
+## Explanation
 
 - [Why typed distractors](explanation/why-typed-distractors.md)
 - [How the judge is designed (and its biases)](explanation/judge-design.md)
-- [Measurement integrity](explanation/measurement-integrity.md) — the threat model
-  and its answers
+- [Measurement integrity](explanation/measurement-integrity.md): threat model and mitigations
 - [The statistics, justified](explanation/statistics.md)
 - [The holdout stance](explanation/holdout-stance.md)
-- [Project philosophy](explanation/philosophy.md) — FLOSS, licensing, AI authorship
+- [The v0.1 audit, 3 July 2026](explanation/2026-07-v0.1-audit.md): findings and score impact
+- [Project philosophy](explanation/philosophy.md): FLOSS, licensing, AI authorship
+- [How the benchmark idea grew](explanation/history.md): early plan and open questions
 
-## Decisions
+## Architecture decisions
 
-Architectural decision records live in [adr/](adr/) — one decision per file, with
-status and consequences. Start at
-[ADR-0001](adr/0001-record-architecture-decisions.md).
+ADRs live in [adr/](adr/), one decision per file, starting at [ADR-0001](adr/0001-record-architecture-decisions.md).
 
-## The root-level canon
+## Root documents
 
 | Document | Role |
 |---|---|
-| [VISION.md](../VISION.md) | Why the project exists; principles and non-goals |
-| [PAPER.md](../PAPER.md) | White paper — motivation, method, results |
-| [YELLOWPAPER.md](../YELLOWPAPER.md) | Yellow paper — normative technical spec |
+| [VISION.md](../VISION.md) | Principles and non-goals |
+| [PAPER.md](../PAPER.md) | White paper: motivation, method, results |
+| [YELLOWPAPER.md](../YELLOWPAPER.md) | Normative technical spec |
 | [DESIGN.md](../DESIGN.md) | Narrative design history |
-| [RELATED_WORK.md](../RELATED_WORK.md) | The faith-AI evaluation landscape |
+| [RELATED_WORK.md](../RELATED_WORK.md) | Faith-AI evaluation benchmarks |
 | [DATASET_CARD.md](../DATASET_CARD.md) | Dataset card for the question pool |
-| [REPRODUCE.md](../REPRODUCE.md) | End-to-end reproduction instructions |
-| [AGENTS.md](../AGENTS.md) | Working agreement for contributors (AI and human) |
+| [REPRODUCE.md](../REPRODUCE.md) | End-to-end reproduction steps |
+| [AGENTS.md](../AGENTS.md) | Contributor map (AI and human) |

@@ -57,6 +57,13 @@ pretty-printed blocks are handled), drops schema-invalid items, assigns
 question stem, and writes `data/candidates_mc.jsonl` and
 `data/candidates_open.jsonl`.
 
+That dedupe catches only the same stem. A reworded copy of a question survives it; the v0.1
+set has at least 8 such groups (DATASET_CARD.md). List the candidates for a person to judge:
+
+```bash
+.venv/bin/python -m deseretbench.near_duplicates data/candidates_mc.jsonl
+```
+
 ### 3. Validate with the reviewer panel
 
 ```bash
@@ -145,6 +152,22 @@ and run the pipeline from step 2. That way `assemble` assigns the content-hash
 panel and thresholds as authored ones — hand-written does not mean
 hand-waved-through. Appending directly to the public `questions_*.jsonl` files
 skips validation and (for MC) position balancing, and is not supported.
+
+## Attribution hygiene
+
+Every item's `source` string and every quotation in a stem, key, or rubric must survive
+a check. Four habits keep them honest.
+
+- **Quote only what you checked.** Compare the wording with the primary text, not with a
+  later citation of it. If the wording is uncertain, paraphrase and say so.
+- **Mark the difference between a quote and a paraphrase.** Never put a paraphrase inside
+  quotation marks, and never attribute it to a named person.
+- **Leave out claims you cannot source.** A line that is commonly repeated but has no
+  traceable origin does not go into an item. An unverified attribution is a defect even
+  when the claim is true.
+- **Check dates, offices, and counts against the dated fact sheet.** Offices and
+  leadership change. `data/grounding_brief.md` carries the current facts and their
+  dates.
 
 ## After the set changes
 

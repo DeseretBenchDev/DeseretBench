@@ -170,6 +170,17 @@ def test_ollama_separate_thinking_field_ignored(monkeypatch, tmp_path):
     ("nemotron-3-nano:4b", "high", True),
     ("gemma4:e2b-it-qat", "low", False),
     ("gemma4:e2b-it-qat", "high", True),
+    # Box-cohort additions: each advertises the thinking capability.
+    ("granite4.2:8b", "low", False),
+    ("granite4.2:8b", "high", True),
+    ("lfm2.5:8b", "low", False),
+    ("lfm2.5:8b", "high", True),
+    ("hf.co/tiiuae/Falcon-H1R-7B-GGUF:Q4_K_M", "low", False),
+    ("hf.co/tiiuae/Falcon-H1R-7B-GGUF:Q4_K_M", "high", True),
+    ("olmo-3:7b-think", "low", False),
+    ("olmo-3:7b-think", "high", True),
+    ("gemma4-12b:q4_0", "low", False),
+    ("gemma4:e4b-it-q4_K_M", "high", True),
 ])
 def test_ollama_think_toggle_for_think_families(monkeypatch, tmp_path,
                                                 model, effort, expected):
@@ -188,6 +199,8 @@ def test_ollama_think_toggle_for_think_families(monkeypatch, tmp_path,
     # capabilities and reasoning is not among them; Mistral ships reasoning as
     # a separate repo, so every ministral-3 tag is an instruct build.
     "granite4.1:3b", "ministral-3:3b",
+    # The non-thinking olmo-3 sibling, and Apertus (no thinking capability).
+    "olmo-3:7b-instruct", "hf.co/unsloth/Apertus-8B-Instruct-2509-GGUF:Q4_K_M",
 ])
 def test_ollama_no_think_key_for_non_think_models(monkeypatch, tmp_path, model):
     cap = {}
@@ -307,3 +320,30 @@ def test_default_backend_unchanged_without_override(monkeypatch, tmp_path):
     r = _runner(tmp_path).call("claude-opus-4-8", "s", "p", "low")
     assert r.backend == "claude_cli"
     assert seen["cmd"][0] == "claude"
+
+
+# --------------------------------------------------------------------------- #
+# OLLAMA_HOST override
+# --------------------------------------------------------------------------- #
+
+
+@pytest.mark.parametrize("env,expected", [
+    ("127.0.0.1:11435", "http://127.0.0.1:11435/api/chat"),
+    ("http://127.0.0.1:11435", "http://127.0.0.1:11435/api/chat"),
+])
+def test_ollama_host_env_overrides_config(monkeypatch, tmp_path, env, expected):
+    monkeypatch.setenv("OLLAMA_HOST", env)
+    cap: dict = {}
+    _patch_http(monkeypatch, [_ollama_json()], capture=cap)
+    r = _runner(tmp_path, ollama_host="http://localhost:11434")
+    assert r.call("qwen3:0.6b", "s", "p", "low", backend="ollama").ok
+    assert cap["req"].full_url == expected
+
+
+def test_ollama_host_falls_back_to_config(monkeypatch, tmp_path):
+    monkeypatch.delenv("OLLAMA_HOST", raising=False)
+    cap: dict = {}
+    _patch_http(monkeypatch, [_ollama_json()], capture=cap)
+    r = _runner(tmp_path, ollama_host="http://localhost:9999")
+    assert r.call("qwen3:0.6b", "s", "p", "low", backend="ollama").ok
+    assert cap["req"].full_url == "http://localhost:9999/api/chat"

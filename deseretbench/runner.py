@@ -1,11 +1,20 @@
 """Model runner for DeseretBench.
 
-Provider-agnostic interface with two backends:
-  * ``claude_cli``     — invokes the authenticated `claude` CLI (default; used in
-                          environments without a raw API key).
-  * ``anthropic_api``  — canonical reproducible path for researchers who export
-                          ANTHROPIC_API_KEY (see REPRODUCE.md). Stub-importable;
-                          only loads the SDK when selected.
+Provider-agnostic interface with pluggable backends:
+  * ``claude_cli``     — invokes the authenticated `claude` CLI.
+  * ``anthropic_api``  — canonical reproducible path via the Anthropic SDK
+                          (requires ANTHROPIC_API_KEY; loaded lazily).
+  * ``ollama``         — local open-weights models via Ollama `/api/chat`.
+  * ``openai_compat``  — any OpenAI-compatible `/chat/completions` or
+                          `/responses` endpoint (OpenAI, Gemini, xAI, DeepSeek,
+                          OpenRouter, llama-server, local proxies, etc.).
+  * ``agy``            — invokes the authenticated `agy` CLI in print JSON mode
+                          from a clean empty neutral working directory.
+  * ``opencode``       — invokes the `opencode run --format json` CLI from a
+                          clean empty neutral working directory.
+
+Additional custom adapters can be registered at runtime with
+``register_backend(name, fn)``.
 
 Design goals:
   * **Resume-safe**: every call is content-addressed and cached on disk, so a
@@ -26,12 +35,12 @@ import json
 import os
 import re
 import subprocess
+import tempfile
 import threading
 import time
 import uuid
 from pathlib import Path
 from typing import Callable, Iterable, Optional
-from deseretbench import __version__
 
 # --------------------------------------------------------------------------- #
 # Result type
@@ -289,7 +298,8 @@ def _call_api(model: str, system: str, prompt: str, effort: str,
 # exact about generation: "qwen3" also covers "qwen3.5:*" (same toggle), but the
 # Gemma entry MUST be "gemma4" — a bare "gemma" would also match the
 # non-thinking gemma3 builds, where sending the key 400s.
-_OLLAMA_THINK_FAMILIES = ("qwen3", "deepseek-r1", "nemotron", "gemma4")
+_OLLAMA_THINK_FAMILIES = ("qwen3", "deepseek-r1", "nemotron", "gemma4",
+                          "granite4.2", "lfm2.5", "Falcon-H1R", "olmo-3")
 
 
 def _wants_think_key(model: str) -> bool:
@@ -307,6 +317,16 @@ def _strip_think(text: str) -> str:
     if "</think>" in text:
         return text.rsplit("</think>", 1)[-1].strip()
     return text.strip()
+
+
+def _ollama_host(rc: dict) -> str:
+    """OLLAMA_HOST (the server's own convention) wins over run_config, so one
+    box can serve a run from a second Ollama without editing a pinned config.
+    The host is transport, not stimulus: it stays out of the cache key."""
+    env = os.environ.get("OLLAMA_HOST", "").strip()
+    if not env:
+        return rc.get("ollama_host", "http://localhost:11434")
+    return env if "://" in env else f"http://{env}"
 
 
 def _call_ollama(model: str, system: str, prompt: str, effort: str,
@@ -398,6 +418,11 @@ def _call_ollama(model: str, system: str, prompt: str, effort: str,
 
 # effort -> OpenAI `reasoning_effort`, sent ONLY when openai_map_effort is set:
 # many providers reject an unrecognised field with a 400, so it is opt-in.
+# Sent as User-Agent on openai_compat calls. Owner rule: outbound headers
+# carry no project or owner name.
+OUTBOUND_USER_AGENT = ("Mozilla/5.0 (X11; Linux x86_64; rv:160.0) "
+                       "Gecko/20100101 Firefox/160.0")
+
 _OPENAI_EFFORT = {"low": "low", "medium": "medium", "high": "high",
                   "xhigh": "high", "max": "high"}
 
@@ -409,8 +434,19 @@ def _call_openai_compat(model: str, system: str, prompt: str, effort: str,
     opts = opts or {}
     base = (opts.get("openai_base_url") or "https://api.openai.com/v1").rstrip("/")
     key_env = opts.get("openai_api_key_env") or "OPENAI_API_KEY"
-    key = os.environ.get(key_env, "")
-    if not key:
+    # openai_no_auth: a local server (llama.cpp's llama-server) needs no key.
+    # Loopback only, so a remote provider can never be called without one.
+    no_auth = bool(opts.get("openai_no_auth"))
+    if no_auth:
+        from urllib.parse import urlparse
+        if urlparse(base).hostname not in ("127.0.0.1", "localhost", "::1"):
+            return CallResult(ok=False, text="", model_requested=model,
+                              model_served=None, effort=effort,
+                              error=f"authentication: openai_no_auth needs a "
+                                    f"loopback base_url, got {base}",
+                              backend="openai_compat")
+    key = "" if no_auth else os.environ.get(key_env, "")
+    if not key and not no_auth:
         # No credential -> permanent (retrying can't conjure one). The message
         # names the exact env var so the fix is obvious; "authentication" makes
         # it fail-fast via _PERMANENT_ERROR_MARKERS.
@@ -452,10 +488,11 @@ def _call_openai_compat(model: str, system: str, prompt: str, effort: str,
         f"{base}{path}",
         data=json.dumps(body).encode("utf-8"),
         headers={"Content-Type": "application/json",
-                 "Authorization": f"Bearer {key}",
+                 **({} if no_auth else {"Authorization": f"Bearer {key}"}),
                  # Cloudflare-fronted gateways (OpenCode Zen/Go) 403 urllib's
-                 # default "Python-urllib/x.y" UA; identify the harness build.
-                 "User-Agent": f"deseretbench/{__version__}",
+                 # default "Python-urllib/x.y" UA. Owner rule: no project or
+                 # owner name in outbound headers, so a common browser string.
+                 "User-Agent": OUTBOUND_USER_AGENT,
                  # Operator headers (e.g. OpenCode Go's required, stable-per-
                  # conversation x-opencode-session). "{run_session}" is
                  # replaced by one id per Runner, set in Runner.__init__.
@@ -541,6 +578,383 @@ def _call_openai_compat(model: str, system: str, prompt: str, effort: str,
     )
 
 
+# --------------------------------------------------------------------------- #
+# Neutral CLI isolation + agy & opencode backends
+# --------------------------------------------------------------------------- #
+
+_AGY_LOCKED_SETTINGS = json.dumps(
+    {"disableAllHooks": True, "permissions": {"deny": ["*"]}},
+    separators=(",", ":"),
+)
+
+_AGY_NORMAL_STOP_REASONS = frozenset({
+    "", "stop", "end_turn", "complete", "completed", "success",
+})
+
+
+def _neutral_workdir(override: Optional[str] = None) -> str:
+    """Return a clean, empty, private (0700) working directory outside the repo.
+
+    Agentic CLIs (``agy``, ``opencode``) inspect their working directory for
+    workspace files and project instructions. Running them from a deterministic
+    empty directory under the system temp dir prevents repo leakage while
+    keeping prompt prefixes stable across calls.
+    """
+    if override:
+        p = Path(override)
+        p.mkdir(parents=True, exist_ok=True)
+        return str(p)
+    uid = os.getuid() if hasattr(os, "getuid") else 0
+    candidate = Path(tempfile.gettempdir()) / f"bench-neutral-{uid}"
+    try:
+        candidate.mkdir(mode=0o700, parents=True, exist_ok=True)
+        st = os.lstat(candidate)
+        if not candidate.is_symlink() and candidate.is_dir():
+            if not hasattr(os, "getuid") or st.st_uid == uid:
+                os.chmod(candidate, 0o700)
+                return str(candidate)
+    except OSError:
+        pass
+    return tempfile.mkdtemp(prefix="bench-neutral-")
+
+
+def _compose_stdin_prompt(system: str, prompt: str) -> str:
+    """Combine system instructions and item prompt for CLIs without a separate
+    ``--system-prompt`` flag. Passed over stdin, never argv."""
+    s = (system or "").strip()
+    return f"{s}\n\n{prompt}" if s else prompt
+
+
+def _parse_agy_payload(stdout: str) -> Optional[dict]:
+    """Parse ``agy -p --output-format json`` stdout (single JSON object, or
+    NDJSON stream carrying a ``{"event":"result","result":{...}}`` line)."""
+    trimmed = stdout.strip()
+    if not trimmed:
+        return None
+    try:
+        obj = json.loads(trimmed)
+        if isinstance(obj, dict):
+            if obj.get("event") == "result" and isinstance(obj.get("result"), dict):
+                return obj["result"]
+            return obj
+        return None
+    except json.JSONDecodeError:
+        pass
+
+    result_obj: Optional[dict] = None
+    last_dict: Optional[dict] = None
+    for line in trimmed.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            return None
+        if not isinstance(ev, dict):
+            continue
+        last_dict = ev
+        if ev.get("event") == "error":
+            return {"status": "ERROR", "error": ev.get("error") or "stream error"}
+        if ev.get("event") == "result" and isinstance(ev.get("result"), dict):
+            result_obj = ev["result"]
+    return result_obj or last_dict
+
+
+def _call_agy(model: str, system: str, prompt: str, effort: str,
+              timeout: int, opts: Optional[dict] = None) -> CallResult:
+    opts = opts or {}
+    binary = opts.get("agy_binary") or "agy"
+    payload = _compose_stdin_prompt(system, prompt)
+    cmd = [
+        binary,
+        "--output-format", "json",
+        "--disable-slash-commands",
+        "--mode", "plan",
+        "--model", model,
+    ]
+    if opts.get("agy_map_effort") and effort:
+        cmd.extend(["--effort", effort])
+    cmd.append(f"-p={payload}")
+    cwd = _neutral_workdir(opts.get("neutral_cwd"))
+    t0 = time.monotonic()
+    try:
+        proc = subprocess.run(
+            cmd, capture_output=True, text=True,
+            timeout=timeout, cwd=cwd,
+        )
+    except subprocess.TimeoutExpired:
+        return CallResult(ok=False, text="", model_requested=model,
+                          model_served=None, effort=effort,
+                          error=f"timeout>{timeout}s", backend="agy")
+    except FileNotFoundError:
+        return CallResult(ok=False, text="", model_requested=model,
+                          model_served=None, effort=effort,
+                          error="agy CLI not found on PATH", backend="agy")
+    except OSError as e:
+        return CallResult(ok=False, text="", model_requested=model,
+                          model_served=None, effort=effort,
+                          error=f"os error launching agy CLI: {e}",
+                          backend="agy")
+    elapsed_ms = int((time.monotonic() - t0) * 1000)
+
+    if proc.returncode != 0 and not proc.stdout.strip():
+        return CallResult(ok=False, text="", model_requested=model,
+                          model_served=None, effort=effort,
+                          error=f"exit={proc.returncode}: {proc.stderr.strip()[:300]}",
+                          backend="agy")
+
+    d = _parse_agy_payload(proc.stdout)
+    if d is None:
+        return CallResult(ok=False, text="", model_requested=model,
+                          model_served=None, effort=effort,
+                          error=f"non-json stdout: {proc.stdout.strip()[:300]}",
+                          backend="agy")
+
+    status = d.get("status")
+    finished_reason = str(d.get("finished_reason") or "").strip()
+    stop_reason = finished_reason or d.get("stop_reason")
+    raw_err = d.get("error")
+    err_str = (json.dumps(raw_err, ensure_ascii=False) if isinstance(raw_err, (dict, list))
+               else (str(raw_err).strip() if raw_err else ""))
+    status_bad = (status is not None
+                  and str(status).upper() not in ("SUCCESS", "OK", "COMPLETED"))
+    early_stop = finished_reason.lower() not in _AGY_NORMAL_STOP_REASONS
+    is_err = bool(d.get("is_error")) or status_bad or early_stop or bool(err_str)
+
+    raw_text = d.get("response") if d.get("response") is not None else d.get("result")
+    text = raw_text.strip() if isinstance(raw_text, str) else ""
+
+    error: Optional[str] = None
+    if err_str:
+        error = err_str[:300]
+    elif early_stop:
+        tail = proc.stderr.strip()[:200]
+        error = f"agy ended early ({finished_reason})" + (f": {tail}" if tail else "")
+    elif status_bad:
+        tail = proc.stderr.strip()[:200]
+        error = f"agy status={status}" + (f": {tail}" if tail else "")
+    elif is_err:
+        error = "is_error"
+    elif not text:
+        denied = d.get("denied_actions") or []
+        if denied:
+            error = f"empty result (denied_actions={len(denied)})"
+        elif proc.returncode != 0:
+            error = f"exit={proc.returncode}: {proc.stderr.strip()[:300]}"
+        else:
+            error = f"empty result (stop_reason={stop_reason})"
+
+    usage = d.get("usage") if isinstance(d.get("usage"), dict) else {}
+    served = d.get("model") or d.get("model_served") or d.get("model_id")
+    if isinstance(served, str):
+        served = served.strip() or None
+    else:
+        served = None
+
+    return CallResult(
+        ok=not is_err and bool(text) and error is None,
+        text=text,
+        model_requested=model,
+        model_served=served,
+        provider_model=served,
+        effort=effort,
+        input_tokens=int(usage.get("input_tokens", 0) or 0),
+        output_tokens=int(usage.get("output_tokens", 0) or 0),
+        cache_creation_input_tokens=int(
+            usage.get("cache_write_tokens",
+                      usage.get("cache_creation_input_tokens", 0)) or 0
+        ),
+        cache_read_input_tokens=int(
+            usage.get("cache_read_tokens",
+                      usage.get("cache_read_input_tokens", 0)) or 0
+        ),
+        cost_usd=0.0,  # subscription / CLI backend: no per-call marginal cost
+        duration_ms=int(d.get("duration_ms", 0) or elapsed_ms),
+        stop_reason=stop_reason,
+        error=error,
+        backend="agy",
+        raw=d,
+    )
+
+
+def _parse_opencode_output(stdout: str) -> tuple[str, dict, Optional[str], Optional[str], Optional[str], float, Optional[list]]:
+    """Parse NDJSON events or a single JSON envelope from ``opencode run --format json``.
+
+    Returns ``(text, usage_dict, stop_reason, provider_model, error, cost_usd, events)``.
+    """
+    trimmed = stdout.strip()
+    if not trimmed:
+        return "", {}, None, None, "opencode returned empty output", 0.0, None
+
+    events: list[dict] = []
+    ndjson_ok = True
+    for line in trimmed.splitlines():
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            ev = json.loads(line)
+        except json.JSONDecodeError:
+            ndjson_ok = False
+            break
+        if isinstance(ev, dict):
+            events.append(ev)
+        else:
+            ndjson_ok = False
+            break
+
+    if not ndjson_ok:
+        try:
+            single = json.loads(trimmed)
+        except json.JSONDecodeError:
+            return "", {}, None, None, f"non-json stdout: {trimmed[:300]}", 0.0, None
+        if not isinstance(single, dict):
+            return "", {}, None, None, f"non-object json stdout: {trimmed[:300]}", 0.0, None
+        events = [single]
+
+    if not events:
+        return "", {}, None, None, "opencode emitted no JSON events", 0.0, None
+
+    text_parts: list[str] = []
+    usage = {"input_tokens": 0, "output_tokens": 0,
+             "cache_read_tokens": 0, "cache_write_tokens": 0}
+    stop_reason: Optional[str] = None
+    provider_model: Optional[str] = None
+    cost_usd = 0.0
+
+    for ev in events:
+        ev_type = ev.get("type")
+        part = ev.get("part") if isinstance(ev.get("part"), dict) else {}
+        for candidate in (ev.get("model"), part.get("model"), ev.get("modelID"),
+                          part.get("modelID")):
+            if isinstance(candidate, str) and candidate.strip():
+                provider_model = candidate.strip()
+
+        if ev_type == "error":
+            err_obj = ev.get("error")
+            if isinstance(err_obj, dict):
+                data = err_obj.get("data") if isinstance(err_obj.get("data"), dict) else {}
+                detail = (data.get("message") or err_obj.get("message")
+                          or err_obj.get("name") or json.dumps(err_obj, ensure_ascii=False))
+            elif err_obj:
+                detail = str(err_obj)
+            else:
+                detail = str(ev.get("result") or "unknown error")
+            return "", usage, stop_reason, provider_model, f"opencode error: {detail[:300]}", cost_usd, events
+
+        if ev_type == "text":
+            t = part.get("text")
+            if isinstance(t, str) and t:
+                text_parts.append(t)
+
+        elif ev_type == "step_finish":
+            tokens = part.get("tokens") if isinstance(part.get("tokens"), dict) else {}
+            usage["input_tokens"] += int(tokens.get("input", 0) or 0)
+            usage["output_tokens"] += int(tokens.get("output", 0) or 0)
+            cache = tokens.get("cache") if isinstance(tokens.get("cache"), dict) else {}
+            usage["cache_read_tokens"] += int(cache.get("read", 0) or 0)
+            usage["cache_write_tokens"] += int(cache.get("write", 0) or 0)
+            if part.get("reason"):
+                stop_reason = str(part["reason"])
+            if part.get("cost"):
+                cost_usd += float(part["cost"] or 0.0)
+
+        elif ev_type == "result":
+            if ev.get("is_error"):
+                detail = str(ev.get("result") or ev.get("error") or "is_error")
+                return "", usage, stop_reason, provider_model, f"opencode is_error: {detail[:300]}", cost_usd, events
+            res_text = ev.get("result")
+            if isinstance(res_text, str) and res_text.strip():
+                text_parts.append(res_text)
+            u = ev.get("usage") if isinstance(ev.get("usage"), dict) else {}
+            usage["input_tokens"] += int(u.get("input_tokens", 0) or 0)
+            usage["output_tokens"] += int(u.get("output_tokens", 0) or 0)
+            usage["cache_read_tokens"] += int(
+                u.get("cache_read_tokens", u.get("cache_read_input_tokens", 0)) or 0
+            )
+            usage["cache_write_tokens"] += int(
+                u.get("cache_write_tokens", u.get("cache_creation_input_tokens", 0)) or 0
+            )
+            if ev.get("stop_reason"):
+                stop_reason = str(ev["stop_reason"])
+
+    text = "".join(text_parts).strip()
+    return text, usage, stop_reason, provider_model, None, cost_usd, events
+
+
+def _call_opencode(model: str, system: str, prompt: str, effort: str,
+                   timeout: int, opts: Optional[dict] = None) -> CallResult:
+    opts = opts or {}
+    binary = opts.get("opencode_binary") or "opencode"
+    cmd = [
+        binary, "run",
+        "--format", "json",
+        "--model", model,
+    ]
+    cwd = _neutral_workdir(opts.get("neutral_cwd"))
+    payload = _compose_stdin_prompt(system, prompt)
+    t0 = time.monotonic()
+    try:
+        proc = subprocess.run(
+            cmd, input=payload, capture_output=True, text=True,
+            timeout=timeout, cwd=cwd,
+        )
+    except subprocess.TimeoutExpired:
+        return CallResult(ok=False, text="", model_requested=model,
+                          model_served=None, effort=effort,
+                          error=f"timeout>{timeout}s", backend="opencode")
+    except FileNotFoundError:
+        return CallResult(ok=False, text="", model_requested=model,
+                          model_served=None, effort=effort,
+                          error="opencode CLI not found on PATH",
+                          backend="opencode")
+    except OSError as e:
+        return CallResult(ok=False, text="", model_requested=model,
+                          model_served=None, effort=effort,
+                          error=f"os error launching opencode CLI: {e}",
+                          backend="opencode")
+    elapsed_ms = int((time.monotonic() - t0) * 1000)
+
+    if proc.returncode != 0 and not proc.stdout.strip():
+        return CallResult(ok=False, text="", model_requested=model,
+                          model_served=None, effort=effort,
+                          error=f"exit={proc.returncode}: {proc.stderr.strip()[:300]}",
+                          backend="opencode")
+
+    text, usage, stop_reason, provider_model, error, cost_usd, events = (
+        _parse_opencode_output(proc.stdout)
+    )
+    if error is None and not text:
+        if proc.returncode != 0:
+            error = f"exit={proc.returncode}: {proc.stderr.strip()[:300]}"
+        else:
+            error = f"empty result (stop_reason={stop_reason})"
+
+    return CallResult(
+        ok=error is None and bool(text),
+        text=text,
+        model_requested=model,
+        # Deliberately None (like openai_compat): opencode model ids carry a
+        # provider prefix (`opencode/...`) while events may echo the bare id.
+        # Record the echoed id in provider_model for provenance.
+        model_served=None,
+        served_all=None,
+        provider_model=provider_model,
+        effort=effort,
+        input_tokens=int(usage.get("input_tokens", 0) or 0),
+        output_tokens=int(usage.get("output_tokens", 0) or 0),
+        cache_creation_input_tokens=int(usage.get("cache_write_tokens", 0) or 0),
+        cache_read_input_tokens=int(usage.get("cache_read_tokens", 0) or 0),
+        cost_usd=cost_usd,
+        duration_ms=elapsed_ms,
+        stop_reason=stop_reason,
+        error=error,
+        backend="opencode",
+        raw={"events": events} if events is not None else None,
+    )
+
+
 _BACKENDS: dict[str, Callable[..., CallResult]] = {
     "claude_cli": _call_cli,
     "anthropic_api": _call_api,
@@ -548,14 +962,31 @@ _BACKENDS: dict[str, Callable[..., CallResult]] = {
     "openai_compat": _call_openai_compat,
 }
 
+
+def register_backend(name: str, fn: Callable[..., CallResult]) -> None:
+    """Register a pluggable model backend adapter.
+
+    Contract: ``fn(model, system, prompt, effort, timeout, opts) -> CallResult``.
+    """
+    if not name or not isinstance(name, str):
+        raise ValueError(f"backend name must be a non-empty string, got {name!r}")
+    _BACKENDS[name] = fn
+
+
+register_backend("agy", _call_agy)
+register_backend("opencode", _call_opencode)
+
 # Error markers that will not heal on retry — fail fast instead of burning
 # max_retries x timeout on them. Deliberately specific: a generic substring
 # like "not found" could misclassify a transient error ("session not found")
 # as permanent. Timeouts / 429s / 5xx never match these.
 _PERMANENT_ERROR_MARKERS = (
-    "claude cli not found",  # our canonical FileNotFoundError message
-    "served_mismatch",       # deterministic while a fallback/repoint persists
+    "claude cli not found",    # our canonical FileNotFoundError message
+    "agy cli not found",       # agy CLI missing on PATH
+    "opencode cli not found",  # opencode CLI missing on PATH
+    "served_mismatch",         # deterministic while a fallback/repoint persists
     "model not found", "unknown model", "invalid model",
+    "providermodelnotfounderror",
     "unknown option", "unrecognized option",
     "invalid_request", "not_found_error",
     "authentication", "permission", "billing",
@@ -614,7 +1045,7 @@ class Runner:
             "tools": rc.get("tools", ""),
             "no_session_persistence": bool(rc.get("no_session_persistence", True)),
             # ollama backend knobs (ignored by the other backends)
-            "ollama_host": rc.get("ollama_host", "http://localhost:11434"),
+            "ollama_host": _ollama_host(rc),
             "ollama_num_predict": int(rc.get("ollama_num_predict", 4096)),
             "ollama_num_ctx": int(rc.get("ollama_num_ctx", 8192)),
             # openai_compat backend knobs (ignored by the other backends)
@@ -624,7 +1055,12 @@ class Runner:
             "openai_map_effort": bool(rc.get("openai_map_effort", False)),
             "openai_api_shape": rc.get("openai_api_shape", "chat"),
             "openai_extra_headers": rc.get("openai_extra_headers") or {},
-            "run_session": f"deseretbench-{uuid.uuid4().hex[:16]}",
+            # agy / opencode CLI backend knobs (ignored by other backends)
+            "agy_binary": rc.get("agy_binary", "agy"),
+            "agy_map_effort": bool(rc.get("agy_map_effort", False)),
+            "opencode_binary": rc.get("opencode_binary", "opencode"),
+            "neutral_cwd": rc.get("neutral_cwd"),
+            "run_session": uuid.uuid4().hex,
         }
         self._lock = threading.Lock()
         self._spend = 0.0
@@ -720,11 +1156,12 @@ class Runner:
 if __name__ == "__main__":  # ad-hoc smoke test
     import argparse
     ap = argparse.ArgumentParser()
+    ap.add_argument("--backend", default="claude_cli", choices=sorted(_BACKENDS))
     ap.add_argument("--model", default="claude-haiku-4-5-20251001")
     ap.add_argument("--prompt", default="What is 7+5? Reply with only the number.")
     ap.add_argument("--effort", default="low")
     args = ap.parse_args()
-    cfg = {"runner": {"backend": "claude_cli", "max_parallel": 1}}
+    cfg = {"runner": {"backend": args.backend, "max_parallel": 1}}
     r = Runner(cfg, cache_dir="cache").call(
         args.model,
         "You are answering a knowledge assessment. Follow instructions exactly.",

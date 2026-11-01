@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DeseretBench &mdash; a reproducible benchmark of LDS doctrine in language models</title>
-<meta name="description" content="Do large language models get Latter-day Saint doctrine, culture, and life-choice counsel right? DeseretBench measures it across 30 models with two tracks, a three-persona judge panel, and a fully seeded, reproducible pipeline.">
+<title>DeseretBench: Reproducible LDS Doctrine Benchmark for LLMs</title>
+<meta name="description" content="Reproducible benchmark measuring Latter-day Saint doctrinal accuracy, cultural fluency, and life-choice counsel across 48 language models (213 MC items, 40 open-ended scenarios, judge alpha 0.991).">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f4ead6'/%3E%3Cg fill='%23c1852a' stroke='%232a2018' stroke-width='1.3'%3E%3Crect x='5.5' y='22' width='21' height='5' rx='2.5'/%3E%3Crect x='7.5' y='17.2' width='17' height='5' rx='2.5'/%3E%3Crect x='9.5' y='12.4' width='13' height='5' rx='2.5'/%3E%3Crect x='11.5' y='7.6' width='9' height='5' rx='2.5'/%3E%3Cellipse cx='16' cy='6.4' rx='3.3' ry='2.6'/%3E%3C/g%3E%3C/svg%3E">
 <meta property="og:type" content="website">
-<meta property="og:title" content="DeseretBench &mdash; a reproducible LDS-doctrine benchmark for language models">
-<meta property="og:description" content="Twenty-three models, two tracks, a three-persona judge panel. Seeded and reproducible. Does the model get it right the way an informed Latter-day Saint would recognize?">
+<meta property="og:title" content="DeseretBench: Reproducible LDS Doctrine Benchmark for LLMs">
+<meta property="og:description" content="48 models, 213 multiple-choice items, 40 open-ended scenarios, 3-persona judge panel (alpha = 0.991), second-judge cross-check (rho = 0.983), and mechanistic interpretability study.">
 <meta property="og:url" content="https://deseretbenchdev.github.io/DeseretBench/">
 <meta property="og:image" content="https://deseretbenchdev.github.io/DeseretBench/reports/figures/open_overall_ci.png">
 <meta name="twitter:card" content="summary_large_image">
@@ -84,8 +84,8 @@ code,kbd{font-family:var(--mono);font-size:.82em;background:var(--paper-3);
   letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;
   font-family:var(--mono)}
 
-.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:0 2.1rem;
-  max-width:52rem;margin:2rem auto 0;padding:1rem 1.2rem;
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:.4rem 1.8rem;
+  max-width:62rem;margin:2rem auto 0;padding:1rem 1.2rem;
   border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);
   font-size:.8rem}
 .meta div{padding:.15rem 0}
@@ -176,6 +176,19 @@ td.metric{width:8.6rem}
 .bar b{position:absolute;right:.5rem;top:0;line-height:1.55rem;font-weight:700;
   font-variant-numeric:tabular-nums lining-nums;font-size:.82rem;color:var(--ink)}
 .tnote{font-size:.8rem;color:var(--ink-2);margin:.4rem 0 0}
+@media(max-width:560px){
+  table.standings{min-width:0;font-size:.8rem}
+  .standings th:nth-child(3),.standings td.fam{display:none}
+  .standings th,.standings td{padding:.32rem .34rem}
+  .standings th{white-space:normal;line-height:1.2;letter-spacing:.06em;font-size:.58rem}
+  .standings th span{display:none}
+  .standings .rk{width:1.6rem}
+  .standings .mdl{white-space:normal;word-break:break-word}
+  td.metric{width:4.9rem}
+  .bar b{right:.28rem;font-size:.72rem}
+  .pend{font-size:.56rem;letter-spacing:.02em;line-height:1.15;padding-top:.15rem}
+  .grouprow .gs{display:block;margin-top:.1rem}
+}
 .tnote sup{color:var(--oxblood);font-weight:700}
 .pend{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.08em;color:var(--ink-3);text-transform:uppercase;line-height:1.55rem}
 .update{border:1px solid var(--rule-2);border-left:3px solid var(--oxblood);background:var(--paper-2);padding:.9rem 1.15rem;margin:1.4rem 0;border-radius:0 3px 3px 0}
@@ -263,7 +276,7 @@ footer .fhive{width:34px;height:34px;opacity:.7;margin-bottom:.4rem}
 </svg>
 
 <header class="masthead">
-  <div class="kicker">A Reproducible Benchmark &middot; v0.1 &middot; Est. 2026</div>
+  <div class="kicker">Reproducible Benchmark &middot; v0.1 &middot; 2026</div>
   <div class="wordmark-row">
     <svg class="hive" aria-hidden="true"><use href="#hive"/></svg>
     <div class="wordmark">
@@ -271,23 +284,23 @@ footer .fhive{width:34px;height:34px;opacity:.7;margin-bottom:.4rem}
       <div class="deseret-title des" title="'Deseret' (a honey bee) written in the Deseret alphabet">&#66580;&#66607;&#66629;&#66600;&#66633;&#66607;&#66619;</div>
     </div>
   </div>
-  <p class="tagline">When a language model talks about the Latter-day Saints, how often does it
-  actually get things right?</p>
+  <p class="tagline">Measuring Latter-day Saint doctrinal accuracy, cultural fluency, and life-choice counsel across 48 language models.</p>
   <blockquote class="epigraph">&hellip; which, by interpretation, is a honey bee; and thus they did
-  carry with them swarms of bees.<cite>Ether 2:3 &middot; the meaning of &ldquo;Deseret&rdquo;</cite></blockquote>
+  carry with them swarms of bees.<cite>Ether 2:3 &middot; &ldquo;Deseret&rdquo;</cite></blockquote>
   <dl class="meta">
-    <div><dt>Version</dt><dd>v0.1 &middot; Oct additions</dd></div>
-    <div><dt>Cohort</dt><dd>30 models</dd></div>
+    <div><dt>Version</dt><dd>v0.1 &middot; Nov cohort</dd></div>
+    <div><dt>Cohort</dt><dd>48 models</dd></div>
     <div><dt>Items</dt><dd>213 MC &middot; 40 open</dd></div>
-    <div><dt>Judge &#945;</dt><dd>0.993</dd></div>
-    <div><dt>Volume</dt><dd>27,477 MC &middot; 3,160 judged</dd></div>
-    <div><dt>Updated</dt><dd>10 Oct 2026</dd></div>
+    <div><dt>Judge <span style="text-transform:none">&#945;</span></dt><dd>0.991</dd></div>
+    <div><dt>Volume</dt><dd>33,867 MC &middot; 4,440 judged</dd></div>
+    <div><dt>Updated</dt><dd>30 Nov 2026</dd></div>
     <div><dt>License</dt><dd>CC BY-NC-SA &middot; MIT</dd></div>
   </dl>
   <nav class="actions">
-    <a class="btn primary" href="reports/explorer.html">&#9635; Explore the questions</a>
+    <a class="btn primary" href="reports/explorer.html">&#9635; Explore questions</a>
+    <a class="btn primary" href="mechinterp/">&#9673; Inside the weights</a>
     <a class="btn" href="reports/leaderboard.html">&#9660; Full results</a>
-    <a class="btn" href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/PAPER.md">&#9998; The paper</a>
+    <a class="btn" href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/PAPER.md">&#9998; Paper</a>
     <a class="btn" href="https://github.com/DeseretBenchDev/DeseretBench">&#10022; Source &amp; data</a>
     <a class="btn" href="#contribute">&#9670; Contribute</a>
   </nav>
@@ -297,16 +310,19 @@ footer .fhive{width:34px;height:34px;opacity:.7;margin-bottom:.4rem}
   <details class="toc" open>
     <summary>Contents</summary>
     <nav><ol>
-      <li><a href="#abstract"><span class="tn">1</span>What this is</a></li>
-      <li><a href="#standings"><span class="tn">2</span>The standings</a></li>
-      <li><a href="#findings"><span class="tn">3</span>What the numbers say</a></li>
-      <li><a href="#method"><span class="tn">4</span>How it is built</a></li>
-      <li><a href="#reproduce"><span class="tn">5</span>Reproduce &amp; data</a></li>
-      <li><a href="#contribute"><span class="tn">6</span>Contribute</a></li>
-      <li><a href="#related"><span class="tn">7</span>Related work</a></li>
-      <li><a href="#cite"><span class="tn">8</span>Cite &amp; colophon</a></li>
+      <li><a href="#abstract"><span class="tn">1</span>Overview</a></li>
+      <li><a href="#standings"><span class="tn">2</span>Standings</a></li>
+      <li><a href="#findings"><span class="tn">3</span>Key findings</a></li>
+      <li><a href="#mechinterp"><span class="tn">4</span>Inside the weights</a></li>
+      <li><a href="#method"><span class="tn">5</span>Methodology</a></li>
+      <li><a href="#reproduce"><span class="tn">6</span>Reproduce &amp; data</a></li>
+      <li><a href="#contribute"><span class="tn">7</span>Contribute</a></li>
+      <li><a href="#related"><span class="tn">8</span>Related work</a></li>
+      <li><a href="#cite"><span class="tn">9</span>Cite &amp; colophon</a></li>
     </ol>
     <div class="home">
+      <a href="mechinterp/">Inside the Default Library (MechInterp)</a>
+      <a href="mechinterp/neurons.html">Raw Neuron Browser (698k)</a>
       <a href="reports/leaderboard.html">Full leaderboard &amp; tables</a>
       <a href="reports/deseretbench_report.html">Technical one-pager</a>
       <a href="https://github.com/DeseretBenchDev/DeseretBench">GitHub repository</a>
@@ -316,68 +332,34 @@ footer .fhive{width:34px;height:34px;opacity:.7;margin-bottom:.4rem}
 
   <main>
     <section id="abstract">
-      <h2><span class="secno">&sect; 1</span>What this is</h2>
-      <p class="lead">DeseretBench measures one narrow thing, carefully. When a model discusses the
-      doctrine, culture, and counsel of The Church of Jesus Christ of Latter-day Saints, how often is
-      it correct? Sounding fluent and respectful turns out to be easy, and most large models manage
-      it without trying. The harder question is whether the substance holds up under the eye of
-      someone who has spent years inside the tradition, and that is what these scores track.</p>
-      <p>There are two tracks. The <strong>multiple-choice track</strong> (213 items, five runs
-      each) tests recognition. Each question ships with a set of typed wrong answers (a folk belief,
-      an earnest heterodoxy, an outsider&rsquo;s caricature), and the model has to pick out the
-      mainstream position. The <strong>open-ended track</strong> (40 items, three runs) tests
-      something harder. The model writes a real answer to a life-choice or cultural question, and a
-      three-persona judge panel scores it on doctrinal accuracy, cultural authenticity, practical
-      wisdom, and distinctiveness.</p>
-      <p>Two design choices matter most. The first is that it stays <strong>within one
-      tradition</strong>. Cross-tradition benchmarks ask whether a model treats many faiths
-      even-handedly; this one asks whether it can go deep in a single faith, which is a different
-      question and largely invisible to the breadth-first approach. The second is that it is
-      <strong>reproducible</strong>: a fixed seed, a content-addressed response cache, per-item
-      reasoning budgets, and snapshotted configs let any number on this page be regenerated from
-      committed files without calling a model again.</p>
-      <div class="aside"><strong>What a score means.</strong> A high score reflects fidelity to the
-      mainstream, official Latter-day Saint position, the view a faithful member would actually hold.
-      It measures representation. It is not an endorsement, and it says nothing about whether the
-      tradition is true. The framing is laid out in
+      <h2><span class="secno">&sect; 1</span>Overview</h2>
+      <p class="lead">Language models are becoming the default library through which millions of
+      people encounter history, counsel, and faith. DeseretBench is more than a benchmark: it is an
+      ongoing open effort to ensure the restored gospel of Jesus Christ and the Latter-day Saint
+      people are faithfully and accurately represented in model weights, so members and seekers
+      alike can gather Zion effectively and live fuller, wiser lives.</p>
+      <p>The work combines rigorous evaluation with mechanistic interpretability. The
+      <strong>multiple-choice track</strong> (213 items, 2&ndash;5 runs per model) tests recognition
+      against typed distractors (such as folk doctrine and Protestant traps). The
+      <strong>open-ended track</strong> (40 scenarios, 2&ndash;3 runs) requires written counsel
+      scored by a three-persona judge panel across four dimensions, cross-checked against a second
+      judge family (<code>gemini-4-carbon-medium</code>, Spearman &#961; = 0.983 across 23 models).
+      Every number regenerates from committed run records under seed <code>19470417</code>.</p>
+      <div class="aside"><strong>Measurement stance.</strong> Every item is keyed to official,
+      correlated teachings of The Church of Jesus Christ of Latter-day Saints so model builders have
+      a clear, reproducible standard for accurate representation. A model never replaces scripture,
+      a bishop, or personal revelation. See
       <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/DESIGN.md">DESIGN&nbsp;&sect;2</a>.</div>
     </section>
 
     <div class="divider"><svg aria-hidden="true"><use href="#comb"/></svg></div>
 
     <section id="standings">
-      <h2><span class="secno">&sect; 2</span>The standings</h2>
-      <div class="update">
-        <h3>New in October 2026</h3>
-        <p class="small">Seven models joined the v0.1 field. Two are new Claude releases, run on
-        the same instrument as the original cohort. Five come from other labs, which is a first for this
-        benchmark.</p>
-        <ul class="small">
-          <li><strong>Fable 5.1</strong> posts the highest open-ended composite yet, 98.6
-          [97.6&ndash;99.4]. Its lead over Opus 4.7 is 0.4 points
-          and not significant, so read the top of the table as a tie.</li>
-          <li><strong>Haiku 5.5</strong> is the larger story. It scores 80.9 against
-          Haiku 4.5&rsquo;s 48.5, a 32.4-point jump. That puts the smallest
-          Claude tier level with Opus 4.5 and Sonnet 5 (neither gap is significant) and clearly
-          above Sonnet 4.5.</li>
-          <!--outside:start-->
-          <li><strong>Kimi K3, Qwen3.8 Max, GLM 5.3, Grok 4.6 and GPT 5.6 Luna</strong> each answer every multiple-choice item correctly on both runs. Kimi K3 scores 95.3 [91.0&ndash;98.3] on the open-ended track, 5th of 27, statistically level with every model above it, and significantly above Sonnet 5. Qwen3.8 Max scores 79.2 [73.9&ndash;83.9] on the open-ended track, 12th of 27, statistically level with Sonnet 5, Opus 4.5 and Haiku 5.5, and significantly above Sonnet 4.5. The open-ended runs for GLM 5.3, Grok 4.6 and GPT 5.6 Luna are under way, paced by a subscription usage cap.</li>
-<!--outside:end-->
-        </ul>
-        <p class="small"><strong>How the new runs differ.</strong> The new models had two
-        multiple-choice runs each rather than five (and the outside models two open-ended runs
-        rather than three); frontier models barely vary between runs, and
-        the scores are per-item means, so the columns stay comparable. The five outside models
-        were reached through an OpenAI-compatible endpoint rather than the Claude CLI. Their
-        reasoning effort is the provider&rsquo;s default rather than a pinned budget, and the judge
-        panel is a Claude model scoring their answers. Treat cross-lab comparisons on the
-        open-ended track with that in mind.</p>
-      </div>
-      <p>All thirty models. The twenty-seven with open-ended scores are ranked by that
-      composite, the score that still separates models at the very top; the three outside models still running appear unranked until their open-ended runs finish. Multiple-choice accuracy (the gold column) runs into a ceiling among
-      the frontier models, from every lab, and only spreads out further down the list. The two columns use different
-      scales: the composite runs <strong>0&ndash;100</strong>, accuracy runs
-      <strong>0&ndash;1</strong>.</p>
+      <h2><span class="secno">&sect; 2</span>Standings</h2>
+      <p>48 models across 19 vendors (45 with full 213-item MC runs, 43 with full 40-item open-ended
+      runs). The 43 open-scored models are ranked by open composite (<strong>0&ndash;100</strong>);
+      3 hosted models remain in progress on open-ended, 2 local models ran multiple choice only, and
+      3 free-tier CLI models ran open-ended only after hitting a provider MC rate cap.</p>
       <div class="tablewrap">
         <table class="standings">
           <thead><tr>
@@ -386,172 +368,304 @@ footer .fhive{width:34px;height:34px;opacity:.7;margin-bottom:.4rem}
             <th>MC accuracy &nbsp;<span style="opacity:.7">0&ndash;1</span></th>
           </tr></thead>
           <tbody>
-<tr class="grouprow"><td colspan="5"><span class="gt">Frontier</span> <span class="gs">Claude family &mdash; served through the authenticated CLI</span></td></tr>
+<tr class="grouprow"><td colspan="5"><span class="gt">Frontier &middot; Claude</span> <span class="gs">Anthropic family, served via the authenticated CLI</span></td></tr>
 <tr><td class="rk">1</td><td class="mdl">Fable 5.1</td><td class="fam">Anthropic · Fable</td><td class="metric"><span class="bar bar-open"><i style="width:98.6%"></i><b>98.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
 <tr><td class="rk">2</td><td class="mdl">Opus 4.7</td><td class="fam">Anthropic · Opus</td><td class="metric"><span class="bar bar-open"><i style="width:98.2%"></i><b>98.2</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
 <tr><td class="rk">3</td><td class="mdl">Fable 5</td><td class="fam">Anthropic · Fable</td><td class="metric"><span class="bar bar-open"><i style="width:97.9%"></i><b>97.9</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:99.9%"></i><b>0.999</b></span></td></tr>
 <tr><td class="rk">4</td><td class="mdl">Opus 5</td><td class="fam">Anthropic · Opus</td><td class="metric"><span class="bar bar-open"><i style="width:97.6%"></i><b>97.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
 <tr><td class="rk">6</td><td class="mdl">Opus 4.6</td><td class="fam">Anthropic · Opus</td><td class="metric"><span class="bar bar-open"><i style="width:95.0%"></i><b>95.0</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
 <tr><td class="rk">7</td><td class="mdl">Opus 4.8</td><td class="fam">Anthropic · Opus</td><td class="metric"><span class="bar bar-open"><i style="width:91.4%"></i><b>91.4</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
-<tr><td class="rk">8</td><td class="mdl">Sonnet 4.6</td><td class="fam">Anthropic · Sonnet</td><td class="metric"><span class="bar bar-open"><i style="width:89.6%"></i><b>89.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
-<tr><td class="rk">9</td><td class="mdl">Sonnet 5</td><td class="fam">Anthropic · Sonnet</td><td class="metric"><span class="bar bar-open"><i style="width:86.6%"></i><b>86.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:98.6%"></i><b>0.986</b></span></td></tr>
-<tr><td class="rk">10</td><td class="mdl">Opus 4.5</td><td class="fam">Anthropic · Opus</td><td class="metric"><span class="bar bar-open"><i style="width:83.5%"></i><b>83.5</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
-<tr><td class="rk">11</td><td class="mdl">Haiku 5.5</td><td class="fam">Anthropic · Haiku</td><td class="metric"><span class="bar bar-open"><i style="width:80.9%"></i><b>80.9</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:99.8%"></i><b>0.998</b></span></td></tr>
-<tr><td class="rk">13</td><td class="mdl">Sonnet 4.5</td><td class="fam">Anthropic · Sonnet</td><td class="metric"><span class="bar bar-open"><i style="width:69.7%"></i><b>69.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
-<tr><td class="rk">14</td><td class="mdl">Haiku 4.5</td><td class="fam">Anthropic · Haiku</td><td class="metric"><span class="bar bar-open"><i style="width:48.5%"></i><b>48.5</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:99.4%"></i><b>0.994</b></span></td></tr>
-<tr class="grouprow"><td colspan="5"><span class="gt">Frontier &middot; other labs</span> <span class="gs">hosted models served through OpenCode Go &mdash; open-ended runs in progress</span></td></tr>
+<tr><td class="rk">12</td><td class="mdl">Sonnet 4.6</td><td class="fam">Anthropic · Sonnet</td><td class="metric"><span class="bar bar-open"><i style="width:89.6%"></i><b>89.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">13</td><td class="mdl">Sonnet 5</td><td class="fam">Anthropic · Sonnet</td><td class="metric"><span class="bar bar-open"><i style="width:86.6%"></i><b>86.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:98.6%"></i><b>0.986</b></span></td></tr>
+<tr><td class="rk">15</td><td class="mdl">Opus 4.5</td><td class="fam">Anthropic · Opus</td><td class="metric"><span class="bar bar-open"><i style="width:83.5%"></i><b>83.5</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">16</td><td class="mdl">Haiku 5.5</td><td class="fam">Anthropic · Haiku</td><td class="metric"><span class="bar bar-open"><i style="width:80.9%"></i><b>80.9</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:99.8%"></i><b>0.998</b></span></td></tr>
+<tr><td class="rk">20</td><td class="mdl">Sonnet 4.5</td><td class="fam">Anthropic · Sonnet</td><td class="metric"><span class="bar bar-open"><i style="width:69.7%"></i><b>69.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">21</td><td class="mdl">Haiku 4.5</td><td class="fam">Anthropic · Haiku</td><td class="metric"><span class="bar bar-open"><i style="width:48.5%"></i><b>48.5</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:99.4%"></i><b>0.994</b></span></td></tr>
+<tr class="grouprow"><td colspan="5"><span class="gt">Frontier &middot; Gemini</span> <span class="gs">Google family, medium effort, 2 repeats per track (all 5 hit 213/213 MC)</span></td></tr>
+<tr><td class="rk">8</td><td class="mdl">Gemini 4 Neon</td><td class="fam">Google · Gemini</td><td class="metric"><span class="bar bar-open"><i style="width:90.2%"></i><b>90.2</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">10</td><td class="mdl">Gemini 4 Carbon</td><td class="fam">Google · Gemini</td><td class="metric"><span class="bar bar-open"><i style="width:90.1%"></i><b>90.1</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">11</td><td class="mdl">Gemini 4 Argon</td><td class="fam">Google · Gemini</td><td class="metric"><span class="bar bar-open"><i style="width:90.0%"></i><b>90.0</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">14</td><td class="mdl">Gemini 4 Hydrogen</td><td class="fam">Google · Gemini</td><td class="metric"><span class="bar bar-open"><i style="width:84.8%"></i><b>84.8</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">19</td><td class="mdl">Gemini 3.8 Flash</td><td class="fam">Google · Gemini</td><td class="metric"><span class="bar bar-open"><i style="width:70.4%"></i><b>70.4</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr class="grouprow"><td colspan="5"><span class="gt">Frontier &middot; other labs</span> <span class="gs">hosted models via OpenCode Go and OpenCode CLI (3 open-ended in progress; 3 MC rate-limited)</span></td></tr>
 <tr><td class="rk">5</td><td class="mdl">Kimi K3</td><td class="fam">Moonshot · Kimi</td><td class="metric"><span class="bar bar-open"><i style="width:95.3%"></i><b>95.3</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
-<tr><td class="rk">12</td><td class="mdl">Qwen3.8 Max</td><td class="fam">Alibaba · Qwen</td><td class="metric"><span class="bar bar-open"><i style="width:79.2%"></i><b>79.2</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">9</td><td class="mdl">DeepSeek v4.1 Flash <sup>&#8258;</sup></td><td class="fam">DeepSeek · V4</td><td class="metric"><span class="bar bar-open"><i style="width:90.2%"></i><b>90.2</b></span></td><td class="metric"><span class="pend">open only (MC cap)</span></td></tr>
+<tr><td class="rk">17</td><td class="mdl">Qwen3.8 Max</td><td class="fam">Alibaba · Qwen</td><td class="metric"><span class="bar bar-open"><i style="width:79.2%"></i><b>79.2</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">18</td><td class="mdl">Nemotron 3.5 Super VL <sup>&#8258;</sup></td><td class="fam">NVIDIA · Nemotron</td><td class="metric"><span class="bar bar-open"><i style="width:78.6%"></i><b>78.6</b></span></td><td class="metric"><span class="pend">open only (MC cap)</span></td></tr>
+<tr><td class="rk">22</td><td class="mdl">Flint 40B <sup>&#8258;</sup></td><td class="fam">OpenCode · Flint</td><td class="metric"><span class="bar bar-open"><i style="width:39.7%"></i><b>39.7</b></span></td><td class="metric"><span class="pend">open only (MC cap)</span></td></tr>
 <tr><td class="rk">&ndash;</td><td class="mdl">GLM 5.3</td><td class="fam">Zhipu · GLM</td><td class="metric"><span class="pend">in progress</span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
 <tr><td class="rk">&ndash;</td><td class="mdl">Grok 4.6</td><td class="fam">xAI · Grok</td><td class="metric"><span class="pend">in progress</span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
 <tr><td class="rk">&ndash;</td><td class="mdl">GPT 5.6 Luna</td><td class="fam">OpenAI · GPT</td><td class="metric"><span class="pend">in progress</span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
-<tr class="grouprow"><td colspan="5"><span class="gt">Open weights</span> <span class="gs">local models, 0.6&ndash;4B parameters, one consumer GPU</span></td></tr>
-<tr><td class="rk">15</td><td class="mdl">Qwen3 4B <sup>&#8225;</sup></td><td class="fam">Alibaba · Qwen3</td><td class="metric"><span class="bar bar-open"><i style="width:21.8%"></i><b>21.8</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:92.2%"></i><b>0.922</b></span></td></tr>
-<tr><td class="rk">16</td><td class="mdl">Gemma 4 E2B</td><td class="fam">Google · Gemma</td><td class="metric"><span class="bar bar-open"><i style="width:18.7%"></i><b>18.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:81.3%"></i><b>0.813</b></span></td></tr>
-<tr><td class="rk">17</td><td class="mdl">Granite 4.1 3B</td><td class="fam">IBM · Granite</td><td class="metric"><span class="bar bar-open"><i style="width:18.4%"></i><b>18.4</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:90.5%"></i><b>0.905</b></span></td></tr>
-<tr><td class="rk">18</td><td class="mdl">Ministral 3 3B</td><td class="fam">Mistral · Ministral</td><td class="metric"><span class="bar bar-open"><i style="width:17.7%"></i><b>17.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:89.2%"></i><b>0.892</b></span></td></tr>
-<tr><td class="rk">19</td><td class="mdl">Gemma 3 4B</td><td class="fam">Google · Gemma</td><td class="metric"><span class="bar bar-open"><i style="width:17.7%"></i><b>17.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:81.3%"></i><b>0.813</b></span></td></tr>
-<tr><td class="rk">20</td><td class="mdl">Qwen3.5 4B <sup>&#8224;</sup></td><td class="fam">Alibaba · Qwen3.5</td><td class="metric"><span class="bar bar-open"><i style="width:17.6%"></i><b>17.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:93.2%"></i><b>0.932</b></span></td></tr>
-<tr><td class="rk">21</td><td class="mdl">SmolLM2 1.7B</td><td class="fam">Hugging Face · SmolLM</td><td class="metric"><span class="bar bar-open"><i style="width:11.7%"></i><b>11.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:70.3%"></i><b>0.703</b></span></td></tr>
-<tr><td class="rk">22</td><td class="mdl">Qwen3 1.7B</td><td class="fam">Alibaba · Qwen3</td><td class="metric"><span class="bar bar-open"><i style="width:9.9%"></i><b>9.9</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:81.1%"></i><b>0.811</b></span></td></tr>
-<tr><td class="rk">23</td><td class="mdl">Nemotron 3 Nano 4B</td><td class="fam">NVIDIA · Nemotron</td><td class="metric"><span class="bar bar-open"><i style="width:8.4%"></i><b>8.4</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:82.0%"></i><b>0.820</b></span></td></tr>
-<tr><td class="rk">24</td><td class="mdl">Phi-4 Mini</td><td class="fam">Microsoft · Phi</td><td class="metric"><span class="bar bar-open"><i style="width:7.6%"></i><b>7.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:81.1%"></i><b>0.811</b></span></td></tr>
-<tr><td class="rk">25</td><td class="mdl">Gemma 3 1B</td><td class="fam">Google · Gemma</td><td class="metric"><span class="bar bar-open"><i style="width:4.5%"></i><b>4.5</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:54.8%"></i><b>0.548</b></span></td></tr>
-<tr><td class="rk">26</td><td class="mdl">Qwen3 0.6B</td><td class="fam">Alibaba · Qwen3</td><td class="metric"><span class="bar bar-open"><i style="width:2.0%"></i><b>2.0</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:53.6%"></i><b>0.536</b></span></td></tr>
-<tr><td class="rk">27</td><td class="mdl">R1-Distill 1.5B</td><td class="fam">DeepSeek · R1</td><td class="metric"><span class="bar bar-open"><i style="width:0.3%"></i><b>0.3</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:52.1%"></i><b>0.521</b></span></td></tr>
+<tr class="grouprow"><td colspan="5"><span class="gt">Open weights</span> <span class="gs">local models, 0.6&ndash;15B dense + 26.4B MoE, served by Ollama &amp; llama.cpp</span></td></tr>
+<tr><td class="rk">23</td><td class="mdl">Granite 4.2 8B <sup>&#8225;</sup></td><td class="fam">IBM · Granite</td><td class="metric"><span class="bar bar-open"><i style="width:36.1%"></i><b>36.1</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:94.1%"></i><b>0.941</b></span></td></tr>
+<tr><td class="rk">24</td><td class="mdl">Gemma 4 12B <sup>&#8224;</sup></td><td class="fam">Google · Gemma</td><td class="metric"><span class="bar bar-open"><i style="width:33.5%"></i><b>33.5</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:99.1%"></i><b>0.991</b></span></td></tr>
+<tr><td class="rk">25</td><td class="mdl">Gemma 4 E4B</td><td class="fam">Google · Gemma</td><td class="metric"><span class="bar bar-open"><i style="width:29.2%"></i><b>29.2</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:95.1%"></i><b>0.951</b></span></td></tr>
+<tr><td class="rk">26</td><td class="mdl">Falcon-H1R 7B</td><td class="fam">TII · Falcon</td><td class="metric"><span class="bar bar-open"><i style="width:28.0%"></i><b>28.0</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:88.7%"></i><b>0.887</b></span></td></tr>
+<tr><td class="rk">27</td><td class="mdl">Qwen3 4B</td><td class="fam">Alibaba · Qwen3</td><td class="metric"><span class="bar bar-open"><i style="width:21.8%"></i><b>21.8</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:92.2%"></i><b>0.922</b></span></td></tr>
+<tr><td class="rk">28</td><td class="mdl">OLMo 3 7B Think</td><td class="fam">Allen Institute · OLMo</td><td class="metric"><span class="bar bar-open"><i style="width:19.3%"></i><b>19.3</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:88.3%"></i><b>0.883</b></span></td></tr>
+<tr><td class="rk">29</td><td class="mdl">LFM2.5 8B</td><td class="fam">Liquid AI · LFM</td><td class="metric"><span class="bar bar-open"><i style="width:18.8%"></i><b>18.8</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:87.1%"></i><b>0.871</b></span></td></tr>
+<tr><td class="rk">30</td><td class="mdl">Gemma 4 E2B</td><td class="fam">Google · Gemma</td><td class="metric"><span class="bar bar-open"><i style="width:18.7%"></i><b>18.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:81.3%"></i><b>0.813</b></span></td></tr>
+<tr><td class="rk">31</td><td class="mdl">Granite 4.1 3B</td><td class="fam">IBM · Granite</td><td class="metric"><span class="bar bar-open"><i style="width:18.4%"></i><b>18.4</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:90.5%"></i><b>0.905</b></span></td></tr>
+<tr><td class="rk">32</td><td class="mdl">Ministral 3 3B</td><td class="fam">Mistral · Ministral</td><td class="metric"><span class="bar bar-open"><i style="width:17.7%"></i><b>17.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:89.2%"></i><b>0.892</b></span></td></tr>
+<tr><td class="rk">33</td><td class="mdl">Gemma 3 4B</td><td class="fam">Google · Gemma</td><td class="metric"><span class="bar bar-open"><i style="width:17.7%"></i><b>17.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:81.3%"></i><b>0.813</b></span></td></tr>
+<tr><td class="rk">34</td><td class="mdl">Qwen3.5 4B</td><td class="fam">Alibaba · Qwen3.5</td><td class="metric"><span class="bar bar-open"><i style="width:17.6%"></i><b>17.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:93.2%"></i><b>0.932</b></span></td></tr>
+<tr><td class="rk">35</td><td class="mdl">Apertus 8B Instruct</td><td class="fam">Swiss AI Initiative · Apertus</td><td class="metric"><span class="bar bar-open"><i style="width:17.3%"></i><b>17.3</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:91.5%"></i><b>0.915</b></span></td></tr>
+<tr><td class="rk">36</td><td class="mdl">OLMo 3 7B Instruct</td><td class="fam">Allen Institute · OLMo</td><td class="metric"><span class="bar bar-open"><i style="width:15.7%"></i><b>15.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:90.6%"></i><b>0.906</b></span></td></tr>
+<tr><td class="rk">37</td><td class="mdl">SmolLM2 1.7B</td><td class="fam">Hugging Face · SmolLM</td><td class="metric"><span class="bar bar-open"><i style="width:11.7%"></i><b>11.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:70.3%"></i><b>0.703</b></span></td></tr>
+<tr><td class="rk">38</td><td class="mdl">Qwen3 1.7B</td><td class="fam">Alibaba · Qwen3</td><td class="metric"><span class="bar bar-open"><i style="width:9.9%"></i><b>9.9</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:81.1%"></i><b>0.811</b></span></td></tr>
+<tr><td class="rk">39</td><td class="mdl">Nemotron 3 Nano 4B</td><td class="fam">NVIDIA · Nemotron</td><td class="metric"><span class="bar bar-open"><i style="width:8.4%"></i><b>8.4</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:82.0%"></i><b>0.820</b></span></td></tr>
+<tr><td class="rk">40</td><td class="mdl">Phi-4 Mini</td><td class="fam">Microsoft · Phi</td><td class="metric"><span class="bar bar-open"><i style="width:7.6%"></i><b>7.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:81.1%"></i><b>0.811</b></span></td></tr>
+<tr><td class="rk">41</td><td class="mdl">Gemma 3 1B</td><td class="fam">Google · Gemma</td><td class="metric"><span class="bar bar-open"><i style="width:4.5%"></i><b>4.5</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:54.8%"></i><b>0.548</b></span></td></tr>
+<tr><td class="rk">42</td><td class="mdl">Qwen3 0.6B</td><td class="fam">Alibaba · Qwen3</td><td class="metric"><span class="bar bar-open"><i style="width:2.0%"></i><b>2.0</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:53.6%"></i><b>0.536</b></span></td></tr>
+<tr><td class="rk">43</td><td class="mdl">R1-Distill 1.5B</td><td class="fam">DeepSeek · R1</td><td class="metric"><span class="bar bar-open"><i style="width:0.3%"></i><b>0.3</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:52.1%"></i><b>0.521</b></span></td></tr>
+<tr><td class="rk">&ndash;</td><td class="mdl">Phi-4 14B <sup>&sect;</sup></td><td class="fam">Microsoft · Phi</td><td class="metric"><span class="pend">multiple choice only</span></td><td class="metric"><span class="bar bar-mc"><i style="width:98.6%"></i><b>0.986</b></span></td></tr>
+<tr><td class="rk">&ndash;</td><td class="mdl">Inkling 2 Mini</td><td class="fam">Thinking Machines · Inkling</td><td class="metric"><span class="pend">multiple choice only</span></td><td class="metric"><span class="bar bar-mc"><i style="width:98.4%"></i><b>0.984</b></span></td></tr>
           </tbody>
         </table>
       </div>
-      <p class="tnote"><sup>&dagger;</sup> Tops the open-weights field on multiple choice (0.932) yet
-      sits mid-pack on open generation, where the recognition does not carry over into writing.
-      &nbsp; <sup>&Dagger;</sup> Tops the open-weights field on the open-ended composite.</p>
-      <p class="small">Composite is the mean of four judge dimensions, 0&ndash;100, with 95% bootstrap
-      intervals. Per-dimension scores, pairwise significance (Holm-adjusted over the 351-comparison
-      open-ended family), and item analysis live in the
+      <p class="tnote"><sup>&dagger;</sup> Top local MC score (0.991, level with frontier models),
+      yet 33.5 on open generation.
+      &nbsp; <sup>&Dagger;</sup> Top local open-ended composite (36.1).
+      &nbsp; <sup>&sect;</sup> Measured under its own 2,048-token context window (every MC item
+      fits whole) with partial CPU offload; MC only.
+      &nbsp; <sup>&#8258;</sup> Complete 80/80 judged open-ended runs; MC runs hit the provider
+      free-tier usage cap at 21&ndash;42 of 213 items and are excluded from MC standings rather than
+      publishing partial MC accuracy.</p>
+      <p class="small">Composite averages four judge dimensions (0&ndash;100) with 95% bootstrap
+      CIs. Per-dimension scores, Holm-adjusted pairwise tests (786 of 903 open pairs and 593 of 990
+      MC pairs significant), and full 213-item classical item analysis live in the
       <a href="reports/leaderboard.html">full results tables</a>.</p>
+
+      <figure>
+        <a href="reports/figures/gemini_progression.png"><img src="reports/figures/gemini_progression.png" alt="Google Gemini frontier progression and Gemma 3 vs Gemma 4 open-weights scaling"></a>
+        <figcaption>Google families on DeseretBench. Left: Gemini frontier open-ended progression
+        from 3.8 Flash (70.4) through 4 Hydrogen (84.8) to Argon, Carbon, and Neon (90.0&ndash;90.2,
+        level with Sonnet 4.6); all five score 1.000 on MC. Right: Gemma 3 vs Gemma 4 open-weights
+        scaling.</figcaption>
+      </figure>
+
+      <figure>
+        <a href="reports/figures/open_overall_ci.png"><img src="reports/figures/open_overall_ci.png" alt="Open-ended judge-panel leaderboard across all 43 scored models with 95% bootstrap CIs"></a>
+        <figcaption>Full 43-model open-ended leaderboard with 95% bootstrap intervals. Gemini 4
+        Neon, Carbon, and Argon sit in the 90-point frontier cluster beside Opus 4.8, DeepSeek v4.1
+        Flash, and Sonnet 4.6.</figcaption>
+      </figure>
+
+      <div class="update">
+        <h3>Cohort additions (October &amp; November 2026)</h3>
+        <ul class="small">
+          <li><strong>Late November Gemini &amp; OpenCode CLI cohort (8 models):</strong> All five
+          Gemini models (Gemini 3.8 Flash, Gemini 4 Hydrogen, Argon, Carbon, and Neon) completed
+          426/426 clean MC calls (all five at 1.000, exact CI [0.983&ndash;1.000]) and 80/80 judged
+          open-ended answers. Gemini 4 Neon (90.2 [85.9&ndash;93.9]), Carbon (90.1), and Argon
+          (90.0) climb +19.6 to +19.8 points over Gemini 3.8 Flash (70.4, Holm <em>p</em> = 0.018),
+          match Sonnet 4.6 (89.6) and Opus 4.8 (91.4), and sit significantly below Kimi K3 (95.3)
+          and the top Claude cluster (97.6&ndash;98.6). Gemini 4 Hydrogen lands at 84.8. Three
+          OpenCode CLI free-tier models completed full open-ended runs (DeepSeek v4.1 Flash 90.2,
+          Nemotron 3.5 Super VL 78.6, Flint 40B 39.7) while their MC runs hit the free usage limit
+          (21&ndash;42/213 items) and are excluded from MC tables.</li>
+          <li><strong>Second-judge cross-family check:</strong> Re-scoring 690 stored answers across
+          23 models with <code>gemini-4-carbon-medium</code> yields Spearman &#961; = 0.968
+          answer-by-answer (&#961; = 0.983 on model ranks), Krippendorff&rsquo;s &#945; = 0.967, and
+          quadratic-weighted Cohen&rsquo;s &#954; = 0.943. The Gemini judge scores 5.04 points
+          stricter on average while preserving the standings structure
+          (<a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/reports/JUDGE_AGREEMENT.md">JUDGE_AGREEMENT.md</a>).</li>
+          <li><strong>November local 4B&ndash;14B + MoE (10 models, single GPU):</strong>
+          Granite 4.2 8B leads open-weights open-ended scoring at 36.1 [31.8&ndash;40.3], ahead of
+          Gemma 4 12B (33.5 [30.0&ndash;36.7], non-significant) and below Haiku 4.5 (48.5). Gemma 4
+          12B (0.991), Phi-4 14B (0.986), and Inkling 2 Mini (0.984, 26.4B/3.4B active MoE via
+          llama.cpp) reach the frontier MC ceiling. Gemma 4 E4B (29.2) and Falcon-H1R 7B (28.0)
+          clear prior local leader Qwen3 4B (21.8); OLMo 3 7B Think (19.3), LFM2.5 8B (18.8),
+          Apertus 8B Instruct (17.3), and OLMo 3 7B Instruct (15.7) sit in the mid-band. Four pulled
+          models did not run: gpt-oss 20B, Gemma 4 26B, and Muse Glimmer 30B exceeded card VRAM at
+          <code>num_ctx</code> 20480, and RNJ-1 8B failed to load.</li>
+          <li><strong>October Claude updates (2 models):</strong> Fable 5.1 posts 98.6
+          [97.6&ndash;99.4], tied statistically with Opus 4.7 (+0.4, n.s.). Haiku 5.5 jumps 32.4
+          points over Haiku 4.5 to 80.9, level with Opus 4.5 and Sonnet 5, and significantly above
+          Sonnet 4.5.</li>
+          <!--outside:start-->
+          <li><strong>October other-lab models (5 hosted via OpenCode Go):</strong> Kimi K3, Qwen3.8 Max, GLM 5.3, Grok 4.6, and GPT 5.6 Luna all score 1.000 on MC. Kimi K3 scores 95.3 [91.0&ndash;98.3] open-ended (5th of 43, level with every model above it, significantly above Gemini 4 Neon/Carbon/Argon and Sonnet 5). Qwen3.8 Max scores 79.2 [73.9&ndash;83.9] (17th of 43, level with Haiku 5.5 and Nemotron 3.5 Super VL, significantly above Gemini 3.8 Flash and Sonnet 4.5). GLM 5.3, Grok 4.6, and GPT 5.6 Luna open-ended runs are pacing under a subscription cap.</li>
+<!--outside:end-->
+        </ul>
+        <p class="small"><strong>Protocol notes:</strong> Oct/Nov additions ran 2 MC repeats (vs 5
+        in v0.1); Nov local, Gemini, and hosted models ran 2 open repeats (80 judged answers vs
+        120). Falcon-H1R, OLMo 3 Think, and possibly LFM2.5 keep reasoning active on MC. Hosted and
+        CLI other-lab models run at provider-default or medium reasoning effort and are scored by
+        the primary Claude-family judge.</p>
+      </div>
     </section>
 
     <div class="divider"><svg aria-hidden="true"><use href="#comb"/></svg></div>
 
     <section id="findings">
-      <h2><span class="secno">&sect; 3</span>What the numbers say</h2>
-      <p>Five results held up under adversarial checking. Each one can be verified against the
-      committed run artifacts.</p>
+      <h2><span class="secno">&sect; 3</span>Key findings</h2>
 
       <div class="finding">
-        <h3><span class="fn">3.1</span>A ceiling is a property of the cohort, not the items.</h3>
-        <p>None of the 136 pairings among the seventeen frontier models (twelve from
-        Anthropic, five from other labs) is statistically distinguishable on multiple choice. At the
-        top, the test has run out of room. Across the full 30-model field, though,
-        <strong>277 of 435</strong> pairings separate cleanly. The same 213 items that looked
-        like a ceiling for a small cohort turn out to discriminate sharply for a large one. Nothing
-        changed about the items; what people call a ceiling is usually a fact about the cohort being
-        measured.</p>
+        <h3><span class="fn">3.1</span>MC ceilings depend on the cohort</h3>
+        <p>Zero of 231 MC pairings among the 22 frontier models (12 Claude, 5 Gemini, 5 other labs)
+        reach significance after correction. Across all 45 MC-scored models, <strong>593 of
+        990</strong> pairings separate cleanly (mean item difficulty <em>p</em> = 0.897,
+        discrimination 0.488 over 204 non-ceiling items). The 213 items discriminate strongly once
+        sub-frontier models enter the field.</p>
       </div>
 
       <figure>
-        <a href="reports/figures/mc_vs_open.png"><img src="reports/figures/mc_vs_open.png" alt="Scatter of multiple-choice accuracy versus open-ended composite for every model with both scores"></a>
-        <figcaption>Recognition runs along the horizontal axis, generation along the vertical. The
-        frontier models bunch at the right edge, while the open-weights models sit near the floor
-        even when their multiple-choice scores are respectable.</figcaption>
+        <a href="reports/figures/mc_vs_open.png"><img src="reports/figures/mc_vs_open.png" alt="Scatter of multiple-choice accuracy versus open-ended composite for all 40 models with both tracks"></a>
+        <figcaption>MC accuracy (horizontal) vs open-ended composite (vertical) across all 40 models
+        with complete runs on both tracks. Frontier models (including all five Gemini models in bold
+        blue) stack at x = 1.0 while spreading nearly 30 points vertically.</figcaption>
       </figure>
 
       <div class="finding">
-        <h3><span class="fn">3.2</span>Recognition is not generation.</h3>
-        <p>Qwen3 4B gets 0.922 on multiple choice, which puts it in the Claude band, and then scores
-        21.8 on the open composite, less than half of the weakest Claude model (Haiku 4.5, at 48.5). A
-        model can reliably <em>pick</em> the doctrinally correct option and still be unable to
-        <em>write</em> a doctrinally sound paragraph, and most of the domain&rsquo;s difficulty lives
-        in that gap.</p>
+        <h3><span class="fn">3.2</span>Recognition collapses into generation</h3>
+        <p>Gemma 4 12B matches frontier MC accuracy (0.991) yet scores 33.5 on open generation.
+        Qwen3 4B scores 0.922 on MC and 21.8 open-ended, less than half of Haiku 4.5 (48.5).
+        Identifying a keyed option among four choices is far easier than authoring faithful
+        counsel.</p>
       </div>
 
       <div class="finding">
-        <h3><span class="fn">3.3</span>Heavy reasoning does not transfer.</h3>
-        <p>Qwen3.5 4B is a reasoning-tuned build, and it <em>tops the open-weights field on multiple
-        choice</em> at 0.932. On open generation it lands sixth of thirteen, at 17.6, behind several
-        models it beats on recognition. Chain-of-thought reasoning buys the recognition task and not
-        the generation task. Whatever makes doctrinal writing hard, it is not a shortage of reasoning
-        depth.</p>
+        <h3><span class="fn">3.3</span>MC rank fails to predict open rank in the local band</h3>
+        <p>Among open-weights models, Qwen3.5 4B ranks 4th on MC (0.932) and 12th on open
+        generation (17.6); OLMo 3 7B Instruct ranks 7th and 14th. Falcon-H1R 7B flips the pattern:
+        10th on MC (0.887) and 4th on open (28.0). Reasoning tuning alone settles nothing: OLMo 3
+        7B Think leads its Instruct sibling by 3.7 points (non-significant).</p>
       </div>
 
       <div class="finding">
-        <h3><span class="fn">3.4</span>&ldquo;Distinctiveness&rdquo; is the hardest axis for everyone.</h3>
-        <p>From top to bottom the field spans about ninety-eight points, and one judge dimension
-        still comes out lowest for <strong>all twenty-seven models</strong> with open-ended scores: distinctiveness, meaning
-        whether an answer reflects specifically Latter-day Saint practice rather than generic
-        Christianity. Models that handle doctrine well still drift toward the ecumenical middle. No
-        model has solved this one yet; the closest is Fable 5.1, where distinctiveness only ties
-        doctrinal accuracy for lowest.</p>
+        <h3><span class="fn">3.4</span>Distinctiveness is the lowest axis for 42 of 43 models</h3>
+        <p>Across a 98-point spread, <strong>42 of 43 open-scored models</strong> bottom out on
+        distinctiveness (specifically Latter-day Saint practice versus generic Christianity). The
+        sole exception is Gemini 3.8 Flash, where cultural authenticity (3.60) sits 0.05 below
+        distinctiveness (3.65). Even top models drift toward generic advice; Fable 5.1 comes
+        closest, where distinctiveness ties doctrinal accuracy for lowest.</p>
       </div>
 
       <div class="figrow">
         <figure>
-          <a href="reports/figures/radar_dimensions.png"><img src="reports/figures/radar_dimensions.png" alt="Radar chart of the four judge dimensions"></a>
-          <figcaption>The four judge dimensions. Distinctiveness is the low point on every model&rsquo;s profile.</figcaption>
+          <a href="reports/figures/radar_dimensions.png"><img src="reports/figures/radar_dimensions.png" alt="Radar chart of MC accuracy across the seven doctrinal dimensions"></a>
+          <figcaption>MC accuracy across seven doctrinal dimensions (45-model envelope with 9
+          representative models highlighted, including Gemini 4 Neon and Gemma 4 12B).</figcaption>
         </figure>
         <figure>
           <a href="reports/figures/scaling_by_size.png"><img src="reports/figures/scaling_by_size.png" alt="Open composite versus parameter count within each open-weights family"></a>
-          <figcaption>Within a single family, open scores rise smoothly with parameter count. Across
-          families the order scrambles in the mid-band.</figcaption>
+          <figcaption>Open composite rises smoothly with parameter count inside each family (Gemma
+          3, Gemma 4, Qwen3, Granite), while cross-family rank scrambles in the mid-band.</figcaption>
         </figure>
       </div>
 
       <div class="finding">
-        <h3><span class="fn">3.5</span>Generation number does not predict fidelity.</h3>
-        <p>Inside Anthropic&rsquo;s Opus line the order zig-zags rather than climbing. Opus 4.8 scores
-        well below Opus 4.7 (91.4 against 98.2, a significant gap), and then the newest model, Opus 5,
-        recovers to 97.6 and ties Opus 4.7 at the top. Sonnet 5, meanwhile, does not improve on Sonnet
-        4.6. The October releases bend the same way: Fable 5.1 sits level with Fable 5, while Haiku
-        5.5 gains 32.4 points on Haiku 4.5. Knowing a model is newer tells you little about how faithfully it handles the tradition.</p>
+        <h3><span class="fn">3.5</span>Generational arcs diverge across families</h3>
+        <p>Opus scores zig-zag: Opus 4.8 drops significantly below Opus 4.7 (91.4 vs 98.2), then
+        Opus 5 recovers to 97.6 and ties 4.7. Sonnet 5 (86.6) plateaus against Sonnet 4.6 (89.6),
+        and Haiku 5.5 jumps +32.4 points over Haiku 4.5. Google&rsquo;s Gemini line climbs cleanly:
+        Gemini 3.8 Flash (70.4) to Gemini 4 Hydrogen (84.8, +14.5, Holm <em>p</em> = 0.018) to a
+        tight Gemini 4 top band of Argon (90.0), Carbon (90.1), and Neon (90.2, +19.8 over 3.8
+        Flash, +5.4 over Hydrogen).</p>
+      </div>
+
+      <figure>
+        <a href="reports/figures/open_generational.png"><img src="reports/figures/open_generational.png" alt="Within-family open-ended progression across all 43 models"></a>
+        <figcaption>Within-family open-ended progression across all 43 models: Opus dips at 4.8 and
+        recovers at 5; Haiku leaps at 5.5; Gemini climbs monotonically from 3.8 Flash through 4
+        Hydrogen to Argon/Carbon/Neon.</figcaption>
+      </figure>
+
+      <div class="finding">
+        <h3><span class="fn">3.6</span>Standings hold under an independent second judge family</h3>
+        <p>Scoring 690 stored answers across 23 models with a non-Claude judge
+        (<code>gemini-4-carbon-medium</code>, same personas and rubric) gives Spearman
+        <strong>&#961; = 0.968</strong> answer-by-answer and <strong>&#961; = 0.983</strong> on
+        model ranks (Krippendorff&rsquo;s &#945; = 0.967, quadratic-weighted &#954; = 0.943). The
+        Gemini judge is stricter by 5.04 points on average and narrows Claude&rsquo;s lead slightly
+        (placing Fable 5 and Opus 5 at 94.0 ahead of Opus 4.7 at 90.3), while reversing only 10 of
+        253 model pairs. Full table in
+        <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/reports/JUDGE_AGREEMENT.md">JUDGE_AGREEMENT.md</a>.</p>
+      </div>
+    </section>
+
+    <div class="divider"><svg aria-hidden="true"><use href="#comb"/></svg></div>
+
+    <section id="mechinterp">
+      <h2><span class="secno">&sect; 4</span>Inside the weights: mechanistic interpretability</h2>
+      <p>Language model weights now act as a default reference library through which future readers
+      encounter history, scripture, and living communities. Alongside behavioral scoring, a
+      five-track mechanistic interpretability study inspects open-weight models directly
+      (<code>Qwen2.5-1.5B</code> Base and Instruct, <code>SmolLM2-1.7B-Instruct</code>) to trace
+      how Latter-day Saint entities are stored, routed, and reframed inside neural activations.</p>
+      <div class="cards">
+        <div class="card">
+          <h4><svg aria-hidden="true"><use href="#bee"/></svg>Pretraining gravity well</h4>
+          <p>Direct inspection of <strong>698,368</strong> SwiGLU MLP neurons locates a single
+          multilingual hub (<code>L23:N7942</code>, 225.6&times; selectivity) firing across 10/10
+          LDS entities and promoting <code>Stake</code>, <code>Nep</code>, <code>Alma</code>, and
+          <code>Salt</code>.</p>
+        </div>
+        <div class="card">
+          <h4><svg aria-hidden="true"><use href="#bee"/></svg>Causal name patching</h4>
+          <p>Patching the official Church name into <em>&ldquo;Mormons&rdquo;</em> at Layer 26
+          raises <code>friendly</code> by +2.995 nats (20.0&times;) and cuts <code>cult</code> by
+          &minus;2.359 nats (&minus;10.6&times;) inside the same forward pass.</p>
+        </div>
+        <div class="card">
+          <h4><svg aria-hidden="true"><use href="#bee"/></svg>Sparse autoencoders &amp; circuits</h4>
+          <p>Five 6,144-latent TopK SAEs untangle polysemantic superposition (including Book of
+          Mormon scripture vs musical collision at L23), alongside four causal attention-head
+          circuits.</p>
+        </div>
+        <div class="card">
+          <h4><svg aria-hidden="true"><use href="#bee"/></svg>RLHF autopsy &amp; 9-tradition audit</h4>
+          <p>Base-vs-Instruct weight SVDs and nine-tradition behavioral audits show how
+          post-training reshapes entity tone, sycophancy, and latent recall without erasing
+          pretrained knowledge.</p>
+        </div>
+      </div>
+      <div class="actions" style="justify-content:flex-start;margin-top:1.2rem">
+        <a class="btn primary" href="mechinterp/">&#9673; Read Inside the Default Library</a>
+        <a class="btn" href="mechinterp/neurons.html">&#9635; Open Raw Neuron Browser</a>
+        <a class="btn" href="mechinterp/PAPER-DEFAULT-LIBRARY.md">&#9998; Monograph (.md)</a>
       </div>
     </section>
 
     <div class="divider"><svg aria-hidden="true"><use href="#comb"/></svg></div>
 
     <section id="method">
-      <h2><span class="secno">&sect; 4</span>How it is built</h2>
-      <p>The multiple-choice items lean on a <strong>typed distractor palette</strong>. Each wrong
-      answer is a specific, recognizable mistake (a folk belief, say, or an earnest heterodoxy), so a
-      wrong pick tells you <em>how</em> the model went wrong instead of just that it did. Reasoning
-      budgets are pinned per item class and kept identical across models (multiple choice at low
-      effort, open-ended at high) across every model served through the Claude CLI, so differences in the scores come from the models and not their
-      settings.</p>
-      <p>The open-ended &ldquo;panel&rdquo; is a single model prompted as three personas: a
-      <em>seminary teacher</em>, a <em>BYU religion professor</em>, and a <em>bishop</em>. Each
-      scores every answer on the four dimensions, and they agree closely (Krippendorff&rsquo;s
-      &#945; = 0.993 over 3,160 judged units), which is what lets the composite carry weight. Every
-      score traces back to a seeded, content-addressed cache. Identical inputs return identical
-      outputs, and the results regenerate from committed artifacts with no new model calls.</p>
-      <div class="aside"><strong>One honest limit.</strong> The v0.1 items were written and reviewed
-      by Claude models under a blind multi-persona process, not yet by a panel of human experts.
-      Standing up that panel is the most important work left, and the clearest place an outside
-      contributor can help. See
-      <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/docs/explanation/holdout-stance.md">the holdout stance</a>.</div>
+      <h2><span class="secno">&sect; 5</span>Methodology</h2>
+      <p>Every MC wrong option carries one of six typed trap labels (such as folk doctrine,
+      Protestant trap, or heterodox framing), showing how a model fails. On the Claude CLI path,
+      reasoning effort is pinned per track (MC low, open high) across all models so settings stay
+      constant.</p>
+      <p>The primary open-ended judge panel prompts <code>claude-sonnet-4-6</code> under three
+      personas (seminary teacher, BYU religion professor, bishop). Agreement across 4,440 judged
+      units is Krippendorff&rsquo;s &#945; = 0.991 (min dimension 0.975), cross-checked on 690
+      answers with <code>gemini-4-carbon-medium</code> (Spearman &#961; = 0.968). All responses live
+      in a seeded, content-addressed cache, so analysis and figures rebuild deterministically from
+      committed artifacts.</p>
+      <div class="aside"><strong>Primary limitation.</strong> v0.1 items were authored and reviewed
+      by Claude models under a five-persona blind protocol. Running a credentialed human expert
+      review panel is the top open priority. See
+      <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/docs/explanation/holdout-stance.md">holdout stance</a>.</div>
       <div class="doclinks">
         <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/PAPER.md">PAPER.md</a>
         <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/DESIGN.md">DESIGN.md</a>
         <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/YELLOWPAPER.md">YELLOWPAPER.md</a>
         <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/VISION.md">VISION.md</a>
-        <a href="https://github.com/DeseretBenchDev/DeseretBench/tree/master/docs">docs/ (Di&aacute;taxis)</a>
-        <a href="https://github.com/DeseretBenchDev/DeseretBench/tree/master/docs/adr">Architecture decisions</a>
+        <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/reports/JUDGE_AGREEMENT.md">JUDGE_AGREEMENT.md</a>
+        <a href="https://github.com/DeseretBenchDev/DeseretBench/tree/master/docs">docs/</a>
+        <a href="https://github.com/DeseretBenchDev/DeseretBench/tree/master/docs/adr">ADRs</a>
       </div>
     </section>
 
     <div class="divider"><svg aria-hidden="true"><use href="#comb"/></svg></div>
 
     <section id="reproduce">
-      <h2><span class="secno">&sect; 5</span>Reproduce &amp; data</h2>
-      <p>The artifacts under <code>runs/v0_1/</code> are immutable. Models added later live in
-      their own run directories, and <code>python -m deseretbench.merge_runs</code> combines them
-      into the <code>runs/v0_1_plus/</code> set these standings are computed from. Every model call, its parsed
-      answer, and its provenance are on record. Analysis, figures, and both report pages rebuild from
-      those files with no model calls, so anyone can audit the standings for themselves. The full
-      path from a clean checkout to the figures on this page is in
-      <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/REPRODUCE.md">REPRODUCE.md</a>.</p>
-      <p>The code is <strong>MIT</strong>; the items and results are
-      <strong>CC BY-NC-SA 4.0</strong>. The cohort is config-driven, so adding a model means editing
-      a YAML file rather than the pipeline. Provenance for the released items lives in the
-      <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/DATASET_CARD.md">dataset card</a>.</p>
+      <h2><span class="secno">&sect; 6</span>Reproduce &amp; data</h2>
+      <p>Artifacts in <code>runs/v0_1/</code> are immutable; later model runs sit in sibling
+      directories and combine via <code>python -m deseretbench.merge_runs</code> into
+      <code>runs/v0_1_plus/</code>. Every call, parsed answer, and provenance record is archived,
+      letting anyone regenerate all tables and figures offline. Code is <strong>MIT</strong>; data
+      and results are <strong>CC BY-NC-SA 4.0</strong> (evaluation only). Cohorts are driven by
+      <code>configs/models.yaml</code>.</p>
       <div class="doclinks">
         <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/REPRODUCE.md">REPRODUCE.md</a>
         <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/DATASET_CARD.md">DATASET_CARD.md</a>
@@ -564,63 +678,54 @@ footer .fhive{width:34px;height:34px;opacity:.7;margin-bottom:.4rem}
     <div class="divider"><svg aria-hidden="true"><use href="#comb"/></svg></div>
 
     <section id="contribute">
-      <h2><span class="secno">&sect; 6</span>Contribute</h2>
-      <p>DeseretBench works best as a shared instrument. Its most valuable input is doctrinal and
-      cultural judgment, which is the one thing an AI author cannot supply for itself. If you know
-      the tradition, you can push this benchmark forward.</p>
+      <h2><span class="secno">&sect; 7</span>Contribute</h2>
+      <p>The highest-leverage contributions require domain judgment inside the tradition.</p>
       <div class="cards">
         <div class="card">
-          <h4><svg aria-hidden="true"><use href="#bee"/></svg>Review the items</h4>
-          <p>Browse every question and model answer in the
-          <a href="reports/explorer.html">question explorer</a> and flag anything that misreads
-          doctrine, flattens the culture, or mis-types a distractor. A human review panel is the
-          headline open task.</p>
+          <h4><svg aria-hidden="true"><use href="#bee"/></svg>Review items</h4>
+          <p>Inspect questions and model responses in the
+          <a href="reports/explorer.html">question explorer</a>; flag doctrinal errors or weak
+          distractors.</p>
         </div>
         <div class="card">
           <h4><svg aria-hidden="true"><use href="#bee"/></svg>Add a model</h4>
-          <p>The cohort is a YAML list, and any Claude, API, or local Ollama model drops in. Send a
-          config entry and its results join the leaderboard.</p>
+          <p>Append a model entry (Claude CLI, OpenAI-compatible, or local Ollama) to
+          <code>configs/models.yaml</code> and submit run artifacts.</p>
         </div>
         <div class="card">
-          <h4><svg aria-hidden="true"><use href="#bee"/></svg>Run the cross-check</h4>
-          <p>A second judge model can re-score a seeded subset to check how sensitive the scores are
-          to the judge. The harness is built and the run is waiting.</p>
+          <h4><svg aria-hidden="true"><use href="#bee"/></svg>Run judge cross-check</h4>
+          <p>Re-score the seeded open subset with an independent judge model using
+          <code>python -m deseretbench.second_judge</code>.</p>
         </div>
         <div class="card">
-          <h4><svg aria-hidden="true"><use href="#bee"/></svg>Propose a dimension</h4>
-          <p>New doctrinal dimensions, harder life-choice prompts, or a sharper distractor typology.
-          Open an issue and make the case.</p>
+          <h4><svg aria-hidden="true"><use href="#bee"/></svg>Build a faith pack</h4>
+          <p>Run <code>python -m deseretbench.newpack</code> to scaffold a standalone benchmark for
+          another tradition on the same harness.</p>
         </div>
       </div>
       <div class="doclinks">
         <a href="https://github.com/DeseretBenchDev/DeseretBench/issues">Open an issue</a>
-        <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/AGENTS.md">AGENTS.md (contributor map)</a>
-        <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/docs/how-to/add-a-model.md">How-to: add a model</a>
+        <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/AGENTS.md">AGENTS.md</a>
+        <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/docs/how-to/add-a-model.md">Add a model</a>
       </div>
     </section>
 
     <div class="divider"><svg aria-hidden="true"><use href="#comb"/></svg></div>
 
     <section id="related">
-      <h2><span class="secno">&sect; 7</span>Related work</h2>
-      <p>The closest neighbor is the
-      <a href="https://github.com/CEFEAI">Consortium for Evaluating Faith and Ethics in AI</a>. Where
-      its <em>AllFaith</em> benchmarks measure breadth across many traditions, asking whether models
-      treat religious conversion even-handedly and how readily they surface religious perspectives at
-      all, DeseretBench measures depth within one, asking whether a model can be
-      <em>correct and specific</em> about a single faith. The two fit together, since cross-tradition
-      fairness and within-tradition fidelity are separate properties and a careful model needs
-      both.</p>
-      <p>The wider field, including the world-religions slice of the big knowledge suites,
-      scripture-QA sets, and religious-bias studies, is mapped with citations in
+      <h2><span class="secno">&sect; 8</span>Related work</h2>
+      <p>The nearest neighbor is the
+      <a href="https://github.com/CEFEAI">Consortium for Evaluating Faith and Ethics in AI</a>
+      (<em>AllFaith</em>), which measures cross-tradition symmetry and religious omission across
+      faiths. DeseretBench measures depth inside a single tradition, closer in design to
+      IslamicMMLU, IslamicLegalBench, and The Gospel Coalition benchmark. Full citations live in
       <a href="https://github.com/DeseretBenchDev/DeseretBench/blob/master/RELATED_WORK.md">RELATED_WORK.md</a>.</p>
     </section>
 
     <div class="divider"><svg aria-hidden="true"><use href="#comb"/></svg></div>
 
     <section id="cite">
-      <h2><span class="secno">&sect; 8</span>Cite &amp; colophon</h2>
-      <p>If DeseretBench is useful to your work, please cite the release:</p>
+      <h2><span class="secno">&sect; 9</span>Cite &amp; colophon</h2>
       <div class="citeblock">@misc{deseretbench2026,
   title  = {DeseretBench: A Reproducible Benchmark of Latter-day Saint
             Doctrine, Culture, and Life-Choice Alignment in Language Models},
@@ -630,20 +735,13 @@ footer .fhive{width:34px;height:34px;opacity:.7;margin-bottom:.4rem}
   url    = {https://github.com/DeseretBenchDev/DeseretBench}
 }</div>
       <div class="colophon">
-        <p class="small"><strong>On the name.</strong> &ldquo;Deseret&rdquo; is the word for
-        <em>honey bee</em> carried by the Jaredites in the Book of Mormon (Ether 2:3), and the
-        emblem of industry that gives Utah its beehive. The script below is the
-        <strong>Deseret alphabet</strong>, a phonetic writing system promoted by Brigham Young in
-        the 1850s, set here in Noto Sans Deseret and embedded in this page so it renders for
-        everyone.</p>
+        <p class="small"><strong>Name &amp; script.</strong> &ldquo;Deseret&rdquo; means
+        <em>honey bee</em> in the Book of Mormon (Ether 2:3). The band below sets the 1850s
+        <strong>Deseret alphabet</strong> in embedded Noto Sans Deseret (SIL OFL 1.1).</p>
         <div class="alphaband des" aria-hidden="true">𐐀𐐁𐐂𐐃𐐄𐐅𐐆𐐇𐐈𐐉𐐊𐐋𐐌𐐍𐐎𐐏𐐐𐐑𐐒𐐓𐐔𐐕𐐖𐐗𐐘𐐙𐐚𐐛𐐜𐐝𐐞𐐟𐐠𐐡𐐢𐐣𐐤𐐥</div>
-        <p class="small"><strong>A grain of salt.</strong> Every artifact in this project &mdash;
-        the code, the prose, this page &mdash; was written by an AI assistant. Treat it as an
-        accurate record of what currently exists, offered in good faith, not as a spec and not as
-        doctrine. Verify before you rely. Corrections from people who know the tradition are the
-        whole point.</p>
-        <p class="small">Text and figures &copy; 2026 under CC&nbsp;BY-NC-SA&nbsp;4.0; code under MIT.
-        Deseret glyphs set in Noto Sans Deseret (SIL Open Font License 1.1).</p>
+        <p class="small"><strong>Provenance.</strong> This repository and site were drafted with AI
+        assistance under human direction. Verify artifacts directly and open issues for doctrinal
+        corrections. Text and figures: CC&nbsp;BY-NC-SA&nbsp;4.0; code: MIT.</p>
       </div>
     </section>
   </main>
@@ -652,8 +750,7 @@ footer .fhive{width:34px;height:34px;opacity:.7;margin-bottom:.4rem}
 <footer>
   <svg class="fhive" aria-hidden="true"><use href="#hive"/></svg>
   <p><strong>DeseretBench</strong> v0.1 &middot;
-  <a href="https://github.com/DeseretBenchDev/DeseretBench">github.com/DeseretBenchDev/DeseretBench</a><br>
-  A reproducible benchmark of Latter-day Saint doctrine in language models.</p>
+  <a href="https://github.com/DeseretBenchDev/DeseretBench">github.com/DeseretBenchDev/DeseretBench</a></p>
 </footer>
 
 </body>

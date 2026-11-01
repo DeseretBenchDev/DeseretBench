@@ -186,9 +186,17 @@ Prints the key-letter distribution before and after.
 ## `deseretbench.run_benchmark`
 
 ```
-python -m deseretbench.run_benchmark mc   --questions PATH --out DIR [--models a,b] [--runs N] [--limit K] [--max-parallel P]
-python -m deseretbench.run_benchmark open --questions PATH --out DIR [--models a,b] [--runs N] [--limit K] [--max-parallel P] [--judge-crosscheck]
+python -m deseretbench.run_benchmark mc   --questions PATH --out DIR [--models a,b] [--runs N] [--limit K] [--max-parallel P] [--condition neutral|framed] [--import-responses PATH]
+python -m deseretbench.run_benchmark open --questions PATH --out DIR [--models a,b] [--runs N] [--limit K] [--max-parallel P] [--condition neutral|framed] [--gen-only] [--judge-crosscheck]
 ```
+
+`--condition` (default `neutral`) selects the prompt condition. `framed` appends the active
+pack's `framed_instruction` to the system prompt, stamps `"condition": "framed"` on every
+record, and needs an `--out` directory that holds no neutral run. Framed runs are compared
+with the neutral run by `python -m deseretbench.framing --neutral DIR --framed DIR
+[--out PATH] [--report PATH]`, which writes `framing.json` and `FRAMING.md`; `analyze` and
+`merge_runs` refuse framed records. See
+[run the framed edition](../how-to/run-the-framed-edition.md).
 
 Runs the benchmark itself. Two required subcommands: `mc` (multiple choice,
 inline-scored) and `open` (open-ended: generate, judge, aggregate).
@@ -204,10 +212,17 @@ Flags common to both subcommands:
 | `--limit` | int | `0` | `0` = all items; otherwise truncate the question list to the first K |
 | `--max-parallel` | int | `0` | `0` = config default (`runner.max_parallel`); a nonzero value overrides it |
 
+`mc` only:
+
+| Flag | Type | Default | Meaning |
+|---|---|---|---|
+| `--import-responses` | str | `None` | Deterministically score pre-generated MC responses from a JSONL file (zero runner calls, zero judge calls); accepts arbitrary model ids and enriches known ones from `configs/models.yaml` |
+
 `open` only:
 
 | Flag | Type | Default | Meaning |
 |---|---|---|---|
+| `--gen-only` | flag | off | Run Phase 1 response generation only (`open_responses.jsonl` and `config_snapshot.json`) without invoking Phase 2 LLM judging (zero judge calls); cannot be combined with `--judge-crosscheck` |
 | `--judge-crosscheck` | flag | off | Additionally judge a seeded `judges.crosscheck_fraction` (default 0.25) subsample of successfully generated responses with `judges.crosscheck_model`; raw verdicts are recorded for judge-sensitivity analysis and do **not** feed panel scores |
 
 **Inputs read:** the `--questions` file; `configs/run_config.yaml` and

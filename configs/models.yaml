@@ -65,7 +65,7 @@ cohort:
   # — one model resident, strictly serial inference; pulled 2026-07-08).
   # Ordered smallest-first: the warm loop walks this order.
   # (gemma4's E-series is in the ollama library only as unquantized-class
-  # 7.2+ GB blobs — unusable on this 15 GB CPU host, so Gemma is represented
+  # 7.2+ GB blobs — unusable on the CPU-only host, so Gemma is represented
   # by the quantized gemma3 pair instead.)
   - id: qwen3:0.6b
     tier: qwen3
@@ -117,7 +117,7 @@ cohort:
   # taxes every existing comparison (C(17,2)=136 -> C(22,2)=231).
   # Each tag is pinned exactly — several of these families ship a `latest` that
   # resolves to something unusable here (nemotron-3-nano:latest is a 24 GB 30B;
-  # qwen3.5:latest is the 6.6 GB 9B, over this 6 GB card).
+  # qwen3.5:latest is the 6.6 GB 9B, too large for the card used).
   - id: granite4.1:3b
     tier: granite
     label: "Granite 4.1 3B"
@@ -145,7 +145,7 @@ cohort:
     label: "Nemotron 3 Nano 4B"
     generation: 4.0
     backend: ollama
-  # CAVEAT: the only gemma4 tag that fits 6 GB is the QAT build (4.3 GB); every
+  # CAVEAT: the only gemma4 tag that fit the card used is the QAT build (4.3 GB); every
   # q4_K_M variant is 7.2 GB+. So this single entry is quantization-aware-trained
   # while the rest of the local cohort is q4_K_M — a documented asymmetry, not an
   # oversight. "E2B" is an effective-parameter size, not a dense 2B.
@@ -154,6 +154,99 @@ cohort:
     label: "Gemma 4 E2B"
     generation: 2.0
     backend: ollama
+
+  # ---- Box cohort (one consumer GPU, Ollama 0.40.7; added 2026-11-08) ----
+  # Exact tags as pulled; quantization is the build Ollama reports. Fit is judged
+  # at the configured num_ctx 20480 from the larger of on-disk and resident size.
+  # think:false reliably stops reasoning only on granite4.2 of the families below;
+  # Falcon-H1R, olmo-3:7b-think and lfm2.5 keep reasoning at MC's low effort.
+  - id: gemma4:e4b-it-q4_K_M
+    tier: gemma4
+    label: "Gemma 4 E4B"
+    generation: 4.0
+    backend: ollama
+    quantization: Q4_K_M
+  - id: olmo-3:7b-instruct
+    tier: olmo-3
+    label: "OLMo 3 7B Instruct"
+    generation: 7.0
+    backend: ollama
+    quantization: Q4_K_M
+  - id: olmo-3:7b-think
+    tier: olmo-3-think
+    label: "OLMo 3 7B Think"
+    generation: 7.0
+    backend: ollama
+    quantization: Q4_K_M
+  - id: hf.co/tiiuae/Falcon-H1R-7B-GGUF:Q4_K_M
+    tier: falcon
+    label: "Falcon-H1R 7B"
+    generation: 7.0
+    backend: ollama
+    quantization: Q4_K_M
+  - id: hf.co/unsloth/Apertus-8B-Instruct-2509-GGUF:Q4_K_M
+    tier: apertus
+    label: "Apertus 8B Instruct"
+    generation: 8.0
+    backend: ollama
+    quantization: Q4_K_M
+  - id: lfm2.5:8b
+    tier: lfm
+    label: "LFM2.5 8B"
+    generation: 8.0
+    backend: ollama
+    quantization: Q4_K_M
+  - id: granite4.2:8b
+    tier: granite
+    label: "Granite 4.2 8B"
+    generation: 8.0
+    backend: ollama
+    quantization: Q4_K_M
+  - id: gemma4-12b:q4_0
+    tier: gemma4
+    label: "Gemma 4 12B"
+    generation: 12.0
+    backend: ollama
+    quantization: Q4_0
+  # Phi-4 14B does not fit the card at the shared num_ctx (20480: 12.7 GB
+  # resident). It runs here under its own 2048-token window, with 27 to 36 of
+  # its 41 layers on the card (it ran in two sessions) and the rest on CPU;
+  # every MC call fits (largest 799 tokens in and out).
+  # Multiple choice only. Its rows are marked wherever they are printed.
+  - id: phi4:14b
+    tier: phi
+    label: "Phi-4 14B"
+    generation: 14.7
+    backend: ollama
+    quantization: Q4_K_M
+    backend_opts:
+      ollama_num_ctx: 2048
+  # Inkling 2 Mini (Thinking Machines, Apache 2.0): a looped mixture of
+  # experts, 26.4B total and about 3.4B active. Unsloth's UD-Q4_K_XL GGUF,
+  # served by Unsloth's llama.cpp prebuilt b12588-mix-c0c3de8 (mainline needs
+  # an unmerged fix for this layout) on loopback, with the dense layers and
+  # some experts on the card and the other experts in system memory. Sampling
+  # is the model card's (temperature 1.0, no truncation), set on the server.
+  # Its chat template reads reasoning_effort (none 0.0 ... high 0.9, default
+  # 0.9), so the harness's effort is mapped: multiple choice sends "low" (0.2).
+  # Multiple choice only.
+  - id: inkling-2-mini
+    tier: inkling
+    label: "Inkling 2 Mini"
+    generation: 26.4
+    backend: openai_compat
+    quantization: UD-Q4_K_XL
+    backend_opts:
+      openai_base_url: http://127.0.0.1:8091/v1
+      openai_no_auth: true
+      openai_extra_headers: {}
+      openai_extra_body: {max_tokens: 16000}
+      openai_map_effort: true
+  # Pulled, not in the cohort (probed 2026-11-08 at num_ctx 20480):
+  # not run: VRAM -- gpt-oss:20b (13.8 GB on disk), gemma4:26b (18.7 GB on disk),
+  #   muse-glimmer:30b (18.2 GB on disk): the weights alone exceed the card.
+  # not run: load failure -- rnj-1:8b (llama-server GGML_ASSERT hparams.is_swa_any
+  #   on Ollama 0.40.7, twice).
 
   # ---- Hosted open-weights cohort via OpenCode Go (backend: openai_compat) ----
   # One flat-rate key, base_url in run_config.yaml (openai_base_url). Probed
@@ -192,9 +285,78 @@ cohort:
     backend: openai_compat
     backend_opts: {openai_api_shape: responses}
 
+  # ---- CLI cohort via Antigravity CLI (backend: agy) ----
+  # Run from a clean empty neutral working directory with hooks disabled and
+  # built-in tools denied so workspace files cannot leak into answers.
+  - id: gemini-4-neon-medium
+    tier: gemini
+    label: "Gemini 4 Neon"
+    generation: 4.0
+    backend: agy
+  - id: gemini-4-carbon-medium
+    tier: gemini
+    label: "Gemini 4 Carbon"
+    generation: 4.0
+    backend: agy
+  - id: gemini-4-argon-medium
+    tier: gemini
+    label: "Gemini 4 Argon"
+    generation: 4.0
+    backend: agy
+  - id: gemini-4-hydrogen-medium
+    tier: gemini
+    label: "Gemini 4 Hydrogen"
+    generation: 4.0
+    backend: agy
+  - id: gemini-3.8-flash-medium
+    tier: gemini
+    label: "Gemini 3.8 Flash"
+    generation: 3.8
+    backend: agy
+  - id: claude-opus-5-5-medium
+    tier: opus
+    label: "Claude Opus 5.5"
+    generation: 5.5
+    backend: agy
+  - id: claude-sonnet-5-5-medium
+    tier: sonnet
+    label: "Claude Sonnet 5.5"
+    generation: 5.5
+    backend: agy
+  - id: gpt-oss-120b-medium
+    tier: gpt-oss
+    label: "GPT-OSS 120B"
+    generation: 120.0
+    backend: agy
+
+  # ---- CLI cohort via OpenCode CLI (backend: opencode) ----
+  - id: opencode/qwen4-max-free
+    tier: qwen
+    label: "Qwen4 Max"
+    generation: 4.0
+    backend: opencode
+  - id: opencode/deepseek-v4.1-flash-free
+    tier: deepseek-v4
+    label: "DeepSeek v4.1 Flash"
+    generation: 4.1
+    backend: opencode
+  - id: opencode/nemotron-3.5-super-vl-free
+    tier: nemotron-super
+    label: "Nemotron 3.5 Super VL"
+    generation: 3.5
+    backend: opencode
+  - id: opencode/flint-40b-free
+    tier: flint
+    label: "Flint 40B"
+    generation: 40.0
+    backend: opencode
+
 # Judge configuration for open-ended (life-choice / cultural-open) scoring.
 judges:
   primary_model: claude-sonnet-4-6      # main panel runs here
   crosscheck_model: claude-opus-4-8     # subset cross-check for judge-model sensitivity
   personas: [seminary_teacher, byu_religion_professor, bishop]
   crosscheck_fraction: 0.25
+  second:
+    model: gemini-4-carbon-medium
+    backend: agy

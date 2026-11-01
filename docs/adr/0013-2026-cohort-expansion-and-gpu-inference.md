@@ -16,7 +16,7 @@ No `qwen3` tag was added or updated in the January–July 2026 window at all. A
 benchmark whose open-weights cohort is a year behind measures history.
 
 **The GPU works now.** v0.1's local cohort ran CPU-only because the card was on
-nouveau; the proprietary driver (580.173.02 / CUDA 13.0) now serves inference,
+nouveau; the proprietary GPU driver now serves inference,
 which is what makes re-running a larger local cohort affordable at all. The
 operator-side runbook for GPU-served local models is kept outside this repo,
 alongside the watchdog, because it hardcodes machine-specific paths.
@@ -42,7 +42,7 @@ Nemotron, Gemma 4 — with every tag pinned exactly:
 | `gemma4:e2b-it-qat` | 4.3 GB | Google | QAT build — see asymmetry below |
 
 Pinning is not pedantry here: three of these families ship a `latest` that is
-unusable on a 6 GB card. `nemotron-3-nano:latest` is a 24 GB 30B;
+unusable on the card used. `nemotron-3-nano:latest` is a 24 GB 30B;
 `qwen3.5:latest` is the 6.6 GB 9B. A bare `ollama pull` would fetch the wrong
 artifact silently.
 
@@ -67,7 +67,7 @@ live: a correct answer in 197 tokens at `effort=low`, fully GPU-resident.
 ## Consequences
 
 - **Gemma 4 carries a documented quantization asymmetry.** The only gemma4 tag
-  that fits 6 GB is the QAT build at 4.3 GB; every q4_K_M variant is 7.2 GB or
+  that fit the card used is the QAT build at 4.3 GB; every q4_K_M variant is 7.2 GB or
   larger. So this one entry is quantization-aware-trained while the rest of the
   local cohort is Q4_K_M. That is a real confound for any Gemma-4-vs-others
   comparison and is recorded here rather than buried — the alternative was

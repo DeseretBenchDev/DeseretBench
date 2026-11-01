@@ -1,77 +1,42 @@
 # Contributing to DeseretBench
 
-Thanks for being here. **DeseretBench** is a reproducible benchmark for how well
-language models understand one tradition in depth — the Church of Jesus Christ of
-Latter-day Saints. Under it sits a small, tradition-agnostic **framework**, so the
-same machinery can measure *any* tradition. That framework is the part most open
-to contribution.
+DeseretBench benchmarks LLM competence inside The Church of Jesus Christ of Latter-day Saints on top of a tradition-agnostic evaluation harness. Contributions are welcome from domain experts and engineers alike.
 
-You don't need to be a developer to help, and you don't need permission to start.
+## Ways to contribute
 
-## The quickest way to help
+- **Fix items:** open an issue or PR for any wrong answer key or weak distractor. Domain review is the highest-leverage work.
+- **Build a pack for another tradition:** scaffold a standalone benchmark using the shared harness (below).
+- **Add models:** see [docs/how-to/add-a-model.md](docs/how-to/add-a-model.md) (local Ollama and Claude) or [docs/how-to/run-any-model.md](docs/how-to/run-any-model.md) (OpenAI-compatible endpoints).
+- **Improve code and docs:** PRs with tests are welcome.
 
-- **Found a wrong answer key, an ambiguous question, or a typo?** Open an issue or
-  a pull request. Doctrine questions are hard to get exactly right; careful eyes
-  are the most valuable thing you can bring.
-- **Know a tradition well?** Build a benchmark for it — see *"Add your own
-  tradition"* below. This is the contribution we most hope to see.
-- **Want to test a model we haven't?** See
-  [docs/how-to/add-a-model.md](docs/how-to/add-a-model.md) (local + Claude) and
-  [docs/how-to/run-any-model.md](docs/how-to/run-any-model.md) (OpenAI, Grok,
-  DeepSeek, OpenRouter, Nous, any OpenAI-compatible endpoint).
-- **Improve the docs, the stats, the site.** All fair game.
+## Add another tradition (faith pack)
 
-## Add your own tradition (a faith pack)
-
-DeseretBench is **LDS-only** on purpose. A benchmark for another tradition is a
-*separate* thing — its own doctrine, its own experts, its own name — unified with
-DeseretBench only by the shared framework. So a new tradition is not a change to
-DeseretBench; it's a **pack** that lives outside the package and plugs into the
-same rails.
+DeseretBench stays LDS-only; other traditions live as standalone packs outside the core package:
 
 ```bash
 python -m deseretbench.newpack catholic --name "the Catholic tradition"
 ```
 
-That scaffolds `packs/catholic/` (outside the code, gitignored — it's yours), with
-the reusable structure pre-filled and the tradition-specific content marked
-`TODO`. Fill it in, write its grounding brief, and run author → validate → score.
-The full recipe is [docs/how-to/add-a-faith-pack.md](docs/how-to/add-a-faith-pack.md);
-`deseretbench/packs/lds/pack.py` is a complete worked example to copy from.
+This scaffolds gitignored `packs/catholic/` with reusable structure and `TODO` markers. Fill in the pack definition and grounding brief, then run the authoring and scoring pipeline. See [docs/how-to/add-a-faith-pack.md](docs/how-to/add-a-faith-pack.md) and `deseretbench/packs/lds/pack.py` as the reference implementation.
 
-The one rule that makes these benchmarks trustworthy: **key every answer to the
-mainstream, official position of the tradition, and represent minority or outside
-views only as distractors** — accurately, never as strawmen. The goal is to
-measure understanding, not to grade orthodoxy of belief.
+Key every answer to the tradition's mainstream official position and write minority or outside positions accurately as distractors.
 
-## Setting up to hack on the code
+## Development setup
 
 ```bash
 uv venv --python 3.12 .venv
 uv pip install --python .venv/bin/python -e .
-.venv/bin/python -m pytest        # the test suite is the contract
+.venv/bin/python -m pytest
 ```
 
-That's it — no services, no accounts, no API key needed for the default path.
+No external services or API keys are required to run the test suite.
 
 ## Conventions
 
-- **Tests first.** New behavior comes with a test that failed before it and passes
-  after. The suite is fast; keep it green.
-- **Never hand-type a statistic.** Every number in the docs and reports is
-  generated from `results/summary.json`. Change the data or the code, then
-  regenerate — don't edit numbers by hand.
-- **Small, focused commits** that say *why* in the message.
-- **The LDS set is load-bearing.** Every non-LDS pack namespaces its own
-  `data/<key>/`, `results/<key>/`, `reports/<key>/`, so your work can never
-  overwrite the reference set. If a change touches shared code, confirm the LDS
-  numbers are unchanged (`reports/RESULTS.md` should regenerate byte-identical).
-- **License.** Code is MIT; the question data is CC BY-NC-SA 4.0 (see `LICENSE`
-  and `LICENSE-DATA`). By contributing you agree your contribution ships under the
-  same terms.
+- **Tests first:** pair behavioral changes with failing-then-passing tests and keep `pytest` green.
+- **Generated statistics only:** every number in docs and reports derives from `results/summary.json`. Update data or code and regenerate instead of hand-editing numbers.
+- **Focused commits:** keep commits scoped and explain *why* in the message.
+- **Protect the LDS reference set:** non-LDS packs namespace into `data/<key>/`, `results/<key>/`, and `reports/<key>/`. Shared-code PRs must leave `reports/RESULTS.md` byte-identical on the LDS run.
+- **License:** code ships under MIT (`LICENSE`); question data ships under CC BY-NC-SA 4.0 (`LICENSE-DATA`).
 
-## Where to look
-
-`AGENTS.md` is the map of the repo — read it first. `README.md` → `VISION.md` →
-`DESIGN.md` explain what this is and why it's built the way it is, and
-`docs/README.md` is the documentation hub. Questions are welcome as issues.
+Start with [AGENTS.md](AGENTS.md) for the repo map, [DESIGN.md](DESIGN.md) for methodology, and [docs/README.md](docs/README.md) for guides.

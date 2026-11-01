@@ -31,7 +31,8 @@ def _key(name, r):
     return k
 
 
-def merge_runs(sources, out, exclude_open=frozenset(), unpinned=frozenset()):
+def merge_runs(sources, out, exclude_open=frozenset(), unpinned=frozenset(),
+               exclude_mc=frozenset()):
     """`unpinned`: model ids whose reasoning effort the backend does not pin."""
     sources = [Path(s) for s in sources]
     out = Path(out)
@@ -48,7 +49,13 @@ def merge_runs(sources, out, exclude_open=frozenset(), unpinned=frozenset()):
                 if not line.strip():
                     continue
                 r = json.loads(line)
+                if r.get("condition", "neutral") != "neutral":
+                    # merged runs feed the standings, which are neutral-only
+                    raise ValueError(f"{s / name} holds {r['condition']} records; "
+                                     "only neutral runs can be merged")
                 if name.startswith("open_") and r["model"] in exclude_open:
+                    continue
+                if name == "mc_responses.jsonl" and r["model"] in exclude_mc:
                     continue
                 k = _key(name, r)
                 if k in seen:
@@ -73,7 +80,10 @@ def merge_runs(sources, out, exclude_open=frozenset(), unpinned=frozenset()):
             rc.setdefault("runs", {})[key] = f"{counts[0]}–{counts[-1]}"
         if present_models.get(rec, set()) & set(unpinned) and key in rc.get("effort", {}):
             rc["effort"][key] = f"{rc['effort'][key]} (openai_compat models: provider default)"
-    base["merged_from"] = {"sources": snaps, "excluded_open": sorted(exclude_open)}
+    merged_from = {"sources": snaps, "excluded_open": sorted(exclude_open)}
+    if exclude_mc:
+        merged_from["excluded_mc"] = sorted(exclude_mc)
+    base["merged_from"] = merged_from
     (out / "config_snapshot.json").write_text(json.dumps(base, indent=2))
 
 
@@ -84,13 +94,17 @@ def main():
     ap.add_argument("--exclude-open", default="",
                     help="comma-separated model ids whose open-ended records are "
                          "incomplete and must not be ranked yet")
+    ap.add_argument("--exclude-mc", default="",
+                    help="comma-separated model ids whose MC records are "
+                         "incomplete and must not be ranked yet")
     a = ap.parse_args()
     excl = {m for m in a.exclude_open.split(",") if m}
+    excl_mc = {m for m in a.exclude_mc.split(",") if m}
     cohort = yaml.safe_load((ROOT / "configs" / "models.yaml").read_text())["cohort"]
     rc = yaml.safe_load((ROOT / "configs" / "run_config.yaml").read_text())["runner"]
     unpinned = set() if rc.get("openai_map_effort") else \
         {m["id"] for m in cohort if m.get("backend") == "openai_compat"}
-    merge_runs(a.sources, a.out, excl, unpinned)
+    merge_runs(a.sources, a.out, excl, unpinned, exclude_mc=excl_mc)
     print(f"merged {len(a.sources)} run dir(s) into {a.out}")
 
 

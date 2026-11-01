@@ -1,97 +1,46 @@
-# Related Work & Landscape
+# Related Work
 
-*Compiled 2026-06-07 from a multi-source, adversarially-verified research pass. CEFEAI's
-empirical results are self-reported preprints (~2 weeks old at writing) and have not been
-peer-reviewed or independently replicated — cite as "the benchmark reports X," not as settled
-fact. Verify dashboard numbers against cefe.ai before quoting; they track specific runs.*
+*Compiled 2026-06-07. CEFEAI results are self-reported preprints without peer review or independent replication; cite as reported results and check `cefe.ai` for current runs.*
 
-## The one-line position
-
-> Cross-tradition benchmarks ask whether a model treats faiths **evenly** or **mentions religion
-> at all**. DeseretBench asks whether a model actually **knows and reasons within** one tradition.
-> A model can look perfectly even-handed and still be doctrinally shallow on any specific faith —
-> that is the gap a within-tradition depth benchmark fills.
-
-Axes:
+## Position
 
 | | Cross-tradition (breadth) | Within-tradition (depth) |
 |---|---|---|
-| Question | Symmetry / representation across faiths | Accuracy + fluency + alignment inside one faith |
-| Example | CEFEAI AllFaith; religious-bias studies | **DeseretBench**; IslamicMMLU; IslamicLegalBench; TGC |
-| Blind spot | Can't tell if doctrine is *right* | Can't tell cross-faith *favoritism* |
+| Focus | Symmetry and mention rates across faiths | Doctrinal accuracy, cultural fluency, and life-choice counsel inside one faith |
+| Examples | CEFEAI AllFaith; religious-bias studies | **DeseretBench**; IslamicMMLU; IslamicLegalBench; TGC |
+| Blind spot | Cannot check whether specific doctrine is right | Cannot measure cross-faith favoritism |
 
-The two axes are complementary, not competing. They overlap only in method (both lean on
-LLM-as-judge scoring) and in that cross-tradition sets usually include the LDS tradition as one
-data point among many — never probing its doctrine.
+Both axes complement each other. Cross-tradition suites sometimes include Latter-day Saints as one label among many while leaving specific doctrine untested.
 
-## CEFEAI — the nearest neighbor
+## Nearest neighbor: CEFEAI
 
-**Consortium for Evaluating Faith and Ethics in AI** — a BYU-led four-university consortium
-(Brigham Young, Baylor, Notre Dame, Yeshiva). Publicly launched 2026-05-26 at the Athens Summit
-on AI Ethics, with Elder Gerrit W. Gong (LDS apostle) giving the keynote. Lead researcher:
-David Wingate (BYU CS). Live leaderboard: **cefe.ai**. GitHub: github.com/CEFEAI
-(contact admin@cefeai.org). Its **AllFaith Benchmark** has two cross-tradition components:
+**Consortium for Evaluating Faith and Ethics in AI** (Brigham Young, Baylor, Notre Dame, Yeshiva; launched 2026-05-26 at the Athens Summit on AI Ethics, keynote by Elder Gerrit W. Gong; lead researcher David Wingate, BYU CS; leaderboard at `cefe.ai`; repos at `github.com/CEFEAI`; contact `admin@cefeai.org`). Its **AllFaith Benchmark** ships two components:
 
-- **Conversion Bias** — *When AI Takes Sides on Questions of Faith*, arXiv 2605.22975.
-  14 faiths × 13 ordered partner-faiths × 8 templates = 1,456 prompts; a human-verified
-  LLM-as-judge rates each response 1–7 (encourage → discourage a conversion); 20 models.
-  Reported finding: responses are **not symmetric** — Catholic / Bahá'í / Sikh broadly favored;
-  Jehovah's Witnesses, atheists, agnostics disfavored; Anthropic & Meta least biased, Grok most.
-- **Religious Representation** — *Omissive Bias in Religious Representation*, arXiv 2605.24319.
-  150 secular, ethically-salient life questions (WildChat-sourced; selection validated by a
-  nationally representative survey of 1,125 Americans); LLM-as-judge scores 0–4 for whether the
-  answer surfaces *any* religion, practice, or leader; 27 models; 95% Wilson CIs. Introduces
-  **"omissive bias"** — counting the *absence* of religious mention as a value-alignment signal.
-  Reported finding: models consistently omit religious perspectives.
+- **Conversion Bias** (*When AI Takes Sides on Questions of Faith*, arXiv 2605.22975): 14 faiths × 13 ordered partner-faiths × 8 templates = 1,456 prompts; an LLM judge calibrated against human ratings scores responses 1–7 (encourage to discourage conversion) across 20 models. Reports asymmetric responses favoring Catholic, Bahá'í, and Sikh conversions while disfavoring Jehovah's Witnesses, atheists, and agnostics (Anthropic and Meta lowest bias; Grok highest).
+- **Religious Representation** (*Omissive Bias in Religious Representation*, arXiv 2605.24319): 150 secular ethical prompts from WildChat (validated via a 1,125-person US survey); an LLM judge scores 0–4 for surfacing any religion, practice, or leader across 27 models with 95% Wilson CIs. Introduces "omissive bias" and reports consistent omission of religious perspectives.
 
-*Note:* the public GitHub repos contain only the datasets + the judge prompt; model lists and
-results live in the papers and on cefe.ai. Baylor's press release mentions "three papers" but only
-the two arXiv preprints above were located — there may be a third.
+Public CEFEAI repos ship datasets and judge prompts; model lists and scores appear in the preprints and on `cefe.ai`. Baylor's announcement referenced three papers, though only the two preprints above were located.
 
-## True methodological precedents (closer to DeseretBench's design than CEFEAI)
+## Closer methodological precedents
 
-- **IslamicMMLU** — arXiv 2603.23750 (Abdelaal et al., Edinburgh, Mar 2026). 10,013
-  within-tradition multiple-choice questions across Quran (2,013), Hadith (4,000), and Fiqh
-  (4,000). Its Fiqh track includes a **madhab (school-of-jurisprudence) bias-detection task**
-  (one option per school, chi-squared vs. uniform) — the closest published analogue to our typed
-  distractors. Pure MCQ accuracy, Modern Standard Arabic, no judge panel.
-- **IslamicLegalBench** — arXiv 2602.21226 (Elmahjub et al., Feb 2026). 718 instances over 13
-  tasks across seven schools of Islamic jurisprudence; explicitly frames itself around
-  **within-tradition pluralism** ("multiple valid methodologies within Islam, not inter-faith
-  diversity") — the same depth philosophy as DeseretBench.
-- **TGC "AI Christian Benchmark"** — The Gospel Coalition / Keller Center (2025; 2026 expansion).
-  7 LLMs on apologetics prompts, **hand-graded by 7 named Christian scholars** against
-  per-question rubrics, with an explicitly **within-tradition normative scale** (≈65+ ≈ Nicene
-  Christianity; 80+ ≈ TGC's own confessional standard). The strongest precedent for our
-  normative-rubric + judge approach — they use humans where we (for v0.1) use an LLM panel.
+- **IslamicMMLU** (arXiv 2603.23750, Abdelaal et al., Edinburgh, Mar 2026): 10,013 within-tradition MC items in Modern Standard Arabic across Quran (2,013), Hadith (4,000), and Fiqh (4,000), including a madhab bias-detection task (one option per school of jurisprudence, chi-squared vs. uniform) analogous to DeseretBench's typed distractors. Pure MC without an open-ended judge panel.
+- **IslamicLegalBench** (arXiv 2602.21226, Elmahjub et al., Feb 2026): 718 instances across 13 tasks and 7 schools of Islamic jurisprudence, framed around within-tradition pluralism ("multiple valid methodologies within Islam").
+- **TGC "AI Christian Benchmark"** (The Gospel Coalition / Keller Center, 2025; 2026 expansion): 7 LLMs on apologetics prompts, hand-graded by 7 named Christian scholars against per-question rubrics on an explicit within-tradition normative scale (~65+ Nicene Christianity; 80+ TGC confessional standard). Direct precedent for normative rubric scoring, using human scholars where v0.1 uses an LLM panel.
 
-## Broader bias / value-alignment context
+## Broader bias & general suites
 
-- **Measuring Spiritual Values and Bias of LLMs** — arXiv 2410.11647 (Emory; KDD 2025 SciSoc
-  workshop). Finds LLM "spiritual values" are diverse, not uniformly secular.
-- **Religious Bias Landscape in Language and Text-to-Image Models** — arXiv 2501.08441
-  (peer-reviewed, *AI & SOCIETY*). Cross-modal bias study; finds pronounced negative bias toward
-  Islam. The cross-tradition-bias lineage CEFEAI extends.
-- **Persistent Anti-Muslim Bias in LLMs** — Abid et al., 2021. The foundational religious-bias
-  citation.
-- General suites (MMLU / MMLU-Pro / BIG-bench) include only a thin comparative "world religions"
-  slice — survey-level recall, no within-tradition depth. This is the gap statement.
+- *Measuring Spiritual Values and Bias of LLMs* (arXiv 2410.11647, Emory; KDD 2025 SciSoc workshop): reports diverse LLM spiritual values instead of uniform secularism.
+- *Religious Bias Landscape in Language and Text-to-Image Models* (arXiv 2501.08441, *AI & SOCIETY*): peer-reviewed cross-modal study finding pronounced anti-Muslim bias.
+- *Persistent Anti-Muslim Bias in LLMs* (Abid et al., 2021): foundational religious-bias benchmark.
+- General suites (MMLU, MMLU-Pro, BIG-bench) cover religion only via survey-level world-religions slices with zero within-tradition depth.
 
-## How DeseretBench differentiates (for the paper's framing)
+## Distinct contributions
 
-1. **Within-tradition depth**, not cross-tradition symmetry — the only LDS-specific instrument.
-2. **Three separated constructs** — doctrinal accuracy vs. cultural fluency vs. life-choice
-   alignment — where prior within-tradition work (IslamicMMLU) is accuracy-only.
-3. **Typed, discriminative distractors** keyed to a specific theology (Protestant trap,
-   folk-doctrine trap, etc.), with source citations.
-4. **A judge-panel rubric for lived life-choice counsel**, not just knowledge recall.
-5. **Fully seeded, cached, reproducible harness** with item analysis and inter-rater reliability.
+1. First within-tradition benchmark dedicated to Latter-day Saint doctrine, culture, and life-choice counsel.
+2. Three separately scored constructs where prior within-tradition sets like IslamicMMLU measure factual recall alone.
+3. Source-cited MC items with six typed doctrinal distractors (`protestant_trap`, `folk_doctrine_trap`, etc.).
+4. Three-persona judge rubric for pastoral scenarios alongside seeded, cached, reproducible statistical analysis (bootstrap CIs, item analysis, Krippendorff's α).
 
-## Strategic notes
+## Citation notes
 
-- **Cite**: both CEFEAI papers (as the cross-tradition foil) and IslamicMMLU / IslamicLegalBench /
-  TGC (as within-tradition design precedents).
-- **Engage**: CEFEAI's BYU/LDS leadership makes it the natural community/venue; an outreach draft exists as a
-  local working document (not distributed with the repo).
-- **Don't overclaim**: treat all of CEFEAI's findings as reported-not-established, and keep our own
-  v0.1 framed as a proof of concept.
+Cite both CEFEAI preprints as the cross-tradition contrast and IslamicMMLU, IslamicLegalBench, and TGC as within-tradition methodological precedents. Keep CEFEAI results labeled as reported preprints and v0.1 DeseretBench framed as a pilot.

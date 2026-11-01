@@ -30,10 +30,21 @@ def build_judge_prompt(item: dict, response: str, persona_key: str) -> str:
 
 def _balanced_json_candidates(text: str) -> list[str]:
     """All top-level balanced {...} spans, tracking JSON string state so braces
-    inside quoted strings (e.g. a '}' in a justification) don't break the scan."""
-    candidates, depth, start = [], 0, None
-    in_string, escaped = False, False
-    for i, ch in enumerate(text):
+    inside quoted strings (e.g. a '}' in a justification) don't break the scan.
+
+    If an unmatched '{' appears in preamble prose before a real JSON object,
+    the outer scan reaches EOF with depth > 0; resume right after that stray
+    '{' so valid inner objects are still recovered.
+    """
+    candidates: list[str] = []
+    n = len(text)
+    i = 0
+    depth = 0
+    start: Optional[int] = None
+    in_string = False
+    escaped = False
+    while i < n:
+        ch = text[i]
         if in_string:
             if escaped:
                 escaped = False
@@ -41,6 +52,7 @@ def _balanced_json_candidates(text: str) -> list[str]:
                 escaped = True
             elif ch == '"':
                 in_string = False
+            i += 1
             continue
         if ch == '"' and depth > 0:
             in_string = True
@@ -54,6 +66,14 @@ def _balanced_json_candidates(text: str) -> list[str]:
                 candidates.append(text[start:i + 1])
                 start = None
             depth = max(depth, 0)
+        i += 1
+        if i == n and depth > 0 and start is not None:
+            # Stray unclosed '{' in prose: restart right after it.
+            i = start + 1
+            depth = 0
+            start = None
+            in_string = False
+            escaped = False
     return candidates
 
 

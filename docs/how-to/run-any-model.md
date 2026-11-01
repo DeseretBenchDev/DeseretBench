@@ -37,8 +37,9 @@ Two deliberate choices worth knowing:
   `instructions` + `input`, text read from the `message` output items, reasoning
   items skipped, `max_tokens` translated to `max_output_tokens`). Some gateways
   serve GPT and Grok *only* that way — OpenCode is one.
-- **It identifies itself.** Requests carry `User-Agent: deseretbench/<version>`;
-  Cloudflare-fronted gateways answer 403 to urllib's default UA.
+- **Standard browser User-Agent.** Requests send a standard browser `User-Agent`
+  header with no project or owner name; Cloudflare-fronted gateways answer 403
+  to urllib's default UA.
 
 ## 1. Get a key and set the provider
 
@@ -106,7 +107,7 @@ mix providers.
 > Claude models speak the Anthropic `/messages` shape, which `openai_compat`
 > does not. DeepSeek on Go returns 403 until the China-hosting opt-in is
 > clicked on the workspace page. List what your key can see with
-> `curl -H "Authorization: Bearer $OPENCODE_KEY" -A deseretbench https://opencode.ai/zen/go/v1/models`.
+> `curl -H "Authorization: Bearer $OPENCODE_KEY" https://opencode.ai/zen/go/v1/models`.
 
 ## 2. Add the models to the cohort
 
@@ -130,8 +131,9 @@ cohort:
 
 `backend_opts` may carry any of the `openai_*` keys (`openai_base_url`,
 `openai_api_key_env`, `openai_api_shape`, `openai_extra_body`,
-`openai_map_effort`); the entry's values are laid over the `runner:` defaults
-for that entry only. Every new `tier` needs a colour in `report.py`'s
+`openai_map_effort`, `openai_extra_headers`, `openai_no_auth`); the entry's values are laid over the `runner:` defaults
+for that entry only. `openai_no_auth: true` reaches a local server that takes no key, such as
+llama.cpp's `llama-server`; it is refused for any host that is not loopback. Every new `tier` needs a colour in `report.py`'s
 `TIER_COLOR` — a test enforces it.
 
 Probe one cheaply before a full run:

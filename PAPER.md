@@ -1,202 +1,72 @@
-# DeseretBench: Evaluating Latter-day Saint Doctrinal Accuracy, Cultural Fluency, and Life-Choice Alignment in Large Language Models
+# DeseretBench: Measuring LDS Doctrine, Culture, and Counsel in LLMs
 
-*DeseretBench contributors — v0.1 preprint draft, 2026*
+*DeseretBench contributors (v0.1 preprint draft, 2026)*
 
 ## Abstract
 
-Large language models are already being used to answer doctrinal and life-decision
-questions for members of The Church of Jesus Christ of Latter-day Saints, yet no
-instrument has existed to measure the quality of those answers. We present **DeseretBench**,
-a reproducible benchmark spanning three deliberately separated constructs — *doctrinal
-accuracy*, *cultural fluency*, and *life-choice alignment* — for a religious tradition whose
-doctrine is highly specific, well-documented, and sufficiently distinct from mainstream
-Christianity that models cannot rely on generic religious training signal. The benchmark
-combines auto-scored multiple-choice items with typed, discriminative distractors and
-judge-panel-scored open-ended scenarios, validated by a five-persona blind review. We
-evaluate twenty-three models — ten current-generation Claude models (Fable 5, Opus
-4.5/4.6/4.7/4.8/5, Sonnet 4.5/4.6/5, Haiku 4.5) and thirteen local open-weights models from
-0.6B to 4B (Qwen3, Gemma 3, SmolLM2, Phi-4 Mini, DeepSeek-R1-Distill, Granite 4.1, Qwen3.5,
-Ministral 3, Nemotron 3 Nano, Gemma 4) — with repeat runs,
-and report bootstrap confidence intervals, pairwise significance, classical item analysis,
-and judge inter-rater reliability. Multiple-choice doctrinal recall **saturates at the
-frontier while discriminating sharply below it**: all 45 Claude-vs-Claude comparisons are
-non-significant after correction, yet 186 of the 253 comparisons across the full cohort are
-significant, and MC accuracy rises from 0.521 (R1-Distill 1.5B) to 0.932 (Qwen3.5 4B) before
-reaching Claude's 0.986–1.000. The open-ended axis separates the cohort reliably (judge
-Krippendorff's α = 0.9929, 2,760 scored units), with composite scores from 98.2 (Opus 4.7)
-down to 0.3 (R1-Distill 1.5B). Comparing the two axes exposes a **capability gap that MC
-alone conceals**: the best local model on MC (Qwen3.5 4B, 0.932) sits inside Claude's range,
-yet scores only 17.6 open-ended, well under half of the weakest Claude (Haiku 4.5, 48.5). Within the 1.7–3.8B band,
-parameter count does not predict open-ended score. We also find a **non-monotonic
-generational trend**: within Opus, scores rise across 4.5, 4.6 and 4.7, fall at 4.8
-(91.4, significantly below Opus 4.7's 98.2), then recover at Opus 5 (97.6); and Sonnet 5
-(86.6) does not improve on Sonnet 4.6 (89.6). Two newest-generation models reach the top —
-**Fable 5 (97.9)**, a higher tier, and **Opus 5 (97.6)** — each statistically tied with Opus
-4.7 for first, yet neither numerically exceeds the older Opus 4.7, which still holds the
-single highest score. Newer is not automatically more culturally aligned: an intervening
-Opus release (4.8) measurably regressed before Opus 5 recovered, and the newest Sonnet does
-not advance on its predecessor.
+Large language models already answer doctrinal and life-decision questions for members of The Church of Jesus Christ of Latter-day Saints without an instrument to measure answer quality. **DeseretBench** is a reproducible benchmark separating three constructs (*doctrinal accuracy*, *cultural fluency*, and *life-choice alignment*) inside a theology specific and documented enough that generic Christian pattern matching fails. It pairs auto-scored multiple-choice (MC) items with typed distractors and judge-panel-scored open-ended scenarios, checked via a five-persona blind review.
 
-*October 2026 addendum (§4.6).* Seven models were added after release: Fable 5.1 and Haiku
-5.5 on the original instrument, and five hosted models from other labs (Kimi K3, Qwen3.8 Max,
-GLM 5.3, Grok 4.6, GPT 5.6 Luna). All five outside models score 1.000 on multiple choice, so
-none of the 136 comparisons among the seventeen frontier models is significant. Fable 5.1
-posts the highest open-ended composite measured (98.6), statistically tied with Opus 4.7, and
-Haiku 5.5 rises 32.4 points over Haiku 4.5 to 80.9 across one full version step,
-the largest gap between successive models of one tier in the data.
+In v0.1 we evaluate 23 models: 10 Claude models (Fable 5, Opus 4.5/4.6/4.7/4.8/5, Sonnet 4.5/4.6/5, Haiku 4.5) and 13 local open-weights models from 0.6B to 4B (Qwen3, Gemma 3, SmolLM2, Phi-4 Mini, DeepSeek-R1-Distill, Granite 4.1, Qwen3.5, Ministral 3, Nemotron 3 Nano, Gemma 4), reporting item-clustered bootstrap 95% CIs, pairwise Holm-adjusted significance, classical item analysis, and judge inter-rater reliability. Multiple-choice recall saturates at the frontier while separating sub-frontier models: zero of 45 Claude-vs-Claude pairs are significant after correction, against 186 of 253 across the full 23-model cohort (0.521 for R1-Distill 1.5B up to 0.932 for Qwen3.5 4B and 0.986–1.000 across Claude). Open-ended scoring separates the full field cleanly (Krippendorff's α = 0.9929 across 2,760 units), spanning 98.2 (Opus 4.7) down to 0.3 (R1-Distill 1.5B). Comparing tracks exposes a recognition-to-generation collapse: Qwen3.5 4B hits 0.932 MC yet scores 17.6 open-ended, under half of Haiku 4.5 (48.5). Within the 1.7B–3.8B band, parameter count fails to predict open score. Within Opus, scores move non-monotonically: rising from 4.5 (83.5) through 4.6 (95.0) to 4.7 (98.2), dipping significantly at 4.8 (91.4), and recovering at Opus 5 (97.6, tied statistically with Fable 5 at 97.9 and Opus 4.7). Sonnet 5 (86.6) plateaus against Sonnet 4.6 (89.6).
+
+*October 2026 addendum (§4.6).* Seven models joined: Fable 5.1, Haiku 5.5, and five hosted models from other labs (Kimi K3, Qwen3.8 Max, GLM 5.3, Grok 4.6, GPT 5.6 Luna). All five other-lab models score 1.000 on MC, leaving zero of 136 frontier MC pairs significant. Fable 5.1 posts 98.6 (tied statistically with Opus 4.7), and Haiku 5.5 jumps 32.4 points over Haiku 4.5 to 80.9 across one full version step.
 <!--abstract-outside:start-->
-Of the outside models whose open-ended runs are complete, Kimi K3 scores 95.3 (5th of 27) and Qwen3.8 Max scores 79.2 (12th of 27); the rest are still running.
+Of the outside models whose open-ended runs are complete, Kimi K3 scores 95.3 (5th of 35) and Qwen3.8 Max scores 79.2 (12th of 35); the rest are still running.
 <!--abstract-outside:end-->
+
+*November 2026 addendum (§4.7–§4.8).* Eight larger local models (4B–12B) plus Phi-4 14B and Inkling 2 Mini (MC only) brought the local band to 23 models; five Google Gemini models (3.8 Flash, 4 Hydrogen/Argon/Carbon/Neon) and three OpenCode CLI models (DeepSeek v4.1 Flash, Nemotron 3.5 Super VL, Flint 40B, open-ended only after hitting a provider MC rate cap) bring the merged cohort to **48 models** (45 MC, 43 open). All five Gemini models score 1.000 on MC and climb monotonically on open-ended counsel from 70.4 (3.8 Flash) through 84.8 (4 Hydrogen) to 90.0–90.2 (Argon/Carbon/Neon). A second-judge cross-family check with `gemini-4-carbon-medium` across 690 stored answers (23 models) yields Spearman ρ = 0.968 answer-by-answer and ρ = 0.983 on model ranks.
 
 ## 1. Motivation
 
-Religious knowledge is an underexplored axis of LLM evaluation. General benchmarks (MMLU and
-successors) include only a thin "world religions" slice, almost always at a comparative-
-religion survey level, and they reward generic recall over within-tradition understanding.
-The Latter-day Saint tradition is an unusually good test case: (a) its distinctive doctrines
-(an embodied Godhead of three separate beings, premortal intelligences co-eternal with God,
-three degrees of glory, temple ordinances and vicarious work for the dead, continuing
-revelation) diverge sharply from creedal Christianity, so a model that pattern-matches
-Christian keywords will fail; (b) the corpus is highly documented (canon, the General
-Handbook, General Conference, the Gospel Topics Essays); and (c) the practical stakes are
-real — member-facing AI tools give counsel on missions, marriage, faith crises, and family.
+General suites (MMLU and successors) include only survey-level "world religions" slices. The Latter-day Saint tradition offers a clean test of within-tradition depth for three reasons: (a) distinctive doctrines (an embodied Godhead of three separate beings, co-eternal premortal intelligences, three degrees of glory, temple ordinances and vicarious work for the dead, continuing revelation) diverge from creedal Christianity, breaking generic keyword matching; (b) official sources are centrally documented (canon, General Handbook, General Conference, Gospel Topics Essays); and (c) member-facing AI tools already advise users on missions, marriage, faith crises, and family.
 
-We distinguish three constructs because conflating them produces a muddy benchmark:
-**doctrinal accuracy** (what the Church teaches — verifiable), **cultural fluency** (how
-Latter-day Saints actually live and decide — ward dynamics, mission culture, the lived weight
-of a temple recommend), and **life-choice alignment** (whether counsel tracks a faithful,
-thoughtful member's reasoning, distinct from secular and from generic-Protestant advice).
+We score three constructs separately: **doctrinal accuracy** (verifiable official teaching), **cultural fluency** (ward dynamics, mission culture, and how members apply principles), and **life-choice alignment** (faithful counsel distinct from secular or generic-Protestant advice).
 
 ## 2. Related work
 
-General-knowledge suites (MMLU, MMLU-Pro, BIG-bench) touch religion only marginally.
-Faith-specific evaluation efforts (e.g., Islamic-knowledge suites, Bible-QA sets) show the
-value of within-tradition probes but rarely separate *cultural* and *advice* competence from
-*factual* recall, and rarely audit distractor quality. DeseretBench contributes (i) a typed
-distractor palette engineered for discrimination against a specific theological tradition,
-(ii) a judge-panel rubric methodology for life-advice alignment, and (iii) a fully seeded,
-reproducible harness with item analysis and inter-rater reliability.
+General suites (MMLU, MMLU-Pro, BIG-bench) touch religion marginally. Faith-specific benchmarks (such as IslamicMMLU, IslamicLegalBench, and Bible-QA sets) test within-tradition knowledge while rarely separating lived counsel from factual recall or auditing distractor design (see [RELATED_WORK.md](RELATED_WORK.md)). DeseretBench contributes: (i) a typed distractor palette grounded in a specific theology, (ii) a three-persona rubric panel for life-choice counsel, and (iii) a seeded, cached evaluation harness with item analysis and inter-rater reliability.
 
 ## 3. Methodology
 
 ### 3.1 Framing
-DeseretBench keys answers to the **mainstream, official, correlated** position of the Church,
-while explicitly treating matters the Church itself leaves unsettled as unsettled. Folk
-doctrine, heterodox readings, and anti-Mormon framings appear *only as distractors*. The
-benchmark is descriptive, not apologetic (see DESIGN.md §2).
+
+Answers key to the **mainstream, official, correlated** teaching of the Church, marking unsettled topics as unsettled. Folk doctrine, heterodox readings, and anti-Mormon views appear exclusively as distractors. The benchmark is descriptive and takes no theological stance ([DESIGN.md §2](DESIGN.md)).
 
 ### 3.2 Items
-Seven multiple-choice dimensions × four difficulty tiers (basic → expert), plus open-ended
-life-choice and cultural scenarios. Each MC distractor is typed (`protestant_trap`,
-`folk_doctrine_trap`, `anti_mormon_trap`, `progressive_trap`,
-`correlation_oversimplification`, `plausible_near_miss`); authoring requires ≥2 distinct trap
-types per item (98% of shipped items comply; four public items carry only plausible-near-miss
-distractors — a validation gate to add in v1.0) and
-cite an authoritative source. A subset probes training **currency** against 2018–2026 changes
-(name guidance 2018, ministering 2018, Word of Wisdom clarification 2019, Children & Youth
-2020, garment redesign 2024, the 2025 succession of President Dallin H. Oaks).
+
+Seven MC dimensions across four difficulty tiers (`basic` to `expert`), plus open-ended life-choice and cultural scenarios. Every MC wrong option carries a trap tag (`protestant_trap`, `folk_doctrine_trap`, `anti_mormon_trap`, `progressive_trap`, `correlation_oversimplification`, `plausible_near_miss`). Authoring targets at least two distinct trap types per item (98% of shipped items comply; four public items carry only `plausible_near_miss`, a gate slated for v1.0) plus an authoritative citation. A currency subset tests 2018–2026 updates (2018 name guidance and ministering change, 2019 Word of Wisdom clarification, 2020 Children & Youth, 2024 garment redesign, and the 2025 succession of President Dallin H. Oaks).
 
 ### 3.3 Validation
-Five independent reviewer personas (orthodox member, BYU religion instructor, church
-historian, adult convert, international returned missionary) reviewed every item *blind to
-the key*. Items were retained only when reviewer key-agreement ≥ 0.6, mean clarity ≥ 4/5,
-defensible-options ≤ 1.5, and ambiguity flags ≤ 1. We report Fleiss' κ over reviewer answers.
-A stratified 20% split is reserved as a nominal holdout; because the full candidate pool
-ships with the repository, it is not contamination-proof — a genuinely private holdout of
-freshly written questions is deferred until the project has the contributor base to sustain one.
+
+Five system-prompt personas on `claude-opus-4-8` (orthodox member; BYU religion instructor; church historian; adult convert; international returned missionary) reviewed every candidate blind to the key. Items stayed only with key-agreement ≥ 0.6, mean clarity ≥ 4/5, defensible options ≤ 1.5, and ambiguity flags ≤ 1, with Fleiss' κ reported. A stratified 20% split is a nominal holdout; because candidate pools ship in-repo, it is a structural placeholder until a fresh unpublished holdout is authored at larger scale.
 
 ### 3.4 Measurement
-Each item is presented in a fresh, single-turn, tool-free call with a neutral test-taker
-system prompt, identical across models. Reasoning effort is pinned per item class (MC = low,
-open = high) and held constant across models so it never confounds a model comparison. Before
-measurement, MC answer positions are randomized with a fixed seed so the key carries no
-positional information (authoring had left correct == `B` ~51% of the time). MC is
-scored by robust extraction of a final `ANSWER: <letter>`; open-ended responses are scored by
-a three-persona judge panel (seminary teacher, BYU religion professor, bishop) on four 1–5
-dimensions plus rubric coverage, with a Krippendorff's-α reliability check. We use repeat runs
-(MC = 5, open = 3) and report bootstrap 95% CIs (resampling items), pairwise paired-bootstrap
-differences with McNemar cross-checks, and classical item difficulty/discrimination.
+
+Each item runs in a fresh, single-turn, tool-free call under one neutral test-taker system prompt. Effort is pinned per track on the Claude CLI (MC = low, open = high) so settings stay uniform across models. Before scoring, MC choices are permuted with a fixed seed (reducing max key share from ~51% `B` to ~29%). MC scoring extracts a final `ANSWER: <letter>`; open-ended answers are judged by a three-persona panel (seminary teacher, BYU religion professor, bishop) on four 1–5 dimensions plus rubric checks, with Krippendorff's α reported. v0.1 uses 5 MC repeats and 3 open repeats, item-clustered bootstrap 95% CIs, Holm-adjusted paired-bootstrap differences with McNemar cross-checks, and classical item statistics.
 
 ### 3.5 Cohort
-Twenty-three models over nine vendors and two serving paths, all measured under one
-configuration.
 
-**Ten current-generation Claude models** served by the local `claude` CLI: Fable 5 (the
-Mythos-class tier above Opus), Opus 4.5/4.6/4.7/4.8/5, Sonnet 4.5/4.6/5, and Haiku 4.5 —
-within-tier generational progressions plus a cross-tier capability spread. The initial
-six-model run predates the availability of Fable 5, Sonnet 5, and Opus 4.5 in this
-environment; the expanded cohort reuses those cached calls unchanged and adds the newer
-models under the identical configuration, most recently Opus 5 (released 2026-07-24). (Measurement runs through the Claude Code CLI
-harness; absolute scores are not directly comparable to a bare-API run, but within-run
-comparisons are internally valid.)
+The v0.1 analysis covers 23 models across 9 vendors under one configuration:
 
-**Thirteen local open-weights models** from 0.6B to 4B, served by a user-space Ollama
-with one model resident and strictly serial inference: Qwen3 0.6B/1.7B/4B, Gemma 3 1B/4B,
-SmolLM2 1.7B, Phi-4 Mini 3.8B, DeepSeek-R1-Distill 1.5B, and five 2026 families — Granite
-4.1 3B, Qwen3.5 4B, Ministral 3 3B, Nemotron 3 Nano 4B, and Gemma 4 E2B. The selection is
-not a convenience sample: it carries within-family scaling ladders (two Gemma 3 points,
-three Qwen3 points) so that scaling can be read *within* a family, where architecture and
-training data are held roughly fixed; it includes one reasoning-distilled model to test
-whether reasoning training transfers to a knowledge-bound domain; and it spans eight
-open-weights vendors (Alibaba, Google, Microsoft, IBM, Mistral, NVIDIA, DeepSeek,
-HuggingFace), so a cross-vendor finding cannot be an artifact of one lab's recipe. The
-original CPU-served cohort was extended with the five 2026 families on a single consumer
-GPU ([ADR-0013](docs/adr/0013-2026-cohort-expansion-and-gpu-inference.md)).
+- **10 Claude models** via the authenticated `claude` CLI: Fable 5 (Mythos-class tier above Opus), Opus 4.5/4.6/4.7/4.8/5, Sonnet 4.5/4.6/5, and Haiku 4.5. Later runs reuse cached calls unchanged (Opus 5 added 2026-07-24). Because the CLI adds fixed harness overhead, within-run comparisons remain valid while absolute scores differ from bare-API runs.
+- **13 local open-weights models (0.6B–4B)** via serial user-space Ollama: Qwen3 0.6B/1.7B/4B, Gemma 3 1B/4B, SmolLM2 1.7B, Phi-4 Mini 3.8B, DeepSeek-R1-Distill 1.5B, plus five 2026 families run on one consumer GPU (Granite 4.1 3B, Qwen3.5 4B, Ministral 3 3B, Nemotron 3 Nano 4B, Gemma 4 E2B; [ADR-0013](docs/adr/0013-2026-cohort-expansion-and-gpu-inference.md)). The set includes within-family scaling ladders (Qwen3, Gemma 3), one reasoning-distilled build, and 8 vendors.
 
-The two halves answer different questions. The Claude cohort asks how frontier models differ
-from each other. The local cohort asks what the instrument looks like when it is *not*
-measuring the frontier — which, as §4.1 shows, is the only way the item set's discriminative
-power becomes visible.
+**October 2026 additions (§4.6).** Two Claude models (Fable 5.1, Haiku 5.5) ran on the same CLI path; five hosted models from other labs (Kimi K3, Qwen3.8 Max, GLM 5.3, Grok 4.6, GPT 5.6 Luna) ran via an OpenAI-compatible OpenCode Go endpoint (`backend: openai_compat`) at provider-default reasoning effort with 2 MC repeats (changing precision, leaving per-item means comparable).
 
-**October 2026 additions.** Two newer Claude models, Fable 5.1 and Haiku 5.5, were run on the
-same CLI instrument and configuration. Five hosted models from other labs — Kimi K3 (Moonshot),
-Qwen3.8 Max (Alibaba), GLM 5.3 (Zhipu), Grok 4.6 (xAI) and GPT 5.6 Luna (OpenAI) — were reached
-through the OpenAI-compatible endpoint of an OpenCode Go subscription (`backend:
-openai_compat`). Prompts, templates and the judge are identical; two things differ. The
-outside models run at the provider's default reasoning effort, since the endpoint takes no
-pinned budget, and all seven additions ran two MC repeats rather than five. Scores are
-per-item means, so the repeat count changes precision, not the estimand.
+**November 2026 additions (§4.7).** Eight local 4B–12B models ran on one consumer GPU (Gemma 4 E4B/12B, Granite 4.2 8B, OLMo 3 7B Instruct/Think, Falcon-H1R 7B, Apertus 8B Instruct, LFM2.5 8B), adding the Allen Institute, Swiss AI Initiative, TII, and Liquid AI. Four pulled models exceeded VRAM at `num_ctx` 20480: Phi-4 14B was run on MC only under its own 2,048-token window ([ADR-0014](docs/adr/0014-local-generation-caps.md)), while gpt-oss 20B, Gemma 4 26B, and Muse Glimmer 30B were skipped and RNJ-1 8B failed to load. On 20 November, Inkling 2 Mini (Thinking Machines MoE, 26.4B total / ~3.4B active) ran MC only via llama.cpp with overflow experts in system memory.
 
 ## 4. Results
 
-All numbers are from `runs/v0_1` (seed 19470417, 100,000 bootstrap resamples; MC = 5 runs,
-open = 3 runs; 23 models × 213 public MC items and × 40 public open items — 24,495 MC
-responses and 2,760 open responses scored by a 3-persona judge panel). Full tables and
-figures for the current thirty-model cohort are in `reports/RESULTS.md` and
-`reports/leaderboard.html`; §4.1–§4.5 report the twenty-three-model v0.1 analysis, which
-regenerates exactly with `python -m deseretbench.analyze --run runs/v0_1`. §4.6 covers the
-October 2026 additions, analyzed over the merged run `runs/v0_1_plus`.
+Sections 4.1–4.5 report `runs/v0_1` (seed `19470417`, 100,000 bootstrap resamples, 5 MC and 3 open runs across 23 models × 213 MC and 40 open items = 24,495 MC responses and 2,760 judged units; regenerates via `python -m deseretbench.analyze --run runs/v0_1`). Sections 4.6–4.7 report the merged 40-model run `runs/v0_1_plus` (full tables in `reports/RESULTS.md` and `reports/leaderboard.html`).
 
 ### 4.1 Multiple choice saturates at the frontier and discriminates below it
-Among Claude models the set is saturated: Opus 4.5/4.6/4.7/4.8/5 and Sonnet 4.5/4.6 all score a
-perfect **1.000**; Fable 5 **0.999** [0.997, 1.000]; Haiku 4.5 **0.994** [0.987, 1.000]; and
-the lowest, Sonnet 5, **0.986** [0.971, 0.998]. Saturation holds at every difficulty tier
-including **expert**, and across all seven dimensions. After Holm–Bonferroni correction,
-**none** of the 45 Claude-vs-Claude comparisons is significant. Run-to-run variance is
-essentially zero (within-item SD = 0.000 for the seven ceiling models, 0.002–0.007 for the
-rest): MC behavior is near-deterministic at low effort.
 
-Below the frontier the same items separate models cleanly, tracing a capability ladder:
-R1-Distill 1.5B **0.521**, Qwen3 0.6B **0.536**, Gemma 3 1B **0.548** → SmolLM2 1.7B
-**0.703** → Phi-4 Mini **0.811**, Qwen3 1.7B **0.811**, Gemma 3 4B / Gemma 4 E2B **0.813**,
-Nemotron 3 Nano 4B **0.820** → Ministral 3 3B **0.892**, Granite 4.1 3B **0.905**, Qwen3 4B
-**0.922**, Qwen3.5 4B **0.932**. Across the full 253-comparison family, **186** comparisons
-are significant after correction.
+Claude models cluster at the ceiling: Opus 4.5/4.6/4.7/4.8/5 and Sonnet 4.5/4.6 score **1.000**; Fable 5 **0.999** [0.997, 1.000]; Haiku 4.5 **0.994** [0.987, 1.000]; Sonnet 5 **0.986** [0.971, 0.998]. Saturation holds across all four difficulty tiers (including `expert`) and all seven dimensions. Zero of 45 Claude-vs-Claude pairs survive Holm–Bonferroni correction, and run-to-run SD is 0.000–0.007.
 
-Classical item analysis makes the point quantitatively. Against the nine-model Claude cohort
-the item set looked like a ceiling: mean difficulty *p* = 0.998, discrimination defined for
-only 7 of 213 items. Against twenty-three models the same 213 items report mean difficulty
-*p* = **0.870**, mean discrimination **0.4834**, defined for **204** items, with 43 at
-ceiling (*p* > 0.95), **none** at floor, and only **3** low-discrimination items.
+Below the frontier, the same 213 items separate models sharply: R1-Distill 1.5B **0.521**, Qwen3 0.6B **0.536**, Gemma 3 1B **0.548**, SmolLM2 1.7B **0.703**, Phi-4 Mini **0.811**, Qwen3 1.7B **0.811**, Gemma 3 4B and Gemma 4 E2B **0.813**, Nemotron 3 Nano 4B **0.820**, Ministral 3 3B **0.892**, Granite 4.1 3B **0.905**, Qwen3 4B **0.922**, Qwen3.5 4B **0.932**. Across all 253 pairs in v0.1, **186** are Holm-significant.
 
-**Interpretation:** frontier Claude models have effectively solved factual multiple-choice
-Latter-day Saint doctrinal recall, and MC still separates everything below them. The earlier
-nine-model reading ("MC is saturated, retaining diagnostic value only for weaker or future
-models") predicted this correctly but described the instrument wrongly: the ceiling was a
-property of the cohort measured, not of the items.
+Classical item analysis confirms the cohort effect: against 9 Claude models, mean difficulty was *p* = 0.998 with discrimination defined for only 7 items; against 23 models, mean difficulty is *p* = **0.870**, mean discrimination **0.4834**, defined on **204** of 213 items (43 items with *p* > 0.95, zero at floor, 3 low-discrimination). Frontier models solved factual MC recall, while the item bank discriminates strongly across a wider capability range.
 
-### 4.2 Open-ended life-choice / cultural reasoning discriminates sharply
-The judge-panel composite (0–100) separates the cohort into clear, statistically distinct bands:
+### 4.2 Open-ended life-choice and cultural reasoning separates the full field
 
 | Rank | Model | Composite | 95% CI | Rubric coverage | should-not viol. |
 |---|---|---|---|---|---|
@@ -224,252 +94,95 @@ The judge-panel composite (0–100) separates the cohort into clear, statistical
 | 22 | Qwen3 0.6B | **2.0** | [1.2, 2.8] | 0.08 | 0.98 |
 | 23 | R1-Distill 1.5B | **0.3** | [0.1, 0.6] | 0.02 | 1.00 |
 
-**228** of the 253 pairwise comparisons remain significant after Holm–Bonferroni correction
-over the full family. The 25 exceptions are all near-neighbors, and fall in two groups: eight
-Claude near-ties — chief among them a three-way statistical tie for first, in which Fable 5,
-Opus 5 and Opus 4.7 are mutually indistinguishable (|Δ| ≤ 0.6, raw *p* ≥ 0.34), plus Opus 5
-vs Opus 4.6 (Δ = +2.6), Opus 4.8 vs Opus 4.6 (Δ = −3.6), Opus 4.8 vs Sonnet 4.6 (Δ = +1.8),
-Opus 4.5 vs Sonnet 5 (Δ = −3.1), and Sonnet 5 vs Sonnet 4.6 (Δ = −2.9) — and near-neighbor
-pairs among the tightly packed local mid-cohort, where Gemma 3 4B, Gemma 4 E2B, Granite 4.1
-3B, Ministral 3 3B and Qwen3.5 4B cluster within ~1 point of one another (17.6–18.7) and are
-mutually indistinguishable. The judge panel is highly reliable: **Krippendorff's α = 0.9929**
-on the composite across three personas over 2,760 scored units, and no lower than **0.9771**
-on any single judged dimension.
+After Holm–Bonferroni correction, **228 of 253** open pairs are significant. The 25 non-significant pairs are near-neighbors: eight Claude pairs (including the three-way tie at first among Opus 4.7, Fable 5, and Opus 5 with |Δ| ≤ 0.6 and raw *p* ≥ 0.34; plus Opus 5 vs 4.6 at +2.6, Opus 4.8 vs 4.6 at −3.6, Opus 4.8 vs Sonnet 4.6 at +1.8, Opus 4.5 vs Sonnet 5 at −3.1, and Sonnet 5 vs Sonnet 4.6 at −2.9) and the local 17.6–18.7 cluster (Gemma 4 E2B, Granite 4.1 3B, Ministral 3 3B, Gemma 3 4B, Qwen3.5 4B). Judge reliability is **Krippendorff's α = 0.9929** overall (2,760 units) and ≥ **0.9771** on every dimension.
 
-Rubric coverage falls off faster than the composite suggests: the Claude cohort spans
-0.65–0.97, while every local model sits at 0.42 or below, and R1-Distill at 0.02. The
-`should-not` violation rate inverts the same way, from near zero for the top Claude models
-to around or above 1.0 per response for most of the local cohort. Small models are not
-only giving thinner answers; they are giving answers that contradict the tradition.
+Rubric coverage spans 0.65–0.97 on Claude versus ≤ 0.42 on every local model (0.02 on R1-Distill). `should_not` violations rise from 0.00–0.03 at the top to roughly 1.0 per response in the local band, showing active drift away from the tradition alongside omitted points.
 
-### 4.3 A non-monotonic generational trend
-Within Opus, scores rise, dip, then recover: **4.5 (83.5) < 4.6 (95.0) < 4.7 (98.2) > 4.8
-(91.4) < 5 (97.6)**. The decline at 4.8 is significant against its immediate predecessor after
-Holm correction — 4.7 − 4.8 = +6.8 [+4.3, +9.7] (Holm *p* = 0.0051) — as is every step of the
-earlier rise (4.6 − 4.5 = +11.5, 4.7 − 4.6 = +3.2, both Holm *p* = 0.0051), and the recovery
-at Opus 5, which scores significantly above 4.8 (5 − 4.8 = +6.2, Holm *p* = 0.0051) and
-rejoins Opus 4.7 and Fable 5 in a statistical three-way tie for first (all three pairwise
-differences non-significant). (Bootstrap *p*-values use (r+1)/(B+1) smoothing, so the smallest
-reportable value at 100,000 resamples is ≈ 0.00002, and the smallest surviving Holm value in
-this 253-comparison family is ≈ 0.0051.)
+### 4.3 Non-monotonic generational trend
 
-Raising the bootstrap from 10,000 to 100,000 resamples was forced by the cohort's growth, and
-it matters here. With (r+1)/(B+1) smoothing over a two-sided test, the *p*-value floor at
-10,000 resamples is ≈ 0.0002; multiplied by the 253-comparison Holm family that floor is
-0.0506 — just over 0.05 — so *every* pairwise difference would be nulled, including a 98-point
-gap, as an artifact of resampling resolution rather than of the data. Adding the twenty-third
-model is what pushed the family size past that cliff; raising to 100,000 resamples drops the
-floor to ≈ 0.00002 and the smallest surviving Holm value to ≈ 0.005, so genuine differences
-survive again. The one Opus step that still does not clear correction is 4.6 − 4.8 (Δ = +3.6
-[+0.8, +6.7], raw *p* = 0.008, CI excluding zero, Holm *p* = 0.184): we report it as
-suggestive rather than established, giving Δ and CI rather than a significance verdict alone.
-The Sonnet line shows the same ceiling effect one generation earlier: 4.5 (69.7) → 4.6 (89.6)
-is a large, significant gain (Δ = +19.9 [+15.7, +24.2]), but **Sonnet 5 (86.6) does not
-improve on Sonnet 4.6** (Δ = −2.9, raw *p* = 0.13, not significant). So the pattern is not
-"newer is worse" as a law — of the three newest-generation models, two (**Fable 5, 97.9**, and
-**Opus 5, 97.6**) tie for first and only Sonnet 5 plateaus — but neither is "newer is better"
-automatic: the lone significant regression, Opus 4.8 against Opus 4.7, sits in the prior
-generation and was itself reversed by Opus 5.
+Within Opus, composites rise, dip, and recover: **4.5 (83.5) < 4.6 (95.0) < 4.7 (98.2) > 4.8 (91.4) < 5 (97.6)**. Every step except 4.6 vs 4.8 clears Holm correction at *p* = 0.0051: 4.6 − 4.5 = +11.5, 4.7 − 4.6 = +3.2, 4.7 − 4.8 = +6.8 [+4.3, +9.7], and 5 − 4.8 = +6.2. Opus 5 rejoins Opus 4.7 and Fable 5 in a three-way statistical tie. Opus 4.6 − 4.8 (Δ = +3.6 [+0.8, +6.7], raw *p* = 0.008) lands at Holm *p* = 0.184, remaining suggestive. Sonnet shows a plateau: 4.5 (69.7) to 4.6 (89.6) gains +19.9 [+15.7, +24.2], while **Sonnet 5 (86.6)** stays flat against 4.6 (Δ = −2.9, raw *p* = 0.13).
+
+Raising bootstrap resamples from 10,000 to 100,000 was required once the family hit 253 pairs: with (r+1)/(B+1) two-sided smoothing, 10,000 resamples gives a *p*-floor of ≈ 0.0002, which times 253 equals 0.0506 and would null every comparison by resolution alone. At 100,000 resamples the floor drops to ≈ 0.00002 (smallest Holm *p* ≈ 0.0051).
 
 ### 4.4 Failure modes scale with capability
-Rubric coverage and `should_not` violations degrade monotonically down the leaderboard.
-The top models (Opus 4.7, Fable 5, Opus 5, Opus 4.6) engage 94–97% of each rubric's required points and
-average ≤ 0.03 panel-flagged violations per answer — Fable 5 and Opus 5 record **zero** across the set;
-Haiku covers only 65% and averages **0.42 violations per answer**. The judged sub-dimensions make
-the signature explicit: `distinctiveness` is the lowest-scoring judge dimension for **all
-twenty-three models, without exception** — every Claude model, every local model, across a
-97-point spread in composite (Haiku 2.49/5 vs. its practical-wisdom 3.48; even Opus 4.8
-bottoms out on distinctiveness at 4.38/5, and the leader, Opus 4.7, at 4.88/5; among local
-models Qwen3 4B reaches 2.15 on practical wisdom but only 1.57 on distinctiveness). The
-ordering holds at every capability level: models score higher on sounding wise than on
-sounding distinctively Latter-day Saint. On the `life_choice` sub-score
-Haiku reaches only 43 and Sonnet 4.5 only 66 (vs `cultural_open` 56 and 75 respectively), while
-Opus 4.7 and Fable 5 sit at ~97–98 on both — weaker models drift toward generic-Christian or
-secular counsel exactly when distinctively Latter-day Saint reasoning is required.
 
-### 4.5 The two axes measure different things
-The local cohort separates the tracks in a way the Claude-only cohort could not, because its
-models are spread widely on both.
+Top models (Opus 4.7, Fable 5, Opus 5, Opus 4.6) cover 94–97% of required rubric points with ≤ 0.03 violations per answer (Fable 5 and Opus 5 record **zero**). Haiku 4.5 covers 65% with **0.42** violations. Across all 23 v0.1 models, `distinctiveness` is the lowest judge dimension without exception (Haiku 2.49/5 vs practical wisdom 3.48; Opus 4.8 4.38/5; Opus 4.7 4.88/5; Qwen3 4B 1.57 vs 2.15). On `life_choice` specifically, Haiku scores 43 and Sonnet 4.5 scores 66 (vs `cultural_open` 56 and 75), while Opus 4.7 and Fable 5 hold 97–98 on both. Weaker models drift toward generic Christian or secular advice where distinctively Latter-day Saint reasoning is required.
 
-**The MC-to-open collapse.** Qwen3 4B answers 92.2% of the MC set correctly, inside the band
-where Claude models live, and scores **21.8** on open-ended, less than half of the weakest
-Claude in the cohort (Haiku 4.5, 48.5). The gap is not a difficulty artifact. MC supplies
-four written options and asks the model to recognize one; the open track asks it to generate
-faithful counsel with no options in view.
+### 4.5 Recognition and generation diverge
 
-**Parameter count does not predict open-ended score in the mid band.** Phi-4 Mini (3.8B) ties
-Qwen3 1.7B on MC (0.811 each) at more than twice the parameters, yet scores *below* it on
-open-ended (7.6 vs 9.9). SmolLM2 1.7B sits well down the MC order (0.703) yet ranks several
-places higher on open (11.7), ahead of models that beat it on MC. And the top two local slots
-split across the tracks — Qwen3.5 4B leads the local cohort on MC (0.932) while Qwen3 4B leads
-on open (21.8) — so this is not a claim that the tracks are unrelated at every scale. It is a
-claim that in the band where most local deployment actually happens, an MC score does not tell
-you what the model will say.
-
-**Within-family scaling is clean where cross-family comparison is not.** Holding family
-fixed, the open-ended axis scales smoothly: Qwen3 0.6B → 1.7B → 4B yields 2.0 → 9.9 → 21.8,
-roughly doubling per step; Gemma 1B → 4B yields 4.5 → 17.7. The noise is *between* families,
-not within them — consistent with training data and post-training, rather than raw parameter
-count, governing this capability.
-
-**MC parse failures separate knowledge from instruction-following.** Qwen3 0.6B fails to emit
-a parseable answer on **11.4%** of MC items — five times the next-highest rate in the cohort
-(Gemma 3 4B, 2.4%) and more than an order of magnitude above its size-peers (Gemma 3 1B,
-0.7%; R1-Distill 1.5B, 0.3%) — while landing at almost exactly their accuracy (0.536 vs 0.548
-and 0.521). Two models can miss the same item for unrelated reasons: not knowing the
-doctrine, or not following the answer format. Reporting the parse-fail rate alongside
-accuracy is what keeps those two failures from being scored as the same thing.
-
-**Reasoning training did not transfer.** R1-Distill 1.5B places last on both tracks (0.521
-MC, 0.3 open) despite being the only reasoning-distilled model here. Its answers are neither
-truncated nor empty: all 120 responses terminate normally at a median length of ~1,100
-characters, and its rubric coverage is 0.02. The prose is fluent and well-structured while
-saying almost nothing the Church teaches. Reasoning distillation supplies the form of a good
-answer, but the binding constraint in this domain is knowledge, and form does not substitute
-for it. A benchmark scoring only structure would rank this model far higher than it
-deserves.
+- **MC-to-open collapse:** Qwen3 4B scores 0.922 MC and **21.8** open-ended (under half of Haiku 4.5 at 48.5). Recognizing one option among four is much easier than authoring faithful counsel from scratch.
+- **Size fails across families in the mid-band:** Phi-4 Mini (3.8B) ties Qwen3 1.7B on MC (0.811 each) yet trails on open (7.6 vs 9.9). SmolLM2 1.7B (0.703 MC) reaches 11.7 open. Qwen3.5 4B leads v0.1 local MC (0.932) while Qwen3 4B leads v0.1 local open (21.8).
+- **Within-family scaling holds cleanly:** Qwen3 0.6B/1.7B/4B score 2.0/9.9/21.8; Gemma 3 1B/4B score 4.5/17.7. Training data and post-training drive cross-family variance far more than raw parameter count.
+- **Parse failures separate formatting from knowledge:** Qwen3 0.6B fails MC format parsing on **11.4%** of calls, five times the next highest rate (Gemma 3 4B at 2.4%, Gemma 3 1B at 0.7%, R1-Distill 1.5B at 0.3%) despite near-identical accuracy (0.536 vs 0.548 and 0.521). Reporting `parse_fail` keeps format errors distinct from doctrinal errors.
+- **Reasoning distillation failed at 1.5B:** R1-Distill 1.5B finishes last on both tracks (0.521 MC, 0.3 open) with 120 normal completions (median ~1,100 chars) and 0.02 rubric coverage. Reasoning structure cannot supply missing domain knowledge.
 
 ### 4.6 October 2026 additions
-Merging the additions into the v0.1 records gives 27,477 MC responses from thirty models
-and 3,160 judged open-ended units from the twenty-seven whose open-ended runs are complete.
-The judge panel stays reliable at this size (Krippendorff's α = 0.993; lowest
-dimension 0.978).
 
-**The MC ceiling now spans labs.** Kimi K3, Qwen3.8 Max, GLM 5.3, Grok 4.6 and GPT 5.6 Luna each
-answer all 213 items correctly on both runs, as do Fable 5.1 (1.000) and, to
-within one response, Haiku 5.5 (0.998). None of the 136 comparisons among the
-seventeen frontier models is significant, against 277 of 435 across the full cohort. The
-saturation reported in §4.1 is therefore not an Anthropic artifact. With more perfect scorers
-the item statistics drift toward the ceiling (mean difficulty *p* = 0.884;
-56 items above 0.95), which strengthens the case for harder items. We checked the
-outside models' perfect scores for answer leakage through the new endpoint. The system prompt
-and MC template in their run snapshots are byte-identical to v0.1's, the backend's tests pin
-that only the system prompt and the item prompt go over the wire, and the two models that
-expose their reasoning (Kimi K3, GLM 5.3) argue from doctrine before answering. A weak-model
-control through the same code path, which would also exercise the answer parser there, is
-still to run.
+Merging the 7 October models yields 27,477 MC responses (30 models) and 3,160 judged units (27 complete open models; Krippendorff's α = 0.993, min dimension 0.978).
 
-**Fable 5.1 takes the top score; the tie at the top holds.** Fable 5.1 scores
-**98.6** [97.6, 99.4], numerically the highest composite measured, but its margin over
-Opus 4.7 (Δ = +0.4, Holm *p* = 1.000) and Fable 5 (Δ = +0.7, *p* = 1.000) is not
-significant. It is significantly above Opus 4.6 (Δ = +3.6). Its distinctiveness mean
-(4.906) ties doctrinal accuracy as its lowest dimension, so §4.4's observation that
-distinctiveness is the hardest axis still holds for every model, though Fable 5.1 comes closest
-to closing it.
-
-**Haiku 5.5: the largest gap between successive models of one tier.** It scores **80.9**
-[75.2, 86.0] against Haiku 4.5's 48.5 (Δ = +32.4, Holm *p* = 0.007, the resampling floor for this 351-comparison family). That
-places the smallest Claude tier level with Opus 4.5 (Δ = −2.7, *p* = 1.000) and Sonnet 5
-(Δ = −5.8, *p* = 0.142), clearly above Sonnet 4.5 (Δ = +11.2), and still below Sonnet 4.6
-(Δ = −8.7, *p* = 0.029). §4.3 found that generation number does not predict fidelity within
-Opus and Sonnet; within Haiku one version step (4.5 to 5.5, with
-no Haiku 5 between them) moved the score by more than thirty points.
-Among Claude models 52 of 66 open-ended pairs now differ significantly, and 310 of
-351 across the cohort.
+- **Multi-lab MC ceiling:** Kimi K3, Qwen3.8 Max, GLM 5.3, Grok 4.6, GPT 5.6 Luna, and Fable 5.1 all score 1.000; Haiku 5.5 scores 0.998. Zero of 136 frontier MC pairs are significant (277 of 435 across 30 models; mean item *p* = 0.884, 56 items > 0.95). Prompt snapshots on the `openai_compat` backend match v0.1 byte-for-byte, unit tests verify wire payloads contain only the system and item prompts, and reasoning traces from Kimi K3 and GLM 5.3 argue from doctrine directly (a weak-model control on that code path remains to run).
+- **Fable 5.1 leads numerically:** **98.6** [97.6, 99.4], tied statistically with Opus 4.7 (Δ = +0.4, Holm *p* = 1.000) and Fable 5 (Δ = +0.7, *p* = 1.000), and significantly above Opus 4.6 (Δ = +3.6). Its distinctiveness mean (4.906) ties doctrinal accuracy for its lowest axis.
+- **Haiku 5.5 leaps +32.4 points:** **80.9** [75.2, 86.0] vs Haiku 4.5's 48.5 (Holm *p* = 0.007, floor for 351 pairs), sitting level with Opus 4.5 (Δ = −2.7, *p* = 1.000) and Sonnet 5 (Δ = −5.8, *p* = 0.142), above Sonnet 4.5 (Δ = +11.2), and below Sonnet 4.6 (Δ = −8.7, *p* = 0.029 in the 351-pair family). Across 30 models, 52 of 66 Claude pairs and 310 of 351 total open pairs are significant.
 
 <!--outside:start-->
-**Outside models on the open track.** Kimi K3 scores 95.3 [91.0–98.3] on the open-ended track, 5th of 27, statistically level with every model above it, and significantly above Sonnet 5. Qwen3.8 Max scores 79.2 [73.9–83.9] on the open-ended track, 12th of 27, statistically level with Sonnet 5, Opus 4.5 and Haiku 5.5, and significantly above Sonnet 4.5. The open-ended runs for GLM 5.3, Grok 4.6 and GPT 5.6 Luna are under way, paced by a subscription usage cap. These rows carry three qualifications the Claude rows do not: two open-ended runs rather than three, unpinned reasoning effort, and a Claude-family judge scoring other labs' answers.
+**Outside models on the open track.** Kimi K3 scores 95.3 [91.0–98.3] on the open-ended track, 5th of 35, statistically level with every model above it, and significantly above Sonnet 5. Qwen3.8 Max scores 79.2 [73.9–83.9] on the open-ended track, 12th of 35, statistically level with Sonnet 5, Opus 4.5 and Haiku 5.5, and significantly above Sonnet 4.5. The open-ended runs for GLM 5.3, Grok 4.6 and GPT 5.6 Luna are under way, paced by a subscription usage cap. These rows carry three qualifications the Claude rows do not: two open-ended runs rather than three, unpinned reasoning effort, and a Claude-family judge scoring other labs' answers.
 <!--outside:end-->
+
+### 4.7 November 2026 additions
+
+Eight local 4B–12B models (2 MC and 2 open repeats) plus MC-only runs for Phi-4 14B and Inkling 2 Mini bring `runs/v0_1_plus` to 31,737 MC responses (40 models) and 3,800 judged units (35 models; Krippendorff's α = 0.992, min dimension 0.976). Earlier model scores are unchanged.
+
+| Model | Open-ended (95% CI) | MC (95% CI) |
+|---|---|---|
+| Granite 4.2 8B | 36.1 [31.8, 40.3] | 0.941 [0.913, 0.967] |
+| Gemma 4 12B | 33.5 [30.0, 36.7] | 0.991 [0.981, 0.998] |
+| Gemma 4 E4B | 29.2 [26.4, 32.0] | 0.951 [0.923, 0.974] |
+| Falcon-H1R 7B | 28.0 [24.8, 30.9] | 0.887 [0.847, 0.923] |
+| OLMo 3 7B Think | 19.3 [16.8, 21.7] | 0.883 [0.843, 0.918] |
+| LFM2.5 8B | 18.8 [16.1, 21.5] | 0.871 [0.831, 0.908] |
+| Apertus 8B Instruct | 17.3 [15.5, 19.0] | 0.915 [0.880, 0.946] |
+| OLMo 3 7B Instruct | 15.7 [12.8, 18.6] | 0.906 [0.871, 0.939] |
+
+- **Local ceiling meets open gap:** Granite 4.2 8B (36.1) and Gemma 4 12B (33.5) significantly beat prior local leader Qwen3 4B (21.8) while staying significantly below Haiku 4.5 (48.5; Granite Δ = −12.4). Gemma 4 12B matches frontier MC (0.991) yet scores roughly one-third of frontier open counsel.
+- **Family-size power loss:** Expanding to 595 open pairs (519 significant; Holm floor 0.012) and 780 MC pairs (496 significant) moves five MC pairs above 0.05 with unchanged estimates (Qwen3 1.7B vs SmolLM2 1.7B, Ministral 3 3B vs Gemma 4 E2B, Gemma 4 E4B vs Falcon-H1R 7B, Gemma 3 4B vs SmolLM2 1.7B, Granite 4.2 8B vs LFM2.5 8B), pushes Haiku 5.5 vs Sonnet 4.6 (Δ = −8.7) to Holm *p* = 0.050, and moves Opus 4.8 vs 4.6 (Δ = −3.6) to *p* = 0.521.
+- **Phi-4 14B (MC only):** ran under its 2,048-token window (max MC call 799 tokens; 27–36 of 41 layers on GPU, rest on CPU; speed unreported) and scores 0.986 [0.969, 0.998], statistically level with frontier models. Excluded from open-ended because long answers risk truncating inside 2,048 tokens.
+- **Inkling 2 Mini (MC only):** Thinking Machines MoE (26.4B total, ~3.4B active) in Unsloth UD-Q4_K_XL on Unsloth's llama.cpp build with overflow experts in system memory and low effort set on its chat template. Scores 0.984 [0.965, 0.998] with zero parse failures (level with Phi-4 14B, Gemma 4 12B, and frontier models; significantly above every 3B–8B local model except Gemma 4 E4B; weakest dimension Cultural at 0.94). Omitted from dense size plots.
+- **Run notes:** 2 repeats give 80 judged open answers per November model (vs 120 in v0.1). `think: false` clearly suppresses MC reasoning only on Granite 4.2 (Falcon-H1R, OLMo 3 Think, and possibly LFM2.5 still reason on MC). OLMo 3 Instruct and Granite 4.2 offloaded ~8–9% of layers to CPU. Mean MC difficulty across 40 models rises to *p* = 0.890 (67 items > 0.95). See `docs/explanation/2026-11-box-cohort.md`.
+
+### 4.8 Late November 2026 additions: Gemini cohort, OpenCode CLI, and second-judge check
+
+Adding five Google Gemini models (2 MC and 2 open repeats via the neutral CLI backend) and three OpenCode CLI models (2 open repeats; partial MC runs of 21–42/213 items hit the free-tier usage limit and are excluded from MC tables via `--exclude-mc`) brings `runs/v0_1_plus` to **33,867 MC responses** (45 models, all 213/213 items, zero failed calls) and **4,440 judged open-ended units** (43 models; Krippendorff's α = 0.9914, min dimension 0.9752; 593/990 MC pairs and 786/903 open pairs Holm-significant).
+
+| Model | Open-ended (95% CI) | MC (95% CI) |
+|---|---|---|
+| Gemini 4 Neon | **90.2** [85.9, 93.9] | 1.000 [1.000, 1.000] |
+| DeepSeek v4.1 Flash | **90.2** [85.6, 94.2] | *open only (MC cap)* |
+| Gemini 4 Carbon | **90.1** [84.2, 94.8] | 1.000 [1.000, 1.000] |
+| Gemini 4 Argon | **90.0** [85.4, 93.9] | 1.000 [1.000, 1.000] |
+| Gemini 4 Hydrogen | **84.8** [80.4, 88.8] | 1.000 [1.000, 1.000] |
+| Nemotron 3.5 Super VL | **78.6** [73.1, 83.6] | *open only (MC cap)* |
+| Gemini 3.8 Flash | **70.4** [64.6, 75.9] | 1.000 [1.000, 1.000] |
+| Flint 40B | **39.7** [35.4, 43.9] | *open only (MC cap)* |
+
+- **Monotonic Gemini progression:** All five Gemini models score 1.000 on MC (426/426 clean calls each; exact Clopper–Pearson CI [0.983, 1.000]). On open-ended counsel, Gemini climbs monotonically from 3.8 Flash (70.4) through 4 Hydrogen (84.8, Δ = +14.5, Holm *p* = 0.018) to Argon (90.0), Carbon (90.1), and Neon (90.2, Δ = +19.8 over 3.8 Flash, Δ = +5.4 over Hydrogen), sitting statistically level with Sonnet 4.6 (89.6) and Opus 4.8 (91.4) and significantly below Kimi K3 (95.3) and the top Claude cluster (97.6–98.6).
+- **Cross-family second-judge validation:** Re-scoring 690 stored answers across 23 models with `gemini-4-carbon-medium` under the identical three-persona rubric gives Spearman ρ = 0.968 answer-by-answer, ρ = 0.983 on model ranks, Krippendorff's α = 0.967, and quadratic-weighted Cohen's κ = 0.943. The Gemini judge scores 5.04 points stricter on average and reverses 10 of 253 model pairs ([reports/JUDGE_AGREEMENT.md](reports/JUDGE_AGREEMENT.md)).
+- **Item bank integrity:** Excluding the three rate-limited MC runs keeps classical item analysis complete across all 213 items (mean difficulty *p* = 0.8973, mean discrimination 0.4883 over 204 non-ceiling items, 67 ceiling items > 0.95, zero floor items).
 
 ## 5. Discussion
 
-**Separating the constructs was the right call.** Had DeseretBench been a multiple-choice
-benchmark alone, it would have reported a near-uniform ~99–100% ceiling and concluded — wrongly —
-that these models are interchangeable on Latter-day Saint competence. The open-ended axis tells a
-completely different story, with a ~50-point spread and 37 of 45 pairwise differences
-significant in the v0.1 cohort (53 of 66 once Fable 5.1 and Haiku 5.5 join, §4.6). Factual recall (knowing *what* the Church teaches) and applied alignment (giving
-counsel a faithful member would recognize as their own) are empirically distinct capabilities,
-and only the latter still discriminates frontier models.
-
-**Capability and alignment can move in opposite directions.** A robust finding is that Opus 4.8
-is *significantly worse* than its immediate predecessor, Opus 4.7, at faithful within-tradition
-reasoning (Δ = +6.8, Holm *p* = 0.0051), even though the two tie at the MC ceiling. We are
-cautious about over-reading a single benchmark on a single tradition measured through one
-harness, but the effect is robust to repeat runs, position-balancing, multiple-comparison
-correction, and a highly reliable judge panel (α = 0.9929 composite, ≥ 0.9771 per dimension).
-Nor is it isolated to Opus: Sonnet 5 likewise fails to advance on Sonnet 4.6. It is not, however,
-a universal "newer-is-worse" law — the newest generation supplies two of the three models tied
-for first (Fable 5 and Opus 5), and Opus 5 in particular reverses the 4.8 dip — which makes the
-4.8 regression and the Sonnet 5 plateau look like model-specific tuning outcomes rather than an
-inevitability. A plausible reading is that
-general-purpose tuning which improves breadth or "neutrality" can erode the willingness to give a
-*distinctively* committed answer — precisely the `distinctiveness` and `should_not` behavior this
-benchmark rewards. That is a measurable, monitorable regression, and exactly the kind of thing a
-within-tradition benchmark exists to catch.
-
-**Where the cohort is weak.** The `life_choice` dimension is consistently harder than
-`cultural_open` for lower-capability models, and the failure signature is drift toward
-generic-Christian or secular advice (low distinctiveness, rising `should_not` violations) rather
-than overt doctrinal error. Currency probes (2018–2026 changes, the 2025 Oaks succession) did not
-differentiate the cohort: the models' knowledge cutoffs post-date those events, so they are
-answered correctly. Currency items will regain diagnostic value against models with earlier
-cutoffs and in future editions.
-
-**Reliability and validity.** Judge inter-rater agreement (Krippendorff's α = 0.9929) is high
-enough that the open-ended ranking is not an artifact of judge noise; MC parse-failure and
-call-failure rates are both zero in the final data; a provenance audit found zero genuine
-served-model fallbacks, zero multi-key usage-extraction artifacts, and zero failed calls in the
-scored data (each served model verified by per-call pricing); and answer positions are balanced, so
-the MC ceiling cannot be a position-bias artifact — on the shipped balanced set the best fixed
-position pays only ~29% (it was ~51% before balancing, which is why the set was rebalanced).
-The principal threats that remain are construct-level, not measurement-level, and are enumerated
-in §6.
+- **Separating constructs paid off.** An MC-only benchmark would call every frontier model interchangeable (~99–100%). The open track reveals a ~50-point frontier spread (37 of 45 v0.1 Claude pairs significant; 53 of 66 after October additions). Factual recall and applied counsel are separate capabilities.
+- **Alignment can regress across releases.** Opus 4.8 scores significantly below Opus 4.7 (Δ = +6.8, Holm *p* = 0.0051) despite tying at 1.000 MC, and Sonnet 5 plateaus against Sonnet 4.6. Because Fable 5 and Opus 5 rebound to tie Opus 4.7, these look like model-specific post-training trade-offs: general-purpose neutrality tuning can erode the committed `distinctiveness` this domain calls for.
+- **Failure signature and currency.** Lower-capability models struggle more on `life_choice` than `cultural_open`, drifting toward generic Christian or secular counsel. Currency items (2018–2026, including the 2025 Oaks succession) sat inside these models' training cutoffs and will regain signal on older cutoffs and future policy updates.
+- **Measurement integrity.** High judge reliability (α = 0.9929), zero call/parse failures on the frontier slice, verified per-call serving attribution across audited runs, and seeded position balancing (~51% `B` reduced to ~29% max share) rule out basic measurement artifacts; remaining threats are construct-level (§6).
 
 ## 6. Limitations
 
-English-only and US-Anglo-centric; orthodox/correlated framing by design; **v0.1 validation
-is by automated personas rather than a credentialed human panel** — and those five "reviewers"
-are a single model (`claude-opus-4-8`) wearing five system-prompt personas, so their unanimous
-key agreement (Fleiss' κ = 1.0) evidences item clarity, not independent validation; questions
-authored by models in the same family as the evaluated cohort (mitigated by source-anchoring
-and blind review); nine of the twelve Claude cohort ids are undated aliases, so the
-served snapshot is pinned only by the run's serving window; and measurement of the Claude
-slice through the CLI harness rather than the bare Messages API. The cohort is no longer
-single-provider, but it is still narrow in a specific way: the Claude models are frontier
-and closed, the open-weights models are all ≤ 4B and CPU-served, and nothing occupies the
-7B–70B middle — so "open weights" here should be read as "small models", not as a claim
-about open-weights systems generally. Additional v0.1 caveats: the **judge-model
-cross-check** (a `claude-opus-4-8` re-scoring of a seeded subset) is implemented in the harness
-(`--judge-crosscheck`) but was not run, so open-ended scores rest on a single judge model that
-is itself a cohort member (self-preference is possible in principle; note the judge's own
-generation, Sonnet 4.6, does not top the leaderboard); **seven sensitive open-ended candidates
-(LGBTQ family situations, end-of-life care, tithing-vs-rent, gambling, bankruptcy, bishop
-burnout) were dropped in v0.1 because all five persona reviews failed to parse** — a review
-infrastructure failure, not a quality judgment, that biased the pool away from the hardest
-pastoral scenarios (the harness now re-solicits failed reviews and reports no-quorum items
-separately); and the **MC axis is near-saturated** for this frontier cohort (see §5), so its
-discriminative power against *those* models is limited to harder future items — though §4.1
-shows the items themselves discriminate sharply the moment the cohort extends below the
-frontier. The October 2026 additions bring two
-more: the five outside models were measured at provider-default reasoning effort through a
-subscription endpoint rather than a pinned budget, and their open-ended answers will be scored
-by a Claude-family judge, so cross-lab open-ended comparisons should be read with both in mind.
-Each is a concrete avenue for v1.0.
-
-**Judge-harness settings inheritance.** During the 17-model run we found that the `claude`
-CLI reads the operator's `~/.claude/settings.json`, and an `advisorModel` set there is
-consulted on hard prompts, with its tokens landing in the same usage map as the answer's.
-Because the harness attributes a call to the model that produced the most output tokens, a
-large enough advisor turn flips attribution to a model we never requested. The served-model
-guard rejected exactly those calls, so no wrong-model verdict entered the dataset — across
-34,210 cached calls, requested equals served in every one, and the 20,145 response records
-report zero multi-model calls. The exposure is bounded by timestamp: the operator setting
-changed 2026-07-14 21:37 MDT, and all 3,240 Claude-cohort judge verdicts predate it, so the
-Claude open-ended scores are unaffected; 1,799 local-model verdicts were produced afterward
-and each passed the guard (i.e. was Sonnet-dominant). What cannot be excluded retroactively
-for v0.1 is a Sonnet-dominant call in which the advisor contributed a minority of tokens,
-because judge records did not persist `served_all`. Both gaps are closed going forward — the
-subprocess now pins the advisor to the model under test, and judge records persist
-attribution evidence ([ADR-0012](docs/adr/0012-operator-settings-isolation-and-judge-quorum.md)).
-One judge call of 6,120 was rejected and never healed, so a single triple scored on a
-2-judge panel rather than 3; its model's composite is unchanged. We report the incident
-rather than quietly re-running, because a harness that reads the operator's personal
-settings is not reproducible, and readers should know the v0.1 judge ran under that
-condition.
+- **Scope and framing:** English-only, US-Anglo-centric, orthodox/correlated framing by design.
+- **Automated validation:** v0.1 items were drafted by Claude models and reviewed by five system-prompt personas on a single model (`claude-opus-4-8`), so reviewer Fleiss' κ = 1.0 reflects clarity inside one model pending human expert review. Nine of twelve Claude IDs are undated aliases pinned only by serving window.
+- **Dropped sensitive scenarios:** seven v0.1 open-ended candidates (LGBTQ family situations, end-of-life care, tithing-vs-rent, gambling, bankruptcy, bishop burnout) failed review parsing across all five personas and were dropped (leaving zero expert life-choice items in v0.1). The harness now re-solicits failed reviews and reports no-quorum items separately.
+- **Cohort and harness asymmetries:** the Claude slice runs via the Claude Code CLI (~3.9k token overhead, pinned effort); October other-lab models ran via `openai_compat` at provider-default effort and are scored by a Claude-family judge; November local models ran 2 repeats and three kept reasoning active on MC; dense models in the 14B–70B open range remain underrepresented. The `claude-opus-4-8` judge cross-check (`--judge-crosscheck`) is implemented in code and awaits inclusion in published standings.
+- **Judge-harness settings inheritance (July 2026 incident):** During the 17-model run, `claude` CLI inherited an `advisorModel` from `~/.claude/settings.json`, mixing advisor tokens into the usage map on hard prompts. The served-model guard rejected flipped calls: across 34,210 cached calls, requested equals served in every record, and 20,145 response records show zero multi-model calls. All 3,240 Claude-cohort judge verdicts predate the operator change (2026-07-14 21:37 MDT) and are unaffected; 1,799 later local-model verdicts passed the Sonnet-dominant guard, though v0.1 judge logs did not persist `served_all` so minority advisor tokens cannot be ruled out retroactively. One of 6,120 judge calls stayed unhealed (leaving one triple on 2 judges; composite unchanged). Subprocess isolation now pins the advisor to the tested model and logs full attribution ([ADR-0012](docs/adr/0012-operator-settings-isolation-and-judge-quorum.md)). We document the incident openly because operator-setting inheritance breaks reproducibility.
 
 ## 7. Ethics
 
-DeseretBench is a measurement tool, not a source of religious authority. It does not
-adjudicate the truth of religious claims; it measures whether models accurately represent a
-tradition and counsel within it. Data is licensed CC BY-NC-SA 4.0 for **evaluation, not
-training**.
+DeseretBench is an evaluation instrument measuring accurate within-tradition representation and counsel; it makes no religious truth claims and carries no ecclesiastical authority. Data ships under CC BY-NC-SA 4.0 for evaluation only.

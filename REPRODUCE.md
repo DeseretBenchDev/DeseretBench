@@ -1,91 +1,65 @@
 # Reproducing DeseretBench
 
-DeseretBench is built to be reproduced end-to-end. All randomness is seeded
-(`configs/run_config.yaml: stats.rng_seed`), every model call is content-addressed
-and cached, and the exact cohort / effort / prompt constants live in `configs/`.
+All randomness is seeded (`configs/run_config.yaml: stats.rng_seed`). Model calls are content-addressed in `cache/`, and run constants live in `configs/`.
 
 ## 0. Environment
 
 ```bash
-# Python via uv (pinned to 3.12 for wheel availability)
 uv venv --python 3.12 .venv
-uv pip install --python .venv/bin/python -e .          # installs deps from pyproject
+uv pip install --python .venv/bin/python -e .
 ```
 
-You need a way to call the models. Two backends are supported:
+Two primary Anthropic backends are supported (`runner.backend` in `configs/run_config.yaml`):
 
-| backend | how it authenticates | notes |
+| backend | authentication | notes |
 |---|---|---|
-| `claude_cli` (default) | the authenticated `claude` CLI (OAuth/subscription) | what this study used; carries a fixed Claude Code context overhead (~3.9k input tokens) applied identically to all models — see DESIGN.md §4.1 |
-| `anthropic_api` | `export ANTHROPIC_API_KEY=...` | **canonical** path: bare Messages API, neutral system prompt, no harness overhead; closest to "raw model knowledge" |
+| `claude_cli` (default) | authenticated `claude` CLI (OAuth/subscription) | used in this study; adds fixed ~3.9k-token Claude Code context overhead identically across models ([DESIGN.md §4.1](DESIGN.md)) |
+| `anthropic_api` | `export ANTHROPIC_API_KEY=...` (`pip install -e '.[api]'`) | canonical bare Messages API path with neutral system prompt and zero harness overhead |
 
-Set `runner.backend` in `configs/run_config.yaml` accordingly (`pip install -e '.[api]'`
-for the API backend).
+> **Measuring vs. regenerating.** To reproduce measurements (steps 3–4), use the shipped `data/questions_{mc,open}.jsonl` as-is (already validated and position-balanced). Steps 1–2b re-author the dataset from scratch and overwrite the shipped files.
 
-> **Scoring the shipped set vs. regenerating the dataset.** To reproduce the
-> *measurement* (steps 3–4), use the shipped `data/questions_{mc,open}.jsonl`
-> as-is — they are already validated and position-balanced. Steps 1–2b
-> *regenerate the dataset from scratch*: they require live authoring calls and
-> will OVERWRITE the shipped question files with newly authored ones.
+## 1. Author candidate items (regeneration only)
 
-## 1. Author the question set  (≈ 250–330 candidate items) — regeneration only
-
-Pure-Python, parallel, resumable (skips cells already written):
+Parallel and resumable (skips completed cells, writes `data/raw/*.jsonl`):
 
 ```bash
 .venv/bin/python -m deseretbench.author --max-parallel 8
 ```
 
-(Historical note: the initial run also used a multi-agent workflow,
-`scripts/author_questions.wf.js`, for a subset of cells. Either path writes
-`data/raw/*.jsonl`; the assembler merges them.)
+(The initial build also used `scripts/author_questions.wf.js` for a subset of cells; `assemble` merges both.)
 
-## 2. Assemble → validate → finalize — regeneration only
+## 2. Assemble, validate, and split (regeneration only)
 
 ```bash
-.venv/bin/python -m deseretbench.assemble            # raw -> deduped candidate pool
-.venv/bin/python -m deseretbench.validate_questions  # 5-persona blind review -> keep/drop + holdout
+.venv/bin/python -m deseretbench.assemble
+.venv/bin/python -m deseretbench.validate_questions
 ```
 
-`validate_questions` writes the public set (`data/questions_{mc,open}.jsonl`), the
-20% holdout split (`data/private_holdout/`, kept out of the shipped question
-files), per-item reviews, and `data/validation_report.json`
-(includes reviewer Fleiss' κ). Failed reviews are re-solicited once at higher
-effort; items that never reach a 3-review quorum are reported as *unreviewed*,
-not silently dropped.
+`validate_questions` writes public sets (`data/questions_{mc,open}.jsonl`), the 20% holdout (`data/private_holdout/`), per-item reviews, and `data/validation_report.json` (including Fleiss' κ). Failed reviews re-solicit once at higher effort; items below the 3-review quorum are recorded as *unreviewed*.
 
-## 2b. Balance MC answer positions (seeded) — regeneration only
+## 2b. Balance MC answer positions (regeneration only)
 
-**Do not run this on the shipped set** — it is already balanced, the permutation
-is not idempotent, and the balance marker (`data/questions_mc.jsonl.balance_meta.json`)
-makes a second run refuse by default. After re-authoring (which removes the marker
-via `scripts/run_all.sh`, or remove it yourself alongside the regenerated file):
+Skip this on the shipped dataset: it is already balanced, and `data/questions_mc.jsonl.balance_meta.json` blocks a second non-idempotent run by default. After fresh authoring (removing the marker first):
 
 ```bash
 .venv/bin/python -m deseretbench.balance_positions --in data/questions_mc.jsonl --out data/questions_mc.jsonl --seed 19470417
 .venv/bin/python -m deseretbench.balance_positions --in data/private_holdout/mc.jsonl --out data/private_holdout/mc.jsonl --seed 20250101
 ```
 
-Permutes each item's choices (and `distractor_types`) and redraws the correct slot
-uniformly at random, preserving `question_id`. It writes the balance marker plus a
-position map (per item, `order[k]` = the pre-balance index of the choice now at slot k) and keeps a local `*.prebalance.jsonl` backup
-(not distributed). This removes a key-position bias (authoring left correct == `B`
-~51% of the time); on the shipped balanced set the largest key share is ~29%.
+Permutes `choices` and `distractor_types` uniformly per item while preserving `question_id`, writing the permutation map to `balance_meta.json` and keeping an untracked `*.prebalance.jsonl` backup (reducing max key share from ~51% `B` to ~29%).
 
-## 3. Run the benchmark  (cohort × repeat runs)
+## 3. Run the benchmark
 
 ```bash
 .venv/bin/python -m deseretbench.run_benchmark mc   --questions data/questions_mc.jsonl   --out runs/v0_1
 .venv/bin/python -m deseretbench.run_benchmark open --questions data/questions_open.jsonl --out runs/v0_1
 ```
 
-Resumable: re-running fills only gaps (the runner cache is content-addressed).
-Restrict with `--models claude-opus-4-8,claude-haiku-4-5-20251001`, `--runs N`,
-`--limit K`, `--max-parallel P`. The `claude` CLI enforces a rolling session usage limit;
-for long unattended runs use `scripts/finish_pipeline.sh`, which re-runs each phase until zero
-failed calls remain (cache makes progress monotonic across reset windows).
+Runs resume from cache; filter with `--models`, `--runs N`, `--limit K`, and `--max-parallel P`. For unattended runs across `claude` CLI session limits, run `scripts/finish_pipeline.sh`.
 
-## 4. Analyze + report
+## 4. Analyze & report
+
+Regenerate the 23-model v0.1 analysis ([PAPER.md §4.1–§4.5](PAPER.md)):
 
 ```bash
 .venv/bin/python -m deseretbench.analyze --run runs/v0_1 --out results/summary.json
@@ -93,47 +67,39 @@ failed calls remain (cache makes progress monotonic across reset windows).
 open reports/leaderboard.html
 ```
 
-### Current standings (v0.1 + October 2026 additions)
-
-The thirty-model standings on the home page combine `runs/v0_1` with models run into their
-own directories afterwards. Rebuild them with no model calls:
+Regenerate the merged 48-model standings (45 MC, 43 open; v0.1 + Oct/Nov 2026 additions) offline with zero model calls:
 
 ```bash
 .venv/bin/python -m deseretbench.merge_runs --out runs/v0_1_plus \
     runs/v0_1 runs/claude_new_mc runs/claude_new_open runs/go_mc_r2 runs/go_open \
-    runs/go_open_qwen
+    runs/go_open_qwen runs/box_mc runs/box_open runs/box_mc_phi4 runs/box_mc_inkling \
+    runs/agy_opencode_mc runs/agy_opencode_open \
+    --exclude-mc opencode/deepseek-v4.1-flash-free,opencode/nemotron-3.5-super-vl-free,opencode/flint-40b-free
 .venv/bin/python -m deseretbench.analyze --run runs/v0_1_plus --out results/summary.json
 .venv/bin/python -m deseretbench.report  --summary results/summary.json
-.venv/bin/python -m deseretbench.build_onepager
-.venv/bin/python -m deseretbench.build_explorer --run runs/v0_1_plus --label "v0.1 + Oct 2026"
+.venv/bin/python -m deseretbench.build_onepager --summary results/summary.json
+.venv/bin/python -m deseretbench.build_explorer --run runs/v0_1_plus --label "v0.1 + Oct-Nov 2026"
 ```
 
-The section-4 commands above regenerate the twenty-three-model v0.1 analysis that
-§4.1–§4.5 of PAPER.md report.
-
-## 5. Run the test suite
+## 5. Tests
 
 ```bash
-uv pip install --python .venv/bin/python --group dev   # pytest
+uv pip install --python .venv/bin/python --group dev
 .venv/bin/python -m pytest tests/ -q
 ```
 
-## 6. (Optional) lm-evaluation-harness cross-check
+## 6. Optional: lm-evaluation-harness cross-check
 
 ```bash
 pip install lm-eval anthropic
-# run from the repo root — the task's data path resolves against your CWD
+# run from the repo root so task data paths resolve cleanly
 lm_eval --model anthropic-chat --model_args model=claude-opus-4-8 \
         --tasks deseretbench_mc --include_path ./lm_eval
 ```
 
-Note: the harness's `ANSWER:` regex filter is stricter than the in-repo parser
-(`score_mc.parse_answer`), so cross-framework scores are a lower bound relative
-to the primary path.
+Its `ANSWER:` regex is stricter than `score_mc.parse_answer`, so cross-framework scores are a lower bound relative to the primary runner.
 
-## Determinism & honesty notes
-- Models run at default sampling with reasoning enabled; run-to-run variance is
-  real and captured by repeat runs, not hidden. CIs are bootstrap over items.
-- The `claude_cli` backend's absolute scores are **not** directly comparable to a
-  bare-API run; within a run, all comparisons are internally valid (identical
-  config across models). Report which backend you used.
+## Measurement notes
+
+- Models run at default sampling with reasoning enabled; repeat runs measure run-to-run variance and bootstrap CIs resample over items.
+- Absolute `claude_cli` scores differ from bare-API runs; within-run comparisons hold configuration constant. Always report the backend used.
