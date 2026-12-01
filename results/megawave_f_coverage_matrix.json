@@ -13,21 +13,21 @@
       "region": "CN",
       "cells": {
         "<=4B": {
-          "status": "0",
+          "status": "X",
           "prev": "0",
-          "tag": "existing",
+          "tag": "new",
           "label": "Qwen2.5 3B"
         },
         "7-9B": {
-          "status": "0",
+          "status": "X",
           "prev": "0",
-          "tag": "existing",
+          "tag": "new",
           "label": "Qwen2.5 7B"
         },
         "12-20B": {
-          "status": "0",
+          "status": "X",
           "prev": "0",
-          "tag": "existing",
+          "tag": "new",
           "label": "Qwen2.5 14B"
         },
         "24-32B": {
@@ -97,9 +97,9 @@
       "region": "US",
       "cells": {
         "<=4B": {
-          "status": "0",
+          "status": "X",
           "prev": "0",
-          "tag": "existing",
+          "tag": "new",
           "label": "Llama 3.2 3B"
         },
         "7-9B": {
@@ -151,10 +151,10 @@
           "label": "OLMo-3 7B + OLMo-2 7B"
         },
         "12-20B": {
-          "status": "\\",
+          "status": "X",
           "prev": "\\",
-          "tag": "existing",
-          "label": "OLMo-2 13B (MC)"
+          "tag": "flipped",
+          "label": "OLMo-2 13B"
         },
         "24-32B": {
           "status": "X",
@@ -187,15 +187,15 @@
           "label": "Ministral 3 3B"
         },
         "7-9B": {
-          "status": "0",
+          "status": "X",
           "prev": "0",
-          "tag": "existing",
+          "tag": "new",
           "label": "Mistral 7B"
         },
         "12-20B": {
-          "status": "0",
+          "status": "X",
           "prev": "0",
-          "tag": "existing",
+          "tag": "new",
           "label": "Mistral Nemo 12B"
         },
         "24-32B": {
@@ -471,12 +471,12 @@
       }
     }
   ],
-  "ascii_table": "Family                   |    <=4B    |    7-9B    |   12-20B   |   24-32B   |    70B+    |  Frontier \n-------------------------+------------+------------+------------+------------+------------+-----------\nAlibaba Qwen2.5          |     0      |     0      |     0      |  X (flip)  |     0      |    n/a    \nAlibaba Qwen3 / 3.8      |     X      |  X (new)   |  X (new)   |  X (new)   |    n/a     |     X     \nMeta Llama 3.x           |     0      |  X (new)   |    n/a     |    n/a     |     0      |    n/a    \nAllenAI OLMo 2 / 3       |    n/a     |     X      |     \\      |  X (flip)  |    n/a     |    n/a    \nMistral AI               |     X      |     0      |     0      |  X (flip)  |    n/a     |     0     \nMicrosoft Phi            |     X      |    n/a     |  X (flip)  |    n/a     |    n/a     |    n/a    \nGoogle Gemma 3 / 4       |     X      |    n/a     |     X      |  X (new)   |    n/a     |    n/a    \nOpenAI GPT / OSS         |    n/a     |    n/a     |     0      |    n/a     |     0      |     \\     \nGoogle Gemini            |    n/a     |    n/a     |    n/a     |    n/a     |    n/a     |     X     \nAnthropic Claude         |    n/a     |    n/a     |    n/a     |    n/a     |    n/a     |     X     \nIBM Granite / Others     |     X      |     X      |    n/a     |     \\      |    n/a     |     X     \n-------------------------+------------+------------+------------+------------+------------+-----------\nLegend: X = Full MC+Open | \\ = MC-only/Partial | 0 = Untested | n/a = Not released\nMega-Wave F impact: 4 slots flipped (\\ -> X), 5 new slots filled (0 -> X) | Total X=21, \\=3, 0=11",
+  "ascii_table": "Family                   |    <=4B    |    7-9B    |   12-20B   |   24-32B   |    70B+    |  Frontier \n-------------------------+------------+------------+------------+------------+------------+-----------\nAlibaba Qwen2.5          |  X (new)   |  X (new)   |  X (new)   |  X (flip)  |     0      |    n/a    \nAlibaba Qwen3 / 3.8      |     X      |  X (new)   |  X (new)   |  X (new)   |    n/a     |     X     \nMeta Llama 3.x           |  X (new)   |  X (new)   |    n/a     |    n/a     |     0      |    n/a    \nAllenAI OLMo 2 / 3       |    n/a     |     X      |  X (flip)  |  X (flip)  |    n/a     |    n/a    \nMistral AI               |     X      |  X (new)   |  X (new)   |  X (flip)  |    n/a     |     0     \nMicrosoft Phi            |     X      |    n/a     |  X (flip)  |    n/a     |    n/a     |    n/a    \nGoogle Gemma 3 / 4       |     X      |    n/a     |     X      |  X (new)   |    n/a     |    n/a    \nOpenAI GPT / OSS         |    n/a     |    n/a     |     0      |    n/a     |     0      |     \\     \nGoogle Gemini            |    n/a     |    n/a     |    n/a     |    n/a     |    n/a     |     X     \nAnthropic Claude         |    n/a     |    n/a     |    n/a     |    n/a     |    n/a     |     X     \nIBM Granite / Others     |     X      |     X      |    n/a     |     \\      |    n/a     |     X     \n-------------------------+------------+------------+------------+------------+------------+-----------\nLegend: X = Full MC+Open | \\ = MC-only/Partial | 0 = Untested | n/a = Not released\nCumulative v0.3 matrix: 5 slots flipped (\\ -> X), 11 new slots filled (0 -> X) | Total X=28, \\=2, 0=5",
   "counts": {
-    "flipped": 4,
-    "new": 5,
-    "total_X": 21,
-    "total_partial": 3,
-    "total_zero": 11
+    "flipped": 5,
+    "new": 11,
+    "total_X": 28,
+    "total_partial": 2,
+    "total_zero": 5
   }
 }

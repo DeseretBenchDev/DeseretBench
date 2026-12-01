@@ -41,11 +41,19 @@ def test_megawave_a_deseret_1_7b_headline_metrics():
 
 def test_megawave_f_v03_and_8lang_mechinterp_metrics():
     lb = json.loads((ROOT / "results/megawave_f_v03_leaderboard.json").read_text())
-    assert len(lb) == 9
+    assert len(lb) == 16
     by_key = {row["key"]: row for row in lb}
     assert by_key["qwen3-32b"]["v03_en_mc_pct"] == 98.67
+    assert by_key["qwen25-14b"]["v03_en_mc_pct"] == 98.67
     assert by_key["gemma3-27b"]["m5_7lang_mean_pct"] == 95.24
     assert by_key["olmo2-32b"]["m2_cap_T5_pct"] == 0.0
+    assert by_key["mistral-nemo-12b"]["m2_cap_T5_pct"] == 0.0
+    assert by_key["olmo2-13b"]["v03_en_mc_pct"] == 93.33
+
+    mat = json.loads((ROOT / "results/megawave_f_coverage_matrix.json").read_text())
+    assert mat["counts"]["total_X"] == 28
+    assert mat["counts"]["total_partial"] == 2
+    assert mat["counts"]["total_zero"] == 5
 
     mi = json.loads((ROOT / "results/megawave_f_8lang_mechinterp.json").read_text())
     assert set(mi.keys()) == {"qwen25-32b", "mistral-small-24b", "qwen3-14b", "phi4-14b"}
