@@ -1,133 +1,148 @@
-# AGENTS.md — how to work in this repo
+# AGENTS.md: how to work in this repo
 
 This codebase is yours: what it's for and how it's built are your call, and you'll keep building on it.
 
 *For AI agents and human contributors alike. Opinionated on purpose. Each layer goes
-one level deeper — read until you have what you need, then follow the links.*
+one level deeper: read until you have what you need, then follow the links.*
 
-## Layer 0 — what this is
+## Layer 0: what this is
 
 DeseretBench is a reproducible benchmark measuring Latter-day Saint doctrinal
-accuracy, cultural fluency, and life-choice alignment in large language models.
+accuracy, cultural fluency, and life-choice alignment in large language models,
+plus PitmanBench for 1840s-1850s Pitman shorthand recognition.
 The intent lives in [VISION.md](VISION.md). The normative technical spec is
 [YELLOWPAPER.md](YELLOWPAPER.md). If those two disagree with anything else
-(including this file), they win — VISION for *why*, YELLOWPAPER + code for *what*.
+(including this file), they win: VISION for *why*, YELLOWPAPER + code for *what*.
 
-## Layer 1 — prime rules
+## Layer 1: canonical architecture ("One Thing For Everything") & prime rules
 
-1. **uv only.** `uv venv --python 3.12 .venv`, `uv pip install --python
+1. **ONE Pitman spec (`data/pitman/pitman_spec.json` -> `pitman/pitman-spec.js`):**
+   `deseretbench/pitman/spec.py` loads `data/pitman/pitman_spec.json` and
+   generates `pitman/pitman-spec.js` (`window.PITMAN_ENGINE`). Python synthesis,
+   decoding, and browser trainer/explainer all derive from this single spec.
+2. **Blind Zhang-Suen ink-skeleton evaluation (zero oracle coordinates):**
+   `deseretbench/pitman/eval.py` and `deseretbench/pitman/decoder.py` score
+   strokes blindly from rendered ink skeletons, never from ground-truth oracle
+   coordinates.
+3. **Additive model-partitioned run store + decoupled judging (`run_store.py` + `judge_run.py`):**
+   Each `(model_id, phase)` writes into `<run_dir>/models/<safe_model_id>/` with
+   typed per-backend provenance in `config_snapshot.json`, and atomically
+   materializes composite JSONL views. Phase 2 judging runs via standalone
+   `python -m deseretbench.judge_run` (single primary judge or 3-lab multi-judge
+   panel). **Demolished: never re-introduce `merge_runs.py` or monolithic
+   overwrite-all flat-file merges.**
+4. **Canonical Jinja static site builder (`build_site.py` + `assets/site-data.js`):**
+   `python -m deseretbench.build_site` renders `index.html`, `data.html`,
+   `pitman/index.html`, `assets/site-data.js`, and `pitman/pitman-spec.js` from
+   `templates/*.j2` and JSON data. Verify zero drift with
+   `python -m deseretbench.build_site --check`. **Demolished: never hand-sync
+   HTML tables or duplicate inline JS data blobs.**
+5. **Call-time faith packs:** Pack resolution happens at call time via explicit
+   arguments or `DESERETBENCH_PACK` / `run_config.yaml`, never frozen import-time
+   globals.
+6. **uv only.** `uv venv --python 3.12 .venv`, `uv pip install --python
    .venv/bin/python -e .`; dev tools via `uv pip install --python .venv/bin/python
    --group dev`. No pip-outside-uv, no poetry, no conda, no requirements.txt
    ([ADR-0008](docs/adr/0008-uv-only-python-toolchain.md)).
-2. **The `claude` CLI is the default measurement backend.** No API key is assumed
-   to exist. Cohort entries may pin `backend: ollama` for local open-weights
-   models served one-at-a-time by a local Ollama
-   ([ADR-0011](docs/adr/0011-local-open-weights-backend.md)). Every model call is
-   content-addressed-cached in `./cache/` keyed on
-   `{backend, model, system, prompt, effort, run_index}` — timeout and parallelism
-   are deliberately *not* in the key. Changing any keyed input re-buys those calls
-   for real money (or hours of CPU); think before you touch prompts or configs
-   ([ADR-0003](docs/adr/0003-content-addressed-response-cache.md)).
-3. **Every published number is generated.** Leaderboard scores, CIs, p-values,
-   counts in README/PAPER/DATASET_CARD all come from `analyze` → `report` →
-   `build_onepager`. Never hand-edit a result; regenerate it. If a doc number can't
-   be traced to a generated artifact, that's a bug.
-4. **All code and comments here were written by AI** (Claude models, human-directed).
-   Treat them as *current state*, not contract. Trust order: tests > generated
-   outputs > code > comments. When a comment and the code disagree, the code is what
-   happens — fix whichever is wrong, loudly, and add a test.
-5. **Check for a live run before changing anything.** Benchmark runs take hours and
-   ride rolling usage-limit windows. `pgrep -af "[f]inish_pipeline|[r]esilient_run"`
-   (the brackets stop pgrep matching itself) — if it's live, don't edit `scripts/`,
-   `configs/`, or `data/questions_*`, and don't run a second pipeline on top
-   ([how-to](docs/how-to/recover-interrupted-run.md)).
-6. **This repo is built to be publishable.** No personal paths, emails, or real
-   names in committed files. Before committing, leak-check the diff for
-   home-directory paths and identity strings; keep the committer identity the
-   project already uses (see `git log`).
-7. **Tests pass before commit.** `.venv/bin/python -m pytest tests/ -q`. New
-   behavior gets a test pinning it.
+7. **Content-addressed call cache.** The `claude` CLI is the default measurement
+   backend (cohorts may pin `ollama` or `openai_compat`). Every model call is
+   cached in `./cache/` keyed on `{backend, model, system, prompt, effort, run_index}`
+   ([ADR-0003](docs/adr/0003-content-addressed-response-cache.md)). Changing any
+   keyed input re-buys calls; think before editing prompts or configs.
+8. **Every published number is generated.** Leaderboard scores, CIs, p-values,
+   and counts come from `analyze` -> `report` -> `build_site` / `build_onepager`.
+   Never hand-edit a result; regenerate it.
+9. **Treat AI-authored code as current state, not contract.** Trust order:
+   tests > generated outputs > code > comments. Fix disagreements loudly with a test.
+10. **Check for a live run before changing anything.**
+    `pgrep -af "[f]inish_pipeline|[r]esilient_run"` - if active, do not edit
+    `scripts/`, `configs/`, or `data/questions_*`, and do not launch a second run.
+11. **Publishable hygiene.** Zero personal paths, Tailscale IPs, personal emails,
+    or real names in committed files.
+12. **Verification before commit:**
+    ```bash
+    .venv/bin/python -m pytest tests/ -q
+    .venv/bin/python -m deseretbench.build_site --check
+    ```
 
-## Layer 2 — task router
+## Layer 2: task router
 
-| If you want to… | Start at | Check against |
+| If you want to... | Start at | Check against |
 |---|---|---|
-| Change MC scoring/extraction | `deseretbench/score_mc.py` | `tests/test_pipeline.py`, [YELLOWPAPER §Scoring](YELLOWPAPER.md) |
-| Change judging | `deseretbench/judge.py`, judge phase in `run_benchmark.py` | [judge-design](docs/explanation/judge-design.md) |
+| Change MC scoring/extraction | `deseretbench/score_mc.py` | `tests/test_pipeline.py`, [YELLOWPAPER](YELLOWPAPER.md) |
+| Run or change Phase 2 judging | `deseretbench/judge_run.py`, `deseretbench/judge.py` | [judge-design](docs/explanation/judge-design.md) |
+| Change additive per-model storage | `deseretbench/run_store.py` | `tests/test_pipeline.py` |
 | Change statistics | `deseretbench/stats.py`, `analyze.py` | `tests/test_stats.py`, [ADR-0006](docs/adr/0006-statistical-testing-protocol.md) |
 | Add a model | `configs/models.yaml` | [how-to](docs/how-to/add-a-model.md), [ADR-0010](docs/adr/0010-cohort-selection-by-cli-probe.md) |
-| Run a hosted model (OpenAI/Grok/DeepSeek/GLM/Kimi/…) | `backend: openai_compat` in `configs/models.yaml` | [run-any-model](docs/how-to/run-any-model.md) |
-| Add a new tradition (Catholic, Orthodox, …) | `python -m deseretbench.newpack <key>` → `deseretbench/packs/<key>/pack.py` | [add-a-faith-pack](docs/how-to/add-a-faith-pack.md) |
-| Add/revise questions | `author` → `assemble` → `validate_questions` → `balance_positions` | [how-to](docs/how-to/add-questions.md) — mind the balance marker |
-| Run the whole benchmark | `scripts/finish_pipeline.sh` | [recover-interrupted-run](docs/how-to/recover-interrupted-run.md) |
-| Measure what a model knows against what it says by default | `run_benchmark --condition framed`, `deseretbench/framing.py` | [how-to](docs/how-to/run-the-framed-edition.md), [ADR-0015](docs/adr/0015-framed-prompt-condition.md) |
-| Have people review the questions and check the judge | `deseretbench/human_review.py` | [how-to](docs/how-to/run-a-human-review-round.md), [DESIGN §6.1](DESIGN.md) |
-| Check the standings against a judge from another lab | `deseretbench/second_judge.py` | [how-to](docs/how-to/score-with-a-second-judge.md), [judge-design](docs/explanation/judge-design.md) |
-| Re-analyze without re-running models | `analyze` / `report` | [how-to](docs/how-to/rerun-analysis.md) |
-| Work on PitmanBench / historical HTR | `deseretbench/pitman/`, `pitman/index.html` | `tests/test_pitman.py`, `docs/pitman/PITMANBENCH-ARCHITECTURE.md` |
+| Run a hosted model (OpenAI/Grok/DeepSeek/GLM/Kimi) | `backend: openai_compat` in `configs/models.yaml` | [run-any-model](docs/how-to/run-any-model.md) |
+| Add a new tradition (Catholic, Orthodox, ...) | `python -m deseretbench.newpack <key>` -> `deseretbench/packs/<key>/pack.py` | [add-a-faith-pack](docs/how-to/add-a-faith-pack.md) |
+| Add/revise questions | `author` -> `assemble` -> `validate_questions` -> `balance_positions` | [how-to](docs/how-to/add-questions.md) |
+| Regenerate site / check drift | `python -m deseretbench.build_site [--check]` | `templates/*.j2`, `assets/site-data.js` |
+| Work on PitmanBench / blind HTR eval | `data/pitman/pitman_spec.json`, `deseretbench/pitman/{spec,synth,decoder,eval}.py` | `tests/test_pitman.py`, `pitman/pitman-spec.js` |
+| Measure framed vs neutral condition | `run_benchmark --condition framed`, `deseretbench/framing.py` | [ADR-0015](docs/adr/0015-framed-prompt-condition.md) |
+| Run human review or second judge | `deseretbench/human_review.py`, `deseretbench/second_judge.py` | [DESIGN](DESIGN.md), [judge-design](docs/explanation/judge-design.md) |
+| Re-analyze without re-running models | `analyze` / `report` / `build_site` | [rerun-analysis](docs/how-to/rerun-analysis.md) |
 | Understand a past decision | [docs/adr/](docs/adr/) | `DESIGN.md` |
-| Cut a release / push | — | [release-checklist](docs/how-to/release-checklist.md) |
 
-## Layer 3 — map of the repo
+## Layer 3: map of the repo
 
 ```
 deseretbench/
-  runner.py             model-call layer: claude_cli/anthropic_api/ollama/
-                        openai_compat backends, cache, retries, served-model
-                        verification (the integrity core)
-  run_benchmark.py      mc/open/judge phases, atomic JSONL sinks, config snapshots
+  runner.py             model-call layer: claude_cli/anthropic_api/ollama/openai_compat,
+                        content-addressed cache, retries, per-backend provenance
+  run_store.py          model-partitioned additive result store (<run_dir>/models/<id>/)
+  run_benchmark.py      Phase 1 mc/open execution writing into run_store partitions
+  judge_run.py          standalone Phase 2 open-ended judging (primary or 3-lab multi-panel)
   score_mc.py           MC letter-extraction rule cascade
-  judge.py              judge parsing/aggregation (personas + prompt from the pack)
+  judge.py              judge parsing/aggregation (personas + prompt from active pack)
   stats.py              bootstrap/Holm/Clopper-Pearson/Krippendorff/seeding
-  analyze.py            scores + stats → <pack>/summary.json (neutral runs only)
-  framing.py            framed run vs neutral run → framing.json, FRAMING.md
-  report.py             summary.json → <pack>/RESULTS.md, leaderboard, figures
-  build_onepager.py     self-contained HTML one-pager (own aesthetic, own palette)
-  schema.py             item validation (taxonomy comes from the active pack)
-  packs/                the tradition surface, PLUGGABLE. DeseretBench is lds-ONLY:
-                        packs/lds is its pack, packs/_template the scaffold. A
-                        contributed tradition is SEPARATE — it lives outside the
-                        package under <repo>/packs/ (or DESERETBENCH_PACK_PATH),
-                        loaded by the framework, gitignored. A pack.py exports a
-                        Pack (taxonomy, judge, report labels, authoring, review,
-                        output routing). schema/judge/report/analyze/author/
-                        validate_questions read the active pack (DESERETBENCH_PACK
-                        env → run_config `pack:` → "lds").
-  newpack.py            scaffold a new (external) faith pack from packs/_template
-  pitman/               PitmanBench: 1840s-1850s Pitman stroke synth, 3-ch 2D EDT
-                        extractor, CER/WER/OTER + separability harness (`python -m deseretbench.pitman`)
+  analyze.py            scores + stats -> <pack>/summary.json (neutral runs only)
+  framing.py            framed run vs neutral run -> framing.json, FRAMING.md
+  report.py             summary.json -> <pack>/RESULTS.md, leaderboard, figures
+  build_site.py         canonical Jinja site generator -> index.html, data.html,
+                        pitman/index.html, assets/site-data.js, pitman/pitman-spec.js
+  build_onepager.py     self-contained HTML one-pager report
+  v03_pipeline.py       v0.3 orchestration pipeline
+  schema.py             item validation (call-time pack resolution)
+  packs/                pluggable faith packs (packs/lds, packs/_template)
+  newpack.py            scaffold an external faith pack
+  pitman/               spec.py (reads data/pitman/pitman_spec.json -> pitman-spec.js),
+                        synth.py, decoder.py, eval.py (blind Zhang-Suen skeleton eval)
   author.py/assemble.py/validate_questions.py/balance_positions.py
-                        question pipeline: draft → dedupe → persona review → balance
-configs/                models.yaml (cohort + judges), run_config.yaml (constants + pack:)
-data/                   published question pool, candidates, raw cells, reviews;
-                        private_holdout/ stays untracked (nominal — see docs)
-scripts/                run_all.sh, resilient_run.sh, finish_pipeline.sh (wave loops)
-runs/ · cache/ · reports/   run outputs · content-addressed call cache · rendered results
-docs/                   Diátaxis docs + ADRs (start at docs/README.md)
-tests/                  pytest suite — the behavioral contract
+                        question authoring and balance pipeline
+templates/              Jinja2 templates (_nav.html.j2, index/data/explorer/pitman_index)
+assets/site-data.js     generated canonical JS data bundle (do not hand-edit)
+pitman/                 PitmanBench web pages + generated pitman-spec.js
+configs/                models.yaml (cohort + judges), run_config.yaml
+data/                   published question pool, data/pitman/pitman_spec.json,
+                        data/site_interactive_data.json
+scripts/                run_all.sh, resilient_run.sh, finish_pipeline.sh
+runs/ · cache/ · reports/ · results/   outputs, cache, rendered reports, provenance_manifest.json
+docs/                   Diataxis docs + ADRs (start at docs/README.md)
+tests/                  pytest suite (behavioral contract)
 ```
 
-## Layer 4 — going deeper
+## Layer 4: going deeper
 
-- [docs/README.md](docs/README.md) — the Diátaxis router (tutorials / how-to /
+- [docs/README.md](docs/README.md): the Diataxis router (tutorials / how-to /
   reference / explanation).
-- [YELLOWPAPER.md](YELLOWPAPER.md) — precise spec: cache-key tuple, served-model
-  rules, extraction cascade, statistical formulas, record schemas.
-- [PAPER.md](PAPER.md) — the white paper: motivation, method, results.
-- [DESIGN.md](DESIGN.md) — narrative design history; superseded details are marked.
-- [RELATED_WORK.md](RELATED_WORK.md) — the faith-AI evaluation landscape.
+- [YELLOWPAPER.md](YELLOWPAPER.md): precise spec (cache-key tuple, served-model
+  rules, extraction cascade, statistical formulas, record schemas).
+- [PAPER.md](PAPER.md): white paper (motivation, method, results).
+- [DESIGN.md](DESIGN.md): narrative design history; superseded details are marked.
+- [RELATED_WORK.md](RELATED_WORK.md): the faith-AI evaluation landscape.
 
 ## Conventions
 
 - Commits: imperative mood, small, scoped; explain *why* in the body when it isn't
-  obvious. Always set `GIT_AUTHOR_DATE` and `GIT_COMMITTER_DATE` to `YYYY-MM-01T00:00:00Z`
-  (midnight UTC on the 1st of the month) so no local timezone or working-hour metadata is
-  ever committed or pushed; fold public pushes into clean monthly commits. Data/licensing:
-  code MIT, data CC BY-NC-SA 4.0 — keep the boundary clean
+  obvious. No AI attribution lines. Always set `GIT_AUTHOR_DATE` and
+  `GIT_COMMITTER_DATE` to `YYYY-MM-01T00:00:00Z` (midnight UTC on the 1st of the
+  month) so no local timezone or working-hour metadata enters git history; fold
+  public pushes into clean monthly commits.
+- Data/licensing: code MIT, data CC BY-NC-SA 4.0; keep the boundary clean
   ([ADR-0009](docs/adr/0009-dual-licensing-mit-cc-by-nc-sa.md)).
-- New docs go in the right Diátaxis quadrant; decisions get an ADR, not a comment.
-- Generated artifacts (`reports/`, `results/`, `runs/*`) are outputs — regenerate,
-  don't hand-edit.
-- This file (`AGENTS.md`) is the committed, vendor-neutral agent guide — edit it when
-  the working agreement changes. A local `CLAUDE.md`, if you keep one, is git-ignored
-  and personal: put machine-specific paths or private notes there, never here.
+- Generated artifacts (`reports/`, `results/`, `runs/*`, `assets/site-data.js`,
+  `pitman/pitman-spec.js`, rendered HTML) are outputs: regenerate via
+  `build_site.py`, never hand-edit.
+- This file (`AGENTS.md`) is the committed, vendor-neutral agent guide. Keep
+  personal or machine-specific notes out of version control.
