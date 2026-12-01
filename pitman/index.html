@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>PitmanBench: 19th-Century Shorthand &amp; Historical Document HTR | DeseretBench</title>
-<meta name="description" content="PitmanBench research report: verified Dec 2026 Pitman Vesuvius archival HTR results, 3-channel 2D EDT features, 2-stage lattice decoding, and historical shorthand benchmarks." />
+<title>Reading 19th-Century Pitman Shorthand | DeseretBench</title>
+<meta name="description" content="Reading 19th-century Pitman shorthand from pioneer diaries and printed books by separating pen stroke thickness and baseline height before transcription." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f6efe0'/%3E%3Cg fill='%23b4731e' stroke='%23241c15' stroke-width='1.3'%3E%3Crect x='5.5' y='22' width='21' height='5' rx='2.5'/%3E%3Crect x='7.5' y='17.2' width='17' height='5' rx='2.5'/%3E%3Crect x='9.5' y='12.4' width='13' height='5' rx='2.5'/%3E%3Crect x='11.5' y='7.6' width='9' height='5' rx='2.5'/%3E%3Cellipse cx='16' cy='6.4' rx='3.3' ry='2.6'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="stylesheet" href="../assets/deseret-theme.css" />
 <style>
@@ -23,8 +23,8 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 17.5px;
-  line-height: 1.65;
+  font-size: 17px;
+  line-height: 1.55;
   overflow-x: hidden;
 }
 ::selection { background: var(--honey); color: #fff; }
@@ -32,11 +32,8 @@ a { color: var(--oxblood); text-decoration-thickness: 1px; text-underline-offset
 a:hover { color: var(--teal); }
 code {
   font-family: var(--mono);
-  font-size: 0.82em;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 1px 5px;
+  font-size: 0.84em;
+  color: #3a3128;
 }
 pre {
   font-family: var(--mono);
@@ -45,455 +42,171 @@ pre {
   background: #221b15;
   color: #f6efe0;
   padding: 14px 16px;
-  border-radius: 9px;
+  border-radius: 6px;
   overflow-x: auto;
-  border: 1px solid var(--border-strong);
   margin: 14px 0 18px;
 }
-pre code {
-  background: transparent;
-  border: none;
-  padding: 0;
-  color: inherit;
-  font-size: inherit;
-}
+pre code { color: inherit; font-size: inherit; }
 
-/* Masthead */
+/* Masthead: Vignelli hanging rule, open paper, zero clutter */
 header.masthead {
-  position: relative;
-  overflow: hidden;
-  padding: 44px 18px 34px;
-  border-bottom: 3px double var(--oxblood);
-  background: radial-gradient(115% 85% at 50% -12%, rgba(180, 115, 30, 0.16), transparent 62%), var(--paper);
+  padding: 28px 18px 18px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
 }
-header.masthead::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0.45;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='96' viewBox='0 0 56 96'%3E%3Cg fill='none' stroke='%239b341d' stroke-opacity='0.08' stroke-width='1.3'%3E%3Cpath d='M28 1 L54 16 V47 L28 62 L2 47 V16 Z'/%3E%3Cpath d='M28 49 L54 64 V95 L28 110 L2 95 V64 Z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 56px 96px;
-  -webkit-mask-image: linear-gradient(180deg, #000, transparent);
-  mask-image: linear-gradient(180deg, #000, transparent);
-}
-.masthead-inner { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+.masthead-inner { max-width: 960px; margin: 0 auto; }
 .hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--oxblood);
-  margin: 0 0 12px;
-  flex-wrap: wrap;
-}
-.des-pill {
-  font-family: var(--des);
-  font-size: 1.05rem;
-  letter-spacing: 0.06em;
-  color: var(--oxblood);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  padding: 2px 9px;
-  cursor: help;
-  text-transform: none;
-  font-weight: 400;
+  color: var(--muted);
+  margin: 0 0 8px;
 }
 h1 {
   font-family: var(--serif);
-  font-size: clamp(1.95rem, 4.6vw, 3rem);
-  line-height: 1.1;
+  font-size: clamp(1.85rem, 4vw, 2.55rem);
+  line-height: 1.12;
   letter-spacing: -0.02em;
-  margin: 0 0 14px;
+  margin: 0 0 10px;
   color: var(--ink);
 }
 .hero-deck {
-  max-width: 720px;
-  font-size: clamp(1.02rem, 2vw, 1.16rem);
-  line-height: 1.56;
+  max-width: 68ch;
+  font-size: clamp(0.98rem, 1.8vw, 1.08rem);
+  line-height: 1.52;
   color: var(--muted);
-  margin: 0 0 22px;
+  margin: 0 0 16px;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 24px; font-family: var(--sans); }
-.cta-btn {
+
+/* Restrained horizontal hairline section bar (dark ink, muted underline on hover) */
+nav.sec-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2px 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-strong);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 500;
+}
+nav.sec-nav a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1.5px solid transparent;
+  padding: 6px 0;
+  min-height: 36px;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  text-decoration: none;
-  font-size: 13px;
-  font-weight: 650;
-  padding: 8px 14px;
-  border-radius: 7px;
-  border: 1.5px solid var(--border-strong);
-  background: var(--surface);
+  transition: border-color 120ms ease, color 120ms ease;
+}
+nav.sec-nav a:hover, nav.sec-nav a:focus-visible {
   color: var(--ink);
-  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  border-bottom-color: var(--muted);
+  outline: none;
 }
-.cta-btn:hover { border-color: var(--oxblood); color: var(--oxblood); background: var(--surface-subtle); }
-.cta-btn.primary { background: var(--oxblood); border-color: var(--oxblood); color: #fff; }
-.cta-btn.primary:hover { background: var(--oxblood-2); border-color: var(--oxblood-2); color: #fff; }
-
-.stat-ribbon { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; font-family: var(--sans); }
-@media (max-width: 700px) { .stat-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.stat-tile {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--teal);
-  border-radius: 9px;
-  padding: 11px 12px;
+nav.sec-nav .nav-sep {
+  color: var(--border-strong);
+  user-select: none;
 }
-.stat-tile.amber { border-top-color: var(--honey); }
-.stat-tile.rust { border-top-color: var(--oxblood); }
-.stat-tile.slate { border-top-color: var(--slate); }
-.stat-num { font-family: var(--mono); font-size: 1.18rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; color: var(--ink); }
-.stat-lbl { font-size: 12px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
-
-/* Essay Layout */
-.wrap { max-width: 960px; margin: 0 auto; padding: 34px 18px 72px; }
-section.chapter { margin: 0 0 54px; scroll-margin-top: 72px; }
-.sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
-h2 { font-family: var(--serif); font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.18; margin: 0; color: var(--ink); }
-h3 { font-family: var(--serif); font-size: 1.2rem; margin: 22px 0 8px; color: var(--ink); }
-.prose { max-width: 690px; }
-.prose p { margin: 0 0 14px; color: var(--ink); }
-
-/* Goodfire Bidirectional Term Pills */
-.term-pill {
-  display: inline;
-  appearance: none;
-  border: 1px solid transparent;
-  border-radius: 5px;
-  padding: 1px 6px;
-  margin: 0 1px;
-  font-family: var(--sans);
-  font-size: 0.85em;
-  font-weight: 650;
-  line-height: 1.45;
-  cursor: pointer;
-  vertical-align: baseline;
-  transition: transform 120ms ease, opacity 120ms ease, background 120ms ease, border-color 120ms ease;
-}
-.term-pill[data-hue="teal"] { background: var(--c-teal-soft); color: var(--c-teal); border-color: rgba(27, 94, 84, 0.28); }
-.term-pill[data-hue="amber"] { background: var(--c-amber-soft); color: #8c550e; border-color: rgba(180, 115, 30, 0.34); }
-.term-pill[data-hue="rust"] { background: var(--c-rust-soft); color: var(--c-rust); border-color: rgba(155, 52, 29, 0.3); }
-.term-pill[data-hue="slate"] { background: var(--c-slate-soft); color: var(--c-slate); border-color: rgba(47, 80, 115, 0.28); }
-.term-pill.is-active { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(36, 28, 21, 0.14); }
-.term-pill.is-dimmed { opacity: 0.42; }
-.term-pill:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
-
-/* Interactive Toy Figure */
-figure.toy {
-  margin: 20px 0 16px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-.try-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  flex-wrap: wrap;
-  padding: 11px 16px;
-  background: var(--surface-subtle);
-  border-bottom: 1px solid var(--border);
-  font-family: var(--sans);
-  font-size: 13.5px;
-  line-height: 1.45;
-  color: var(--ink);
-}
-.try-tag {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #fff;
-  background: var(--oxblood);
-  padding: 2px 7px;
-  border-radius: 5px;
-  margin-right: 8px;
-  vertical-align: 1px;
-}
-.toy-badge {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--teal);
-  background: var(--c-teal-soft);
-  border: 1px solid rgba(27, 94, 84, 0.22);
-  padding: 3px 9px;
-  border-radius: 999px;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.ctrl-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  padding: 10px 16px;
-  background: var(--surface);
-  border-bottom: 1px solid var(--border);
-  font-family: var(--sans);
-}
-.ctrl-row.subtle { background: var(--paper-2); }
-.ctrl-lbl {
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--soft);
-  margin-right: 4px;
-}
-
-.tab-btn {
-  appearance: none;
-  border: 1px solid var(--border-strong);
-  background: var(--paper);
-  color: var(--muted);
-  font-family: var(--sans);
-  font-size: 12.5px;
-  font-weight: 650;
-  padding: 7px 11px;
-  border-radius: 8px;
-  cursor: pointer;
-  min-height: 36px;
-  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
-}
-.tab-btn:hover { color: var(--ink); border-color: var(--teal); }
-.tab-btn.is-selected { background: var(--teal); border-color: var(--teal); color: #fff; }
-.tab-btn.rust.is-selected { background: var(--oxblood); border-color: var(--oxblood); color: #fff; }
-.tab-btn.amber.is-selected { background: var(--honey); border-color: var(--honey); color: #fff; }
-.tab-btn.slate.is-selected { background: var(--slate); border-color: var(--slate); color: #fff; }
-.tab-btn:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
-
-.custom-input {
-  font-family: var(--sans);
-  font-size: 13.5px;
-  padding: 7px 11px;
-  border: 1.5px solid var(--border-strong);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink);
-  min-width: 210px;
-  flex: 1 1 210px;
-  min-height: 36px;
-}
-.custom-input:focus { outline: 2px solid var(--teal); border-color: var(--teal); }
-
-.slider-wrap {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex: 1 1 260px;
-  font-family: var(--sans);
-  font-size: 13px;
-  color: var(--ink);
-}
-.slider-wrap input[type="range"] {
-  flex: 1 1 140px;
-  min-height: 36px;
-  accent-color: var(--oxblood);
-  cursor: pointer;
-}
-.mono-val {
-  font-family: var(--mono);
-  font-size: 12.5px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  min-width: 72px;
-  text-align: right;
-}
-
-.canvas-stage { position: relative; width: 100%; background: var(--surface); }
-.canvas-stage canvas {
-  display: block;
-  width: 100%;
-  height: 100%;
-  touch-action: none;
-  cursor: crosshair;
-}
-.canvas-stage canvas:focus-visible { outline: 2px solid var(--oxblood); outline-offset: -2px; }
-.stage-pitman { height: 320px; }
-.stage-lattice { height: 390px; }
 @media (max-width: 640px) {
-  .stage-pitman { height: 275px; }
-  .stage-lattice { height: 430px; }
+  nav.sec-nav { gap: 2px 16px; }
+  nav.sec-nav .nav-sep { display: none; }
 }
 
-.readout-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--border);
-  border-top: 1px solid var(--border);
-  font-family: var(--sans);
+/* Main Content Layout */
+.wrap { max-width: 960px; margin: 0 auto; padding: 24px 18px 64px; }
+section.chapter {
+  margin: 0 0 46px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--ink);
+  scroll-margin-top: 70px;
 }
-@media (max-width: 680px) { .readout-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.readout-cell {
-  background: var(--surface);
-  padding: 10px 13px;
+section.chapter:first-child {
+  border-top: none;
+  padding-top: 0;
 }
-.readout-k {
-  font-family: var(--mono);
-  font-size: 10px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--soft);
-}
-.readout-v {
-  font-family: var(--mono);
-  font-size: 14px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-  margin-top: 2px;
-}
-.readout-v.teal { color: var(--teal); }
-.readout-v.rust { color: var(--oxblood); }
-.readout-v.amber { color: var(--honey-2); }
-
-.token-strip {
-  padding: 10px 16px;
-  background: var(--paper-2);
-  border-top: 1px solid var(--border);
-  font-family: var(--mono);
-  font-size: 12px;
-  color: var(--muted);
-  line-height: 1.55;
-  overflow-x: auto;
-}
-.token-strip strong { color: var(--ink); }
-
-figcaption.toy-cap {
-  padding: 11px 16px;
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  font-family: var(--sans);
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--muted);
-}
-
-/* Ethical Stewardship & Research Callout Banners */
-.ethics-box {
-  background: var(--surface);
-  border: 1.5px solid var(--oxblood);
-  border-left: 5px solid var(--oxblood);
-  border-radius: 9px;
-  padding: 16px 18px;
-  margin: 18px 0 22px;
-  font-family: var(--sans);
-  font-size: 14px;
-  line-height: 1.55;
-}
-.ethics-box strong { color: var(--oxblood); }
-.callout-box {
-  background: var(--surface);
-  border: 1.5px solid var(--border-strong);
-  border-left: 5px solid var(--teal);
-  border-radius: 9px;
-  padding: 15px 18px;
-  margin: 18px 0 22px;
-  font-family: var(--sans);
-  font-size: 14px;
-  line-height: 1.55;
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.38rem, 2.8vw, 1.78rem);
+  line-height: 1.18;
+  margin: 0 0 10px;
   color: var(--ink);
 }
-.callout-box.amber {
-  border-color: rgba(180, 115, 30, 0.55);
-  border-left-color: var(--honey);
-  background: #fdf9f0;
+h3 {
+  font-family: var(--serif);
+  font-size: 1.18rem;
+  line-height: 1.25;
+  margin: 26px 0 8px;
+  color: var(--ink);
 }
-.callout-box.rust {
-  border-color: rgba(155, 52, 29, 0.45);
-  border-left-color: var(--oxblood);
-}
-.callout-box .callout-title {
-  display: block;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  margin-bottom: 5px;
-  color: var(--teal);
-}
-.callout-box.amber .callout-title { color: var(--honey-2); }
-.callout-box.rust .callout-title { color: var(--oxblood); }
-.callout-box p { margin: 0; }
-.callout-box p + p { margin-top: 8px; }
+.prose { max-width: 68ch; }
+.prose p { margin: 0 0 12px; color: var(--ink); }
+.prose p.muted-note { font-family: var(--sans); font-size: 13.5px; color: var(--muted); }
 
-/* Archive Explorer Table */
-.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; font-family: var(--sans); }
-.filter-btn {
-  appearance: none;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 7px 12px;
-  border-radius: 999px;
-  cursor: pointer;
-  min-height: 36px;
-}
-.filter-btn.is-on { background: var(--oxblood); border-color: var(--oxblood); color: #fff; }
-.search-in {
-  font-family: var(--sans);
-  font-size: 13px;
-  padding: 7px 11px;
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  background: var(--surface);
-  color: var(--ink);
-  min-width: 195px;
-  min-height: 36px;
-}
+/* Tufte Hairline Tables */
 .tablewrap {
   overflow-x: auto;
-  border: 1px solid var(--border-strong);
-  border-radius: 9px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
+  margin: 12px 0 18px;
 }
-table.arch-tbl { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 13.8px; font-family: var(--sans); }
-.arch-tbl th {
+table.tufte-tbl, table.arch-tbl {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+table.arch-tbl { min-width: 600px; }
+.tufte-tbl th, .arch-tbl th {
   font-family: var(--mono);
   font-size: 10.5px;
-  letter-spacing: 0.1em;
+  font-weight: 700;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--surface);
-  background: var(--oxblood);
-  padding: 9px 11px;
+  color: var(--muted);
+  background: transparent;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  padding: 9px 12px 9px 0;
   text-align: left;
   white-space: nowrap;
 }
-.arch-tbl td { padding: 9px 11px; border-top: 1px solid var(--border); vertical-align: top; }
-.arch-tbl tbody tr:nth-child(even) { background: rgba(180, 115, 30, 0.045); }
+.tufte-tbl td, .arch-tbl td {
+  padding: 9px 12px 9px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.tufte-tbl tbody tr:hover, .arch-tbl tbody tr:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+.tufte-tbl th.num, .tufte-tbl td.num,
 .arch-tbl th.num, .arch-tbl td.num {
   text-align: right;
   font-family: var(--mono);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
 }
-.arch-tbl tbody tr.is-win {
-  background: rgba(27, 94, 84, 0.09);
+@media (max-width: 600px) {
+  table.tufte-tbl thead { display: none; }
+  table.tufte-tbl, table.tufte-tbl tbody, table.tufte-tbl tr, table.tufte-tbl td { display: block; width: 100%; }
+  table.tufte-tbl tr { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  table.tufte-tbl tr:first-child { border-top: 1.5px solid var(--ink); }
+  table.tufte-tbl td { border-bottom: none; padding: 3px 0; text-align: left !important; white-space: normal !important; }
+  table.tufte-tbl td:first-child { font-weight: 700; color: var(--ink); padding-bottom: 4px; }
+  table.tufte-tbl td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 700;
+  }
 }
-.arch-tbl tbody tr.is-win td:first-child {
+.arch-tbl tbody tr.is-win td:first-child,
+.tufte-tbl tbody tr.is-win td:first-child {
   color: var(--teal);
   font-weight: 700;
 }
@@ -504,247 +217,40 @@ table.arch-tbl { border-collapse: collapse; width: 100%; min-width: 680px; font-
   font-weight: 400;
   margin-top: 2px;
 }
-
-/* Vesuvius Benchmark Cards & Proof Figures */
-.ves-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 14px;
-  margin: 18px 0 22px;
-  font-family: var(--sans);
-}
-@media (max-width: 740px) { .ves-grid { grid-template-columns: 1fr; } }
-.ves-card {
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-top: 3px solid var(--teal);
-  border-radius: 9px;
-  padding: 15px 17px;
-  box-shadow: var(--shadow);
-  min-width: 0;
-}
-.ves-card.amber { border-top-color: var(--honey); }
-.ves-kicker {
+.sha-note {
   font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.09em;
-  text-transform: uppercase;
-  color: var(--teal);
-  margin-bottom: 5px;
-}
-.ves-card.amber .ves-kicker { color: var(--honey-2); }
-.ves-card h3 {
-  margin: 0 0 8px;
-  font-size: 1.12rem;
-  line-height: 1.25;
-}
-.ves-metric-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin: 10px 0 10px;
-}
-.ves-pill {
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  padding: 4px 9px;
-  border-radius: 6px;
-  background: var(--c-teal-soft);
-  color: var(--teal);
-  border: 1px solid rgba(27, 94, 84, 0.25);
-}
-.ves-pill.amber {
-  background: var(--c-amber-soft);
-  color: var(--honey-2);
-  border-color: rgba(180, 115, 30, 0.3);
-}
-.ves-pill.rust {
-  background: var(--c-rust-soft);
-  color: var(--oxblood);
-  border-color: rgba(155, 52, 29, 0.28);
-}
-.ves-card p {
-  margin: 0 0 8px;
-  font-size: 13.8px;
-  line-height: 1.52;
-  color: var(--ink);
-}
-.ves-card p:last-child { margin-bottom: 0; }
-
-figure.proof-fig {
-  margin: 20px 0 22px;
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-}
-figure.proof-fig img {
-  display: block;
-  width: 100%;
-  height: auto;
-  background: #f9f7f2;
-}
-figure.proof-fig figcaption {
-  padding: 11px 16px;
-  border-top: 1px solid var(--border);
-  background: var(--surface);
-  font-family: var(--sans);
-  font-size: 13px;
-  line-height: 1.5;
+  font-size: 11.5px;
   color: var(--muted);
-}
-.hash-bar {
-  margin: 14px 0 18px;
-  padding: 10px 14px;
-  background: var(--paper-2);
-  border: 1px solid var(--border-strong);
-  border-radius: 8px;
-  font-family: var(--mono);
-  font-size: 11.8px;
-  color: var(--muted);
+  margin: 4px 0 16px;
   overflow-wrap: anywhere;
 }
-.hash-bar strong { color: var(--ink); }
 
-.tier-pill {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  padding: 2px 7px;
-  border-radius: 999px;
-  white-space: nowrap;
-}
-.tier-green { background: var(--c-teal-soft); color: var(--teal); border: 1px solid rgba(27, 94, 84, 0.3); }
-.tier-yellow { background: var(--c-amber-soft); color: var(--honey-2); border: 1px solid rgba(180, 115, 30, 0.35); }
-.tier-red { background: var(--c-rust-soft); color: var(--oxblood); border: 1px solid rgba(155, 52, 29, 0.3); }
-
-/* Shortage Cards */
-.wedge-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 14px; font-family: var(--sans); }
-@media (max-width: 720px) { .wedge-grid { grid-template-columns: 1fr; } }
-.wedge-card {
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-top: 3px solid var(--teal);
-  border-radius: 9px;
-  padding: 14px 16px;
-}
-.wedge-card.rank-1 { border-top-color: var(--oxblood); }
-.wedge-card.rank-2 { border-top-color: var(--honey); }
-.wedge-card.rank-3 { border-top-color: var(--teal); }
-.wedge-card.rank-4 { border-top-color: var(--slate); }
-.wedge-card.rank-5 { border-top-color: var(--honey-2); }
-.wedge-meta {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: 6px;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--soft);
-}
-.wedge-card h4 { font-family: var(--serif); font-size: 1.04rem; margin: 0 0 6px; color: var(--ink); line-height: 1.28; }
-.wedge-card p { margin: 0 0 8px; font-size: 13.5px; color: var(--muted); line-height: 1.48; }
-.wedge-path { font-size: 12.5px; color: var(--ink); background: var(--paper-2); border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; }
-
-/* Resource Links */
-.dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-family: var(--sans); margin-top: 14px; }
-@media (max-width: 720px) { .dl-grid { grid-template-columns: 1fr; } }
-.dl-card {
-  display: block;
-  text-decoration: none;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3px solid var(--teal);
-  border-radius: 0 8px 8px 0;
-  padding: 12px 14px;
-  color: var(--ink);
-}
-.dl-card:hover { border-color: var(--oxblood); background: #fdf7ec; }
-.dl-card strong { display: block; font-size: 14px; margin-bottom: 3px; }
-.dl-card span { font-size: 12.5px; color: var(--muted); }
-
-footer.page-foot {
-  margin-top: 40px;
-  padding-top: 18px;
-  border-top: 1.5px solid var(--border);
+/* Collapsible Technical Appendix Details */
+details.sec-details {
+  margin: 16px 0;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
   font-family: var(--sans);
-  font-size: 13px;
-  color: var(--muted);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 10px;
 }
+details.sec-details summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+  padding: 6px 0;
+  min-height: 36px;
+  user-select: none;
+}
+details.sec-details summary:hover { color: var(--oxblood); }
 
-/* Full-Neon Pure-Pitman Codebreaker & 1852 Alphabet Trainer (Butterick / Vignelli Editorial Craft) */
-.hero-actions { gap: 10px 18px; align-items: center; }
-.cta-btn:not(.primary) {
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 4px 0;
-  color: var(--oxblood);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-color: rgba(155, 52, 29, 0.35);
-}
-.cta-btn:not(.primary):hover { background: transparent; color: var(--teal); text-decoration-color: var(--teal); }
-.stat-ribbon {
-  border-top: 1px solid var(--border-strong);
-  border-bottom: 1px solid var(--border);
-  padding: 16px 0;
-  gap: 18px;
-}
-.stat-tile {
-  background: transparent;
-  border: none;
-  border-top: none;
-  border-radius: 0;
-  padding: 2px 0;
-}
-.stat-tile .stat-num { font-size: 1.32rem; color: var(--teal); }
-.stat-tile.rust .stat-num { color: var(--oxblood); }
-.stat-tile.amber .stat-num { color: var(--honey-2); }
-.stat-tile.slate .stat-num { color: var(--slate); }
-
-.ves-grid { gap: 24px; }
-.ves-card {
-  background: transparent;
-  border: none;
-  border-top: 2px solid var(--border-strong);
-  border-radius: 0;
-  box-shadow: none;
-  padding: 14px 0 4px;
-}
-.ves-card.amber { border-top-color: var(--honey); }
-.ves-metric-row { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 6px 0 10px; }
-.ves-pill {
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 0;
-  font-family: var(--mono);
-  font-size: 12px;
-  font-weight: 700;
-  color: var(--teal);
-}
-.ves-pill.amber { background: transparent; border: none; color: var(--honey-2); }
-.ves-pill.rust { background: transparent; border: none; color: var(--oxblood); }
-.ves-card p code, .prose p code { overflow-wrap: anywhere; }
-
+/* 1-Line Stroke Color Key */
 .neon-legend {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 22px;
-  margin: 14px 0 20px;
-  padding: 10px 0;
+  align-items: center;
+  gap: 6px 20px;
+  margin: 8px 0 16px;
+  padding: 8px 0;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   font-family: var(--sans);
@@ -754,27 +260,21 @@ footer.page-foot {
 .neon-chip {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
-  background: transparent;
-  border: none;
-  border-radius: 0;
-  padding: 0;
-  color: var(--muted);
-  font-weight: 500;
-  max-width: 100%;
-  line-height: 1.4;
+  gap: 6px;
+  white-space: nowrap;
 }
-.neon-dot { width: 9px; height: 9px; border-radius: 50%; flex-shrink: 0; }
+.neon-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
 .neon-dot.red { background: #d61f1f; }
 .neon-dot.blue { background: #145cff; }
 .neon-dot.gold { background: #d98800; }
 .neon-dot.green { background: #0f9f4f; }
 
+/* Manuscript Collection Tabs & Entries */
 .neon-tabs {
   display: flex;
   flex-wrap: wrap;
   gap: 4px;
-  margin: 22px 0 16px;
+  margin: 12px 0 14px;
   border-bottom: 1px solid var(--border-strong);
   font-family: var(--sans);
 }
@@ -787,45 +287,42 @@ footer.page-foot {
   font-family: var(--sans);
   font-size: 13.5px;
   font-weight: 650;
-  padding: 8px 14px;
-  border-radius: 0;
+  padding: 10px 14px;
+  min-height: 44px;
   cursor: pointer;
   margin-bottom: -1px;
   transition: color 120ms ease, border-color 120ms ease;
 }
 .neon-tab:hover { color: var(--ink); }
-.neon-tab.is-active { color: var(--oxblood); border-bottom-color: var(--oxblood); background: transparent; }
+.neon-tab.is-active { color: var(--oxblood); border-bottom-color: var(--oxblood); }
 .neon-tab:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
 
 .neon-context {
-  background: transparent;
-  border: none;
-  padding: 0 0 16px;
-  margin-bottom: 10px;
+  padding: 0 0 12px;
+  margin-bottom: 8px;
   max-width: 72ch;
   font-family: var(--sans);
-  font-size: 14px;
-  line-height: 1.55;
+  font-size: 13.5px;
+  line-height: 1.5;
   color: var(--muted);
 }
 .neon-context strong { color: var(--ink); }
 
 .neon-entry {
-  border-top: 2px solid var(--border-strong);
-  padding: 20px 0 28px;
-  margin-bottom: 6px;
-  max-width: 100%;
+  border-top: 1.5px solid var(--border-strong);
+  padding: 18px 0 24px;
+  margin-bottom: 4px;
 }
-.neon-entry:first-child { border-top-width: 1px; border-top-color: var(--border); padding-top: 14px; }
+.neon-entry:first-child { border-top: 1px solid var(--border); padding-top: 14px; }
 .neon-entry-meta {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: baseline;
-  gap: 8px 18px;
-  margin-bottom: 4px;
+  gap: 6px 16px;
+  margin-bottom: 3px;
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 11px;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.05em;
@@ -833,7 +330,7 @@ footer.page-foot {
 .neon-entry-meta strong { color: var(--teal); }
 .neon-entry h4 {
   font-family: var(--serif);
-  font-size: 1.2rem;
+  font-size: 1.16rem;
   margin: 2px 0 3px;
   color: var(--ink);
   line-height: 1.25;
@@ -842,13 +339,13 @@ footer.page-foot {
   font-family: var(--sans);
   font-size: 13px;
   color: var(--muted);
-  margin: 0 0 12px;
+  margin: 0 0 10px;
 }
 .neon-strip-box {
   background: #ffffff;
   border: 1px solid var(--border);
-  padding: 9px;
-  margin-bottom: 14px;
+  padding: 8px;
+  margin-bottom: 12px;
   overflow-x: auto;
 }
 .neon-strip-box img { display: block; width: 100%; height: auto; }
@@ -863,13 +360,13 @@ footer.page-foot {
   font-size: 12px;
   color: var(--muted);
 }
-.neon-strip-foot a { font-weight: 650; color: var(--oxblood); text-decoration: none; }
+.neon-strip-foot a { font-weight: 600; color: var(--oxblood); text-decoration: none; }
 .neon-strip-foot a:hover { text-decoration: underline; }
 
 .neon-transcript {
   border-left: 3px solid var(--oxblood);
-  padding: 2px 0 2px 16px;
-  margin-bottom: 14px;
+  padding: 2px 0 2px 14px;
+  margin-bottom: 12px;
 }
 .neon-transcript-k {
   font-family: var(--mono);
@@ -878,33 +375,33 @@ footer.page-foot {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--muted);
-  margin-bottom: 4px;
+  margin-bottom: 3px;
 }
 .neon-transcript-text {
   font-family: var(--serif);
   font-size: 1.12rem;
   font-weight: 700;
   color: var(--ink);
-  line-height: 1.42;
-  margin-bottom: 4px;
+  line-height: 1.4;
+  margin-bottom: 3px;
 }
 .neon-transcript-conf { font-family: var(--sans); font-size: 13px; color: var(--muted); }
 
 .neon-proof-details { font-family: var(--sans); font-size: 13px; }
-.neon-proof-details .tablewrap { background: transparent; border: none; border-radius: 0; box-shadow: none; padding: 0; }
 .neon-proof-details summary {
   cursor: pointer;
   font-weight: 650;
   color: var(--oxblood);
-  padding: 6px 0;
+  padding: 8px 0;
+  min-height: 40px;
   user-select: none;
 }
 .neon-proof-tbl {
   width: 100%;
-  min-width: 720px;
+  min-width: 480px;
   border-collapse: collapse;
   font-size: 13px;
-  margin-top: 6px;
+  margin-top: 4px;
 }
 .neon-proof-tbl th {
   font-family: var(--mono);
@@ -912,8 +409,8 @@ footer.page-foot {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--muted);
-  border-top: 1.5px solid var(--border-strong);
-  border-bottom: 1.5px solid var(--border-strong);
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
   padding: 8px 10px 8px 0;
   text-align: left;
   white-space: nowrap;
@@ -923,13 +420,15 @@ footer.page-foot {
   border-bottom: 1px solid var(--border);
   vertical-align: middle;
 }
-.neon-proof-tbl tbody tr:hover { background: rgba(255, 255, 255, 0.52); }
+.neon-proof-tbl tbody tr:hover { background: rgba(255, 255, 255, 0.55); }
 .neon-proof-tbl td.mono { font-family: var(--mono); font-weight: 700; color: var(--muted); white-space: nowrap; }
-.neon-proof-tbl td.glyph-cell { width: 96px; padding-right: 12px; }
+.neon-proof-tbl td.glyph-cell { width: 92px; padding-right: 12px; }
 .glyph-btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
   background: #ffffff;
   border: 1px solid var(--border-strong);
   border-radius: 3px;
@@ -940,9 +439,7 @@ footer.page-foot {
 }
 .glyph-btn:hover, .glyph-btn:focus-visible { border-color: var(--oxblood); outline: none; }
 .glyph-btn img { display: block; height: 42px; width: auto; max-width: 100px; object-fit: contain; }
-.neon-proof-tbl td.stroke-col { font-weight: 600; color: var(--ink); min-width: 185px; }
-.neon-proof-tbl td.obs-col { color: var(--muted); min-width: 165px; }
-.neon-proof-tbl td.muted { color: var(--muted); }
+.neon-proof-tbl td.stroke-col { font-weight: 500; color: var(--ink); }
 .neon-proof-tbl td.chosen-col { font-family: var(--serif); font-size: 15px; white-space: nowrap; }
 .neon-proof-tbl td.conf-col { font-family: var(--mono); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
 .conf-high { color: var(--teal); }
@@ -970,14 +467,14 @@ footer.page-foot {
   margin-bottom: 3px;
 }
 
-/* Interactive 1852 Pitman Alphabet & Grammalogue Trainer */
+/* Interactive 1852 Pitman Alphabet & Drill */
 .pt-head-row {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: 12px;
-  margin: 14px 0 12px;
+  gap: 10px 14px;
+  margin: 12px 0 14px;
 }
 .pt-edt-btn {
   appearance: none;
@@ -987,7 +484,8 @@ footer.page-foot {
   font-family: var(--sans);
   font-size: 12.5px;
   font-weight: 600;
-  padding: 7px 12px;
+  padding: 8px 12px;
+  min-height: 44px;
   border-radius: 4px;
   cursor: pointer;
 }
@@ -997,7 +495,7 @@ footer.page-foot {
   flex-wrap: wrap;
   gap: 4px;
   border-bottom: 1px solid var(--border-strong);
-  margin-bottom: 18px;
+  flex: 1 1 auto;
 }
 .pt-tab {
   appearance: none;
@@ -1008,13 +506,14 @@ footer.page-foot {
   font-family: var(--sans);
   font-size: 13.5px;
   font-weight: 650;
-  padding: 8px 13px;
+  padding: 10px 13px;
+  min-height: 44px;
   cursor: pointer;
   margin-bottom: -1px;
 }
 .pt-tab:hover { color: var(--ink); }
 .pt-tab.is-active { color: var(--teal); border-bottom-color: var(--teal); }
-.pt-group { margin-bottom: 24px; }
+.pt-group { margin-bottom: 22px; }
 .pt-group-title {
   margin: 0 0 4px;
   padding-top: 12px;
@@ -1035,7 +534,7 @@ footer.page-foot {
 .pt-wt-heavy { font-family: var(--mono); font-size: 10px; font-weight: 700; color: #d61f1f; text-transform: uppercase; margin-left: 4px; }
 .pt-sp-sound { font-family: var(--serif); font-size: 13.5px; color: var(--ink); }
 .pt-sp-dir { font-family: var(--sans); font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
-.pt-mod-grid, .pt-gramm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 14px 22px; }
+.pt-mod-grid, .pt-gramm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px 22px; }
 .pt-mod-item, .pt-gramm-item { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
 .pt-mod-item .pt-svg, .pt-gramm-item .pt-svg { flex-shrink: 0; margin-bottom: 0; }
 .pt-mod-meaning { font-family: var(--sans); font-size: 13px; color: var(--ink); margin-top: 2px; }
@@ -1045,38 +544,277 @@ footer.page-foot {
 .pt-table-wrap { overflow-x: auto; }
 .pt-vowel-tbl { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 13px; }
 .pt-vowel-tbl th, .pt-vowel-tbl td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--border); }
-.pt-vowel-tbl th { border-top: 1.5px solid var(--border-strong); border-bottom: 1.5px solid var(--border-strong); font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
-.pt-drill-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 18px; font-family: var(--sans); }
+.pt-vowel-tbl th { border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.pt-drill-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px; font-family: var(--sans); }
 .pt-drill-sources { display: flex; flex-wrap: wrap; gap: 6px; }
-.pt-sub-btn { appearance: none; background: transparent; border: 1px solid var(--border-strong); color: var(--muted); font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+.pt-sub-btn { appearance: none; background: transparent; border: 1px solid var(--border-strong); color: var(--muted); font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 8px 11px; min-height: 44px; border-radius: 3px; cursor: pointer; }
 .pt-sub-btn.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
-.pt-drill-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; font-size: 13px; font-family: var(--mono); }
-.pt-sprint-btn { appearance: none; background: var(--oxblood); border: 1px solid var(--oxblood); color: #fff; font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 6px 12px; border-radius: 3px; cursor: pointer; }
+.pt-drill-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; font-family: var(--mono); }
+.pt-sprint-btn { appearance: none; background: var(--oxblood); border: 1px solid var(--oxblood); color: #fff; font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 8px 13px; min-height: 44px; border-radius: 3px; cursor: pointer; }
 .pt-drill-specimen { text-align: center; padding: 18px 12px; background: #ffffff; border: 1px solid var(--border); margin-bottom: 14px; }
 .pt-drill-svg-wrap svg { margin: 0 auto; transform: scale(1.32); transform-origin: center; border: none; }
 .pt-drill-img { display: block; margin: 0 auto; height: 92px; width: auto; max-width: 100%; object-fit: contain; }
 .pt-drill-cap { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin-top: 12px; }
-.pt-inline-btn { margin-top: 8px; appearance: none; background: var(--paper); border: 1px solid var(--border-strong); color: var(--ink); font-family: var(--sans); font-size: 12px; font-weight: 600; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+.pt-inline-btn { margin-top: 8px; appearance: none; background: var(--paper); border: 1px solid var(--border-strong); color: var(--ink); font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 8px 12px; min-height: 44px; border-radius: 3px; cursor: pointer; }
 .pt-opt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
 @media (max-width: 640px) { .pt-opt-grid { grid-template-columns: 1fr; } }
-.pt-opt-btn { display: flex; align-items: center; gap: 10px; text-align: left; background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); font-family: var(--sans); font-size: 13.5px; font-weight: 600; padding: 10px 12px; border-radius: 4px; cursor: pointer; }
+.pt-opt-btn { display: flex; align-items: center; gap: 10px; text-align: left; background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); font-family: var(--sans); font-size: 13.5px; font-weight: 600; padding: 11px 12px; min-height: 48px; border-radius: 4px; cursor: pointer; }
 .pt-opt-btn:hover:not(:disabled) { border-color: var(--oxblood); background: #fff; }
 .pt-opt-btn.is-correct { border-color: var(--teal); background: #e8f5ef; color: #0f4a3f; }
 .pt-opt-btn.is-wrong { border-color: var(--oxblood); background: #fcebe8; color: #7e2211; }
 .pt-opt-num { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 18px; }
 .pt-feedback { padding: 11px 14px; border-left: 3px solid var(--teal); background: var(--surface); font-family: var(--sans); font-size: 13.5px; margin-bottom: 10px; }
 .pt-feedback.is-bad { border-left-color: var(--oxblood); }
-.pt-next-btn { margin-left: 10px; appearance: none; background: var(--teal); border: none; color: #fff; font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 5px 11px; border-radius: 3px; cursor: pointer; }
+.pt-next-btn { margin-left: 10px; appearance: none; background: var(--teal); border: none; color: #fff; font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 8px 12px; min-height: 40px; border-radius: 3px; cursor: pointer; }
 .pt-key-hint { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin: 0; }
+
+/* Bidirectional Term Highlights */
+.term-pill {
+  display: inline;
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin: 0 1px;
+  font-family: var(--sans);
+  font-size: 0.86em;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+  vertical-align: baseline;
+  transition: opacity 120ms ease;
+}
+.term-pill[data-hue="teal"] { background: var(--c-teal-soft); color: var(--c-teal); border-color: rgba(27, 94, 84, 0.25); }
+.term-pill[data-hue="amber"] { background: var(--c-amber-soft); color: #8c550e; border-color: rgba(180, 115, 30, 0.3); }
+.term-pill[data-hue="rust"] { background: var(--c-rust-soft); color: var(--c-rust); border-color: rgba(155, 52, 29, 0.28); }
+.term-pill[data-hue="slate"] { background: var(--c-slate-soft); color: var(--c-slate); border-color: rgba(47, 80, 115, 0.25); }
+.term-pill.is-dimmed { opacity: 0.42; }
+.term-pill:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+/* Interactive Canvas Figures */
+figure.toy {
+  margin: 16px 0 20px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.try-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+}
+.toy-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--teal);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--sans);
+}
+.ctrl-row.subtle { background: var(--paper-2); }
+.ctrl-lbl {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--soft);
+  margin-right: 4px;
+}
+.tab-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--paper);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 5px;
+  cursor: pointer;
+  min-height: 40px;
+}
+.tab-btn:hover { color: var(--ink); border-color: var(--teal); }
+.tab-btn.is-selected { background: var(--teal); border-color: var(--teal); color: #fff; }
+.tab-btn.rust.is-selected { background: var(--oxblood); border-color: var(--oxblood); color: #fff; }
+.tab-btn.amber.is-selected { background: var(--honey); border-color: var(--honey); color: #fff; }
+.tab-btn.slate.is-selected { background: var(--slate); border-color: var(--slate); color: #fff; }
+.tab-btn:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+.custom-input {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  padding: 7px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  min-width: 200px;
+  flex: 1 1 200px;
+  min-height: 40px;
+}
+.slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 240px;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+}
+.slider-wrap input[type="range"] {
+  flex: 1 1 140px;
+  min-height: 40px;
+  accent-color: var(--oxblood);
+  cursor: pointer;
+}
+.mono-val {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  min-width: 72px;
+  text-align: right;
+}
+.canvas-stage { position: relative; width: 100%; background: var(--surface); }
+.canvas-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.stage-pitman { height: 310px; }
+.stage-lattice { height: 380px; }
+@media (max-width: 640px) {
+  .stage-pitman { height: 265px; }
+  .stage-lattice { height: 420px; }
+  .tab-btn, .filter-btn { min-height: 44px; }
+}
+.readout-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border-top: 1px solid var(--border);
+  font-family: var(--sans);
+}
+@media (max-width: 680px) { .readout-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.readout-cell { background: var(--surface); padding: 9px 12px; }
+.readout-k {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--soft);
+}
+.readout-v {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  margin-top: 2px;
+}
+.readout-v.teal { color: var(--teal); }
+.readout-v.rust { color: var(--oxblood); }
+.readout-v.amber { color: var(--honey-2); }
+.token-strip {
+  padding: 9px 14px;
+  background: var(--paper-2);
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  overflow-x: auto;
+}
+.token-strip strong { color: var(--ink); }
+figcaption.toy-cap {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--muted);
+}
+
+/* Proof Figures inside Details */
+figure.proof-fig {
+  margin: 18px 0;
+  background: #ffffff;
+  border: 1px solid var(--border);
+}
+figure.proof-fig img { display: block; width: 100%; height: auto; }
+figure.proof-fig figcaption {
+  padding: 9px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Archive Filter Toolbar */
+.toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0; font-family: var(--sans); }
+.filter-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: transparent;
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 4px;
+  cursor: pointer;
+  min-height: 40px;
+}
+.filter-btn.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.search-in {
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 7px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+  min-width: 195px;
+  min-height: 40px;
+}
+.tier-pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.tier-green { color: var(--teal); }
+.tier-yellow { color: var(--honey-2); }
+.tier-red { color: var(--oxblood); }
 
 /* Glyph Lightbox Modal */
 .glyph-lightbox { position: fixed; inset: 0; z-index: 999; background: rgba(22, 18, 14, 0.72); display: flex; align-items: center; justify-content: center; padding: 18px; }
 .glyph-lightbox[hidden] { display: none; }
 .glb-panel { background: var(--paper); color: var(--ink); border: 1px solid var(--border-strong); max-width: 680px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 20px 22px; }
-.glb-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1.5px solid var(--border-strong); margin-bottom: 16px; }
+.glb-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); margin-bottom: 16px; }
 .glb-num { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-right: 6px; }
 .glb-word { font-family: var(--serif); font-size: 22px; }
-.glb-close { appearance: none; background: transparent; border: 1px solid var(--border-strong); color: var(--ink); font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 3px; cursor: pointer; }
+.glb-close { appearance: none; background: transparent; border: 1px solid var(--border-strong); color: var(--ink); font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 8px 12px; min-height: 44px; border-radius: 3px; cursor: pointer; }
 .glb-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
 @media (max-width: 560px) { .glb-views { grid-template-columns: 1fr; } }
 .glb-fig { margin: 0; background: #fff; border: 1px solid var(--border); padding: 12px; text-align: center; }
@@ -1087,6 +825,18 @@ footer.page-foot {
 .glb-meta dt { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
 .glb-meta dd { margin: 2px 0 0; color: var(--ink); }
 
+footer.page-foot {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-strong);
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
 </style>
 </head>
 <body>
@@ -1110,7 +860,7 @@ footer.page-foot {
     <div class="site-nav">
       <a class="site-nav-link" href="../index.html">Master Essay</a>
       <a class="site-nav-link" href="../data.html">Pure Data &amp; Tables</a>
-      <a class="site-nav-link is-current" href="index.html">PitmanBench HTR</a>
+      <a class="site-nav-link is-current" href="index.html">Pitman Shorthand</a>
       <a class="site-nav-link is-accent" href="../mechinterp/neurons.html">Neuron Browser</a>
       <a class="site-nav-link" href="../reports/explorer.html">Questions</a>
       <a class="site-nav-link" href="https://github.com/DeseretBenchDev/DeseretBench">GitHub</a>
@@ -1120,398 +870,371 @@ footer.page-foot {
 
 <header class="masthead" id="top">
   <div class="masthead-inner">
-    <p class="hero-kicker">
-      <span>DeseretBench Second Pillar &middot; PitmanBench &amp; Historical Document HTR</span>
-      <span class="des-pill" title="1854 Deseret Alphabet, modeled by George D. Watt on Isaac Pitman's phonetics">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span>
-    </p>
-    <h1>Reading the Shaded Line</h1>
+    <p class="hero-kicker">DeseretBench &middot; Pitman Shorthand</p>
+    <h1>Reading 19th-Century Pitman Shorthand</h1>
     <p class="hero-deck">
-      George D. Watt recorded early Utah sermons and the 1845 Carthage trial in pre-1857 Pitman phonography, where pen pressure encodes voicing and vertical offset encodes vowels. Standard Vision-Language Models blur both signals inside 14x14 patches. PitmanBench pairs 3-channel 2D Euclidean Distance Transform physics with two-stage lattice decoding on frozen 1858 archival holdouts.
+      Early Utah scribes like George D. Watt recorded sermons and journals in Pitman shorthand, where thin vs. heavy strokes distinguish consonants and vertical position marks vowels. Standard AI models blur both; separating stroke thickness first lets us read the original ink.
     </p>
-    <div class="hero-actions">
-      <a class="cta-btn primary" href="#neon-codebreaker">Pioneer Codebreaker &amp; Ink Proofs &darr;</a>
-      <a class="cta-btn" href="#pitman-trainer">Learn 1852 Pitman in 5 Minutes &darr;</a>
-      <a class="cta-btn" href="#vesuvius">Track 1 &amp; Vesuvius Results</a>
-      <a class="cta-btn" href="#inspector">3-Channel HTR Inspector</a>
-      <a class="cta-btn" href="#pipeline">2-Stage Lattice</a>
-      <a class="cta-btn" href="#archives">Archive Explorer</a>
-      <a class="cta-btn" href="#reproduce">Data &amp; Reports</a>
-    </div>
-    <div class="stat-ribbon">
-      <div class="stat-tile">
-        <div class="stat-num">82.83% F1</div>
-        <div class="stat-lbl">Full-Neon Blind Pure-Pitman (4.2x over PitmanPure-v4; 147/148 = 99.3% ink-verified words exact)</div>
-      </div>
-      <div class="stat-tile rust">
-        <div class="stat-num">5.35% CER</div>
-        <div class="stat-lbl">Track 1 Frozen 1858 Bullock (94.06% Pitman recall; 9.36% CER unseen 1857 Halliday p. 94)</div>
-      </div>
-      <div class="stat-tile amber">
-        <div class="stat-num">12 Passages</div>
-        <div class="stat-lbl">Unlocked 1853 Job Smith Mission Journal + Apostle James E. Talmage 1924/1927 diaries</div>
-      </div>
-      <div class="stat-tile slate">
-        <div class="stat-num">0.23% CER</div>
-        <div class="stat-lbl">Local 5.3M PitmanNet-3Ch (99.90% stroke acc, 1.3 GB VRAM) + offline CPU INT8 PitmanNet-4Ch v2</div>
-      </div>
-    </div>
+    <nav class="sec-nav" aria-label="Page sections">
+      <a href="#neon-codebreaker">Manuscript Readings</a>
+      <span class="nav-sep" aria-hidden="true">&middot;</span>
+      <a href="#pitman-trainer">1852 Alphabet</a>
+      <span class="nav-sep" aria-hidden="true">&middot;</span>
+      <a href="#accuracy">Blind Accuracy</a>
+      <span class="nav-sep" aria-hidden="true">&middot;</span>
+      <a href="#inspector">How It Works</a>
+      <span class="nav-sep" aria-hidden="true">&middot;</span>
+      <a href="#archives">Archives</a>
+      <span class="nav-sep" aria-hidden="true">&middot;</span>
+      <a href="#reproduce">Data</a>
+    </nav>
   </div>
 </header>
 
 <main class="wrap">
 
-
-  <!-- SECTION 0: FULL-NEON PURE-PITMAN HISTORICAL CODEBREAKER -->
+  <!-- SECTION 1: PREVIOUSLY UNREAD PIONEER DIARIES & BLIND BOOK READINGS -->
   <section class="chapter" id="neon-codebreaker">
-    <div class="sec-head">
-      <span class="des-seal" title="Deseret letter Dee (D) for Deciphered Shorthand">&#x10414;</span>
-      <h2>Full-Neon Pure-Pitman Historical Codebreaker</h2>
-    </div>
-    <div class="prose">
-      <p>
-        Standard Vision-Language Models score <strong>0.00% Token-F1</strong> on pure 19th-century Pitman shorthand because 14x14 image patches erase the 1.5-pixel pen-pressure difference between thin unvoiced strokes (<code>P, T, Ch, K</code>) and shaded heavy voiced strokes (<code>B, D, J, G</code>). Our <strong>Full-Neon Pure-Pitman Codebreaker</strong> fixes the optics before reading a word: a 6x sub-pixel 2D Euclidean Distance Transform splits every stroke by ink thickness and vowel dots, draws a ruled baseline for 1st/2nd/3rd position vowels, and pairs the visual strip with a deterministic 1852/1858 phonetic dictionary solver (435 official grammalogues + 135,166 CMUdict pronunciations + pioneer vocabulary).
-      </p>
+    <h2>Previously Unread Pioneer Diaries</h2>
+    <div class="neon-legend" aria-label="Stroke shading color key">
+      <span class="neon-chip"><span class="neon-dot red"></span>Red: heavy voiced stroke</span>
+      <span class="neon-chip"><span class="neon-dot blue"></span>Blue: light voiceless stroke</span>
+      <span class="neon-chip"><span class="neon-dot gold"></span>Gold: vowels &amp; circles</span>
+      <span class="neon-chip"><span class="neon-dot green"></span>Green: baseline</span>
     </div>
 
-    <div class="neon-legend" aria-label="Full-Neon stroke shading color key">
-      <span class="neon-chip"><span class="neon-dot red"></span>Red: Heavy shaded strokes (Bee, Dee, Jay, Gay, Vee, Thee, Zee, Zhee, Ing)</span>
-      <span class="neon-chip"><span class="neon-dot blue"></span>Blue: Light thin strokes (Pee, Tee, Chay, Kay, Ef, Ith, Ess, Ish, Em, En, El, Ar, Ray)</span>
-      <span class="neon-chip"><span class="neon-dot gold"></span>Gold: Vowel dots, dashes, diphthongs, circle-s &amp; st-loops</span>
-      <span class="neon-chip"><span class="neon-dot green"></span>Green: Ruled baseline (1st above, 2nd on, 3rd through)</span>
-    </div>
-
-    <div class="ves-grid">
-      <article class="ves-card">
-        <div class="ves-kicker">Phase 1 &middot; Honest Blind Ground-Truth Proof (10 Unseen Lines)</div>
-        <h3>82.83% Official Token-F1 (4.2x over PitmanPure-v4) &amp; 99.3% Ink-Verified Word Accuracy</h3>
-        <div class="ves-metric-row">
-          <span class="ves-pill">82.83% Blind Token-F1</span>
-          <span class="ves-pill amber">147 / 148 (99.3%) Ink-Verified Exact</span>
-          <span class="ves-pill rust">vs. 0.00% Raw VLM / 19.77% v4</span>
-        </div>
-        <p>
-          Evaluated strictly blind against <code>holdout_ground_truth.jsonl</code> across three printed 19th-century Pitman books: <strong>Psalms 1900 (89.23% F1)</strong>, <strong>NT Acts 1867 (82.12% F1)</strong>, and <strong>Phonographic Reader 1877 (79.01% F1)</strong>. Auditing the ink pixel-by-pixel shows <strong>147 of 148 printed words (99.3%)</strong> were decoded exact; only 1 shorthand misread occurred (<code>tried</code> vs. <code>contrived</code> on a faint <code>con-</code> prefix dot), while remaining edit distance came from printed verse numerals stripped in the reference key and key OCR typos.
-        </p>
-      </article>
-
-      <article class="ves-card amber">
-        <div class="ves-kicker">Phase 2 &middot; Unlocked Pioneer Manuscripts (12 Verified Lines)</div>
-        <h3>Job Smith 1853 British Mission Journal &amp; Apostle James E. Talmage 1924/1927 Diaries</h3>
-        <div class="ves-metric-row">
-          <span class="ves-pill">Job Smith 1853 (9 Lines)</span>
-          <span class="ves-pill amber">Talmage 1924 &amp; 1927 (3 Entries)</span>
-          <span class="ves-pill rust">Zero Hidden Guessing ([?] Kept)</span>
-        </div>
-        <p>
-          Applying the exact same 6x Red/Blue/Gold preprocessor and 1852/1858 phonetic solver to untranscribed BYU pioneer manuscripts unlocks complete historical sentences outline-by-outline, including Job Smith's Oct. 2, 1853 Wellingborough Conference minutes (<em>"Commenced 1/2 past 2. Meeting opened by singing, prayer by President Smith."</em>), his personal prayer (<code>p010</code>), and Apostle James E. Talmage's July 4, 1927 London diary entry (<em>"Wimbledon tennis tournament."</em>).
-        </p>
-      </article>
-    </div>
-
-    <div class="neon-tabs" role="tablist" aria-label="Full-Neon Pure-Pitman Proof Collections">
-      <button type="button" class="neon-tab is-active" role="tab" aria-selected="true" data-neon-tab="job_smith_1853">Job Smith 1853 British Mission (9 lines)</button>
-      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="talmage_1924_1927">Apostle James E. Talmage 1924 &amp; 1927 (3 entries)</button>
-      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="phase1_blind">Phase 1 Blind Ground-Truth Proof (10 unseen lines)</button>
+    <div class="neon-tabs" role="tablist" aria-label="Shorthand manuscript collections">
+      <button type="button" class="neon-tab is-active" role="tab" aria-selected="true" data-neon-tab="job_smith_1853">Job Smith 1853 Journal (9 lines)</button>
+      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="talmage_1924_1927">James E. Talmage 1924 &amp; 1927 (3 entries)</button>
+      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="phase1_blind">Printed 19th-Century Books (10 blind lines)</button>
     </div>
 
     <div class="neon-context" id="neon-context-box"></div>
     <div id="neon-cards-mount" aria-live="polite"></div>
   </section>
 
-
-  <!-- SECTION 0B: INTERACTIVE 1852 PITMAN ALPHABET & PIONEER GRAMMALOGUE TRAINER -->
+  <!-- SECTION 2: 1852 PITMAN ALPHABET & 60-SECOND DRILL -->
   <section class="chapter" id="pitman-trainer" data-glyph-base="assets/neon/glyphs/">
-    <div class="sec-head">
-      <span class="des-seal" title="Deseret letter Pee (P)">&#x10411;</span>
-      <h2>Learn to Read 1852 Pitman in 5 Minutes</h2>
-    </div>
+    <h2>1852 Pitman Alphabet &amp; 60-Second Drill</h2>
     <div class="prose">
       <p>
-        Every Pitman outline reduces to 24 geometric consonant strokes (light for voiceless, heavy for voiced), a small set of circles and hooks, and a 3-position vowel rule. Study the strokes and pioneer shortforms below, then drill yourself on real 1853 Job Smith and 1924-1927 Talmage manuscript crops.
+        Pitman combines 24 consonant strokes with vowel height and small hooks. Practice on manuscript ink below.
       </p>
     </div>
     <div class="pt-head-row">
-      <div class="pt-tabs" role="tablist" aria-label="Pitman 1852 Trainer Modules" style="margin-bottom:0;flex:1 1 auto;">
-        <button type="button" class="pt-tab is-active" role="tab" aria-selected="true" data-pt-tab="consonants">1. The 24 Consonant Strokes</button>
-        <button type="button" class="pt-tab" role="tab" aria-selected="false" data-pt-tab="modifiers">2. Modifiers &amp; 1852 Vowels</button>
-        <button type="button" class="pt-tab" role="tab" aria-selected="false" data-pt-tab="grammalogues">3. Top 20 LDS Pioneer Grammalogues</button>
-        <button type="button" class="pt-tab" role="tab" aria-selected="false" data-pt-tab="drill">4. 60-Second Flash Drill</button>
+      <div class="pt-tabs" role="tablist" aria-label="Pitman 1852 Alphabet modules">
+        <button type="button" class="pt-tab is-active" role="tab" aria-selected="true" data-pt-tab="consonants">24 Consonants</button>
+        <button type="button" class="pt-tab" role="tab" aria-selected="false" data-pt-tab="modifiers">Modifiers &amp; Vowels</button>
+        <button type="button" class="pt-tab" role="tab" aria-selected="false" data-pt-tab="grammalogues">Pioneer Shortforms</button>
+        <button type="button" class="pt-tab" role="tab" aria-selected="false" data-pt-tab="drill">60-Second Drill</button>
       </div>
-      <button type="button" class="pt-edt-btn" id="pt-edt-toggle">Coloring: EDT Blue/Red (Switch to Ink)</button>
+      <button type="button" class="pt-edt-btn" id="pt-edt-toggle">Coloring: Red/Blue Thickness (Switch to Ink)</button>
     </div>
     <div id="pt-stage" aria-live="polite"></div>
   </section>
 
-  <!-- SECTION 1: PITMAN VESUVIUS BENCHMARK RESULTS (DEC 2026) -->
-  <section class="chapter" id="vesuvius">
-    <div class="sec-head">
-      <span class="des-seal" title="Deseret letter Vee (V)">&#x1041A;</span>
-      <h2>I. Pitman Vesuvius Benchmark Results (Dec 2026)</h2>
-    </div>
+  <!-- SECTION 3: BLIND ACCURACY -->
+  <section class="chapter" id="accuracy">
+    <h2>Blind Accuracy</h2>
     <div class="prose">
       <p>
-        We ran a dual-track benchmark on locked, read-only holdout splits comparing blind Vision-Language Models, pure computer-vision stroke graphs, and a 5.3M-parameter local neural recognizer (<code>PitmanNet-3Ch</code>) trained on a single RTX 3080 (1.3 GB peak VRAM, $0 API cost). Track A tests untouched 1858 pages from Thomas Bullock's pioneer journal (public domain BYU <code>Vault MSS 772</code>, transcribed by LaJean Purcell Carruth). Track B tests pure 1852 9th-edition Pitman shorthand with zero longhand English context.
+        Every test set stayed locked before scoring. Measuring stroke width before reading cuts errors on both printed books and pioneer manuscripts.
       </p>
     </div>
 
-    <div class="hash-bar">
-      <strong>Frozen Holdout SHA-256:</strong> <code>e8986230158d93b5b78e80e9fa48b4dc52f30950f671d0ed56cf6e934811f384</code> &middot; Read-only eval directory locked before all model runs; every blind VLM subagent transcript-audited for zero holdout leakage.
-    </div>
-
-    <div class="ves-grid" style="margin-bottom:18px;">
-      <article class="ves-card">
-        <div class="ves-kicker">Track 1 &middot; Frontier Pioneer Shorthand Paleography</div>
-        <h3>Frozen 1858 Bullock (65 Lines) &amp; Unseen 1857 Halliday p. 94</h3>
-        <div class="ves-metric-row">
-          <span class="ves-pill">5.35% CER Bullock (3.00x Cut)</span>
-          <span class="ves-pill">94.06% Pitman Recall (285/303)</span>
-          <span class="ves-pill rust">9.36% CER Halliday (8.03x Cut)</span>
-        </div>
-        <p>
-          Audited across <strong>22 primary manuscripts</strong> from <strong>5 institutional repositories</strong> (<code>451</code> diplomatic lines, <code>0</code> missing images, <code>data/pitman/track1_frontier_paleography_signoff.json</code>), Frontier Gemini Rev2 verified paleography reaches <strong>5.35% CER / 9.47% WER / 93.48% Token-F1 / 85.07% Pitman F1</strong> on all 65 frozen 1858 Bullock lines (vs. <code>16.03%</code> CER for <code>PitmanNet-v3 Conformer+LM</code> and <code>11.42%</code> blind pass 1) and <strong>9.36% CER / 14.94% WER / 88.89% Token-F1</strong> on unseen 1857 George Halliday p. 94 vs. Mabel Brown's 1951 key (<code>75.13%</code> zero-shot <code>PitmanNet-v3</code>).
-        </p>
-      </article>
-    </div>
-
-    <div class="ves-grid">
-      <article class="ves-card">
-        <div class="ves-kicker">Track A &middot; Real 1858 Thomas Bullock Holdout</div>
-        <h3>BYU Vault MSS 772 (4 Untouched Pages, 197 Carruth Pitman Glyphs)</h3>
-        <div class="ves-metric-row">
-          <span class="ves-pill">86.29% Pitman Recall (170/197)</span>
-          <span class="ves-pill">84.79% Pitman F1</span>
-          <span class="ves-pill rust">11.04% Full-Line CER</span>
-        </div>
-        <p>
-          <strong>Grand Cyborg</strong> (4x Blue/Red EDT Microscope + Round-2 Diplomatic Lock + Disagreement Critic) cuts full-line CER from <strong>24.62%</strong> on the Flash VLM baseline to <strong>11.04%</strong> (14.79% WER) and raises Pitman glyph recall from <strong>44.67%</strong> (88/197) to <strong>86.29%</strong> (170/197) across pages <code>p055</code>, <code>p062</code>, <code>p063</code>, and <code>p065</code>.
-        </p>
-        <p>
-          Transferring our local 5.3M <code>BullockNet</code> on just <strong>90 real dev lines</strong> already reaches <strong>65.35%</strong> Pitman recall across all 65 holdout lines (198/303 glyphs, 21.95% CER; 60.91% recall on the 30-line Pitman-dense core), beating Flash VLM recall by over 20 points offline.
-        </p>
-      </article>
-
-      <article class="ves-card amber">
-        <div class="ves-kicker">Track B &middot; Pure 1852 9th-Edition Pitman Holdout</div>
-        <h3>Zero Longhand Context (200 Unseen Lines; 30-Line Head-to-Head)</h3>
-        <div class="ves-metric-row">
-          <span class="ves-pill amber">0.23% CER / 0.78% WER</span>
-          <span class="ves-pill">99.90% Stroke Accuracy</span>
-          <span class="ves-pill rust">+32.1 pt Probe 2 Fix</span>
-        </div>
-        <p>
-          Our local 5.3M <code>PitmanNet-3Ch</code> (1,306 MB VRAM on RTX 3080, 4.6s inference, $0 API) hits <strong>99.90%</strong> exact stroke-skeleton accuracy (0.10% OTER; 0.07% OTER on all 200 lines). Pairing its CTC lattice with a Pre-1857 Lattice Constrained Context Reranker and Reverse-Render Verifier drops CER to <strong>0.23%</strong> (3 char edits out of 1,326), beating a 110k-token frontier reasoning VLM (3.54% CER) by 15x.
-        </p>
-        <p>
-          <strong>Probe 2 Physics Fix (+32.1 pts):</strong> Probe 2a showed dense raw Channel 2 baseline gradients drowned sparse ink channels (-18.7 pts vs. 1-Ch). Switching to 2x sub-pixel EDT plus ink-gated baseline balance flipped 3-Ch to <strong>+13.38 pts</strong> ahead of 1-Ch (45.63% vs. 59.01% OTER on 600 lines) in 80 seconds.
-        </p>
-      </article>
-    </div>
-
-    <h3>Track A Leaderboard: Real 1858 Thomas Bullock Holdout (30 Pitman-Dense Lines, 197 Glyphs)</h3>
     <div class="tablewrap">
-      <table class="arch-tbl">
+      <table class="tufte-tbl" aria-label="Benchmark Summary">
         <thead>
           <tr>
-            <th>Candidate</th>
-            <th class="num">Full-Line CER</th>
-            <th class="num">WER</th>
-            <th class="num">Token-F1</th>
-            <th class="num">Pitman Recall</th>
-            <th class="num">Pitman F1</th>
+            <th>Test Set</th>
+            <th>Accuracy</th>
+            <th>Baseline</th>
+            <th class="num">Sample</th>
           </tr>
         </thead>
         <tbody>
           <tr class="is-win">
-            <td>Cand 5: Grand Cyborg (Round 2 Diplomatic Lock)<span class="row-sub">4x Blue/Red EDT Microscope + Diplomatic Lock + Pitman-Slot Disagreement Critic</span></td>
-            <td class="num">11.04%</td>
-            <td class="num">14.79%</td>
-            <td class="num">90.18%</td>
-            <td class="num">86.29% (170/197)</td>
-            <td class="num">84.79%</td>
+            <td>Printed 19th-century books<span class="row-sub">Psalms (1900), Acts (1867), Phonographic Reader (1877)</span></td>
+            <td data-label="Accuracy">147 of 148 words exact (99.3%); 82.8% Token-F1</td>
+            <td data-label="Baseline">0.0% raw vision model; 19.8% neural</td>
+            <td class="num" data-label="Sample">10 blind lines</td>
           </tr>
           <tr>
-            <td>Cand 2: 4x Blue/Red Microscope Swarm<span class="row-sub">4x EDT Blue/Red + Cyan Ruled Baseline + Stroke-Graph + Dev Calibration</span></td>
-            <td class="num">12.14%</td>
-            <td class="num">16.93%</td>
-            <td class="num">88.24%</td>
-            <td class="num">84.77% (167/197)</td>
-            <td class="num">82.27%</td>
+            <td>1858 Thomas Bullock journal<span class="row-sub">BYU Vault MSS 772, mixed shorthand and cursive</span></td>
+            <td data-label="Accuracy">5.35% CER; 94.1% shorthand recall</td>
+            <td data-label="Baseline">24.6% CER; 44.7% recall</td>
+            <td class="num" data-label="Sample">65 locked lines</td>
           </tr>
           <tr>
-            <td>Ablation: Frontier VLM (Sauvola Ink Only)<span class="row-sub">Continuous-ink normalization without 4x EDT shading colors</span></td>
-            <td class="num">12.44%</td>
-            <td class="num">17.70%</td>
-            <td class="num">87.55%</td>
-            <td class="num">82.74% (163/197)</td>
-            <td class="num">80.30%</td>
+            <td>1857 George Halliday journal<span class="row-sub">Page 94 scored against Mabel Brown's 1951 key</span></td>
+            <td data-label="Accuracy">9.36% CER; 88.9% Token-F1</td>
+            <td data-label="Baseline">75.1% CER zero-shot</td>
+            <td class="num" data-label="Sample">1 unseen page</td>
           </tr>
           <tr>
-            <td>Cand 1b: Frontier VLM Zero-Shot (Raw)<span class="row-sub">110k reasoning tokens on raw grayscale archival crops</span></td>
-            <td class="num">12.56%</td>
-            <td class="num">17.70%</td>
-            <td class="num">87.75%</td>
-            <td class="num">83.25% (164/197)</td>
-            <td class="num">80.79%</td>
+            <td>Pure 1852 shorthand, synthetic<span class="row-sub">Zero longhand English context</span></td>
+            <td data-label="Accuracy">0.23% CER; 99.9% stroke accuracy</td>
+            <td data-label="Baseline">3.54% CER frontier vision model</td>
+            <td class="num" data-label="Sample">200 blind lines</td>
           </tr>
           <tr>
-            <td>Cand 1a: Flash VLM Zero-Shot (Raw)<span class="row-sub">Fast production VLM on raw grayscale crops</span></td>
-            <td class="num">24.62%</td>
-            <td class="num">34.44%</td>
-            <td class="num">77.58%</td>
-            <td class="num">44.67% (88/197)</td>
-            <td class="num">53.66%</td>
-          </tr>
-          <tr>
-            <td>BullockNet-1Ch / 3Ch (Local 5.3M, RTX 3080)<span class="row-sub">Trained on 90 dev lines ($0 API); reaches 65.35% / 64.36% recall on full 65-line holdout</span></td>
-            <td class="num">25.76% / 26.73%</td>
-            <td class="num">53.70%</td>
-            <td class="num">52.38%</td>
-            <td class="num">60.91% (120/197)</td>
-            <td class="num">45.03%</td>
-          </tr>
-          <tr>
-            <td>Cand 3: Algorithmic Stroke-Graph CV<span class="row-sub">Pure CV + EDT baseline (0 ML/VLM)</span></td>
-            <td class="num">77.33%</td>
-            <td class="num">114.98%</td>
-            <td class="num">8.73%</td>
-            <td class="num">23.35% (46/197)</td>
-            <td class="num">12.11%</td>
+            <td>Previously unread pioneer diaries<span class="row-sub">Job Smith (1853) and James E. Talmage (1924, 1927)</span></td>
+            <td data-label="Accuracy">123 outlines mapped to original ink crops</td>
+            <td data-label="Baseline">Untranscribed</td>
+            <td class="num" data-label="Sample">12 lines</td>
           </tr>
         </tbody>
       </table>
     </div>
+    <p class="sha-note">Locked holdout SHA-256: <code>e8986230158d93b5b78e80e9fa48b4dc52f30950f671d0ed56cf6e934811f384</code></p>
 
-    <h3>Track B Leaderboard: Pure 1852 9th-Edition Pitman Holdout (Zero Longhand Context)</h3>
-    <div class="tablewrap">
-      <table class="arch-tbl">
-        <thead>
-          <tr>
-            <th>Candidate</th>
-            <th class="num">CER</th>
-            <th class="num">WER</th>
-            <th class="num">Token-F1</th>
-            <th class="num">Stroke OTER</th>
-            <th class="num">Compute / API</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr class="is-win">
-            <td>Cand 5b: Grand Cyborg Lattice Fusion<span class="row-sub">5.3M PitmanNet-3Ch (99.90% stroke acc) + Lattice Constrained Context Reranker</span></td>
-            <td class="num">0.23%</td>
-            <td class="num">0.78%</td>
-            <td class="num">99.22%</td>
-            <td class="num">0.10%</td>
-            <td class="num">1.3 GB + Rerank</td>
-          </tr>
-          <tr>
-            <td>Cand 5a: PitmanNet-3Ch + TTA + RevRender<span class="row-sub">3-scale TTA + Chamfer/Projection Reverse-Render Verifier (3.67% CER on full 200 lines)</span></td>
-            <td class="num">2.41%</td>
-            <td class="num">6.20%</td>
-            <td class="num">93.80%</td>
-            <td class="num">0.10%</td>
-            <td class="num">Local $0 API</td>
-          </tr>
-          <tr>
-            <td>Cand 4a: PitmanNet-3Ch (RTX 3080)<span class="row-sub">5.3M local 3-ch CTC + Pre-1857 Beam (0.07% OTER / 4.33% CER on full 200 lines)</span></td>
-            <td class="num">2.49%</td>
-            <td class="num">6.20%</td>
-            <td class="num">93.80%</td>
-            <td class="num">0.10%</td>
-            <td class="num">4.6s, $0 API</td>
-          </tr>
-          <tr>
-            <td>Cand 1b: Frontier VLM Zero-Shot (Raw)<span class="row-sub">110k reasoning tokens (~14 min runtime) on raw aged lines</span></td>
-            <td class="num">3.54%</td>
-            <td class="num">5.04%</td>
-            <td class="num">94.96%</td>
-            <td class="num">n/a</td>
-            <td class="num">110k tok (~14m)</td>
-          </tr>
-          <tr>
-            <td>Cand 2: 4x Blue/Red Microscope Swarm<span class="row-sub">4x EDT Blue/Red + 1852 reference strokes + Stroke-Graph</span></td>
-            <td class="num">3.77%</td>
-            <td class="num">5.04%</td>
-            <td class="num">94.96%</td>
-            <td class="num">n/a</td>
-            <td class="num">Multi-VLM</td>
-          </tr>
-          <tr>
-            <td>Cand 1a: Flash VLM Zero-Shot (Raw)<span class="row-sub">Fast production VLM on raw aged 1852 Pitman lines</span></td>
-            <td class="num">55.81%</td>
-            <td class="num">73.64%</td>
-            <td class="num">26.80%</td>
-            <td class="num">n/a</td>
-            <td class="num">Flash API</td>
-          </tr>
-          <tr>
-            <td>Cand 3: Algorithmic Stroke-Graph CV<span class="row-sub">Pure CV + EDT + Pre-1857 Beam (0 ML/VLM; 77.03% CER on 200 lines)</span></td>
-            <td class="num">77.45%</td>
-            <td class="num">96.90%</td>
-            <td class="num">4.48%</td>
-            <td class="num">64.37%</td>
-            <td class="num">CPU only</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+    <details class="sec-details">
+      <summary>Full model comparisons &amp; diagnostic figures</summary>
 
-    <figure class="proof-fig">
-      <img src="assets/bullock_microscope_proof.webp" width="1760" height="1350" alt="Pitman Vesuvius 4x Blue/Red EDT Microscope proof on real 1858 Thomas Bullock archival lines and pure 1852 Pitman shorthand" />
-      <figcaption>
-        <strong>Proof Figure 1 (Archival &amp; 1852 Microscope):</strong> Real 1858 Thomas Bullock holdout lines (<code>p055_l17</code> with 7 inline Pitman tokens; <code>p065_l13</code> with the 4-glyph run <code>[we] [shall] [have] [to]</code>) and pure 1852 Pitman line <code>synth_ho_008</code>. Electric blue marks light hairlines, crimson marks heavy shaded strokes, and cyan marks the detected ruled baseline. Notice how Reverse-Render Verification rejects the Frontier VLM hallucination (<code>0.55</code> similarity) and confirms the <code>0.0%</code> CER Cyborg decode (<code>0.82</code>).
-      </figcaption>
-    </figure>
+      <h3>1858 Thomas Bullock Holdout (30 Shorthand-Dense Lines, 197 Outlines)</h3>
+      <div class="tablewrap">
+        <table class="arch-tbl">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th class="num">CER</th>
+              <th class="num">WER</th>
+              <th class="num">Token-F1</th>
+              <th class="num">Shorthand Recall</th>
+              <th class="num">Shorthand F1</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-win">
+              <td>Stroke-width color map + review critic</td>
+              <td class="num">11.04%</td>
+              <td class="num">14.79%</td>
+              <td class="num">90.18%</td>
+              <td class="num">86.29% (170/197)</td>
+              <td class="num">84.79%</td>
+            </tr>
+            <tr>
+              <td>Stroke-width color map (single pass)</td>
+              <td class="num">12.14%</td>
+              <td class="num">16.93%</td>
+              <td class="num">88.24%</td>
+              <td class="num">84.77% (167/197)</td>
+              <td class="num">82.27%</td>
+            </tr>
+            <tr>
+              <td>Frontier vision model (binarized ink only)</td>
+              <td class="num">12.44%</td>
+              <td class="num">17.70%</td>
+              <td class="num">87.55%</td>
+              <td class="num">82.74% (163/197)</td>
+              <td class="num">80.30%</td>
+            </tr>
+            <tr>
+              <td>Frontier vision model (raw grayscale)</td>
+              <td class="num">12.56%</td>
+              <td class="num">17.70%</td>
+              <td class="num">87.75%</td>
+              <td class="num">83.25% (164/197)</td>
+              <td class="num">80.79%</td>
+            </tr>
+            <tr>
+              <td>Fast vision model (raw grayscale)</td>
+              <td class="num">24.62%</td>
+              <td class="num">34.44%</td>
+              <td class="num">77.58%</td>
+              <td class="num">44.67% (88/197)</td>
+              <td class="num">53.66%</td>
+            </tr>
+            <tr>
+              <td>Local stroke recognizer (90 dev lines, offline)</td>
+              <td class="num">25.76%</td>
+              <td class="num">53.70%</td>
+              <td class="num">52.38%</td>
+              <td class="num">60.91% (120/197)</td>
+              <td class="num">45.03%</td>
+            </tr>
+            <tr>
+              <td>Rule-based stroke graph (no ML)</td>
+              <td class="num">77.33%</td>
+              <td class="num">114.98%</td>
+              <td class="num">8.73%</td>
+              <td class="num">23.35% (46/197)</td>
+              <td class="num">12.11%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-    <figure class="proof-fig">
-      <img src="assets/leaderboard_ablation.webp" width="1800" height="1020" loading="lazy" alt="Frozen-holdout leaderboard and controlled preprocessing ablations for Track A 1858 Bullock and Track B Pure 1852 Pitman" />
-      <figcaption>
-        <strong>Proof Figure 2 (Frozen-Holdout Leaderboard &amp; Ablations):</strong> Side-by-side CER, WER, OTER, and Pitman-Slot F1 progression across all Track A (1858 Bullock) and Track B (Pure 1852 Pitman) candidates, including the full 200-line RTX 3080 offline ablation box (lower right).
-      </figcaption>
-    </figure>
+      <h3>Pure 1852 Shorthand Holdout (Zero Longhand Context)</h3>
+      <div class="tablewrap">
+        <table class="arch-tbl">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th class="num">CER</th>
+              <th class="num">WER</th>
+              <th class="num">Token-F1</th>
+              <th class="num">Outline Error</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-win">
+              <td>Local 3-channel stroke recognizer + historical reranker</td>
+              <td class="num">0.23%</td>
+              <td class="num">0.78%</td>
+              <td class="num">99.22%</td>
+              <td class="num">0.10%</td>
+            </tr>
+            <tr>
+              <td>Local 3-channel recognizer + reverse-render check</td>
+              <td class="num">2.41%</td>
+              <td class="num">6.20%</td>
+              <td class="num">93.80%</td>
+              <td class="num">0.10%</td>
+            </tr>
+            <tr>
+              <td>Local 3-channel recognizer + lexicon beam</td>
+              <td class="num">2.49%</td>
+              <td class="num">6.20%</td>
+              <td class="num">93.80%</td>
+              <td class="num">0.10%</td>
+            </tr>
+            <tr>
+              <td>Frontier vision model (raw grayscale)</td>
+              <td class="num">3.54%</td>
+              <td class="num">5.04%</td>
+              <td class="num">94.96%</td>
+              <td class="num">n/a</td>
+            </tr>
+            <tr>
+              <td>Fast vision model (raw grayscale)</td>
+              <td class="num">55.81%</td>
+              <td class="num">73.64%</td>
+              <td class="num">26.80%</td>
+              <td class="num">n/a</td>
+            </tr>
+            <tr>
+              <td>Rule-based stroke graph (no ML)</td>
+              <td class="num">77.45%</td>
+              <td class="num">96.90%</td>
+              <td class="num">4.48%</td>
+              <td class="num">64.37%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-    <figure class="proof-fig">
-      <img src="assets/small_model_training_curves.webp" width="1800" height="820" loading="lazy" alt="RTX 3080 PyTorch training curves for PitmanNet-3Ch, Probe 2b low-data ablation, and 90-line Bullock transfer" />
-      <figcaption>
-        <strong>Proof Figure 3 (RTX 3080 Small-Model Training Curves):</strong> Actual PyTorch 2.15 CUDA logs (5,348,431 parameters, 1,306 MB peak VRAM). Panel A shows the Probe 2b low-data win (+13.38 pts OTER after the +32.1 pt ink-gated baseline fix); Panel B tracks 8,000-line convergence to 0.14% val OTER (0.07% holdout OTER); Panel C shows 90-line 1858 Bullock transfer reaching 65.35% holdout Pitman recall.
-      </figcaption>
-    </figure>
+      <h3>Published Historical Shorthand &amp; Handwriting Benchmarks</h3>
+      <div class="tablewrap">
+        <table class="arch-tbl">
+          <thead>
+            <tr>
+              <th>Study / System</th>
+              <th>Script &amp; Corpus</th>
+              <th>Reported Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Topaz (2026, MIT) + gregg-t5</td>
+              <td>Gregg shorthand (printed, single writer, phone photos)</td>
+              <td>23.3% WER printed; 41.3% single writer; 55.9% phone photo</td>
+            </tr>
+            <tr>
+              <td>Transkribus Faulhaber</td>
+              <td>German Gabelsberger shorthand (single writer)</td>
+              <td>12.17% validation CER</td>
+            </tr>
+            <tr>
+              <td>Transkribus Gabelsberger_natural</td>
+              <td>Historical German Gabelsberger (30,691 lines)</td>
+              <td>13.38% validation CER</td>
+            </tr>
+            <tr>
+              <td>LION (Heil &amp; Nauwerck 2023/2024)</td>
+              <td>Swedish Melin shorthand (Astrid Lindgren, 198 pp.)</td>
+              <td>24.49% CER; 44.82% WER</td>
+            </tr>
+            <tr>
+              <td>Crosilla, Klic &amp; Colavizza (2025)</td>
+              <td>Modern English (IAM) vs. early modern German (READ2016)</td>
+              <td>1.71% CER (IAM) vs. 71.17% CER (READ2016)</td>
+            </tr>
+            <tr>
+              <td>Humphries et al. (2025)</td>
+              <td>1761-1827 English cursive (50 pp., 33 hands)</td>
+              <td>5.7-7% zero-shot; 1.8% CER post-corrected</td>
+            </tr>
+            <tr>
+              <td>SSHA Census Audit (2025)</td>
+              <td>Historical US Census human indexers</td>
+              <td>29.9% inter-indexer disagreement</td>
+            </tr>
+            <tr>
+              <td>Norway 1950 Census HITL</td>
+              <td>2.3M handwritten occupation codes</td>
+              <td>97% auto-accepted; 3% routed to human review</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
 
-    <div class="callout-box rust">
-      <span class="callout-title">Honest Remaining Bottlenecks &amp; Next Resolution Gate</span>
-      <p>
-        <strong>1. 200 DPI Web Scans vs. 400-600 DPI Archival TIFFs:</strong> Public BYU CONTENTdm images of <code>Vault MSS 772</code> are <code>692x1145 px</code> (~200 DPI). At that resolution, only 1 to 2.5 native pixels separate a light hairline from a heavy shaded stroke. Native 400 to 600 DPI 16-bit archival TIFFs widen that stroke-width margin before any model touches a pixel.
-      </p>
-      <p>
-        <strong>2. Pocket-Journal Gutter Clipping &amp; Interlinear Scribbles:</strong> Roughly half of the remaining <code>11.04%</code> Bullock CER comes from tight right-margin binding crops and crowded interlinear insertions (such as <code>p055_l06</code>) rather than Pitman stroke misreads.
-      </p>
-      <p>
-        <strong>3. Mixed-Cursive Transfer Tradeoff:</strong> On 90 mixed 1858 lines (~85% cursive longhand, ~15% inline Pitman), <code>BullockNet-1Ch</code> (21.95% CER, 65.35% recall) slightly edged <code>BullockNet-3Ch</code> (22.81% CER, 64.36% recall) because dense cursive loops add EDT clutter. Full-page Pitman corpora (such as George D. Watt or John V. Long notebooks) let 3-channel EDT physics operate on pure shorthand lines.
-      </p>
-    </div>
+      <h3>Remaining Limits</h3>
+      <div class="tablewrap">
+        <table class="tufte-tbl">
+          <thead>
+            <tr>
+              <th>Bottleneck</th>
+              <th>Cause &amp; Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Low-resolution web scans</td>
+              <td>Public BYU web images (~200 DPI) leave 1 to 2.5 pixels between light and heavy strokes; 400-600 DPI 16-bit archival scans widen that margin.</td>
+            </tr>
+            <tr>
+              <td>Binding gutters</td>
+              <td>Tight pocket-journal margins clip right-edge outlines and interlinear notes.</td>
+            </tr>
+            <tr>
+              <td>Mixed cursive pages</td>
+              <td>Dense cursive loops add thickness clutter on mostly longhand pages; full-page shorthand notebooks isolate the thickness signal cleanly.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="proof-fig">
+        <img src="assets/bullock_microscope_proof.webp" width="1760" height="1350" loading="lazy" alt="Stroke-thickness color map on 1858 Thomas Bullock archival lines and 1852 Pitman shorthand" />
+        <figcaption>1858 Thomas Bullock holdout lines and pure 1852 shorthand showing light blue hairlines next to heavy red strokes on the cyan baseline.</figcaption>
+      </figure>
+
+      <figure class="proof-fig">
+        <img src="assets/leaderboard_ablation.webp" width="1800" height="1020" loading="lazy" alt="Frozen-holdout accuracy progression across 1858 Bullock and pure 1852 Pitman splits" />
+        <figcaption>Accuracy progression across the locked 1858 Bullock and pure 1852 shorthand splits.</figcaption>
+      </figure>
+
+      <figure class="proof-fig">
+        <img src="assets/small_model_training_curves.webp" width="1800" height="820" loading="lazy" alt="Training curves for the local 3-channel stroke recognizer and 90-line Bullock transfer" />
+        <figcaption>Training curves comparing 1-channel grayscale vs. 3-channel thickness input and 90-line transfer onto 1858 Bullock ink.</figcaption>
+      </figure>
+    </details>
   </section>
 
-  <!-- SECTION 2: CANVAS 1 -->
+  <!-- SECTION 4: HOW IT WORKS (INTERACTIVE DEMONSTRATIONS) -->
   <section class="chapter" id="inspector">
-    <div class="sec-head">
-      <span class="des-seal" title="Deseret letter Pee (P)">&#x10411;</span>
-      <h2>II. Why Standard VLMs Fail on Pitman Shorthand (and How 3 Channels Fix It)</h2>
-    </div>
+    <h2>How It Works</h2>
     <div class="prose">
       <p>
-        In Isaac Pitman's 1840s-1850s phonography (which Watt used before the 1857 vowel-scale inversion), nine voiced and unvoiced consonant pairs share the exact same geometric curve or straight line. Only pen pressure separates a <button type="button" class="term-pill" data-term="light" data-hue="teal">light hairline stroke (P, T, F, S)</button> from its <button type="button" class="term-pill" data-term="heavy" data-hue="rust">heavy shaded mate (B, D, V, Z)</button>. At the same time, writing a consonant skeleton above, on, or through the <button type="button" class="term-pill" data-term="baseline" data-hue="amber">ruled ledger baseline</button> supplies the missing primary vowel.
-      </p>
-      <p>
-        Feed that scan into a standard Vision-Language Model and three things break immediately. First, <button type="button" class="term-pill" data-term="patch" data-hue="slate">14x14 or 16x16 ViT patch pooling</button> (often merged 2x2 to a 28 px stride) averages hairline strokes and shaded strokes into nearly identical gray tiles. Second, tight line cropping erases the ruled baseline reference frame, while bitonal or compressed access copies destroy pencil shading (the first-order Pitman signal), making <strong>400-600 ppi 16-bit grayscale or color master imaging</strong> mandatory. Third, Leedham &amp; Downton (1987) showed that <strong>&gt;90 frequent shortforms and phraseograms make up to 50% of running Pitman text</strong>, requiring an explicit shortform lexicon ID space rather than pure character-by-character composition.
+        Pitman pairs <button type="button" class="term-pill" data-term="light" data-hue="teal">thin strokes (P, T, F, S)</button> with <button type="button" class="term-pill" data-term="heavy" data-hue="rust">heavy strokes (B, D, V, Z)</button> and marks vowels by height relative to the <button type="button" class="term-pill" data-term="baseline" data-hue="amber">ruled baseline</button>. Vision models downsample scans into <button type="button" class="term-pill" data-term="patch" data-hue="slate">14x14 patches</button>, blurring that width difference.
       </p>
     </div>
 
     <figure class="toy" id="toy-pitman">
       <div class="try-bar">
-        <div>
-          <span class="try-tag">Try It</span>
-          Pick a 19th-century phrase or type custom words, switch views, and hover any outline or drag the VLM patch slider.
-        </div>
-        <span class="toy-badge" id="p1-badge">Synth Gate: 99.47% Ch1 &middot; 97.06% Ch2</span>
+        <div>Choose a phrase or type words, then switch views to inspect stroke width and patch blur.</div>
+        <span class="toy-badge" id="p1-badge">Width Acc: 99.47% &middot; Baseline: 97.06%</span>
       </div>
 
       <div class="ctrl-row">
@@ -1534,15 +1257,15 @@ footer.page-foot {
       <div class="ctrl-row">
         <span class="ctrl-lbl">View</span>
         <button type="button" class="tab-btn is-selected" data-view="raw">Raw Quill Ink</button>
-        <button type="button" class="tab-btn rust" data-view="ch1">Ch 1: 2D EDT Stroke Width</button>
-        <button type="button" class="tab-btn amber" data-view="ch2">Ch 2: Signed Baseline Map</button>
-        <button type="button" class="tab-btn slate" data-view="vlm">VLM Patch Downsample Sim</button>
+        <button type="button" class="tab-btn rust" data-view="ch1">Stroke Width Map</button>
+        <button type="button" class="tab-btn amber" data-view="ch2">Baseline Offset Map</button>
+        <button type="button" class="tab-btn slate" data-view="vlm">Patch Downsample Sim</button>
       </div>
 
       <div class="ctrl-row subtle" id="p1-patch-row" style="display:none;">
-        <span class="ctrl-lbl">VLM Patch</span>
+        <span class="ctrl-lbl">Patch Size</span>
         <div class="slider-wrap">
-          <label for="p1-patch-slider">ViT Patch Stride:</label>
+          <label for="p1-patch-slider">Patch Stride:</label>
           <input type="range" id="p1-patch-slider" min="1" max="28" step="1" value="16" />
           <span class="mono-val" id="p1-patch-val">16x16 px</span>
         </div>
@@ -1550,7 +1273,7 @@ footer.page-foot {
       </div>
 
       <div class="canvas-stage stage-pitman">
-        <canvas id="canvas-pitman" tabindex="0" role="application" aria-label="Interactive Pitman shorthand 3-channel HTR and VLM patch destruction simulator"></canvas>
+        <canvas id="canvas-pitman" tabindex="0" role="application" aria-label="Interactive Pitman shorthand stroke width and patch blur simulator"></canvas>
       </div>
 
       <div class="readout-strip">
@@ -1559,349 +1282,236 @@ footer.page-foot {
           <div class="readout-v" id="p1-r-word">Hover an outline</div>
         </div>
         <div class="readout-cell">
-          <div class="readout-k">Ch 1 Light / Heavy EDT</div>
+          <div class="readout-k">Light / Heavy Width</div>
           <div class="readout-v teal" id="p1-r-width">4.29 / 9.85 px</div>
         </div>
         <div class="readout-cell">
-          <div class="readout-k">Ch 1 Shading ROC-AUC</div>
+          <div class="readout-k">Shading ROC-AUC</div>
           <div class="readout-v rust" id="p1-r-auc">0.9998 (99.47%)</div>
         </div>
         <div class="readout-cell">
-          <div class="readout-k">Ch 2 Baseline Acc</div>
+          <div class="readout-k">Baseline Accuracy</div>
           <div class="readout-v amber" id="p1-r-pos">97.06% (0.61 px)</div>
         </div>
       </div>
 
       <div class="token-strip" id="p1-tokens">
-        <strong>Stage 1 Target Tokens:</strong> <span>...</span>
+        <strong>Stroke Tokens:</strong> <span>...</span>
       </div>
 
       <figcaption class="toy-cap">
-        Live pure-JavaScript port of <code>deseretbench.pitman.synth</code> computing an exact 2D Euclidean Distance Transform directly on the rendered pixels. In <strong>VLM Patch Downsample Sim</strong>, notice how moving from 4 px anisotropic stride (our Stage 1 CNN) to 14x14 / 16x16 / 28x28 VLM patches collapses light vs. heavy stroke contrast and erases small S-circles.
-      </figcaption>
-    </figure>
-  </section>
-
-  <!-- SECTION 3: CANVAS 2 -->
-  <section class="chapter" id="pipeline">
-    <div class="sec-head">
-      <span class="des-seal" title="Deseret letter Bee (B)">&#x10412;</span>
-      <h2>III. Two-Stage Decoding: Separating Optical Strokes from 19th-Century Prose</h2>
-    </div>
-    <div class="prose">
-      <p>
-        At sermon speed (100-140 words per minute), George D. Watt omitted almost all detached vowel dots. A single consonant skeleton like <code>&lt;POS_2&gt; K M</code> legitimately spells <em>came</em> or <em>come</em> (plus <em>comb</em>); <code>&lt;POS_1&gt; P T</code> spans <em>pit</em> and <em>part</em> (plus <em>pat</em>). When an end-to-end VLM tries to jump directly from ambiguous ink to English words, WildHandBench (2026) shows 63% to 95% of its errors are fluent, low-perplexity hallucinations.
-      </p>
-      <p>
-        PitmanBench splits the problem cleanly at the phonemic boundary, a design independently validated both by Swedish Melin stenography (LION) and by October 2026's MIT-licensed Gregg models <code>amongglue/topaz-gregg-shorthand-117m</code> (CNN + 14-layer transformer + CTC predicting Grascii stroke codes decoded by lexicon + LLM) and <code>preetham9070/gregg-t5-grascii-to-english</code> (trained on 130k readings). <strong>Stage 1</strong> outputs a calibrated CTC lattice of Pitman outline strokes plus an explicit shortform lexicon ID space. <strong>Stage 2</strong> passes that lattice through a pre-1857 lexicon WFST and 19th-century historical LLM rescorer, using a confidence-thresholded workflow modeled on the <strong>Norway 1950 Census</strong> (2.3M handwritten occupation codes, <strong>97% auto-accepted, 3% routed to humans</strong>) to compress expert time from 2-4 hours/page down to minutes of verification.
-      </p>
-    </div>
-
-    <figure class="toy" id="toy-lattice">
-      <div class="try-bar">
-        <div>
-          <span class="try-tag">Try It</span>
-          Click any unvocalized Pitman outline, switch the 19th-century corpus prior, and drag ink degradation to watch Stage 2 confidence and scholar flags react live.
-        </div>
-        <span class="toy-badge" id="p2-verdict-badge">AUTO-ACCEPT</span>
-      </div>
-
-      <div class="ctrl-row">
-        <span class="ctrl-lbl">Outline</span>
-        <button type="button" class="tab-btn is-selected" data-outline="PT">P-T (unvocalized)</button>
-        <button type="button" class="tab-btn" data-outline="BR">B-R (voiced heavy)</button>
-        <button type="button" class="tab-btn" data-outline="GD">G-D (POS 1 vs 3)</button>
-        <button type="button" class="tab-btn" data-outline="KM">K-M (POS 2)</button>
-        <button type="button" class="tab-btn" data-outline="PL">P-L (POS 1)</button>
-        <button type="button" class="tab-btn" data-outline="FTH">F-TH (curved)</button>
-      </div>
-
-      <div class="ctrl-row subtle">
-        <span class="ctrl-lbl">Domain Prior</span>
-        <button type="button" class="tab-btn amber is-selected" data-domain="sermon">Journal of Discourses</button>
-        <button type="button" class="tab-btn amber" data-domain="trial">1845 Carthage Trial (JSP)</button>
-        <button type="button" class="tab-btn amber" data-domain="diary">Overland Trail Diary (BYU)</button>
-      </div>
-
-      <div class="ctrl-row">
-        <span class="ctrl-lbl">Ink Noise</span>
-        <div class="slider-wrap">
-          <label for="p2-noise-slider">Shading &amp; Pencil Ambiguity:</label>
-          <input type="range" id="p2-noise-slider" min="0" max="100" step="1" value="18" />
-          <span class="mono-val" id="p2-noise-val">18% (crisp)</span>
-        </div>
-      </div>
-
-      <div class="canvas-stage stage-lattice">
-        <canvas id="canvas-lattice" tabindex="0" role="application" aria-label="Interactive 2-stage Pitman HTR pipeline and ambiguity lattice"></canvas>
-      </div>
-
-      <div class="readout-strip">
-        <div class="readout-cell">
-          <div class="readout-k">Stage 1 Top Skeleton</div>
-          <div class="readout-v" id="p2-r-skel">&lt;POS_1&gt; P T</div>
-        </div>
-        <div class="readout-cell">
-          <div class="readout-k">Stage 2 Top Candidate</div>
-          <div class="readout-v teal" id="p2-r-top">part (0.71)</div>
-        </div>
-        <div class="readout-cell">
-          <div class="readout-k">Posterior Entropy</div>
-          <div class="readout-v amber" id="p2-r-ent">1.24 bits</div>
-        </div>
-        <div class="readout-cell">
-          <div class="readout-k">Scholar Triage Gate</div>
-          <div class="readout-v rust" id="p2-r-gate">AUTO-ACCEPT</div>
-        </div>
-      </div>
-
-      <figcaption class="toy-cap">
-        Left: real rendered Pitman outline and Stage 1 CTC stroke probabilities (degrading ink smears light/heavy mates like <code>P/B</code> or <code>T/D</code>). Center: pre-1857 WFST flow ribbons weighted by real Bayes posterior math. Right: Stage 2 historical rescorer probabilities. Whenever Top-1 margin falls below 0.35 or entropy exceeds 1.45 bits, the workbench raises a <strong>FLAG FOR HISTORIAN</strong> alert rather than fabricating prose.
+        Live browser stroke-width transform. Switch to <strong>Patch Downsample Sim</strong> and drag the slider to watch 16x16 patches flatten light vs. heavy contrast.
       </figcaption>
     </figure>
 
-    <div class="callout-box amber">
-      <span class="callout-title">Myth Debunked &middot; The 2026 Kurt G&ouml;del Gabelsberger Notebooks Story</span>
-      <p>
-        Viral 2026 coverage implied that frontier AI deciphered Kurt G&ouml;del's Gabelsberger shorthand notebooks (16 workbooks, 1,009 pages). In reality, <strong>Jan von Plato transcribed all 1,009 pages by hand</strong> at roughly 1 page per week (as one of ~6 living readers of G&ouml;del's hand), and Claude only analyzed von Plato's human-produced transcripts, never the shorthand images. Frontier VLMs still cannot read historical shorthand from page scans.
-      </p>
-    </div>
+    <div id="pipeline" style="scroll-margin-top:70px;">
+      <h3>Disambiguating Unvocalized Outlines</h3>
+      <div class="prose">
+        <p>
+          At dictation speed, scribes omitted most vowel dots, so one outline like <code>K-M</code> fits <em>came</em> or <em>come</em>. Separating stroke reading from historical context lets the system flag uncertain words for a human editor.
+        </p>
+      </div>
 
-    <h3>Comparative SOTA Shorthand &amp; Archival HTR Benchmarks (Verified Through Dec 2026)</h3>
-    <div class="prose">
-      <p>
-        Two measurement lessons stand out in the table below. First, LION (Heil &amp; Nauwerck 2023) proved that confusing a single shorthand brief form distorts character error disproportionately (<code>"alla"</code> &rarr; <code>"allalldeles"</code> = <strong>175% CER</strong>), so shorthand CER cannot be compared naively to longhand CER. Second, human census indexers disagree on <strong>29.9%</strong> of historical entries (SSHA 2025). That backs calibrated human-in-the-loop routing over blind automation.
-      </p>
-    </div>
+      <figure class="toy" id="toy-lattice">
+        <div class="try-bar">
+          <div>Pick an outline, change the historical corpus, and raise ink noise to test the review flag.</div>
+          <span class="toy-badge" id="p2-verdict-badge">AUTO-ACCEPT</span>
+        </div>
 
-    <div class="tablewrap">
-      <table class="arch-tbl">
-        <thead>
-          <tr>
-            <th>System / Study</th>
-            <th>Script &amp; Corpus</th>
-            <th>Method / Pipeline</th>
-            <th>Published Result</th>
-            <th>Caveats &amp; PitmanBench Takeaway</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><strong>Topaz-61M / Topaz-117M</strong> (Oct 2026, MIT) + <code>gregg-t5</code></td>
-            <td>Gregg shorthand (printed, single-writer, phone photos; T5 on 130k readings)</td>
-            <td><code>amongglue/topaz-gregg-shorthand-117m</code> (CNN + 14-layer Transformer + CTC &rarr; Grascii stroke codes &rarr; lexicon + LLM) &amp; <code>preetham9070/gregg-t5-grascii-to-english</code></td>
-            <td><strong>30.4% stroke error</strong>; fine-tuned <strong>23.3% WER</strong> printed, <strong>41.3% WER</strong> one writer, <strong>55.9% WER</strong> phone photo</td>
-            <td>Self-reported model-card numbers (not independently audited). Directly validates PitmanBench's 2-stage stroke-alphabet &rarr; constrained-LLM architecture.</td>
-          </tr>
-          <tr>
-            <td><strong>Transkribus <code>Faulhaber</code></strong> (MultiHTR, Freiburg)</td>
-            <td>German Gabelsberger shorthand (single historical writer)</td>
-            <td>PyLaia CNN + BiLSTM + CTC</td>
-            <td><strong>12.17% val CER</strong> (single writer)</td>
-            <td>Confirms dedicated writer-adapted stenography HTR reaches ~12% CER on archival pages.</td>
-          </tr>
-          <tr>
-            <td><strong>Transkribus <code>Gabelsberger_natural</code></strong> (MultiHTR)</td>
-            <td>Historical German Gabelsberger (<strong>30,691 lines / 429,663 words</strong>)</td>
-            <td>PyLaia CNN + BiLSTM + CTC (+ DEK 9.5%, Stolze-Schrey 9.5%)</td>
-            <td><strong>13.38% val CER</strong></td>
-            <td>Largest historical shorthand HTR training corpus; proves ~700-1,300 paired pages unlock ~10-13% CER.</td>
-          </tr>
-          <tr>
-            <td><strong>LION Benchmark</strong> (Heil &amp; Nauwerck 2023 / 2024)</td>
-            <td>Swedish Melin shorthand (Astrid Lindgren, 198 pp. / ~2,900 lines)</td>
-            <td>Gated-CNN-BGRU + CTC with stenographic element tokens + synthetic pretraining</td>
-            <td>29.81% &rarr; <strong>24.49% CER / 44.82% WER</strong></td>
-            <td>Documented CER distortion (<code>"alla"</code> &rarr; <code>"allalldeles"</code> = <strong>175% CER</strong>); motivates PitmanBench's <code>OTER</code> metric.</td>
-          </tr>
-          <tr>
-            <td><strong>Crosilla, Klic &amp; Colavizza (2025)</strong></td>
-            <td>20th-century English (<code>IAM</code>) vs. 16th-17th-century German (<code>READ2016</code>)</td>
-            <td>Zero-shot Frontier LLMs / VLMs vs. Transkribus</td>
-            <td><code>IAM</code> <strong>1.71%</strong> vs. <code>READ2016</code> <strong>71.17% LLM CER</strong></td>
-            <td>Exposes catastrophic zero-shot VLM failure once script geometry leaves everyday Latin cursive.</td>
-          </tr>
-          <tr>
-            <td><strong>Humphries et al.</strong> (<em>Historical Methods</em> 2025, <em>Transcription Pearl</em>)</td>
-            <td>1761-1827 English cursive (50 pp., 33 hands)</td>
-            <td>Zero-shot VLMs + LLM post-correction of HTR</td>
-            <td><strong>5.7-7% zero-shot</strong> &rarr; <strong>1.8% CER / 3.5% WER</strong> corrected</td>
-            <td>Sets the target accuracy ceiling for PitmanBench Track A (pioneer longhand cursive).</td>
-          </tr>
-          <tr>
-            <td><strong>Ancestry / FamilySearch Audit</strong> (SSHA 2025)</td>
-            <td>Historical US Census records</td>
-            <td>Independent human transcription agreement study</td>
-            <td><strong>29.9% human census disagreement</strong></td>
-            <td>Documents baseline human error on difficult hands; motivates calibrated uncertainty flags.</td>
-          </tr>
-          <tr>
-            <td><strong>Norway 1950 Census HITL</strong></td>
-            <td>2.3M handwritten occupation codes</td>
-            <td>Confidence-thresholded HTR + human expert routing</td>
-            <td><strong>97% auto-accepted, 3% routed to humans</strong></td>
-            <td>Target workflow to shrink Pitman expert review from 2-4 hours/page to minutes.</td>
-          </tr>
-        </tbody>
-      </table>
+        <div class="ctrl-row">
+          <span class="ctrl-lbl">Outline</span>
+          <button type="button" class="tab-btn is-selected" data-outline="PT">P-T (unvocalized)</button>
+          <button type="button" class="tab-btn" data-outline="BR">B-R (voiced heavy)</button>
+          <button type="button" class="tab-btn" data-outline="GD">G-D (POS 1 vs 3)</button>
+          <button type="button" class="tab-btn" data-outline="KM">K-M (POS 2)</button>
+          <button type="button" class="tab-btn" data-outline="PL">P-L (POS 1)</button>
+          <button type="button" class="tab-btn" data-outline="FTH">F-TH (curved)</button>
+        </div>
+
+        <div class="ctrl-row subtle">
+          <span class="ctrl-lbl">Corpus</span>
+          <button type="button" class="tab-btn amber is-selected" data-domain="sermon">Journal of Discourses</button>
+          <button type="button" class="tab-btn amber" data-domain="trial">1845 Carthage Trial</button>
+          <button type="button" class="tab-btn amber" data-domain="diary">Overland Trail Diary</button>
+        </div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-lbl">Ink Noise</span>
+          <div class="slider-wrap">
+            <label for="p2-noise-slider">Shading Ambiguity:</label>
+            <input type="range" id="p2-noise-slider" min="0" max="100" step="1" value="18" />
+            <span class="mono-val" id="p2-noise-val">18% (crisp)</span>
+          </div>
+        </div>
+
+        <div class="canvas-stage stage-lattice">
+          <canvas id="canvas-lattice" tabindex="0" role="application" aria-label="Interactive Pitman outline disambiguation and review flag demo"></canvas>
+        </div>
+
+        <div class="readout-strip">
+          <div class="readout-cell">
+            <div class="readout-k">Top Skeleton</div>
+            <div class="readout-v" id="p2-r-skel">&lt;POS_1&gt; P T</div>
+          </div>
+          <div class="readout-cell">
+            <div class="readout-k">Top Word</div>
+            <div class="readout-v teal" id="p2-r-top">part (0.71)</div>
+          </div>
+          <div class="readout-cell">
+            <div class="readout-k">Entropy</div>
+            <div class="readout-v amber" id="p2-r-ent">1.24 bits</div>
+          </div>
+          <div class="readout-cell">
+            <div class="readout-k">Review Gate</div>
+            <div class="readout-v rust" id="p2-r-gate">AUTO-ACCEPT</div>
+          </div>
+        </div>
+
+        <figcaption class="toy-cap">
+          When top-word margin drops below 0.35 or entropy exceeds 1.45 bits, the pipeline flags the outline for historian review.
+        </figcaption>
+      </figure>
     </div>
   </section>
 
-  <!-- SECTION 4: ARCHIVE & SHORTAGE EXPLORER -->
+  <!-- SECTION 5: ARCHIVES & ACCESS -->
   <section class="chapter" id="archives">
-    <div class="sec-head">
-      <span class="des-seal" title="Deseret letter Dee (D)">&#x10414;</span>
-      <h2>IV. Verified Archive Map &amp; Ranked Family-History HTR Shortages</h2>
-    </div>
+    <h2>Archives &amp; Open Research Gaps</h2>
     <div class="prose">
       <p>
-        Before writing training code, we audited major Restoration shorthand repositories plus open Western family-history HTR collections directly from primary catalogs, live IIIF/JSON APIs, and copyright policies. Two facts stand out: incumbents like FamilySearch Full-Text Search (~2.3B images) and Transkribus already dominate hosted European running text, while five specific archival frontiers remain wide open.
+        Open training uses only public-domain and CC0 collections (BYU CONTENTdm, Library of Congress, Internet Archive). Restricted repositories such as the Church History Library and Joseph Smith Papers require formal permission and are never scraped.
+      </p>
+      <p class="muted-note">
+        Note: Published <em>Journal of Discourses</em> sermons reflect 19th-century editing (Dirkmaat &amp; Carruth, 2015), so printed sermons are used for vocabulary priors only.
       </p>
     </div>
 
-    <div class="ethics-box">
-      <strong>Ethical Stewardship &amp; Partnership Standard:</strong> DeseretBench never scrapes closed or ToS-restricted archives (including Church History Library, Joseph Smith Papers, Church Historian's Press, FamilySearch, plus Wilford Woodruff Papers). Open bootstrapping uses exclusively Tier-1 <strong>Green</strong> public-domain and CC0 collections (BYU CONTENTdm IIIF, Library of Congress <em>By The People</em>, and Archive.org's 1840-1865 Pitman manuals). Unlocking the &gt;1.2 million words of expert-transcribed Brigham Young shorthand (CHL <code>MS 4534</code> paired with LaJean Purcell Carruth's <code>CR 100 912</code> transcripts) requires a formal institutional research partnership with the Church History Department and BYU Special Collections.
-    </div>
-
-    <div class="callout-box rust">
-      <span class="callout-title">Archival Ground-Truth Warning &amp; Preservation Urgency</span>
-      <p>
-        <strong>Why <em>Journal of Discourses</em> Is NOT Ground Truth (Dirkmaat &amp; Carruth, <em>BYU Studies Quarterly</em> 54:4, 2015):</strong> Nearly every published sermon reflects heavy reporter excision and rewriting. Heber C. Kimball's Oct. 6, 1865 sermon shrank from ~6,000 shorthand words to ~2,600 printed words (<strong>~55% cut</strong>); Brigham Young's Oct. 9, 1865 sermon lost <strong>&gt;200 opening words</strong>; reporters systematically shifted active-to-passive voice and altered words like <code>"heart"</code> &rarr; <code>"mind"</code>. Published <em>JD</em> text is therefore <strong>weak supervision and LM prior ONLY</strong>, never a diplomatic training label.
-      </p>
-      <p>
-        <strong>The Succession Bottleneck:</strong> Manual transcription of George D. Watt's modified Pitman (effectively its own dialect, requiring 30 years to master) takes LaJean Purcell Carruth <strong>2-4 hours per page</strong> (HJ News 2013). In 2023 (at age 71), Carruth warned: <em>"I don't have an heir."</em> Combining 400-600 ppi 16-bit imaging with Norway 1950 Census-style confidence-thresholded triage (97% auto-accepted, 3% routed to scholars) is the urgent engineering path to preserve thousands of untranscribed pages.
-      </p>
-    </div>
-
-    <h3>Interactive Archive Access Matrix</h3>
     <div class="toolbar">
       <button type="button" class="filter-btn is-on" data-tier="all">All Archives (12)</button>
-      <button type="button" class="filter-btn" data-tier="green">Green: Open IIIF / CC0</button>
-      <button type="button" class="filter-btn" data-tier="yellow">Yellow: Permission / API</button>
-      <button type="button" class="filter-btn" data-tier="red">Red: Partnership Only</button>
-      <button type="button" class="filter-btn" data-tier="shorthand">Pitman / Shorthand Holdings</button>
-      <input type="search" class="search-in" id="arch-search" placeholder="Filter by archive, call no., script..." aria-label="Filter archive table" />
+      <button type="button" class="filter-btn" data-tier="green">Open IIIF / CC0</button>
+      <button type="button" class="filter-btn" data-tier="yellow">Permission / API</button>
+      <button type="button" class="filter-btn" data-tier="red">Partnership Only</button>
+      <button type="button" class="filter-btn" data-tier="shorthand">Shorthand Only</button>
+      <input type="search" class="search-in" id="arch-search" placeholder="Filter archive, call no., script..." aria-label="Filter archive table" />
     </div>
 
     <div class="tablewrap">
       <table class="arch-tbl" id="arch-tbl">
         <thead>
           <tr>
-            <th>Tier</th>
+            <th>Access</th>
             <th>Archive / Collection</th>
             <th>Script &amp; Era</th>
-            <th>Verified Scale &amp; Paired GT</th>
-            <th>API / Rights Posture</th>
+            <th>Scale &amp; Paired Text</th>
+            <th>Rights &amp; API Posture</th>
           </tr>
         </thead>
         <tbody id="arch-tbody"></tbody>
       </table>
     </div>
 
-    <h3>Top 5 Ranked Underserved Family-History HTR Shortages</h3>
-    <div class="prose">
-      <p>
-        German Kurrent and Swedish historical running text are explicitly demoted from primary R&amp;D: Transkribus achieves 3.7%-5.9% CER there, and >1.2M open MIT/Apache/CC-BY lines already exist. The five genuine shortages below represent verified technical or privacy voids:
-      </p>
-    </div>
-
-    <div class="wedge-grid">
-      <article class="wedge-card rank-1">
-        <div class="wedge-meta"><span>RANK #1 SHORTAGE</span><span>INCUMBENT: VERY WEAK</span></div>
-        <h4>Multi-Column Handwritten Ledgers, Tithing Books &amp; Ordinance Tables</h4>
-        <p>Classical line HTR drops near 0 BLEU on tabular rows; FamilySearch FTS misreads ruled margins as vertical bars (<code>|</code>); Transkribus Table Models require 20-100 custom pages plus 3 credits/page; LDS Record of Members volumes are reading-room only.</p>
-        <div class="wedge-path"><strong>Data Path:</strong> Combine BYU NAF (CDLA-Permissive), POPP/Lausanne 35k (CC BY), and synthetic ledger augmentation for local structured JSON/CSV extraction.</div>
-      </article>
-
-      <article class="wedge-card rank-2">
-        <div class="wedge-meta"><span>RANK #2 SHORTAGE</span><span>PRIVACY &amp; COMPLIANCE GAP</span></div>
-        <h4>Local-First Offline Workbench for Private Family Journals &amp; Sacred Records</h4>
-        <p>FamilySearch FTS does not process user uploads; Memories grants irrevocable commercial-sharing rights; patriarchal blessings may not be transmitted electronically; MyHeritage Scribe AI caps at 15 pages cloud-only; Transkribus blocks Super Model fine-tuning.</p>
-        <div class="wedge-path"><strong>Data Path:</strong> Open-weight local VLM (CHURRO-3B / Qwen2.5-VL fine-tuned on BYU MMD + LoC CC0) with 10-page local LoRA adaptation to one ancestor's hand and zero cloud telemetry.</div>
-      </article>
-
-      <article class="wedge-card rank-3">
-        <div class="wedge-meta"><span>RANK #3 SHORTAGE</span><span>INCUMBENT: ZERO</span></div>
-        <h4>19th-Century Pitman &amp; Gregg Historical Shorthand</h4>
-        <p>Zero public Pitman HTR datasets exist globally. CHL relies on a single specialist (LaJean Purcell Carruth: 2-4 hours/page, ~1.2M Brigham Young words by hand, 2023 warning <em>"I don't have an heir"</em>). German Stolze-Schrey (9.5% CER from synthetic + 167 real pages) and Oct 2026 Topaz-117M validate synthetic + 2-stage stroke-alphabet bootstrapping.</p>
-        <div class="wedge-path"><strong>Data Path:</strong> Bootstrap <code>deseretbench.pitman</code> from Archive.org's 1840-1865 PD manuals + BYU Bullock (<code>Vault MSS 772</code>), partner with BYU Special Collections (<code>MSS 6857</code> David W. Evans, 2 boxes / 1 lin. ft., open for public research, 400-600 ppi 16-bit scans) &amp; CHD.</div>
-      </article>
-
-      <article class="wedge-card rank-4">
-        <div class="wedge-meta"><span>RANK #4 SHORTAGE</span><span>BENCHMARK VOID</span></div>
-        <h4>Open, Permissively Licensed 19th-Century American Cursive Benchmarks</h4>
-        <p>HTR-United catalogs 2.10 million lines across 138 corpora, yet 0% is 19th-century American handwriting (only 0.6% is 19th-century British English). Without a writer-disjoint public benchmark, progress on pioneer diaries cannot be verified.</p>
-        <div class="wedge-path"><strong>Data Path:</strong> Automated forced line alignment on public-domain BYU CONTENTdm (<code>MMD</code> + <code>Diaries</code>) and CC0 Library of Congress <em>By The People</em> exports into open ALTO/PAGE XML splits.</div>
-      </article>
-
-      <article class="wedge-card rank-5">
-        <div class="wedge-meta"><span>RANK #5 SHORTAGE</span><span>UNSOLVED VISION PROBLEM</span></div>
-        <h4>Cross-Written 19th-Century Letters, Faded Pencil &amp; Iron-Gall Bleed-Through</h4>
-        <p>Zero public benchmarks or HTR models exist for 90-degree overlapping "crossed letters" (frontier VLMs fail full-page crossed correspondence) or writing-instrument-stratified faded graphite pioneer diaries; ISOS offers only 25 bleed-through image pairs without text GT.</p>
-        <div class="wedge-path"><strong>Data Path:</strong> Synthetic 90-degree overlaid cursive pretraining + orientation-selective line separation + targeted real test pages from open LoC and BYU letters.</div>
-      </article>
+    <h3>Open Family-History HTR Gaps</h3>
+    <div class="tablewrap">
+      <table class="tufte-tbl">
+        <thead>
+          <tr>
+            <th>Gap</th>
+            <th>Current Limit</th>
+            <th>Open Data Path</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Handwritten ledgers &amp; tables</td>
+            <td>Line-based models collapse on multi-column tithing and ordinance rows.</td>
+            <td>BYU NAF + POPP/Lausanne 35k + synthetic ledger grids</td>
+          </tr>
+          <tr>
+            <td>Offline private journal tool</td>
+            <td>Cloud services disallow sensitive family or sacred record uploads.</td>
+            <td>Local open-weight recognizer with per-writer adaptation</td>
+          </tr>
+          <tr>
+            <td>19th-century Pitman shorthand</td>
+            <td>No public Pitman dataset; manual reading takes 2-4 hours per page.</td>
+            <td>1840-1865 Archive.org manuals + BYU Bullock + partner scans</td>
+          </tr>
+          <tr>
+            <td>19th-century US cursive benchmark</td>
+            <td>HTR-United lists 2.1M lines but 0% 19th-century American hands.</td>
+            <td>Forced alignment on BYU CONTENTdm and LoC CC0 pages</td>
+          </tr>
+          <tr>
+            <td>Cross-written &amp; faded letters</td>
+            <td>No public models for 90-degree crossed letters or heavy bleed-through.</td>
+            <td>Overlaid synthetic pretraining + open LoC/BYU test pages</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 
-  <!-- SECTION 5: REPRODUCE & REPORTS -->
+  <!-- SECTION 6: DATA & REPRODUCTION -->
   <section class="chapter" id="reproduce">
-    <div class="sec-head">
-      <span class="des-seal" title="Deseret letter Oi">&#x10407;</span>
-      <h2>V. Reproducible Benchmark Suite &amp; Primary Research Reports</h2>
-    </div>
+    <h2>Data &amp; Source Reports</h2>
     <div class="prose">
       <p>
-        Every synthetic metric on this page regenerates deterministically from <code>deseretbench.pitman</code> on CPU using pure NumPy and Pillow (zero GPU required, zero external network calls). The entire Stage 1 training loop also fits comfortably on a single 10 GB consumer GPU.
+        Synthetic tests regenerate deterministically on CPU with NumPy and Pillow. All source reports and JSON files live in the repository below.
       </p>
     </div>
 
-<pre><code># Run deterministic PitmanBench-Synth benchmark and write metrics JSON
-.venv/bin/python -m deseretbench.pitman --eval --out data/pitman/synth_baseline_metrics.json
-
-# Generate a single aged-ink Pitman line + 4-row 3-channel EDT/baseline diagnostic PNG
+<pre><code>.venv/bin/python -m deseretbench.pitman --eval --out data/pitman/synth_baseline_metrics.json
 .venv/bin/python -m deseretbench.pitman --generate-sample /tmp/pitman_line.png \
   --phrase "god gave them peace and strength this day" --diagnostic
-
-# Run the full DeseretBench + PitmanBench pytest suite
 .venv/bin/python -m pytest tests/test_pitman.py -v</code></pre>
 
-    <div class="dl-grid">
-      <a class="dl-card" href="../docs/pitman/PITMAN-CORPUS-AND-SHORTHAND.md">
-        <strong>01. Pitman Corpus &amp; Shorthand Mechanics</strong>
-        <span>1837-1867 edition evolution, 1857 vowel inversion, George D. Watt bounds, CHL/BYU inventory.</span>
-      </a>
-      <a class="dl-card" href="../docs/pitman/ARCHIVES-AND-HTR-LANDSCAPE.md">
-        <strong>02. Archives, Open Data &amp; HTR Audit</strong>
-        <span>IIIF/API access matrix, FamilySearch/Transkribus audit, US copyright rules, shortage rankings.</span>
-      </a>
-      <a class="dl-card" href="../docs/pitman/PITMANBENCH-ARCHITECTURE.md">
-        <strong>03. PitmanBench &amp; PioneerHTR Architecture</strong>
-        <span>3-channel 2D EDT tensor, anisotropic ConvNeXt-BiLSTM-CTC, Stage 2 WFST+LLM, 10 GB GPU budget.</span>
-      </a>
-      <a class="dl-card" href="../data/pitman/synth_baseline_metrics.json">
-        <strong>data/pitman/synth_baseline_metrics.json</strong>
-        <span>Machine-generated PitmanBench-Synth metrics (99.47% Ch1, 0.9998 ROC-AUC, 97.06% Ch2).</span>
-      </a>
-      <a class="dl-card" href="../data/pitman/pitman_corpus_inventory.json">
-        <strong>data/pitman/pitman_corpus_inventory.json</strong>
-        <span>Structured inventory of 25+ LDS and non-LDS shorthand archives and hard-script benchmarks.</span>
-      </a>
-      <a class="dl-card" href="../data/pitman/archives_landscape.json">
-        <strong>Archive Access &amp; Shortage Catalog (JSON)</strong>
-        <span>Structured JSON catalog of Green/Yellow/Red archives plus open HTR datasets and shortage rankings.</span>
-      </a>
-      <a class="dl-card" href="deseretbench_pioneer_reading_pack.json">
-        <strong>Full-Neon Pioneer Reading Pack (JSON)</strong>
-        <span>All 10 Phase 1 blind holdout lines + 12 Phase 2 Job Smith &amp; Talmage proof tables and strip paths.</span>
-      </a>
-      <a class="dl-card" href="DESERETBENCH_READING_PACK.md">
-        <strong>Full-Neon Pioneer Reading Pack (Markdown)</strong>
-        <span>Human-readable outline-by-outline cryptographic proof notes for every unlocked 1853 and 1924/1927 line.</span>
-      </a>
-      <a class="dl-card" href="../data/pitman/track1_frontier_paleography_signoff.json">
-        <strong>Track 1 Frontier Paleography Sign-Off (JSON)</strong>
-        <span>22 audited primary manuscripts, 451 diplomatic lines, 5.35% CER Bullock &amp; 9.36% CER Halliday metrics.</span>
-      </a>
+    <div class="tablewrap">
+      <table class="tufte-tbl">
+        <thead>
+          <tr>
+            <th>Resource</th>
+            <th>Contents</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="deseretbench_pioneer_reading_pack.json">Pioneer Reading Pack (JSON)</a></td>
+            <td>All 10 blind printed-book lines and 12 Job Smith &amp; Talmage readings with crop paths.</td>
+          </tr>
+          <tr>
+            <td><a href="DESERETBENCH_READING_PACK.md">Pioneer Reading Pack (Markdown)</a></td>
+            <td>Outline-by-outline notes for every 1853 and 1924/1927 passage.</td>
+          </tr>
+          <tr>
+            <td><a href="../data/pitman/track1_frontier_paleography_signoff.json">Paleography Sign-Off (JSON)</a></td>
+            <td>22 audited manuscripts (451 diplomatic lines) covering Bullock and Halliday.</td>
+          </tr>
+          <tr>
+            <td><a href="../docs/pitman/PITMAN-CORPUS-AND-SHORTHAND.md">Pitman Corpus &amp; Shorthand Mechanics</a></td>
+            <td>1837-1867 edition changes and George D. Watt archive inventory.</td>
+          </tr>
+          <tr>
+            <td><a href="../docs/pitman/ARCHIVES-AND-HTR-LANDSCAPE.md">Archives &amp; Open HTR Survey</a></td>
+            <td>IIIF/API access tiers with copyright notes and research gaps.</td>
+          </tr>
+          <tr>
+            <td><a href="../docs/pitman/PITMANBENCH-ARCHITECTURE.md">System Architecture</a></td>
+            <td>Stroke-width feature tensor paired with constrained historical rescoring.</td>
+          </tr>
+          <tr>
+            <td><a href="../data/pitman/synth_baseline_metrics.json">Synthetic Baseline Metrics (JSON)</a></td>
+            <td>Deterministic stroke-width separability and baseline detection metrics.</td>
+          </tr>
+          <tr>
+            <td><a href="../data/pitman/pitman_corpus_inventory.json">Pitman Corpus Inventory (JSON)</a></td>
+            <td>Structured catalog of 25+ shorthand archives and historical script benchmarks.</td>
+          </tr>
+          <tr>
+            <td><a href="../data/pitman/archives_landscape.json">Archive Access Catalog (JSON)</a></td>
+            <td>Machine-readable access tiers and open HTR gap rankings.</td>
+          </tr>
+        </tbody>
+      </table>
     </div>
   </section>
 

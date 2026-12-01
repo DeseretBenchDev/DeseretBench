@@ -1268,7 +1268,7 @@
       name: "Church History Library: MS 4534 (Watt) & MS 28233 (Long)",
       script: "Pitman Shorthand Sermons (1845-1868)",
       scale: ">=5 boxes / thousands of pages; internal digital scans exist; closed to public research.",
-      posture: "Closed to research. Pairing with CR 100 912 via formal CHD partnership unlocks >1.2M words."
+      posture: "Closed to research. Pairing with CR 100 912 via formal CHD partnership covers over 1.2M words."
     },
     {
       tier: "red", shorthand: true,
@@ -1377,9 +1377,9 @@
         .sort((a, b) => (orderBoost[a.id] ?? 99) - (orderBoost[b.id] ?? 99));
 
       if (collection === "job_smith_1853") {
-        ctxBox.innerHTML = "<strong>Job Smith 1853 British Mission Journal (BYU MSS 881, 1852 9th Edition Pitman):</strong> Includes the October 2, 1853 Bedfordshire Conference at Wellingborough (<code>p007</code>), the calendar-verified Monday September 26, 1853 entry (<code>p005</code>), and Job Smith's personal prayer (<code>p010</code>). Click any cropped ink glyph below to inspect 4x original ink alongside its Red/Blue/Gold shading map.";
+        ctxBox.innerHTML = "<strong>Job Smith 1853 British Mission Journal</strong> (BYU MSS 881, 1852 9th Edition Pitman): Wellingborough conference minutes (<code>p007</code>), Sept. 26 diary entry (<code>p005</code>), and personal prayer (<code>p010</code>). Click any ink crop to zoom.";
       } else {
-        ctxBox.innerHTML = "<strong>Apostle James E. Talmage Pocket Diaries (BYU Special Collections, Centenary Isaac Pitman Reporting Style):</strong> June 1924 University of Utah Baccalaureate and Commencement entries (<code>p050</code>) plus July 4, 1927 European Mission London diary entry recording the <em>Wimbledon tennis tournament</em> (<code>p090</code>). Click any ink crop to zoom.";
+        ctxBox.innerHTML = "<strong>James E. Talmage Pocket Diaries</strong> (BYU Special Collections, Centenary Pitman): June 1924 University of Utah commencement notes (<code>p050</code>) and July 4, 1927 London diary recording the <em>Wimbledon tennis tournament</em> (<code>p090</code>). Click any ink crop to zoom.";
       }
 
       mount.innerHTML = items.map((item, idx) => {
@@ -1400,13 +1400,11 @@
                 data-obs="${esc(p.obs)}"
                 data-cands="${esc(p.cands)}"
                 data-src="${esc(item.date_header + " (" + item.id + ")")}"
-                title="Inspect 4x original ink and EDT shading for ${esc(p.chosen)}">
+                title="Inspect 4x original ink and thickness map for ${esc(p.chosen)}">
                 <img src="${esc(p.ink_glyph)}" loading="lazy" alt="Original ink outline ${esc(p.num)}: ${esc(p.chosen)}" />
               </button>
             </td>
             <td class="stroke-col">${esc(p.stroke_names)}</td>
-            <td class="obs-col">${esc(p.obs)}</td>
-            <td class="muted">${esc(p.cands)}</td>
             <td class="chosen-col"><strong>${esc(p.chosen)}</strong></td>
             <td class="conf-col"><span class="conf-${esc(c)}">${esc(cLabel)}</span></td>
           </tr>`;
@@ -1420,28 +1418,26 @@
           <h4>${esc(item.date_header)}</h4>
           <p class="neon-ms">${esc(item.manuscript)}</p>
           <div class="neon-strip-box">
-            <img src="${esc(item.web_img)}" loading="${loadAttr}" alt="Red/Blue/Gold 2x EDT stroke-shading strip for ${esc(item.id)}" />
+            <img src="${esc(item.web_img)}" loading="${loadAttr}" alt="Original ink and stroke-thickness map for ${esc(item.id)}" />
             <div class="neon-strip-foot">
-              <span>Top: original grayscale ink with green baseline &middot; Bottom: 2x EDT Red/Blue/Gold stroke shading</span>
-              <a href="${esc(item.banded_img)}" target="_blank" rel="noopener">Open 6x Banded Inspection Strip &rarr;</a>
+              <span>Top: original ink with green baseline &middot; Bottom: stroke-thickness color map</span>
+              <a href="${esc(item.banded_img)}" target="_blank" rel="noopener">Open full-resolution strip &rarr;</a>
             </div>
           </div>
           <div class="neon-transcript">
-            <div class="neon-transcript-k">Decoded Pioneer Transcript</div>
+            <div class="neon-transcript-k">Transcript</div>
             <div class="neon-transcript-text">${esc(item.decoded_text)}</div>
             <div class="neon-transcript-conf">${esc(item.confidence)}</div>
           </div>
           <details class="neon-proof-details"${openAttr}>
-            <summary>Stroke-by-Stroke Verification Table (${(item.proofs || []).length} outlines &middot; click any ink crop to zoom)</summary>
+            <summary>Outline breakdown (${(item.proofs || []).length} outlines &middot; click any ink crop to zoom)</summary>
             <div class="tablewrap" style="margin-top:8px;">
               <table class="neon-proof-tbl">
                 <thead>
                   <tr>
                     <th>#</th>
-                    <th>Original Ink Glyph</th>
-                    <th>Pitman Stroke Name(s)</th>
-                    <th>Observed EDT Strokes</th>
-                    <th>Legal Candidates</th>
+                    <th>Original Ink</th>
+                    <th>Pitman Strokes</th>
                     <th>Decoded</th>
                     <th>Conf</th>
                   </tr>
@@ -1456,8 +1452,7 @@
 
     function renderPhase1() {
       const p1 = NEON_PACK.phase1;
-      const ov = p1.overall;
-      ctxBox.innerHTML = `<strong>Phase 1 Honest Blind Evaluation (10 Unseen Ground-Truth Lines):</strong> Official blind score vs <code>holdout_ground_truth.jsonl</code> is <strong>${(ov.token_f1 * 100).toFixed(2)}% Token-F1</strong> (${(ov.cer * 100).toFixed(2)}% CER, ${(ov.wer * 100).toFixed(2)}% WER), <strong>4.2x</strong> higher than <code>PitmanPure-v4</code> (<code>19.77%</code>) and vs <code>0.00%</code> raw VLM. Pixel-by-pixel ink audit confirms <strong>147 / 148 (99.3%)</strong> actual printed words decoded exact across all 10 strips.`;
+      ctxBox.innerHTML = `<strong>Blind Book Verification (10 Unseen Lines):</strong> Tested blind across Psalms (1900), Acts (1867), and the <em>Phonographic Reader</em> (1877). Ink-level audit confirms <strong>147 of 148</strong> printed words exact, with one misread (<code>tried</code> vs. <code>contrived</code> on a faint <code>con-</code> dot).`;
 
       mount.innerHTML = p1.lines.map((line, idx) => {
         const f1 = (line.token_f1 * 100).toFixed(2);
@@ -1471,19 +1466,19 @@
           </div>
           <h4>${esc(line.id)} (${line.n_outlines} outlines)</h4>
           <div class="neon-strip-box">
-            <img src="${esc(line.web_img)}" loading="${loadAttr}" alt="Phase 1 blind test strip ${esc(line.id)}" />
+            <img src="${esc(line.web_img)}" loading="${loadAttr}" alt="Blind printed-book test strip ${esc(line.id)}" />
             <div class="neon-strip-foot">
-              <span>Unseen ground-truth holdout strip</span>
-              <a href="${esc(line.banded_img)}" target="_blank" rel="noopener">Open 6x Banded Inspection Strip &rarr;</a>
+              <span>Unseen printed-book test strip</span>
+              <a href="${esc(line.banded_img)}" target="_blank" rel="noopener">Open full-resolution strip &rarr;</a>
             </div>
           </div>
           <div class="neon-ref-grid">
             <div class="neon-ref-box">
-              <strong>Blind Decoded Output</strong>
+              <strong>Blind Output</strong>
               <span>${esc(line.hyp)}</span>
             </div>
             <div class="neon-ref-box neon-ref-key">
-              <strong>Corpus Reference Key</strong>
+              <strong>Reference Key</strong>
               <span>${esc(line.ref)}</span>
             </div>
           </div>
