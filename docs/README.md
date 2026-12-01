@@ -45,6 +45,14 @@ Structured in four [Diátaxis](https://diataxis.fr/) sections below.
 
 ADRs live in [adr/](adr/), one decision per file, starting at [ADR-0001](adr/0001-record-architecture-decisions.md).
 
+## PitmanBench & Historical Document HTR
+
+Primary-source research reports and ML architecture specs for DeseretBench's second research pillar (1840s-1850s Pitman shorthand & 19th-century pioneer cursive HTR):
+
+- [Pitman Shorthand Mechanics & Early LDS Shorthand Corpora](pitman/PITMAN-CORPUS-AND-SHORTHAND.md)
+- [Family History Archives, Open HTR Data, and the Professional Landscape](pitman/ARCHIVES-AND-HTR-LANDSCAPE.md)
+- [PitmanBench & PioneerHTR ML Architecture Blueprint](pitman/PITMANBENCH-ARCHITECTURE.md)
+
 ## Root documents
 
 | Document | Role |

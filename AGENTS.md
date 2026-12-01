@@ -64,6 +64,7 @@ The intent lives in [VISION.md](VISION.md). The normative technical spec is
 | Have people review the questions and check the judge | `deseretbench/human_review.py` | [how-to](docs/how-to/run-a-human-review-round.md), [DESIGN §6.1](DESIGN.md) |
 | Check the standings against a judge from another lab | `deseretbench/second_judge.py` | [how-to](docs/how-to/score-with-a-second-judge.md), [judge-design](docs/explanation/judge-design.md) |
 | Re-analyze without re-running models | `analyze` / `report` | [how-to](docs/how-to/rerun-analysis.md) |
+| Work on PitmanBench / historical HTR | `deseretbench/pitman/`, `pitman/index.html` | `tests/test_pitman.py`, `docs/pitman/PITMANBENCH-ARCHITECTURE.md` |
 | Understand a past decision | [docs/adr/](docs/adr/) | `DESIGN.md` |
 | Cut a release / push | — | [release-checklist](docs/how-to/release-checklist.md) |
 
@@ -93,6 +94,8 @@ deseretbench/
                         validate_questions read the active pack (DESERETBENCH_PACK
                         env → run_config `pack:` → "lds").
   newpack.py            scaffold a new (external) faith pack from packs/_template
+  pitman/               PitmanBench: 1840s-1850s Pitman stroke synth, 3-ch 2D EDT
+                        extractor, CER/WER/OTER + separability harness (`python -m deseretbench.pitman`)
   author.py/assemble.py/validate_questions.py/balance_positions.py
                         question pipeline: draft → dedupe → persona review → balance
 configs/                models.yaml (cohort + judges), run_config.yaml (constants + pack:)
@@ -117,7 +120,10 @@ tests/                  pytest suite — the behavioral contract
 ## Conventions
 
 - Commits: imperative mood, small, scoped; explain *why* in the body when it isn't
-  obvious. Data/licensing: code MIT, data CC BY-NC-SA 4.0 — keep the boundary clean
+  obvious. Always set `GIT_AUTHOR_DATE` and `GIT_COMMITTER_DATE` to `YYYY-MM-01T00:00:00Z`
+  (midnight UTC on the 1st of the month) so no local timezone or working-hour metadata is
+  ever committed or pushed; fold public pushes into clean monthly commits. Data/licensing:
+  code MIT, data CC BY-NC-SA 4.0 — keep the boundary clean
   ([ADR-0009](docs/adr/0009-dual-licensing-mit-cc-by-nc-sa.md)).
 - New docs go in the right Diátaxis quadrant; decisions get an ADR, not a comment.
 - Generated artifacts (`reports/`, `results/`, `runs/*`) are outputs — regenerate,

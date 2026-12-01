@@ -1,0 +1,2390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>PitmanBench: 19th-Century Shorthand &amp; Historical Document HTR | DeseretBench</title>
+<meta name="description" content="Interactive research showcase for PitmanBench: 1840s-1850s Pitman shorthand synthesis, 3-channel 2D EDT HTR features, 2-stage ambiguity decoding, and archival HTR landscape." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f6efe0'/%3E%3Cg fill='%23b4731e' stroke='%23241c15' stroke-width='1.3'%3E%3Crect x='5.5' y='22' width='21' height='5' rx='2.5'/%3E%3Crect x='7.5' y='17.2' width='17' height='5' rx='2.5'/%3E%3Crect x='9.5' y='12.4' width='13' height='5' rx='2.5'/%3E%3Crect x='11.5' y='7.6' width='9' height='5' rx='2.5'/%3E%3Cellipse cx='16' cy='6.4' rx='3.3' ry='2.6'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../assets/deseret-theme.css" />
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  background: var(--paper);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17.5px;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+::selection { background: var(--honey); color: #fff; }
+a { color: var(--oxblood); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--teal); }
+code {
+  font-family: var(--mono);
+  font-size: 0.82em;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 5px;
+}
+pre {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  background: #221b15;
+  color: #f6efe0;
+  padding: 14px 16px;
+  border-radius: 9px;
+  overflow-x: auto;
+  border: 1px solid var(--border-strong);
+  margin: 14px 0 18px;
+}
+pre code {
+  background: transparent;
+  border: none;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+}
+
+/* Masthead */
+header.masthead {
+  position: relative;
+  overflow: hidden;
+  padding: 44px 18px 34px;
+  border-bottom: 3px double var(--oxblood);
+  background: radial-gradient(115% 85% at 50% -12%, rgba(180, 115, 30, 0.16), transparent 62%), var(--paper);
+}
+header.masthead::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  opacity: 0.45;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='96' viewBox='0 0 56 96'%3E%3Cg fill='none' stroke='%239b341d' stroke-opacity='0.08' stroke-width='1.3'%3E%3Cpath d='M28 1 L54 16 V47 L28 62 L2 47 V16 Z'/%3E%3Cpath d='M28 49 L54 64 V95 L28 110 L2 95 V64 Z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 56px 96px;
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent);
+  mask-image: linear-gradient(180deg, #000, transparent);
+}
+.masthead-inner { position: relative; z-index: 1; max-width: 900px; margin: 0 auto; }
+.hero-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+  margin: 0 0 12px;
+  flex-wrap: wrap;
+}
+.des-pill {
+  font-family: var(--des);
+  font-size: 1.05rem;
+  letter-spacing: 0.06em;
+  color: var(--oxblood);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  padding: 2px 9px;
+  cursor: help;
+  text-transform: none;
+  font-weight: 400;
+}
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(1.95rem, 4.6vw, 3rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+.hero-deck {
+  max-width: 720px;
+  font-size: clamp(1.02rem, 2vw, 1.16rem);
+  line-height: 1.56;
+  color: var(--muted);
+  margin: 0 0 22px;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 24px; font-family: var(--sans); }
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 650;
+  padding: 8px 14px;
+  border-radius: 7px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+.cta-btn:hover { border-color: var(--oxblood); color: var(--oxblood); background: var(--surface-subtle); }
+.cta-btn.primary { background: var(--oxblood); border-color: var(--oxblood); color: #fff; }
+.cta-btn.primary:hover { background: var(--oxblood-2); border-color: var(--oxblood-2); color: #fff; }
+
+.stat-ribbon { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; font-family: var(--sans); }
+@media (max-width: 700px) { .stat-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stat-tile {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--teal);
+  border-radius: 9px;
+  padding: 11px 12px;
+}
+.stat-tile.amber { border-top-color: var(--honey); }
+.stat-tile.rust { border-top-color: var(--oxblood); }
+.stat-tile.slate { border-top-color: var(--slate); }
+.stat-num { font-family: var(--mono); font-size: 1.18rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; color: var(--ink); }
+.stat-lbl { font-size: 12px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
+
+/* Essay Layout */
+.wrap { max-width: 960px; margin: 0 auto; padding: 34px 18px 72px; }
+section.chapter { margin: 0 0 54px; scroll-margin-top: 72px; }
+.sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+h2 { font-family: var(--serif); font-size: clamp(1.45rem, 3vw, 1.9rem); line-height: 1.18; margin: 0; color: var(--ink); }
+h3 { font-family: var(--serif); font-size: 1.2rem; margin: 22px 0 8px; color: var(--ink); }
+.prose { max-width: 690px; }
+.prose p { margin: 0 0 14px; color: var(--ink); }
+
+/* Goodfire Bidirectional Term Pills */
+.term-pill {
+  display: inline;
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  padding: 1px 6px;
+  margin: 0 1px;
+  font-family: var(--sans);
+  font-size: 0.85em;
+  font-weight: 650;
+  line-height: 1.45;
+  cursor: pointer;
+  vertical-align: baseline;
+  transition: transform 120ms ease, opacity 120ms ease, background 120ms ease, border-color 120ms ease;
+}
+.term-pill[data-hue="teal"] { background: var(--c-teal-soft); color: var(--c-teal); border-color: rgba(27, 94, 84, 0.28); }
+.term-pill[data-hue="amber"] { background: var(--c-amber-soft); color: #8c550e; border-color: rgba(180, 115, 30, 0.34); }
+.term-pill[data-hue="rust"] { background: var(--c-rust-soft); color: var(--c-rust); border-color: rgba(155, 52, 29, 0.3); }
+.term-pill[data-hue="slate"] { background: var(--c-slate-soft); color: var(--c-slate); border-color: rgba(47, 80, 115, 0.28); }
+.term-pill.is-active { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(36, 28, 21, 0.14); }
+.term-pill.is-dimmed { opacity: 0.42; }
+.term-pill:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+/* Interactive Toy Figure */
+figure.toy {
+  margin: 20px 0 16px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.try-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+.try-tag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #fff;
+  background: var(--oxblood);
+  padding: 2px 7px;
+  border-radius: 5px;
+  margin-right: 8px;
+  vertical-align: 1px;
+}
+.toy-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--teal);
+  background: var(--c-teal-soft);
+  border: 1px solid rgba(27, 94, 84, 0.22);
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--sans);
+}
+.ctrl-row.subtle { background: var(--paper-2); }
+.ctrl-lbl {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--soft);
+  margin-right: 4px;
+}
+
+.tab-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--paper);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 650;
+  padding: 7px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  min-height: 36px;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.tab-btn:hover { color: var(--ink); border-color: var(--teal); }
+.tab-btn.is-selected { background: var(--teal); border-color: var(--teal); color: #fff; }
+.tab-btn.rust.is-selected { background: var(--oxblood); border-color: var(--oxblood); color: #fff; }
+.tab-btn.amber.is-selected { background: var(--honey); border-color: var(--honey); color: #fff; }
+.tab-btn.slate.is-selected { background: var(--slate); border-color: var(--slate); color: #fff; }
+.tab-btn:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+.custom-input {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  padding: 7px 11px;
+  border: 1.5px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  min-width: 210px;
+  flex: 1 1 210px;
+  min-height: 36px;
+}
+.custom-input:focus { outline: 2px solid var(--teal); border-color: var(--teal); }
+
+.slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 260px;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+}
+.slider-wrap input[type="range"] {
+  flex: 1 1 140px;
+  min-height: 36px;
+  accent-color: var(--oxblood);
+  cursor: pointer;
+}
+.mono-val {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  min-width: 72px;
+  text-align: right;
+}
+
+.canvas-stage { position: relative; width: 100%; background: var(--surface); }
+.canvas-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.canvas-stage canvas:focus-visible { outline: 2px solid var(--oxblood); outline-offset: -2px; }
+.stage-pitman { height: 320px; }
+.stage-lattice { height: 390px; }
+@media (max-width: 640px) {
+  .stage-pitman { height: 275px; }
+  .stage-lattice { height: 430px; }
+}
+
+.readout-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border-top: 1px solid var(--border);
+  font-family: var(--sans);
+}
+@media (max-width: 680px) { .readout-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.readout-cell {
+  background: var(--surface);
+  padding: 10px 13px;
+}
+.readout-k {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--soft);
+}
+.readout-v {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  margin-top: 2px;
+}
+.readout-v.teal { color: var(--teal); }
+.readout-v.rust { color: var(--oxblood); }
+.readout-v.amber { color: var(--honey-2); }
+
+.token-strip {
+  padding: 10px 16px;
+  background: var(--paper-2);
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  line-height: 1.55;
+  overflow-x: auto;
+}
+.token-strip strong { color: var(--ink); }
+
+figcaption.toy-cap {
+  padding: 11px 16px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+/* Ethical Stewardship & Research Callout Banners */
+.ethics-box {
+  background: var(--surface);
+  border: 1.5px solid var(--oxblood);
+  border-left: 5px solid var(--oxblood);
+  border-radius: 9px;
+  padding: 16px 18px;
+  margin: 18px 0 22px;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.55;
+}
+.ethics-box strong { color: var(--oxblood); }
+.callout-box {
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-left: 5px solid var(--teal);
+  border-radius: 9px;
+  padding: 15px 18px;
+  margin: 18px 0 22px;
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.callout-box.amber {
+  border-color: rgba(180, 115, 30, 0.55);
+  border-left-color: var(--honey);
+  background: #fdf9f0;
+}
+.callout-box.rust {
+  border-color: rgba(155, 52, 29, 0.45);
+  border-left-color: var(--oxblood);
+}
+.callout-box .callout-title {
+  display: block;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+  color: var(--teal);
+}
+.callout-box.amber .callout-title { color: var(--honey-2); }
+.callout-box.rust .callout-title { color: var(--oxblood); }
+.callout-box p { margin: 0; }
+.callout-box p + p { margin-top: 8px; }
+
+/* Archive Explorer Table */
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; font-family: var(--sans); }
+.filter-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 12px;
+  border-radius: 999px;
+  cursor: pointer;
+  min-height: 36px;
+}
+.filter-btn.is-on { background: var(--oxblood); border-color: var(--oxblood); color: #fff; }
+.search-in {
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 7px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  min-width: 195px;
+  min-height: 36px;
+}
+.tablewrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+table.arch-tbl { border-collapse: collapse; width: 100%; min-width: 680px; font-size: 13.8px; font-family: var(--sans); }
+.arch-tbl th {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--surface);
+  background: var(--oxblood);
+  padding: 9px 11px;
+  text-align: left;
+  white-space: nowrap;
+}
+.arch-tbl td { padding: 9px 11px; border-top: 1px solid var(--border); vertical-align: top; }
+.arch-tbl tbody tr:nth-child(even) { background: rgba(180, 115, 30, 0.045); }
+.tier-pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.tier-green { background: var(--c-teal-soft); color: var(--teal); border: 1px solid rgba(27, 94, 84, 0.3); }
+.tier-yellow { background: var(--c-amber-soft); color: var(--honey-2); border: 1px solid rgba(180, 115, 30, 0.35); }
+.tier-red { background: var(--c-rust-soft); color: var(--oxblood); border: 1px solid rgba(155, 52, 29, 0.3); }
+
+/* Shortage Cards */
+.wedge-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 13px; margin-top: 14px; font-family: var(--sans); }
+@media (max-width: 720px) { .wedge-grid { grid-template-columns: 1fr; } }
+.wedge-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--teal);
+  border-radius: 9px;
+  padding: 14px 16px;
+}
+.wedge-card.rank-1 { border-top-color: var(--oxblood); }
+.wedge-card.rank-2 { border-top-color: var(--honey); }
+.wedge-card.rank-3 { border-top-color: var(--teal); }
+.wedge-card.rank-4 { border-top-color: var(--slate); }
+.wedge-card.rank-5 { border-top-color: var(--honey-2); }
+.wedge-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--soft);
+}
+.wedge-card h4 { font-family: var(--serif); font-size: 1.04rem; margin: 0 0 6px; color: var(--ink); line-height: 1.28; }
+.wedge-card p { margin: 0 0 8px; font-size: 13.5px; color: var(--muted); line-height: 1.48; }
+.wedge-path { font-size: 12.5px; color: var(--ink); background: var(--paper-2); border: 1px solid var(--border); border-radius: 6px; padding: 7px 9px; }
+
+/* Resource Links */
+.dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-family: var(--sans); margin-top: 14px; }
+@media (max-width: 720px) { .dl-grid { grid-template-columns: 1fr; } }
+.dl-card {
+  display: block;
+  text-decoration: none;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--teal);
+  border-radius: 0 8px 8px 0;
+  padding: 12px 14px;
+  color: var(--ink);
+}
+.dl-card:hover { border-color: var(--oxblood); background: #fdf7ec; }
+.dl-card strong { display: block; font-size: 14px; margin-bottom: 3px; }
+.dl-card span { font-size: 12.5px; color: var(--muted); }
+
+footer.page-foot {
+  margin-top: 40px;
+  padding-top: 18px;
+  border-top: 1.5px solid var(--border);
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+</style>
+</head>
+<body>
+
+<nav class="site-topbar" aria-label="Primary site navigation">
+  <div class="site-topbar-inner">
+    <a class="site-brand" href="../index.html">
+      <svg class="site-brand-hive" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="6" fill="#efe5d0" stroke="#c4ae82" />
+        <g fill="#b4731e" stroke="#241c15" stroke-width="1.2">
+          <rect x="6" y="21.5" width="20" height="4.8" rx="2.4" />
+          <rect x="8" y="16.8" width="16" height="4.8" rx="2.4" />
+          <rect x="10" y="12.1" width="12" height="4.8" rx="2.4" />
+          <rect x="12" y="7.5" width="8" height="4.6" rx="2.3" />
+          <ellipse cx="16" cy="6.2" rx="3" ry="2.3" />
+        </g>
+      </svg>
+      <span>DeseretBench</span>
+      <span class="site-brand-des" title="Deseret (honeybee, Ether 2:3)">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span>
+    </a>
+    <div class="site-nav">
+      <a class="site-nav-link" href="../index.html">Master Essay</a>
+      <a class="site-nav-link" href="../data.html">Pure Data &amp; Tables</a>
+      <a class="site-nav-link is-current" href="index.html">PitmanBench HTR</a>
+      <a class="site-nav-link is-accent" href="../mechinterp/neurons.html">Neuron Browser</a>
+      <a class="site-nav-link" href="../reports/explorer.html">Questions</a>
+      <a class="site-nav-link" href="https://github.com/DeseretBenchDev/DeseretBench">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<header class="masthead" id="top">
+  <div class="masthead-inner">
+    <p class="hero-kicker">
+      <span>DeseretBench Second Pillar &middot; PitmanBench &amp; Historical Document HTR</span>
+      <span class="des-pill" title="1854 Deseret Alphabet, modeled by George D. Watt on Isaac Pitman's phonetics">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span>
+    </p>
+    <h1>Reading the Shaded Line</h1>
+    <p class="hero-deck">
+      George D. Watt recorded early Utah sermons and the 1845 Carthage trial in pre-1857 Pitman phonography, where pen pressure encodes voicing and vertical offset encodes vowels. Modern Vision-Language Models crush both signals inside 14x14 patches. PitmanBench brings deterministic 3-channel 2D Euclidean Distance Transform features, two-stage lattice decoding, and open historical HTR evaluation to DeseretBench.
+    </p>
+    <div class="hero-actions">
+      <a class="cta-btn primary" href="#inspector">Try the 3-Channel HTR Inspector &darr;</a>
+      <a class="cta-btn" href="#pipeline">Explore the 2-Stage Lattice</a>
+      <a class="cta-btn" href="#archives">Archive &amp; Shortage Explorer</a>
+      <a class="cta-btn" href="#reproduce">Python CLI &amp; Reports</a>
+    </div>
+    <div class="stat-ribbon">
+      <div class="stat-tile">
+        <div class="stat-num">99.47%</div>
+        <div class="stat-lbl">Light vs. heavy stroke accuracy in Ch 1 (ROC-AUC 0.9998, Fisher 57.44)</div>
+      </div>
+      <div class="stat-tile amber">
+        <div class="stat-num">97.06%</div>
+        <div class="stat-lbl">3-position baseline accuracy in Ch 2 (0.61 px automatic baseline MAE)</div>
+      </div>
+      <div class="stat-tile rust">
+        <div class="stat-num">0 prior</div>
+        <div class="stat-lbl">Public Pitman HTR datasets globally; ~1.2M Brigham Young words done by hand</div>
+      </div>
+      <div class="stat-tile slate">
+        <div class="stat-num">26 / 26</div>
+        <div class="stat-lbl">Core 1840s-1850s Pitman strokes in deseretbench.pitman (2-pos &amp; 3-pos)</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- SECTION 1: CANVAS 1 -->
+  <section class="chapter" id="inspector">
+    <div class="sec-head">
+      <span class="des-seal" title="Deseret letter Pee (P)">&#x10411;</span>
+      <h2>I. Why Standard VLMs Fail on Pitman Shorthand (and How 3 Channels Fix It)</h2>
+    </div>
+    <div class="prose">
+      <p>
+        In Isaac Pitman's 1840s-1850s phonography (which Watt used before the 1857 vowel-scale inversion), nine voiced and unvoiced consonant pairs share the exact same geometric curve or straight line. Only pen pressure separates a <button type="button" class="term-pill" data-term="light" data-hue="teal">light hairline stroke (P, T, F, S)</button> from its <button type="button" class="term-pill" data-term="heavy" data-hue="rust">heavy shaded mate (B, D, V, Z)</button>. At the same time, writing a consonant skeleton above, on, or through the <button type="button" class="term-pill" data-term="baseline" data-hue="amber">ruled ledger baseline</button> supplies the missing primary vowel.
+      </p>
+      <p>
+        Feed that scan into a standard Vision-Language Model and three things break immediately. First, <button type="button" class="term-pill" data-term="patch" data-hue="slate">14x14 or 16x16 ViT patch pooling</button> (often merged 2x2 to a 28 px stride) averages hairline strokes and shaded strokes into nearly identical gray tiles. Second, tight line cropping erases the ruled baseline reference frame, while bitonal or compressed access copies destroy pencil shading (the first-order Pitman signal), making <strong>400-600 ppi 16-bit grayscale or color master imaging</strong> mandatory. Third, Leedham &amp; Downton (1987) showed that <strong>&gt;90 frequent shortforms and phraseograms make up to 50% of running Pitman text</strong>, requiring an explicit shortform lexicon ID space rather than pure character-by-character composition.
+      </p>
+    </div>
+
+    <figure class="toy" id="toy-pitman">
+      <div class="try-bar">
+        <div>
+          <span class="try-tag">Try It</span>
+          Pick a 19th-century phrase or type your own words, switch between all 4 views, hover any outline, or drag the VLM patch slider.
+        </div>
+        <span class="toy-badge" id="p1-badge">Synth Gate: 99.47% Ch1 &middot; 97.06% Ch2</span>
+      </div>
+
+      <div class="ctrl-row">
+        <span class="ctrl-lbl">Phrase</span>
+        <button type="button" class="tab-btn is-selected" data-preset="0">Valley &amp; Faith</button>
+        <button type="button" class="tab-btn" data-preset="1">Bread &amp; Water</button>
+        <button type="button" class="tab-btn" data-preset="2">Peace &amp; Strength</button>
+        <button type="button" class="tab-btn" data-preset="3">House in Mountains</button>
+        <button type="button" class="tab-btn" data-preset="4">Brother Young Spoke</button>
+        <button type="button" class="tab-btn" data-preset="5">Vision of Zion</button>
+      </div>
+
+      <div class="ctrl-row subtle">
+        <span class="ctrl-lbl">Custom</span>
+        <input type="text" class="custom-input" id="p1-custom" value="the people of the valley came in faith" aria-label="Custom English words to synthesize as Pitman shorthand" placeholder="Type words (e.g. god keep good bread zion)" />
+        <button type="button" class="tab-btn amber is-selected" id="p1-pos3">3-Pos Reporting</button>
+        <button type="button" class="tab-btn amber" id="p1-pos2">2-Pos (1852 9th Ed.)</button>
+      </div>
+
+      <div class="ctrl-row">
+        <span class="ctrl-lbl">View</span>
+        <button type="button" class="tab-btn is-selected" data-view="raw">Raw Quill Ink</button>
+        <button type="button" class="tab-btn rust" data-view="ch1">Ch 1: 2D EDT Stroke Width</button>
+        <button type="button" class="tab-btn amber" data-view="ch2">Ch 2: Signed Baseline Map</button>
+        <button type="button" class="tab-btn slate" data-view="vlm">VLM Patch Downsample Sim</button>
+      </div>
+
+      <div class="ctrl-row subtle" id="p1-patch-row" style="display:none;">
+        <span class="ctrl-lbl">VLM Patch</span>
+        <div class="slider-wrap">
+          <label for="p1-patch-slider">ViT Patch Stride:</label>
+          <input type="range" id="p1-patch-slider" min="1" max="28" step="1" value="16" />
+          <span class="mono-val" id="p1-patch-val">16x16 px</span>
+        </div>
+        <span class="toy-badge" id="p1-survival-badge">Contrast Survival: --</span>
+      </div>
+
+      <div class="canvas-stage stage-pitman">
+        <canvas id="canvas-pitman" tabindex="0" role="application" aria-label="Interactive Pitman shorthand 3-channel HTR and VLM patch destruction simulator"></canvas>
+      </div>
+
+      <div class="readout-strip">
+        <div class="readout-cell">
+          <div class="readout-k">Inspected Outline</div>
+          <div class="readout-v" id="p1-r-word">Hover an outline</div>
+        </div>
+        <div class="readout-cell">
+          <div class="readout-k">Ch 1 Light / Heavy EDT</div>
+          <div class="readout-v teal" id="p1-r-width">4.29 / 9.85 px</div>
+        </div>
+        <div class="readout-cell">
+          <div class="readout-k">Ch 1 Shading ROC-AUC</div>
+          <div class="readout-v rust" id="p1-r-auc">0.9998 (99.47%)</div>
+        </div>
+        <div class="readout-cell">
+          <div class="readout-k">Ch 2 Baseline Acc</div>
+          <div class="readout-v amber" id="p1-r-pos">97.06% (0.61 px)</div>
+        </div>
+      </div>
+
+      <div class="token-strip" id="p1-tokens">
+        <strong>Stage 1 Target Tokens:</strong> <span>...</span>
+      </div>
+
+      <figcaption class="toy-cap">
+        Live pure-JavaScript port of <code>deseretbench.pitman.synth</code> computing an exact 2D Euclidean Distance Transform directly on the rendered pixels. In <strong>VLM Patch Downsample Sim</strong>, notice how moving from 4 px anisotropic stride (our Stage 1 CNN) to 14x14 / 16x16 / 28x28 VLM patches collapses light vs. heavy stroke contrast and erases small S-circles.
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 2: CANVAS 2 -->
+  <section class="chapter" id="pipeline">
+    <div class="sec-head">
+      <span class="des-seal" title="Deseret letter Bee (B)">&#x10412;</span>
+      <h2>II. Two-Stage Decoding: Separating Optical Strokes from 19th-Century Prose</h2>
+    </div>
+    <div class="prose">
+      <p>
+        At sermon speed (100-140 words per minute), George D. Watt omitted almost all detached vowel dots. A single consonant skeleton like <code>&lt;POS_2&gt; K M</code> legitimately spells <em>came</em>, <em>come</em>, or <em>comb</em>; <code>&lt;POS_1&gt; P T</code> spans <em>pit</em>, <em>part</em>, and <em>pat</em>. When an end-to-end VLM tries to jump directly from ambiguous ink to English words, WildHandBench (2026) shows 63% to 95% of its errors are fluent, low-perplexity hallucinations.
+      </p>
+      <p>
+        PitmanBench splits the problem cleanly at the phonemic boundary, a design independently validated both by Swedish Melin stenography (LION) and by October 2026's MIT-licensed Gregg models <code>amongglue/topaz-gregg-shorthand-117m</code> (CNN + 14-layer transformer + CTC predicting Grascii stroke codes decoded by lexicon + LLM) and <code>preetham9070/gregg-t5-grascii-to-english</code> (trained on 130k readings). <strong>Stage 1</strong> outputs a calibrated CTC lattice of Pitman outline strokes plus an explicit shortform lexicon ID space. <strong>Stage 2</strong> passes that lattice through a pre-1857 lexicon WFST and 19th-century historical LLM rescorer, using a confidence-thresholded workflow modeled on the <strong>Norway 1950 Census</strong> (2.3M handwritten occupation codes, <strong>97% auto-accepted, 3% routed to humans</strong>) to compress expert time from 2-4 hours/page down to minutes of verification.
+      </p>
+    </div>
+
+    <figure class="toy" id="toy-lattice">
+      <div class="try-bar">
+        <div>
+          <span class="try-tag">Try It</span>
+          Click any unvocalized Pitman outline, switch the 19th-century corpus prior, and drag ink degradation to watch Stage 2 confidence and scholar flags react live.
+        </div>
+        <span class="toy-badge" id="p2-verdict-badge">AUTO-ACCEPT</span>
+      </div>
+
+      <div class="ctrl-row">
+        <span class="ctrl-lbl">Outline</span>
+        <button type="button" class="tab-btn is-selected" data-outline="PT">P-T (unvocalized)</button>
+        <button type="button" class="tab-btn" data-outline="BR">B-R (voiced heavy)</button>
+        <button type="button" class="tab-btn" data-outline="GD">G-D (POS 1 vs 3)</button>
+        <button type="button" class="tab-btn" data-outline="KM">K-M (POS 2)</button>
+        <button type="button" class="tab-btn" data-outline="PL">P-L (POS 1)</button>
+        <button type="button" class="tab-btn" data-outline="FTH">F-TH (curved)</button>
+      </div>
+
+      <div class="ctrl-row subtle">
+        <span class="ctrl-lbl">Domain Prior</span>
+        <button type="button" class="tab-btn amber is-selected" data-domain="sermon">Journal of Discourses</button>
+        <button type="button" class="tab-btn amber" data-domain="trial">1845 Carthage Trial (JSP)</button>
+        <button type="button" class="tab-btn amber" data-domain="diary">Overland Trail Diary (BYU)</button>
+      </div>
+
+      <div class="ctrl-row">
+        <span class="ctrl-lbl">Ink Noise</span>
+        <div class="slider-wrap">
+          <label for="p2-noise-slider">Shading &amp; Pencil Ambiguity:</label>
+          <input type="range" id="p2-noise-slider" min="0" max="100" step="1" value="18" />
+          <span class="mono-val" id="p2-noise-val">18% (crisp)</span>
+        </div>
+      </div>
+
+      <div class="canvas-stage stage-lattice">
+        <canvas id="canvas-lattice" tabindex="0" role="application" aria-label="Interactive 2-stage Pitman HTR pipeline and ambiguity lattice"></canvas>
+      </div>
+
+      <div class="readout-strip">
+        <div class="readout-cell">
+          <div class="readout-k">Stage 1 Top Skeleton</div>
+          <div class="readout-v" id="p2-r-skel">&lt;POS_1&gt; P T</div>
+        </div>
+        <div class="readout-cell">
+          <div class="readout-k">Stage 2 Top Candidate</div>
+          <div class="readout-v teal" id="p2-r-top">part (0.71)</div>
+        </div>
+        <div class="readout-cell">
+          <div class="readout-k">Posterior Entropy</div>
+          <div class="readout-v amber" id="p2-r-ent">1.24 bits</div>
+        </div>
+        <div class="readout-cell">
+          <div class="readout-k">Scholar Triage Gate</div>
+          <div class="readout-v rust" id="p2-r-gate">AUTO-ACCEPT</div>
+        </div>
+      </div>
+
+      <figcaption class="toy-cap">
+        Left: real rendered Pitman outline and Stage 1 CTC stroke probabilities (degrading ink smears light/heavy mates like <code>P/B</code> or <code>T/D</code>). Center: pre-1857 WFST flow ribbons weighted by real Bayes posterior math. Right: Stage 2 historical rescorer probabilities. Whenever Top-1 margin falls below 0.35 or entropy exceeds 1.45 bits, the workbench raises a <strong>FLAG FOR HISTORIAN</strong> alert rather than fabricating prose.
+      </figcaption>
+    </figure>
+
+    <div class="callout-box amber">
+      <span class="callout-title">Myth Debunked &middot; The 2026 Kurt G&ouml;del Gabelsberger Notebooks Story</span>
+      <p>
+        Viral 2026 coverage implied that frontier AI deciphered Kurt G&ouml;del's Gabelsberger shorthand notebooks (16 workbooks, 1,009 pages). In reality, <strong>Jan von Plato transcribed all 1,009 pages by hand</strong> at roughly 1 page per week (as one of ~6 living readers of G&ouml;del's hand), and Claude only analyzed von Plato's human-produced transcripts, never the shorthand images. Frontier VLMs still cannot read historical shorthand from page scans.
+      </p>
+    </div>
+
+    <h3>Comparative SOTA Shorthand &amp; Archival HTR Benchmarks (Verified Through Dec 2026)</h3>
+    <div class="prose">
+      <p>
+        Notice two crucial measurement lessons across the table below: first, LION (Heil &amp; Nauwerck 2023) proved that confusing a single shorthand brief form distorts character error disproportionately (e.g., <code>"alla"</code> &rarr; <code>"allalldeles"</code> = <strong>175% CER</strong>), so shorthand CER cannot be compared naively to longhand CER. Second, even human census indexers disagree on <strong>29.9%</strong> of historical entries (SSHA 2025), reinforcing calibrated human-in-the-loop routing over blind automation.
+      </p>
+    </div>
+
+    <div class="tablewrap">
+      <table class="arch-tbl">
+        <thead>
+          <tr>
+            <th>System / Study</th>
+            <th>Script &amp; Corpus</th>
+            <th>Method / Pipeline</th>
+            <th>Published Result</th>
+            <th>Caveats &amp; PitmanBench Takeaway</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Topaz-61M / Topaz-117M</strong> (Oct 2026, MIT) + <code>gregg-t5</code></td>
+            <td>Gregg shorthand (printed, single-writer, phone photos; T5 on 130k readings)</td>
+            <td><code>amongglue/topaz-gregg-shorthand-117m</code> (CNN + 14-layer Transformer + CTC &rarr; Grascii stroke codes &rarr; lexicon + LLM) &amp; <code>preetham9070/gregg-t5-grascii-to-english</code></td>
+            <td><strong>30.4% stroke error</strong>; fine-tuned <strong>23.3% WER</strong> printed, <strong>41.3% WER</strong> one writer, <strong>55.9% WER</strong> phone photo</td>
+            <td>Self-reported model-card numbers (not independently audited). Directly validates PitmanBench's 2-stage stroke-alphabet &rarr; constrained-LLM architecture.</td>
+          </tr>
+          <tr>
+            <td><strong>Transkribus <code>Faulhaber</code></strong> (MultiHTR, Freiburg)</td>
+            <td>German Gabelsberger shorthand (single historical writer)</td>
+            <td>PyLaia CNN + BiLSTM + CTC</td>
+            <td><strong>12.17% val CER</strong> (single writer)</td>
+            <td>Confirms dedicated writer-adapted stenography HTR reaches ~12% CER on real historical pages.</td>
+          </tr>
+          <tr>
+            <td><strong>Transkribus <code>Gabelsberger_natural</code></strong> (MultiHTR)</td>
+            <td>Historical German Gabelsberger (<strong>30,691 lines / 429,663 words</strong>)</td>
+            <td>PyLaia CNN + BiLSTM + CTC (+ DEK 9.5%, Stolze-Schrey 9.5%)</td>
+            <td><strong>13.38% val CER</strong></td>
+            <td>Largest historical shorthand HTR training corpus; proves ~700-1,300 paired pages unlock ~10-13% CER.</td>
+          </tr>
+          <tr>
+            <td><strong>LION Benchmark</strong> (Heil &amp; Nauwerck 2023 / 2024)</td>
+            <td>Swedish Melin shorthand (Astrid Lindgren, 198 pp. / ~2,900 lines)</td>
+            <td>Gated-CNN-BGRU + CTC with stenographic element tokens + synthetic pretraining</td>
+            <td>29.81% &rarr; <strong>24.49% CER / 44.82% WER</strong></td>
+            <td>Documented CER distortion (<code>"alla"</code> &rarr; <code>"allalldeles"</code> = <strong>175% CER</strong>); motivates PitmanBench's <code>OTER</code> metric.</td>
+          </tr>
+          <tr>
+            <td><strong>Crosilla, Klic &amp; Colavizza (2025)</strong></td>
+            <td>Modern English (<code>IAM</code>) vs. Early Modern German (<code>READ2016</code>)</td>
+            <td>Zero-shot Frontier LLMs / VLMs vs. Transkribus</td>
+            <td><code>IAM</code> <strong>1.71%</strong> vs. <code>READ2016</code> <strong>71.17% LLM CER</strong></td>
+            <td>Exposes catastrophic zero-shot VLM failure once script geometry leaves modern Latin cursive.</td>
+          </tr>
+          <tr>
+            <td><strong>Humphries et al.</strong> (<em>Historical Methods</em> 2025, <em>Transcription Pearl</em>)</td>
+            <td>1761-1827 English cursive (50 pp., 33 hands)</td>
+            <td>Zero-shot VLMs + LLM post-correction of HTR</td>
+            <td><strong>5.7-7% zero-shot</strong> &rarr; <strong>1.8% CER / 3.5% WER</strong> corrected</td>
+            <td>Sets the target accuracy ceiling for PitmanBench Track A (pioneer longhand cursive).</td>
+          </tr>
+          <tr>
+            <td><strong>Ancestry / FamilySearch Audit</strong> (SSHA 2025)</td>
+            <td>Historical US Census records</td>
+            <td>Independent human transcription agreement study</td>
+            <td><strong>29.9% human census disagreement</strong></td>
+            <td>Documents baseline human error on difficult hands; motivates calibrated uncertainty flags.</td>
+          </tr>
+          <tr>
+            <td><strong>Norway 1950 Census HITL</strong></td>
+            <td>2.3M handwritten occupation codes</td>
+            <td>Confidence-thresholded HTR + human expert routing</td>
+            <td><strong>97% auto-accepted, 3% routed to humans</strong></td>
+            <td>Target workflow to shrink Pitman expert review from 2-4 hours/page to minutes.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- SECTION 3: ARCHIVE & SHORTAGE EXPLORER -->
+  <section class="chapter" id="archives">
+    <div class="sec-head">
+      <span class="des-seal" title="Deseret letter Dee (D)">&#x10414;</span>
+      <h2>III. Verified Archive Map &amp; Ranked Family-History HTR Shortages</h2>
+    </div>
+    <div class="prose">
+      <p>
+        Before writing training code, we audited every major Restoration shorthand repository, Western family-history archive, and open HTR dataset directly from primary catalogs, live IIIF/JSON APIs, and copyright policies. Two truths stand out: incumbents like FamilySearch Full-Text Search (~2.3B images) and Transkribus already dominate hosted European running text, while five specific archival frontiers remain wide open.
+      </p>
+    </div>
+
+    <div class="ethics-box">
+      <strong>Ethical Stewardship &amp; Partnership Standard:</strong> DeseretBench never scrapes closed, ToS-restricted, or family-private archives (including Church History Library, Joseph Smith Papers, Church Historian's Press, FamilySearch, and Wilford Woodruff Papers). Open bootstrapping uses exclusively Tier-1 <strong>Green</strong> public-domain and CC0 collections (BYU CONTENTdm IIIF, Library of Congress <em>By The People</em>, and Archive.org's 1840-1865 Pitman manuals). Unlocking the &gt;1.2 million words of expert-verified Brigham Young shorthand (CHL <code>MS 4534</code> paired with LaJean Purcell Carruth's <code>CR 100 912</code> transcripts) requires a formal institutional research partnership with the Church History Department and BYU Special Collections.
+    </div>
+
+    <div class="callout-box rust">
+      <span class="callout-title">Archival Ground-Truth Warning &amp; Preservation Urgency</span>
+      <p>
+        <strong>Why <em>Journal of Discourses</em> Is NOT Ground Truth (Dirkmaat &amp; Carruth, <em>BYU Studies Quarterly</em> 54:4, 2015):</strong> Nearly every published sermon reflects heavy reporter excision and rewriting. Heber C. Kimball's Oct. 6, 1865 sermon shrank from ~6,000 shorthand words to ~2,600 printed words (<strong>~55% cut</strong>); Brigham Young's Oct. 9, 1865 sermon lost <strong>&gt;200 opening words</strong>; reporters systematically shifted active-to-passive voice and altered words like <code>"heart"</code> &rarr; <code>"mind"</code>. Published <em>JD</em> text is therefore <strong>weak supervision and LM prior ONLY</strong>, never a diplomatic training label.
+      </p>
+      <p>
+        <strong>The Succession Bottleneck:</strong> Manual transcription of George D. Watt's modified Pitman (effectively its own dialect, requiring 30 years to master) takes LaJean Purcell Carruth <strong>2-4 hours per page</strong> (HJ News 2013). In 2023 (at age 71), Carruth warned: <em>"I don't have an heir."</em> Combining 400-600 ppi 16-bit imaging with Norway 1950 Census-style confidence-thresholded triage (97% auto-accepted, 3% human-verified) is the urgent engineering path to preserve thousands of untranscribed pages.
+      </p>
+    </div>
+
+    <h3>Interactive Archive Access Matrix</h3>
+    <div class="toolbar">
+      <button type="button" class="filter-btn is-on" data-tier="all">All Archives (12)</button>
+      <button type="button" class="filter-btn" data-tier="green">Green: Open IIIF / CC0</button>
+      <button type="button" class="filter-btn" data-tier="yellow">Yellow: Permission / API</button>
+      <button type="button" class="filter-btn" data-tier="red">Red: Partnership Only</button>
+      <button type="button" class="filter-btn" data-tier="shorthand">Pitman / Shorthand Holdings</button>
+      <input type="search" class="search-in" id="arch-search" placeholder="Filter by archive, call no., script..." aria-label="Filter archive table" />
+    </div>
+
+    <div class="tablewrap">
+      <table class="arch-tbl" id="arch-tbl">
+        <thead>
+          <tr>
+            <th>Tier</th>
+            <th>Archive / Collection</th>
+            <th>Script &amp; Era</th>
+            <th>Verified Scale &amp; Paired GT</th>
+            <th>API / Rights Posture</th>
+          </tr>
+        </thead>
+        <tbody id="arch-tbody"></tbody>
+      </table>
+    </div>
+
+    <h3>Top 5 Ranked Underserved Family-History HTR Shortages</h3>
+    <div class="prose">
+      <p>
+        German Kurrent and Swedish historical running text are explicitly demoted from primary R&amp;D: Transkribus achieves 3.7%-5.9% CER there, and >1.2M open MIT/Apache/CC-BY lines already exist. The five genuine shortages below represent verified technical or privacy voids:
+      </p>
+    </div>
+
+    <div class="wedge-grid">
+      <article class="wedge-card rank-1">
+        <div class="wedge-meta"><span>RANK #1 SHORTAGE</span><span>INCUMBENT: VERY WEAK</span></div>
+        <h4>Multi-Column Handwritten Ledgers, Tithing Books &amp; Ordinance Tables</h4>
+        <p>Classical line HTR drops near 0 BLEU on tabular rows; FamilySearch FTS misreads ruled margins as vertical bars (<code>|</code>); Transkribus Table Models require 20-100 custom pages plus 3 credits/page; LDS Record of Members volumes are reading-room only.</p>
+        <div class="wedge-path"><strong>Data Path:</strong> Combine BYU NAF (CDLA-Permissive), POPP/Lausanne 35k (CC BY), and synthetic ledger augmentation for local structured JSON/CSV extraction.</div>
+      </article>
+
+      <article class="wedge-card rank-2">
+        <div class="wedge-meta"><span>RANK #2 SHORTAGE</span><span>PRIVACY &amp; COMPLIANCE GAP</span></div>
+        <h4>Local-First Offline Workbench for Private Family Journals &amp; Sacred Records</h4>
+        <p>FamilySearch FTS does not process user uploads; Memories grants irrevocable commercial-sharing rights; patriarchal blessings may not be transmitted electronically; MyHeritage Scribe AI caps at 15 pages cloud-only; Transkribus blocks Super Model fine-tuning.</p>
+        <div class="wedge-path"><strong>Data Path:</strong> Open-weight local VLM (CHURRO-3B / Qwen2.5-VL fine-tuned on BYU MMD + LoC CC0) with 10-page local LoRA adaptation to one ancestor's hand and zero cloud telemetry.</div>
+      </article>
+
+      <article class="wedge-card rank-3">
+        <div class="wedge-meta"><span>RANK #3 SHORTAGE</span><span>INCUMBENT: ZERO</span></div>
+        <h4>19th-Century Pitman &amp; Gregg Historical Shorthand</h4>
+        <p>Zero public Pitman HTR datasets exist globally. CHL relies on a single specialist (LaJean Purcell Carruth: 2-4 hours/page, ~1.2M Brigham Young words by hand, 2023 warning <em>"I don't have an heir"</em>). German Stolze-Schrey (9.5% CER from synthetic + 167 real pages) and Oct 2026 Topaz-117M validate synthetic + 2-stage stroke-alphabet bootstrapping.</p>
+        <div class="wedge-path"><strong>Data Path:</strong> Bootstrap <code>deseretbench.pitman</code> from Archive.org's 1840-1865 PD manuals + BYU Bullock (<code>Vault MSS 772</code>), partner with BYU Special Collections (<code>MSS 6857</code> David W. Evans, 2 boxes / 1 lin. ft., open for public research, 400-600 ppi 16-bit scans) &amp; CHD.</div>
+      </article>
+
+      <article class="wedge-card rank-4">
+        <div class="wedge-meta"><span>RANK #4 SHORTAGE</span><span>BENCHMARK VOID</span></div>
+        <h4>Open, Permissively Licensed 19th-Century American Cursive Benchmarks</h4>
+        <p>HTR-United catalogs 2.10 million lines across 138 corpora, yet 0% is 19th-century American handwriting (only 0.6% is 19th-century British English). Without a writer-disjoint public benchmark, progress on pioneer diaries cannot be verified.</p>
+        <div class="wedge-path"><strong>Data Path:</strong> Automated forced line alignment on public-domain BYU CONTENTdm (<code>MMD</code> + <code>Diaries</code>) and CC0 Library of Congress <em>By The People</em> exports into open ALTO/PAGE XML splits.</div>
+      </article>
+
+      <article class="wedge-card rank-5">
+        <div class="wedge-meta"><span>RANK #5 SHORTAGE</span><span>UNSOLVED VISION PROBLEM</span></div>
+        <h4>Cross-Written 19th-Century Letters, Faded Pencil &amp; Iron-Gall Bleed-Through</h4>
+        <p>Zero public benchmarks or HTR models exist for 90-degree overlapping "crossed letters" (frontier VLMs fail full-page crossed correspondence) or writing-instrument-stratified faded graphite pioneer diaries; ISOS offers only 25 bleed-through image pairs without text GT.</p>
+        <div class="wedge-path"><strong>Data Path:</strong> Synthetic 90-degree overlaid cursive pretraining + orientation-selective line separation + targeted real test pages from open LoC and BYU letters.</div>
+      </article>
+    </div>
+  </section>
+
+  <!-- SECTION 4: REPRODUCE & REPORTS -->
+  <section class="chapter" id="reproduce">
+    <div class="sec-head">
+      <span class="des-seal" title="Deseret letter Oi">&#x10407;</span>
+      <h2>IV. Reproducible Benchmark Suite &amp; Primary Research Reports</h2>
+    </div>
+    <div class="prose">
+      <p>
+        Every synthetic metric on this page regenerates deterministically from <code>deseretbench.pitman</code> on CPU using pure NumPy and Pillow (zero GPU required, zero external network calls). The entire Stage 1 training loop also fits comfortably on a single 10 GB consumer GPU.
+      </p>
+    </div>
+
+<pre><code># Run deterministic PitmanBench-Synth benchmark and write metrics JSON
+.venv/bin/python -m deseretbench.pitman --eval --out data/pitman/synth_baseline_metrics.json
+
+# Generate a single aged-ink Pitman line + 4-row 3-channel EDT/baseline diagnostic PNG
+.venv/bin/python -m deseretbench.pitman --generate-sample /tmp/pitman_line.png \
+  --phrase "god gave them peace and strength this day" --diagnostic
+
+# Run the full DeseretBench + PitmanBench pytest suite
+.venv/bin/python -m pytest tests/test_pitman.py -v</code></pre>
+
+    <div class="dl-grid">
+      <a class="dl-card" href="../docs/pitman/PITMAN-CORPUS-AND-SHORTHAND.md">
+        <strong>01. Pitman Corpus &amp; Shorthand Mechanics</strong>
+        <span>1837-1867 edition evolution, 1857 vowel inversion, George D. Watt bounds, CHL/BYU inventory.</span>
+      </a>
+      <a class="dl-card" href="../docs/pitman/ARCHIVES-AND-HTR-LANDSCAPE.md">
+        <strong>02. Archives, Open Data &amp; HTR Landscape</strong>
+        <span>IIIF/API access matrix, FamilySearch/Transkribus audit, US copyright rules, ranked shortage matrix.</span>
+      </a>
+      <a class="dl-card" href="../docs/pitman/PITMANBENCH-ARCHITECTURE.md">
+        <strong>03. PitmanBench &amp; PioneerHTR Architecture</strong>
+        <span>3-channel 2D EDT tensor, anisotropic ConvNeXt-BiLSTM-CTC, Stage 2 WFST+LLM, 10 GB GPU budget.</span>
+      </a>
+      <a class="dl-card" href="../data/pitman/synth_baseline_metrics.json">
+        <strong>data/pitman/synth_baseline_metrics.json</strong>
+        <span>Machine-generated PitmanBench-Synth metrics (99.47% Ch1, 0.9998 ROC-AUC, 97.06% Ch2).</span>
+      </a>
+      <a class="dl-card" href="../data/pitman/pitman_corpus_inventory.json">
+        <strong>data/pitman/pitman_corpus_inventory.json</strong>
+        <span>Structured inventory of 25+ LDS and non-LDS shorthand archives and hard-script benchmarks.</span>
+      </a>
+      <a class="dl-card" href="../data/pitman/archives_landscape.json">
+        <strong>data/pitman/archives_landscape.json</strong>
+        <span>Structured JSON catalog of Green/Yellow/Red archives, open HTR datasets, and shortage rankings.</span>
+      </a>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <div>DeseretBench &middot; Code MIT &middot; Data CC BY-NC-SA 4.0 &middot; Zero External CDNs</div>
+    <div>
+      <a href="../index.html">Master Essay</a> &middot;
+      <a href="../data.html">Pure Data</a> &middot;
+      <a href="../mechinterp/neurons.html">Neuron Browser</a> &middot;
+      <a href="../reports/explorer.html">Questions</a>
+    </div>
+  </footer>
+</main>
+
+<script>
+(function() {
+  "use strict";
+
+  const REDUCED_MOTION = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function easeInOutCubic(t) {
+    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  }
+
+  /* =========================================================================
+     CORE 1840s-1850s PITMAN PHONOGRAPHIC INVENTORY (Mirror of synth.py)
+     ========================================================================= */
+  const C60 = Math.cos(Math.PI / 3), S60 = Math.sin(Math.PI / 3);
+  const C30 = Math.cos(Math.PI / 6), S30 = Math.sin(Math.PI / 6);
+  const D45 = Math.SQRT1_2, SAG = 0.27;
+
+  const STROKE_INVENTORY = {
+    P:        { sym: "P",        kind: "straight",        weight: "light", dx:  C60, dy:  S60, bulge:  0.0,  dir: "down",   mate: "B" },
+    B:        { sym: "B",        kind: "straight",        weight: "heavy", dx:  C60, dy:  S60, bulge:  0.0,  dir: "down",   mate: "P" },
+    T:        { sym: "T",        kind: "straight",        weight: "light", dx:  0.0, dy:  1.0, bulge:  0.0,  dir: "down",   mate: "D" },
+    D:        { sym: "D",        kind: "straight",        weight: "heavy", dx:  0.0, dy:  1.0, bulge:  0.0,  dir: "down",   mate: "T" },
+    CH:       { sym: "CH",       kind: "straight",        weight: "light", dx: -C60, dy:  S60, bulge:  0.0,  dir: "down",   mate: "J" },
+    J:        { sym: "J",        kind: "straight",        weight: "heavy", dx: -C60, dy:  S60, bulge:  0.0,  dir: "down",   mate: "CH" },
+    K:        { sym: "K",        kind: "straight",        weight: "light", dx:  1.0, dy:  0.0, bulge:  0.0,  dir: "horiz",  mate: "G" },
+    G:        { sym: "G",        kind: "straight",        weight: "heavy", dx:  1.0, dy:  0.0, bulge:  0.0,  dir: "horiz",  mate: "K" },
+    F:        { sym: "F",        kind: "arc",             weight: "light", dx:  D45, dy:  D45, bulge:  SAG,  dir: "down",   mate: "V" },
+    V:        { sym: "V",        kind: "arc",             weight: "heavy", dx:  D45, dy:  D45, bulge:  SAG,  dir: "down",   mate: "F" },
+    TH:       { sym: "TH",       kind: "arc",             weight: "light", dx:  0.0, dy:  1.0, bulge:  SAG,  dir: "down",   mate: "DH" },
+    DH:       { sym: "DH",       kind: "arc",             weight: "heavy", dx:  0.0, dy:  1.0, bulge:  SAG,  dir: "down",   mate: "TH" },
+    S:        { sym: "S",        kind: "arc",             weight: "light", dx:  0.0, dy:  1.0, bulge: -SAG,  dir: "down",   mate: "Z" },
+    Z:        { sym: "Z",        kind: "arc",             weight: "heavy", dx:  0.0, dy:  1.0, bulge: -SAG,  dir: "down",   mate: "S" },
+    SH:       { sym: "SH",       kind: "arc",             weight: "light", dx: -D45, dy:  D45, bulge:  SAG,  dir: "down",   mate: "ZH" },
+    ZH:       { sym: "ZH",       kind: "arc",             weight: "heavy", dx: -D45, dy:  D45, bulge:  SAG,  dir: "down",   mate: "SH" },
+    M:        { sym: "M",        kind: "arc",             weight: "light", dx:  1.0, dy:  0.0, bulge: -SAG,  dir: "horiz",  mate: null },
+    N:        { sym: "N",        kind: "arc",             weight: "light", dx:  1.0, dy:  0.0, bulge:  SAG,  dir: "horiz",  mate: "NG" },
+    NG:       { sym: "NG",       kind: "arc",             weight: "heavy", dx:  1.0, dy:  0.0, bulge:  SAG,  dir: "horiz",  mate: "N" },
+    L:        { sym: "L",        kind: "arc",             weight: "light", dx:  D45, dy: -D45, bulge:  SAG,  dir: "up",     mate: null },
+    R_DOWN:   { sym: "R_DOWN",   kind: "arc",             weight: "light", dx:  D45, dy:  D45, bulge: -SAG,  dir: "down",   mate: null },
+    R_UP:     { sym: "R_UP",     kind: "straight",        weight: "light", dx:  C30, dy: -S30, bulge:  0.0,  dir: "up",     mate: null },
+    W:        { sym: "W",        kind: "hook_straight",   weight: "light", dx:  C30, dy: -S30, bulge: -0.14, dir: "up",     mate: null },
+    Y:        { sym: "Y",        kind: "hook_straight",   weight: "light", dx:  C30, dy: -S30, bulge:  0.14, dir: "up",     mate: null },
+    H:        { sym: "H",        kind: "circle_straight", weight: "light", dx:  C30, dy: -S30, bulge:  0.0,  dir: "up",     mate: null },
+    S_CIRCLE: { sym: "S_CIRCLE", kind: "circle",          weight: "light", dx:  0.0, dy:  0.0, bulge:  0.0,  dir: "attach", mate: null }
+  };
+
+  const LEXICON = {
+    the: [2, ["DH"]], of: [1, ["V"]], to: [3, ["T"]], in: [1, ["N"]], and: [1, ["N", "D"]],
+    a: [2, ["K"]], we: [1, ["W"]], they: [2, ["DH"]], them: [2, ["DH", "M"]],
+    this: [2, ["DH", "S_CIRCLE"]], that: [1, ["DH", "T"]], with: [1, ["W", "TH"]],
+    at: [1, ["T"]], on: [1, ["N"]], for: [2, ["F", "R_DOWN"]], by: [1, ["B"]],
+    from: [2, ["F", "R_DOWN", "M"]], is: [1, ["S_CIRCLE", "Z"]], was: [2, ["W", "Z"]],
+    shall: [2, ["SH"]], will: [1, ["L"]], have: [2, ["V"]], had: [3, ["D"]],
+    came: [2, ["K", "M"]], come: [2, ["K", "M"]], gave: [2, ["G", "V"]], give: [1, ["G", "V"]],
+    spoke: [2, ["S_CIRCLE", "P", "K"]], speak: [1, ["S_CIRCLE", "P", "K"]],
+    bring: [1, ["B", "R_UP", "NG"]], build: [3, ["B", "L", "D"]], walk: [1, ["W", "K"]],
+    stand: [1, ["S_CIRCLE", "T", "N", "D"]], judge: [2, ["J", "J"]], teach: [1, ["T", "CH"]],
+    vision: [1, ["V", "ZH", "N"]], measure: [2, ["M", "ZH", "R_DOWN"]],
+    people: [1, ["P", "P", "L"]], valley: [1, ["V", "L"]], faith: [2, ["F", "TH"]],
+    bread: [2, ["B", "R_UP", "D"]], water: [1, ["W", "T", "R_DOWN"]], camp: [1, ["K", "M", "P"]],
+    god: [1, ["G", "D"]], lord: [1, ["L", "R_DOWN", "D"]], peace: [1, ["P", "S_CIRCLE"]],
+    strength: [2, ["S_CIRCLE", "T", "R_UP", "NG", "TH"]], day: [2, ["D"]],
+    house: [3, ["H", "S_CIRCLE"]], mountains: [3, ["M", "N", "T", "N", "S_CIRCLE"]],
+    brother: [2, ["B", "R_UP", "DH", "R_DOWN"]], young: [2, ["Y", "NG"]],
+    saints: [2, ["S_CIRCLE", "N", "T", "S_CIRCLE"]], noon: [3, ["N", "N"]],
+    church: [2, ["CH", "R_DOWN", "CH"]], truth: [3, ["T", "R_UP", "TH"]],
+    zion: [1, ["Z", "N"]], earth: [2, ["R_DOWN", "TH"]], heaven: [2, ["H", "V", "N"]],
+    spirit: [1, ["S_CIRCLE", "P", "R_UP", "T"]], heart: [1, ["H", "R_DOWN", "T"]],
+    hand: [1, ["H", "N", "D"]], land: [1, ["L", "N", "D"]], song: [1, ["S_CIRCLE", "NG"]],
+    path: [1, ["P", "TH"]], voice: [1, ["V", "S_CIRCLE"]], joy: [1, ["J"]],
+    gold: [2, ["G", "L", "D"]], good: [3, ["G", "D"]], bad: [1, ["B", "D"]],
+    book: [3, ["B", "K"]], page: [2, ["P", "J"]], chief: [1, ["CH", "F"]],
+    bishop: [1, ["B", "SH", "P"]], zeal: [1, ["Z", "L"]],
+    deep: [3, ["D", "P"]], keep: [1, ["K", "P"]], food: [3, ["F", "D"]],
+    wood: [3, ["W", "D"]], youth: [3, ["Y", "TH"]], see: [1, ["S"]], say: [2, ["S"]]
+  };
+
+  function encodePhraseJS(phrase, posMode) {
+    const words = (phrase || "").trim().split(/\s+/).slice(0, 10);
+    const out = [];
+    for (const raw of words) {
+      const clean = raw.toLowerCase().replace(/[^a-z]/g, "");
+      if (!clean) continue;
+      let pos = 2, strokes = [];
+      if (LEXICON[clean]) {
+        pos = LEXICON[clean][0];
+        strokes = LEXICON[clean][1].slice();
+      } else {
+        for (const ch of clean) {
+          if ("ai".includes(ch)) { pos = 1; break; }
+          if ("eo".includes(ch)) { pos = 2; break; }
+          if ("u".includes(ch))  { pos = 3; break; }
+        }
+        const map = {
+          p: "P", b: "B", t: "T", d: "D", k: "K", c: "K", g: "G", f: "F", v: "V",
+          s: "S_CIRCLE", z: "Z", j: "J", m: "M", n: "N", l: "L", r: "R_UP",
+          w: "W", y: "Y", h: "H", q: "K", x: "K"
+        };
+        let i = 0;
+        while (i < clean.length) {
+          const dg = clean.slice(i, i + 2);
+          if (dg === "ch") { strokes.push("CH"); i += 2; }
+          else if (dg === "sh") { strokes.push("SH"); i += 2; }
+          else if (dg === "th") { strokes.push("TH"); i += 2; }
+          else if (dg === "ng") { strokes.push("NG"); i += 2; }
+          else if (dg === "zh") { strokes.push("ZH"); i += 2; }
+          else if (dg === "ph") { strokes.push("F"); i += 2; }
+          else {
+            const tok = map[clean[i]];
+            if (tok && strokes[strokes.length - 1] !== tok) strokes.push(tok);
+            i += 1;
+          }
+        }
+        if (!strokes.length) strokes = ["T"];
+      }
+      if (posMode === "2pos" && pos === 3) pos = 2;
+      out.push({ word: clean, pos, strokes });
+    }
+    if (!out.length) out.push({ word: "peace", pos: 1, strokes: ["P", "S_CIRCLE"] });
+    return out;
+  }
+
+  function sampleStrokePts(spec, sx, sy, scale, numPts) {
+    const n = numPts || 28;
+    if (spec.kind === "circle") {
+      const r = 0.145 * scale;
+      const cx = sx + r * 0.75, cy = sy - r * 0.75;
+      const pts = [];
+      for (let k = 0; k <= n; k++) {
+        const th = 2 * Math.PI * k / n;
+        pts.push([cx + r * Math.cos(th), cy + r * Math.sin(th)]);
+      }
+      return { pts, end: [sx + 0.18 * scale, sy] };
+    }
+    const dx = spec.dx * scale, dy = spec.dy * scale;
+    const ex = sx + dx, ey = sy + dy;
+    const len = Math.hypot(dx, dy) + 1e-9;
+    const nx = -dy / len, ny = dx / len;
+    const pts = [];
+    if (spec.kind === "hook_straight") {
+      const hr = 0.13 * scale, sign = spec.bulge >= 0 ? 1 : -1;
+      const hx = sx + sign * nx * hr, hy = sy + sign * ny * hr;
+      for (let k = 0; k < 9; k++) {
+        const ang = Math.PI * (1 - k / 8);
+        pts.push([
+          hx - sign * nx * hr * Math.cos(ang) - (dx / len) * hr * Math.sin(ang),
+          hy - sign * ny * hr * Math.cos(ang) - (dy / len) * hr * Math.sin(ang)
+        ]);
+      }
+      for (let k = 1; k <= n; k++) pts.push([sx + dx * (k / n), sy + dy * (k / n)]);
+      return { pts, end: [ex, ey] };
+    }
+    if (spec.kind === "circle_straight") {
+      const r = 0.135 * scale, cx = sx - nx * r, cy = sy - ny * r;
+      for (let k = 0; k < 15; k++) {
+        const th = 2 * Math.PI * k / 14;
+        pts.push([cx + r * Math.cos(th), cy + r * Math.sin(th)]);
+      }
+      for (let k = 1; k <= n; k++) pts.push([sx + dx * (k / n), sy + dy * (k / n)]);
+      return { pts, end: [ex, ey] };
+    }
+    const mx = 0.5 * (sx + ex) + spec.bulge * scale * nx * 2.0;
+    const my = 0.5 * (sy + ey) + spec.bulge * scale * ny * 2.0;
+    for (let k = 0; k <= n; k++) {
+      const t = k / n, omt = 1 - t;
+      pts.push([
+        omt * omt * sx + 2 * omt * t * mx + t * t * ex,
+        omt * omt * sy + 2 * omt * t * my + t * t * ey
+      ]);
+    }
+    return { pts, end: [ex, ey] };
+  }
+
+  function initialAnchorY(strokes, pos, baseY, scale) {
+    let first = STROKE_INVENTORY[strokes[0]];
+    for (const sym of strokes) {
+      if (sym !== "S_CIRCLE") { first = STROKE_INVENTORY[sym]; break; }
+    }
+    if (first.dir === "horiz") {
+      if (pos === 1) return baseY - 0.72 * scale;
+      if (pos === 2) return baseY - 0.04 * scale;
+      return baseY + 0.52 * scale;
+    }
+    if (first.dir === "down") {
+      const dy = first.dy * scale;
+      if (pos === 1) return baseY - dy - 0.40 * scale;
+      if (pos === 2) return baseY - dy;
+      return baseY - 0.45 * dy;
+    }
+    const dy = first.dy * scale;
+    if (pos === 1) return baseY - 0.42 * scale;
+    if (pos === 2) return baseY;
+    return baseY - 0.52 * dy;
+  }
+
+  /* Exact O(HW) Felzenszwalb-Huttenlocher 2D EDT in JS */
+  function edt1d(f, n, v, z, out) {
+    let k = 0;
+    v[0] = 0; z[0] = -Infinity; z[1] = Infinity;
+    for (let q = 1; q < n; q++) {
+      const fq = f[q];
+      let s;
+      while (true) {
+        const vk = v[k];
+        s = ((fq + q * q) - (f[vk] + vk * vk)) / (2 * (q - vk));
+        if (s <= z[k]) k--;
+        else break;
+      }
+      k++; v[k] = q; z[k] = s; z[k + 1] = Infinity;
+    }
+    k = 0;
+    for (let q = 0; q < n; q++) {
+      while (z[k + 1] < q) k++;
+      const dq = q - v[k];
+      out[q] = dq * dq + f[v[k]];
+    }
+  }
+
+  function exactEDT2D(mask, w, h) {
+    const inf = w * w + h * h + 1;
+    const tmp = new Float64Array(w * h);
+    const out = new Float32Array(w * h);
+    const maxDim = Math.max(w, h);
+    const fCol = new Float64Array(maxDim);
+    const oCol = new Float64Array(maxDim);
+    const v = new Int32Array(maxDim);
+    const z = new Float64Array(maxDim + 1);
+    for (let x = 0; x < w; x++) {
+      for (let y = 0; y < h; y++) fCol[y] = mask[y * w + x] ? inf : 0;
+      edt1d(fCol, h, v, z, oCol);
+      for (let y = 0; y < h; y++) tmp[y * w + x] = oCol[y];
+    }
+    for (let y = 0; y < h; y++) {
+      const rowOff = y * w;
+      for (let x = 0; x < w; x++) fCol[x] = tmp[rowOff + x];
+      edt1d(fCol, w, v, z, oCol);
+      for (let x = 0; x < w; x++) out[rowOff + x] = Math.sqrt(Math.max(0, oCol[x]));
+    }
+    return out;
+  }
+
+  /* =========================================================================
+     CANVAS 1: INTERACTIVE PITMAN 3-CHANNEL HTR & VLM PATCH INSPECTOR
+     ========================================================================= */
+  const PRESET_PHRASES = [
+    "the people of the valley came in faith",
+    "bring the bread and water to the camp",
+    "god gave them peace and strength this day",
+    "we shall build a house in the mountains",
+    "brother young spoke to the saints at noon",
+    "the bishop had a vision of zion in peace"
+  ];
+
+  (function initPitmanInspector() {
+    const root = document.getElementById("toy-pitman");
+    const canvas = document.getElementById("canvas-pitman");
+    const ctx = canvas.getContext("2d");
+    const customInput = document.getElementById("p1-custom");
+    const patchRow = document.getElementById("p1-patch-row");
+    const patchSlider = document.getElementById("p1-patch-slider");
+    const patchVal = document.getElementById("p1-patch-val");
+    const survivalBadge = document.getElementById("p1-survival-badge");
+    const tokensEl = document.getElementById("p1-tokens").querySelector("span");
+    const rWord = document.getElementById("p1-r-word");
+    const rWidth = document.getElementById("p1-r-width");
+    const rAuc = document.getElementById("p1-r-auc");
+    const rPos = document.getElementById("p1-r-pos");
+
+    const state = {
+      phrase: PRESET_PHRASES[0],
+      posMode: "3pos",
+      view: "raw",
+      patchSize: 16,
+      activeTerm: null,
+      hoveredOutline: -1,
+      cssW: 800,
+      cssH: 320,
+      dpr: 1,
+      visible: true
+    };
+
+    let cachedKey = "";
+    let cachedModel = null;
+
+    function computeModel() {
+      const key = `${state.phrase}|${state.posMode}|${Math.round(state.cssW)}|${Math.round(state.cssH)}`;
+      if (key === cachedKey && cachedModel) return cachedModel;
+
+      const outlines = encodePhraseJS(state.phrase, state.posMode);
+      const scale = Math.max(30, Math.min(48, (state.cssW - 90) / Math.max(8, outlines.length * 1.95)));
+      const baseY = state.cssH * 0.54;
+      const lightW = Math.max(2.1, scale * 0.056);
+      const heavyW = Math.max(5.8, scale * 0.158);
+      const wordGap = 0.85 * scale;
+
+      let cursorX = 36;
+      const items = [];
+      const allStrokes = [];
+      for (let oi = 0; oi < outlines.length; oi++) {
+        const o = outlines[oi];
+        let cx = cursorX;
+        let cy = initialAnchorY(o.strokes, o.pos, baseY, scale);
+        let minX = cx, maxX = cx, minY = cy, maxY = cy;
+        const oStrokes = [];
+        for (const sym of o.strokes) {
+          const spec = STROKE_INVENTORY[sym];
+          const sampled = sampleStrokePts(spec, cx, cy, scale, 26);
+          const w = spec.weight === "heavy" ? heavyW : lightW;
+          for (const p of sampled.pts) {
+            if (p[0] < minX) minX = p[0];
+            if (p[0] > maxX) maxX = p[0];
+            if (p[1] < minY) minY = p[1];
+            if (p[1] > maxY) maxY = p[1];
+          }
+          const st = { outlineIdx: oi, word: o.word, pos: o.pos, spec, pts: sampled.pts, width: w };
+          oStrokes.push(st);
+          allStrokes.push(st);
+          cx = sampled.end[0];
+          cy = sampled.end[1];
+        }
+        items.push({
+          idx: oi, word: o.word, pos: o.pos, strokes: o.strokes,
+          bbox: [minX - 10, minY - 10, maxX + 10, maxY + 10],
+          strokeObjs: oStrokes
+        });
+        cursorX = Math.max(maxX + wordGap, cursorX + 1.15 * scale);
+      }
+
+      // Center horizontally if narrower than canvas, or fit inside canvas width
+      const totalSpan = cursorX + 24;
+      const fitScale = totalSpan > state.cssW ? (state.cssW - 24) / totalSpan : 1.0;
+      const offsetX = totalSpan < state.cssW ? (state.cssW - totalSpan) * 0.5 : 12;
+
+      for (const st of allStrokes) {
+        st.pts = st.pts.map(([x, y]) => [offsetX + x * fitScale, baseY + (y - baseY) * fitScale]);
+        st.width = st.width * fitScale;
+      }
+      for (const it of items) {
+        it.bbox = [
+          offsetX + it.bbox[0] * fitScale,
+          baseY + (it.bbox[1] - baseY) * fitScale,
+          offsetX + it.bbox[2] * fitScale,
+          baseY + (it.bbox[3] - baseY) * fitScale
+        ];
+      }
+
+      // Rasterize strokes onto an offscreen 1x canvas to compute REAL 2D EDT & VLM patch pooling
+      const rw = Math.max(120, Math.round(state.cssW));
+      const rh = Math.max(120, Math.round(state.cssH));
+      const off = document.createElement("canvas");
+      off.width = rw; off.height = rh;
+      const octx = off.getContext("2d");
+      octx.fillStyle = "#000";
+      octx.fillRect(0, 0, rw, rh);
+      octx.strokeStyle = "#fff";
+      octx.lineCap = "round";
+      octx.lineJoin = "round";
+
+      for (const st of allStrokes) {
+        const pts = st.pts;
+        for (let i = 0; i < pts.length - 1; i++) {
+          const t = (i + 0.5) / (pts.length - 1);
+          const press = st.spec.weight === "heavy"
+            ? (0.72 + 0.36 * Math.pow(Math.sin(Math.PI * t), 0.55))
+            : (0.90 + 0.14 * Math.sin(Math.PI * t));
+          octx.lineWidth = Math.max(1.3, st.width * press);
+          octx.beginPath();
+          octx.moveTo(pts[i][0], pts[i][1]);
+          octx.lineTo(pts[i + 1][0], pts[i + 1][1]);
+          octx.stroke();
+        }
+      }
+
+      const imgData = octx.getImageData(0, 0, rw, rh).data;
+      const inkFloat = new Float32Array(rw * rh);
+      const mask = new Uint8Array(rw * rh);
+      for (let i = 0; i < rw * rh; i++) {
+        const val = imgData[i * 4] / 255;
+        inkFloat[i] = val;
+        if (val >= 0.32) mask[i] = 1;
+      }
+
+      const edt = exactEDT2D(mask, rw, rh);
+      // Measure actual light and heavy diameters on this rendered phrase
+      const lightMeas = [], heavyMeas = [];
+      for (const st of allStrokes) {
+        if (st.spec.kind === "circle") continue;
+        const pts = st.pts;
+        const i0 = Math.max(1, Math.floor(0.22 * pts.length));
+        const i1 = Math.min(pts.length - 1, Math.ceil(0.78 * pts.length));
+        const peaks = [];
+        for (let i = i0; i < i1; i++) {
+          const ix = Math.max(0, Math.min(rw - 1, Math.round(pts[i][0])));
+          const iy = Math.max(0, Math.min(rh - 1, Math.round(pts[i][1])));
+          let mx = 0;
+          for (let dy = -2; dy <= 2; dy++) {
+            const yy = iy + dy;
+            if (yy < 0 || yy >= rh) continue;
+            for (let dx = -2; dx <= 2; dx++) {
+              const xx = ix + dx;
+              if (xx < 0 || xx >= rw) continue;
+              const d = 2 * edt[yy * rw + xx];
+              if (d > mx) mx = d;
+            }
+          }
+          peaks.push(mx);
+        }
+        peaks.sort((a, b) => a - b);
+        st.measuredDiam = peaks.length ? peaks[Math.floor(peaks.length / 2)] : 0;
+        if (st.spec.weight === "heavy") heavyMeas.push(st.measuredDiam);
+        else lightMeas.push(st.measuredDiam);
+      }
+
+      const mean = arr => arr.length ? arr.reduce((a, b) => a + b, 0) / arr.length : 0;
+
+      // Prebuild offscreen Ch1 (EDT heatmap) and Ch2 (Signed baseline) ImageData canvases
+      const ch1Canvas = document.createElement("canvas");
+      ch1Canvas.width = rw; ch1Canvas.height = rh;
+      const c1 = ch1Canvas.getContext("2d");
+      const d1 = c1.createImageData(rw, rh);
+      const maxNorm = Math.max(8, heavyW * 1.35);
+
+      const ch2Canvas = document.createElement("canvas");
+      ch2Canvas.width = rw; ch2Canvas.height = rh;
+      const c2 = ch2Canvas.getContext("2d");
+      const d2 = c2.createImageData(rw, rh);
+      const scaleNorm = 1.5 * scale * fitScale;
+
+      for (let y = 0; y < rh; y++) {
+        const sdist = Math.max(-1, Math.min(1, (y - baseY) / scaleNorm));
+        const above = Math.max(0, -sdist);
+        const below = Math.max(0, sdist);
+        const bR = Math.round(252 - 140 * above - 30 * below);
+        const bG = Math.round(248 - 70 * above - 125 * below);
+        const bB = Math.round(238 - 65 * above - 140 * below);
+
+        for (let x = 0; x < rw; x++) {
+          const idx = y * rw + x;
+          const p4 = idx * 4;
+          const fg = mask[idx] === 1;
+
+          // Ch1 heatmap: warm slate background, teal light strokes, amber/oxblood heavy strokes
+          if (!fg) {
+            d1.data[p4] = 28; d1.data[p4 + 1] = 31; d1.data[p4 + 2] = 37; d1.data[p4 + 3] = 255;
+          } else {
+            const wn = Math.min(1, (2 * edt[idx]) / maxNorm);
+            if (wn < 0.45) {
+              const u = wn / 0.45;
+              d1.data[p4] = Math.round(24 + 32 * u);
+              d1.data[p4 + 1] = Math.round(165 + 55 * u);
+              d1.data[p4 + 2] = Math.round(160 + 50 * u);
+            } else {
+              const u = (wn - 0.45) / 0.55;
+              d1.data[p4] = Math.round(215 + 40 * u);
+              d1.data[p4 + 1] = Math.round(145 - 85 * u);
+              d1.data[p4 + 2] = Math.round(45 - 20 * u);
+            }
+            d1.data[p4 + 3] = 255;
+          }
+
+          // Ch2 baseline diverging map + crisp dark charcoal ink
+          if (fg) {
+            d2.data[p4] = 32; d2.data[p4 + 1] = 26; d2.data[p4 + 2] = 22; d2.data[p4 + 3] = 255;
+          } else {
+            d2.data[p4] = bR; d2.data[p4 + 1] = bG; d2.data[p4 + 2] = bB; d2.data[p4 + 3] = 255;
+          }
+        }
+      }
+      c1.putImageData(d1, 0, 0);
+      c2.putImageData(d2, 0, 0);
+
+      cachedKey = key;
+      cachedModel = {
+        outlines, items, allStrokes, scale: scale * fitScale, baseY, rw, rh,
+        inkFloat, mask, edt, ch1Canvas, ch2Canvas,
+        lightMean: mean(lightMeas), heavyMean: mean(heavyMeas),
+        tokenStr: outlines.map(o => `<POS_${o.pos}> ${o.strokes.join(" ")}`).join(" <SPACE> ")
+      };
+      return cachedModel;
+    }
+
+    function drawVlmDownsample(model, patch) {
+      const { rw, rh, inkFloat, allStrokes } = model;
+      // Draw warm paper background
+      ctx.fillStyle = "#f4ebd8";
+      ctx.fillRect(0, 0, rw, rh);
+
+      const cols = Math.ceil(rw / patch);
+      const rows = Math.ceil(rh / patch);
+      const grid = new Float32Array(cols * rows);
+
+      for (let gy = 0; gy < rows; gy++) {
+        const y0 = gy * patch, y1 = Math.min(rh, y0 + patch);
+        for (let gx = 0; gx < cols; gx++) {
+          const x0 = gx * patch, x1 = Math.min(rw, x0 + patch);
+          let sum = 0, cnt = 0;
+          for (let y = y0; y < y1; y++) {
+            const off = y * rw;
+            for (let x = x0; x < x1; x++) { sum += inkFloat[off + x]; cnt++; }
+          }
+          const avg = cnt ? sum / cnt : 0;
+          grid[gy * cols + gx] = avg;
+          if (avg > 0.01) {
+            const shade = Math.round(244 - 205 * avg);
+            ctx.fillStyle = `rgb(${shade}, ${Math.round(shade * 0.96)}, ${Math.round(shade * 0.89)})`;
+            ctx.fillRect(x0, y0, x1 - x0, y1 - y0);
+          }
+        }
+      }
+
+      // Draw subtle ViT patch grid lines when patch >= 6
+      if (patch >= 6) {
+        ctx.strokeStyle = "rgba(47, 80, 115, 0.22)";
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        for (let x = 0; x <= rw; x += patch) { ctx.moveTo(x + 0.5, 0); ctx.lineTo(x + 0.5, rh); }
+        for (let y = 0; y <= rh; y += patch) { ctx.moveTo(0, y + 0.5); ctx.lineTo(rw, y + 0.5); }
+        ctx.stroke();
+      }
+
+      // Compute real live light vs heavy peak patch density contrast survival
+      let lSum = 0, lN = 0, hSum = 0, hN = 0;
+      for (const st of allStrokes) {
+        if (st.spec.kind === "circle") continue;
+        const mid = st.pts[Math.floor(st.pts.length / 2)];
+        const gx = Math.max(0, Math.min(cols - 1, Math.floor(mid[0] / patch)));
+        const gy = Math.max(0, Math.min(rows - 1, Math.floor(mid[1] / patch)));
+        const val = grid[gy * cols + gx];
+        if (st.spec.weight === "heavy") { hSum += val; hN++; }
+        else { lSum += val; lN++; }
+      }
+      const lAvg = lN ? lSum / lN : 0.1;
+      const hAvg = hN ? hSum / hN : 0.2;
+      // Peak ink density drop + margin collapse
+      const rawDensitySurvival = Math.min(100, Math.round(100 * Math.max(0, (hAvg - lAvg) / 0.42) * Math.min(1, hAvg / 0.45)));
+      return { survival: rawDensitySurvival, lAvg, hAvg };
+    }
+
+    function draw() {
+      const model = computeModel();
+      const { cssW: w, cssH: h, dpr } = state;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, w, h);
+
+      let vlmStats = null;
+      if (state.view === "raw") {
+        // Warm aged 19th-c rag paper + subtle vignette
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, "#f3e9d2");
+        grad.addColorStop(0.5, "#efe4c9");
+        grad.addColorStop(1, "#e9dcc0");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        // Faint ruled blue-gray ledger baseline
+        const baseHighlight = state.activeTerm === "baseline";
+        ctx.strokeStyle = baseHighlight ? "#b4731e" : "rgba(116, 146, 168, 0.58)";
+        ctx.lineWidth = baseHighlight ? 2.6 : 1.4;
+        ctx.beginPath();
+        for (let x = 0; x <= w; x += 12) {
+          const wy = model.baseY + Math.sin(x * 0.012) * 1.1;
+          if (x === 0) ctx.moveTo(x, wy);
+          else ctx.lineTo(x, wy);
+        }
+        ctx.stroke();
+
+        // Draw quill-pressure Pitman strokes
+        ctx.lineCap = "round";
+        ctx.lineJoin = "round";
+        for (const st of model.allStrokes) {
+          const isHeavy = st.spec.weight === "heavy";
+          const isHovered = state.hoveredOutline === st.outlineIdx;
+          let alpha = 0.94;
+          let color = "#2a2018";
+          if (state.activeTerm === "light") {
+            alpha = !isHeavy ? 1.0 : 0.2;
+            color = !isHeavy ? "#1b5e54" : "#2a2018";
+          } else if (state.activeTerm === "heavy") {
+            alpha = isHeavy ? 1.0 : 0.2;
+            color = isHeavy ? "#9b341d" : "#2a2018";
+          } else if (isHovered) {
+            color = isHeavy ? "#9b341d" : "#1b5e54";
+          }
+          ctx.globalAlpha = alpha;
+          ctx.strokeStyle = color;
+          const pts = st.pts;
+          for (let i = 0; i < pts.length - 1; i++) {
+            const t = (i + 0.5) / (pts.length - 1);
+            const press = isHeavy
+              ? (0.72 + 0.36 * Math.pow(Math.sin(Math.PI * t), 0.55))
+              : (0.90 + 0.14 * Math.sin(Math.PI * t));
+            ctx.lineWidth = Math.max(1.3, st.width * press);
+            ctx.beginPath();
+            ctx.moveTo(pts[i][0], pts[i][1]);
+            ctx.lineTo(pts[i + 1][0], pts[i + 1][1]);
+            ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 1;
+      } else if (state.view === "ch1") {
+        ctx.drawImage(model.ch1Canvas, 0, 0, w, h);
+        ctx.font = "600 11px ui-monospace, monospace";
+        const t1 = "TEAL = Light (~4.3 px)";
+        const t2 = "RED = Heavy (~9.9 px)";
+        const w1 = ctx.measureText(t1).width;
+        const w2 = ctx.measureText(t2).width;
+        const gap = 16;
+        const boxW = Math.min(w - 24, w1 + w2 + gap + 22);
+        ctx.fillStyle = "rgba(20, 22, 27, 0.88)";
+        ctx.beginPath();
+        ctx.roundRect(12, 10, boxW, 26, 6);
+        ctx.fill();
+        ctx.fillStyle = "#38d9cf";
+        ctx.fillText(t1, 22, 27);
+        ctx.fillStyle = "#ff7d47";
+        ctx.fillText(t2, 22 + w1 + gap, 27);
+      } else if (state.view === "ch2") {
+        ctx.drawImage(model.ch2Canvas, 0, 0, w, h);
+        ctx.strokeStyle = "#141414";
+        ctx.lineWidth = 1.6;
+        ctx.setLineDash([5, 4]);
+        ctx.beginPath();
+        ctx.moveTo(0, model.baseY);
+        ctx.lineTo(w, model.baseY);
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.font = "600 11px ui-monospace, monospace";
+        const compactLeg = w < 440;
+        const p1Txt = compactLeg ? "P1 Above" : "POS 1 Above (-0.32)";
+        const p2Txt = compactLeg ? "P2 On" : "POS 2 On (0.00)";
+        const p3Txt = compactLeg ? "P3 Below" : "POS 3 Below (+0.32)";
+        const m1 = ctx.measureText(p1Txt).width;
+        const m2 = ctx.measureText(p2Txt).width;
+        const m3 = ctx.measureText(p3Txt).width;
+        const gap = compactLeg ? 12 : 16;
+        const boxW = Math.min(w - 24, m1 + m2 + m3 + gap * 2 + 22);
+        ctx.fillStyle = "rgba(255, 253, 248, 0.92)";
+        ctx.beginPath();
+        ctx.roundRect(12, 10, boxW, 26, 6);
+        ctx.fill();
+        ctx.fillStyle = "#1b5e54";
+        ctx.fillText(p1Txt, 22, 27);
+        ctx.fillStyle = "#241c15";
+        ctx.fillText(p2Txt, 22 + m1 + gap, 27);
+        ctx.fillStyle = "#9b341d";
+        ctx.fillText(p3Txt, 22 + m1 + m2 + gap * 2, 27);
+      } else if (state.view === "vlm") {
+        vlmStats = drawVlmDownsample(model, state.patchSize);
+        ctx.fillStyle = "rgba(36, 28, 21, 0.86)";
+        ctx.fillRect(12, 10, 290, 26);
+        ctx.font = "600 11px ui-monospace, monospace";
+        ctx.fillStyle = "#fffdf8";
+        const label = state.patchSize <= 4
+          ? "Stage 1 Anisotropic CNN (4 px): Crisp"
+          : state.patchSize >= 14
+            ? `ViT ${state.patchSize}x${state.patchSize} Patch: Shading Blurs!`
+            : `Downsample ${state.patchSize}x${state.patchSize} px`;
+        ctx.fillText(label, 20, 27);
+      }
+
+      // Draw crisp word labels along bottom strip and hover highlight box
+      for (const it of model.items) {
+        const isHov = state.hoveredOutline === it.idx;
+        const cx = 0.5 * (it.bbox[0] + it.bbox[2]);
+        if (isHov) {
+          ctx.strokeStyle = state.view === "ch1" ? "#ffd166" : "#9b341d";
+          ctx.lineWidth = 1.8;
+          ctx.setLineDash([4, 3]);
+          ctx.strokeRect(it.bbox[0], it.bbox[1], it.bbox[2] - it.bbox[0], it.bbox[3] - it.bbox[1]);
+          ctx.setLineDash([]);
+        }
+        ctx.font = isHov ? "700 12px -apple-system, sans-serif" : "600 11.5px -apple-system, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillStyle = state.view === "ch1"
+          ? (isHov ? "#ffd166" : "#d8dde6")
+          : (isHov ? "#9b341d" : "#5b4d3e");
+        ctx.fillText(it.word, cx, h - 22);
+        ctx.font = "600 10px ui-monospace, monospace";
+        ctx.fillStyle = state.view === "ch1" ? "#9aa7b8" : "#7a6a56";
+        ctx.fillText(`P${it.pos}`, cx, h - 8);
+      }
+      ctx.textAlign = "left";
+
+      // Update live readouts
+      tokensEl.textContent = model.tokenStr;
+      if (state.hoveredOutline >= 0 && model.items[state.hoveredOutline]) {
+        const it = model.items[state.hoveredOutline];
+        rWord.textContent = `${it.word} (POS_${it.pos}: ${it.strokes.join("-")})`;
+        const wDesc = it.strokeObjs
+          .filter(s => s.spec.kind !== "circle")
+          .map(s => `${s.spec.sym}:${s.measuredDiam.toFixed(1)}px`)
+          .join(" ");
+        rWidth.textContent = wDesc || "S_CIRCLE";
+      } else {
+        rWord.textContent = `${model.items.length} outlines (${model.allStrokes.length} strokes)`;
+        rWidth.textContent = `${model.lightMean.toFixed(1)} / ${model.heavyMean.toFixed(1)} px`;
+      }
+
+      if (vlmStats) {
+        survivalBadge.textContent = `Contrast Survival: ${vlmStats.survival}%`;
+        survivalBadge.style.color = vlmStats.survival < 40 ? "#9b341d" : "#1b5e54";
+        rAuc.textContent = `Patch ${state.patchSize}px: ${vlmStats.survival}% contrast`;
+      } else {
+        rAuc.textContent = "0.9998 (99.47% bench)";
+      }
+      rPos.textContent = state.posMode === "2pos" ? "2-Pos (1852 9th Ed.)" : "97.06% (0.61 px MAE)";
+    }
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      state.cssW = Math.max(280, rect.width);
+      state.cssH = Math.max(220, rect.height);
+      state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(state.cssW * state.dpr);
+      canvas.height = Math.round(state.cssH * state.dpr);
+      cachedKey = "";
+      draw();
+    }
+
+    function hitOutline(e) {
+      const rect = canvas.getBoundingClientRect();
+      const px = e.clientX - rect.left;
+      const py = e.clientY - rect.top;
+      const model = computeModel();
+      let found = -1;
+      let bestDist = 42;
+      for (const it of model.items) {
+        if (px >= it.bbox[0] - 8 && px <= it.bbox[2] + 8 && py >= it.bbox[1] - 12 && py <= it.bbox[3] + 28) {
+          const d = Math.abs(px - 0.5 * (it.bbox[0] + it.bbox[2]));
+          if (d < bestDist) { bestDist = d; found = it.idx; }
+        }
+      }
+      if (found !== state.hoveredOutline) {
+        state.hoveredOutline = found;
+        draw();
+      }
+    }
+
+    canvas.addEventListener("pointermove", hitOutline);
+    canvas.addEventListener("pointerdown", hitOutline);
+    canvas.addEventListener("pointerleave", () => { state.hoveredOutline = -1; draw(); });
+    canvas.addEventListener("keydown", e => {
+      const model = computeModel();
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        state.hoveredOutline = (state.hoveredOutline + 1) % model.items.length;
+        draw();
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        state.hoveredOutline = (state.hoveredOutline - 1 + model.items.length) % model.items.length;
+        draw();
+      }
+    });
+
+    // Preset buttons
+    root.querySelectorAll("[data-preset]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.preset);
+        state.phrase = PRESET_PHRASES[idx];
+        customInput.value = state.phrase;
+        root.querySelectorAll("[data-preset]").forEach(b => b.classList.toggle("is-selected", b === btn));
+        state.hoveredOutline = -1;
+        cachedKey = "";
+        draw();
+      });
+    });
+
+    customInput.addEventListener("input", () => {
+      state.phrase = customInput.value || "peace";
+      root.querySelectorAll("[data-preset]").forEach(b => b.classList.remove("is-selected"));
+      state.hoveredOutline = -1;
+      cachedKey = "";
+      draw();
+    });
+
+    // 3-pos vs 2-pos toggle
+    const btnPos3 = document.getElementById("p1-pos3");
+    const btnPos2 = document.getElementById("p1-pos2");
+    btnPos3.addEventListener("click", () => {
+      state.posMode = "3pos";
+      btnPos3.classList.add("is-selected"); btnPos2.classList.remove("is-selected");
+      cachedKey = ""; draw();
+    });
+    btnPos2.addEventListener("click", () => {
+      state.posMode = "2pos";
+      btnPos2.classList.add("is-selected"); btnPos3.classList.remove("is-selected");
+      cachedKey = ""; draw();
+    });
+
+    // View mode tabs
+    root.querySelectorAll("[data-view]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.view = btn.dataset.view;
+        root.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("is-selected", b === btn));
+        patchRow.style.display = state.view === "vlm" ? "flex" : "none";
+        draw();
+      });
+    });
+
+    patchSlider.addEventListener("input", () => {
+      state.patchSize = Number(patchSlider.value);
+      patchVal.textContent = `${state.patchSize}x${state.patchSize} px`;
+      draw();
+    });
+
+    // Bidirectional prose term pills
+    const pills = document.querySelectorAll("#inspector [data-term]");
+    function setActiveTerm(term) {
+      state.activeTerm = term;
+      pills.forEach(p => {
+        const match = term !== null && p.dataset.term === term;
+        p.classList.toggle("is-active", match);
+        p.classList.toggle("is-dimmed", term !== null && !match);
+      });
+      if (term === "patch") {
+        state.view = "vlm";
+        root.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("is-selected", b.dataset.view === "vlm"));
+        patchRow.style.display = "flex";
+      } else if (term === "light" || term === "heavy" || term === "baseline") {
+        if (state.view === "vlm") {
+          state.view = "raw";
+          root.querySelectorAll("[data-view]").forEach(b => b.classList.toggle("is-selected", b.dataset.view === "raw"));
+          patchRow.style.display = "none";
+        }
+      }
+      draw();
+    }
+    pills.forEach(p => {
+      p.addEventListener("pointerenter", () => setActiveTerm(p.dataset.term));
+      p.addEventListener("focus", () => setActiveTerm(p.dataset.term));
+      p.addEventListener("pointerleave", () => setActiveTerm(null));
+      p.addEventListener("blur", () => setActiveTerm(null));
+    });
+
+    new ResizeObserver(resize).observe(canvas.parentElement);
+    resize();
+  })();
+
+  /* =========================================================================
+     CANVAS 2: 2-STAGE PIPELINE FLOW & AMBIGUITY LATTICE
+     ========================================================================= */
+  const LATTICE_DATA = {
+    PT: {
+      pos: 1, strokes: ["P", "T"], altStrokes: ["B", "D"],
+      label: "<POS_1> P T", altLabel: "<POS_1> B D (voicing smear)",
+      candidates: [
+        { word: "part",   fromAlt: false, priors: { sermon: 0.44, trial: 0.36, diary: 0.40 } },
+        { word: "pit",    fromAlt: false, priors: { sermon: 0.14, trial: 0.08, diary: 0.16 } },
+        { word: "pat",    fromAlt: false, priors: { sermon: 0.06, trial: 0.09, diary: 0.12 } },
+        { word: "put",    fromAlt: false, priors: { sermon: 0.28, trial: 0.35, diary: 0.25 } },
+        { word: "body",   fromAlt: true,  priors: { sermon: 0.22, trial: 0.46, diary: 0.18 } }
+      ]
+    },
+    BR: {
+      pos: 2, strokes: ["B", "R_UP"], altStrokes: ["P", "R_UP"],
+      label: "<POS_2> B R_UP", altLabel: "<POS_2> P R_UP (light mate)",
+      candidates: [
+        { word: "bear",    fromAlt: false, priors: { sermon: 0.46, trial: 0.28, diary: 0.34 } },
+        { word: "brother", fromAlt: false, priors: { sermon: 0.36, trial: 0.16, diary: 0.38 } },
+        { word: "bar",     fromAlt: false, priors: { sermon: 0.05, trial: 0.42, diary: 0.07 } },
+        { word: "bore",    fromAlt: false, priors: { sermon: 0.10, trial: 0.12, diary: 0.18 } },
+        { word: "prayer",  fromAlt: true,  priors: { sermon: 0.52, trial: 0.10, diary: 0.44 } }
+      ]
+    },
+    GD: {
+      pos: 1, strokes: ["G", "D"], altStrokes: ["K", "T"],
+      label: "<POS_1> G D", altLabel: "<POS_3> G D / K T",
+      candidates: [
+        { word: "God",   fromAlt: false, priors: { sermon: 0.78, trial: 0.26, diary: 0.52 } },
+        { word: "guide", fromAlt: false, priors: { sermon: 0.11, trial: 0.12, diary: 0.24 } },
+        { word: "guard", fromAlt: false, priors: { sermon: 0.06, trial: 0.54, diary: 0.14 } },
+        { word: "good",  fromAlt: true,  priors: { sermon: 0.38, trial: 0.24, diary: 0.42 } },
+        { word: "court", fromAlt: true,  priors: { sermon: 0.06, trial: 0.56, diary: 0.05 } }
+      ]
+    },
+    KM: {
+      pos: 2, strokes: ["K", "M"], altStrokes: ["G", "M"],
+      label: "<POS_2> K M", altLabel: "<POS_1> K M (pos drift)",
+      candidates: [
+        { word: "came", fromAlt: false, priors: { sermon: 0.38, trial: 0.54, diary: 0.56 } },
+        { word: "come", fromAlt: false, priors: { sermon: 0.52, trial: 0.28, diary: 0.26 } },
+        { word: "comb", fromAlt: false, priors: { sermon: 0.02, trial: 0.02, diary: 0.05 } },
+        { word: "camp", fromAlt: true,  priors: { sermon: 0.14, trial: 0.16, diary: 0.58 } },
+        { word: "game", fromAlt: true,  priors: { sermon: 0.04, trial: 0.08, diary: 0.14 } }
+      ]
+    },
+    PL: {
+      pos: 1, strokes: ["P", "L"], altStrokes: ["B", "L"],
+      label: "<POS_1> P L", altLabel: "<POS_1> B L (heavy mate)",
+      candidates: [
+        { word: "people", fromAlt: false, priors: { sermon: 0.68, trial: 0.48, diary: 0.44 } },
+        { word: "apply",  fromAlt: false, priors: { sermon: 0.14, trial: 0.22, diary: 0.12 } },
+        { word: "pillar", fromAlt: false, priors: { sermon: 0.12, trial: 0.05, diary: 0.10 } },
+        { word: "pile",   fromAlt: false, priors: { sermon: 0.04, trial: 0.09, diary: 0.22 } },
+        { word: "ball",   fromAlt: true,  priors: { sermon: 0.06, trial: 0.62, diary: 0.18 } }
+      ]
+    },
+    FTH: {
+      pos: 2, strokes: ["F", "TH"], altStrokes: ["V", "DH"],
+      label: "<POS_2> F TH", altLabel: "<POS_2> V DH (shaded)",
+      candidates: [
+        { word: "faith",  fromAlt: false, priors: { sermon: 0.74, trial: 0.22, diary: 0.54 } },
+        { word: "fifth",  fromAlt: false, priors: { sermon: 0.06, trial: 0.34, diary: 0.18 } },
+        { word: "father", fromAlt: false, priors: { sermon: 0.16, trial: 0.38, diary: 0.24 } },
+        { word: "forth",  fromAlt: false, priors: { sermon: 0.08, trial: 0.12, diary: 0.10 } },
+        { word: "vow",    fromAlt: true,  priors: { sermon: 0.24, trial: 0.14, diary: 0.12 } }
+      ]
+    }
+  };
+
+  (function initLatticeToy() {
+    const root = document.getElementById("toy-lattice");
+    const canvas = document.getElementById("canvas-lattice");
+    const ctx = canvas.getContext("2d");
+    const noiseSlider = document.getElementById("p2-noise-slider");
+    const noiseVal = document.getElementById("p2-noise-val");
+    const verdictBadge = document.getElementById("p2-verdict-badge");
+    const rSkel = document.getElementById("p2-r-skel");
+    const rTop = document.getElementById("p2-r-top");
+    const rEnt = document.getElementById("p2-r-ent");
+    const rGate = document.getElementById("p2-r-gate");
+
+    const state = {
+      outlineKey: "PT",
+      domain: "sermon",
+      noise: 0.18,
+      cssW: 800,
+      cssH: 390,
+      dpr: 1,
+      currProbs: [0.4, 0.2, 0.15, 0.15, 0.1],
+      targetProbs: [0.4, 0.2, 0.15, 0.15, 0.1],
+      animStart: 0,
+      animFrom: null,
+      rafId: null,
+      visible: true
+    };
+
+    function computeTargets() {
+      const entry = LATTICE_DATA[state.outlineKey];
+      const pPrimary = Math.max(0.50, 0.96 - 0.44 * state.noise);
+      const pAlt = 1.0 - pPrimary;
+      const raw = entry.candidates.map(c => {
+        const stage1 = c.fromAlt ? pAlt : pPrimary;
+        const prior = c.priors[state.domain];
+        // Add entropy flattening as noise rises
+        const temp = 1.0 + 0.85 * state.noise;
+        return Math.pow(stage1 * prior, 1 / temp);
+      });
+      const sum = raw.reduce((a, b) => a + b, 0) || 1;
+      const probs = raw.map(v => v / sum);
+      return { entry, pPrimary, pAlt, probs };
+    }
+
+    function triggerTransition() {
+      const { probs } = computeTargets();
+      if (REDUCED_MOTION) {
+        state.currProbs = probs.slice();
+        state.targetProbs = probs.slice();
+        draw();
+        return;
+      }
+      state.animFrom = state.currProbs.slice();
+      state.targetProbs = probs.slice();
+      state.animStart = performance.now();
+      if (!state.rafId && state.visible) {
+        state.rafId = requestAnimationFrame(step);
+      }
+    }
+
+    function step(now) {
+      state.rafId = null;
+      const dur = 420;
+      const t = Math.min(1, (now - state.animStart) / dur);
+      const e = easeInOutCubic(t);
+      for (let i = 0; i < state.targetProbs.length; i++) {
+        state.currProbs[i] = state.animFrom[i] + (state.targetProbs[i] - state.animFrom[i]) * e;
+      }
+      draw();
+      if (t < 1 && state.visible) {
+        state.rafId = requestAnimationFrame(step);
+      }
+    }
+
+    function draw() {
+      const { cssW: w, cssH: h, dpr } = state;
+      const { entry, pPrimary, pAlt } = computeTargets();
+      const probs = state.currProbs;
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.fillStyle = "#fffdf8";
+      ctx.fillRect(0, 0, w, h);
+
+      const compact = w < 560;
+      const col1X = compact ? 10 : 22;
+      const col1W = compact ? Math.round(w * 0.27) : 185;
+      const col2X = compact ? col1X + col1W + 12 : 255;
+      const col2W = compact ? Math.round(w * 0.24) : 175;
+      const col3X = compact ? col2X + col2W + 12 : 490;
+      const col3W = Math.max(92, w - col3X - (compact ? 10 : 22));
+
+      // Column headers
+      ctx.font = compact ? "700 9.5px ui-monospace, monospace" : "700 10.5px ui-monospace, monospace";
+      ctx.fillStyle = "#7a6a56";
+      ctx.fillText(compact ? "1. OUTLINE" : "1. RAW OUTLINE", col1X, 24);
+      ctx.fillText(compact ? "2. STAGE 1" : "2. STAGE 1 CTC", col2X, 24);
+      ctx.fillText(compact ? "3. STAGE 2" : "3. STAGE 2 RESCORER", col3X, 24);
+
+      // Left Card: Rendered Pitman Outline
+      const cardY = 42, cardH = h - 66;
+      ctx.fillStyle = "#f4ebd8";
+      ctx.strokeStyle = "#c4ae82";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.roundRect(col1X, cardY, col1W, cardH, 9);
+      ctx.fill(); ctx.stroke();
+
+      // Baseline inside card
+      const by = cardY + cardH * 0.56;
+      ctx.strokeStyle = "rgba(116, 146, 168, 0.7)";
+      ctx.lineWidth = 1.4;
+      ctx.beginPath();
+      ctx.moveTo(col1X + 10, by);
+      ctx.lineTo(col1X + col1W - 10, by);
+      ctx.stroke();
+
+      // Draw actual Pitman outline inside left card
+      const sc = compact ? 36 : 52;
+      let sx = col1X + col1W * 0.30;
+      let sy = initialAnchorY(entry.strokes, entry.pos, by, sc);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      for (const sym of entry.strokes) {
+        const spec = STROKE_INVENTORY[sym];
+        const sampled = sampleStrokePts(spec, sx, sy, sc, 24);
+        ctx.strokeStyle = spec.weight === "heavy" ? "#9b341d" : "#1b5e54";
+        // Simulate pencil blur/fade as noise increases
+        ctx.globalAlpha = Math.max(0.45, 1.0 - 0.45 * state.noise);
+        const baseW = spec.weight === "heavy" ? (7.0 - 2.6 * state.noise) : (2.6 + 1.2 * state.noise);
+        ctx.lineWidth = baseW;
+        ctx.beginPath();
+        sampled.pts.forEach((p, idx) => idx === 0 ? ctx.moveTo(p[0], p[1]) : ctx.lineTo(p[0], p[1]));
+        ctx.stroke();
+        sx = sampled.end[0]; sy = sampled.end[1];
+      }
+      ctx.globalAlpha = 1;
+
+      ctx.font = "700 11px ui-monospace, monospace";
+      ctx.fillStyle = "#241c15";
+      ctx.fillText(entry.label, col1X + 10, cardY + cardH - 14);
+
+      // Column 2: Stage 1 Primary & Alt token boxes
+      const n1Y = cardY + cardH * 0.25 - 28;
+      const n2Y = cardY + cardH * 0.72 - 28;
+      const boxH = 56;
+
+      function drawStage1Box(y, title, prob, color) {
+        ctx.fillStyle = "#fffdf8";
+        ctx.strokeStyle = color;
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.roundRect(col2X, y, col2W, boxH, 8);
+        ctx.fill(); ctx.stroke();
+        // Probability fill bar
+        ctx.fillStyle = color;
+        ctx.globalAlpha = 0.14;
+        ctx.fillRect(col2X + 1, y + 1, (col2W - 2) * prob, boxH - 2);
+        ctx.globalAlpha = 1;
+        ctx.font = "700 11px ui-monospace, monospace";
+        ctx.fillStyle = "#241c15";
+        ctx.fillText(title, col2X + 8, y + 22);
+        ctx.font = "700 12px ui-monospace, monospace";
+        ctx.fillStyle = color;
+        ctx.fillText(`p = ${prob.toFixed(2)}`, col2X + 8, y + 42);
+      }
+
+      drawStage1Box(n1Y, compact ? entry.strokes.join("-") : entry.label, pPrimary, "#1b5e54");
+      drawStage1Box(n2Y, compact ? entry.altStrokes.join("-") : entry.altLabel.slice(0, 20), pAlt, "#b4731e");
+
+      // Connect Col 1 -> Col 2
+      function drawBezier(x0, y0, x1, y1, width, color, alpha) {
+        ctx.strokeStyle = color;
+        ctx.globalAlpha = alpha;
+        ctx.lineWidth = Math.max(1.2, width);
+        ctx.beginPath();
+        const mx = 0.5 * (x0 + x1);
+        ctx.moveTo(x0, y0);
+        ctx.bezierCurveTo(mx, y0, mx, y1, x1, y1);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      drawBezier(col1X + col1W, cardY + cardH * 0.5, col2X, n1Y + boxH / 2, 2 + 6 * pPrimary, "#1b5e54", 0.65);
+      drawBezier(col1X + col1W, cardY + cardH * 0.5, col2X, n2Y + boxH / 2, 1.5 + 6 * pAlt, "#b4731e", 0.55);
+
+      // Column 3: Stage 2 Candidates ranked by probability
+      const rows = entry.candidates.map((c, idx) => ({ ...c, prob: probs[idx] }));
+      const sorted = rows.slice().sort((a, b) => b.prob - a.prob);
+      const top1 = sorted[0], top2 = sorted[1];
+      const margin = top1.prob - top2.prob;
+      const entropy = -probs.reduce((acc, p) => acc + (p > 1e-6 ? p * Math.log2(p) : 0), 0);
+      const flagged = margin < 0.35 || entropy > 1.45;
+
+      const rowH = Math.floor((cardH - 12) / rows.length);
+      rows.forEach((row, idx) => {
+        const ry = cardY + idx * rowH + 6;
+        const rh = rowH - 8;
+        const isBest = row.word === top1.word;
+        const srcY = row.fromAlt ? (n2Y + boxH / 2) : (n1Y + boxH / 2);
+        const ribColor = isBest ? (flagged ? "#9b341d" : "#1b5e54") : (row.fromAlt ? "#b4731e" : "#2f5073");
+
+        drawBezier(col2X + col2W, srcY, col3X, ry + rh / 2, 1.4 + 12 * row.prob, ribColor, isBest ? 0.72 : 0.32);
+
+        // Candidate bar card
+        ctx.fillStyle = isBest ? (flagged ? "rgba(155, 52, 29, 0.08)" : "rgba(27, 94, 84, 0.09)") : "#faf4e6";
+        ctx.strokeStyle = isBest ? ribColor : "#dccba9";
+        ctx.lineWidth = isBest ? 1.8 : 1;
+        ctx.beginPath();
+        ctx.roundRect(col3X, ry, col3W, rh, 7);
+        ctx.fill(); ctx.stroke();
+
+        // Fill bar inside candidate card
+        const barMaxW = col3W - 14;
+        ctx.fillStyle = ribColor;
+        ctx.globalAlpha = isBest ? 0.22 : 0.13;
+        ctx.fillRect(col3X + 7, ry + rh - 10, barMaxW * row.prob, 5);
+        ctx.globalAlpha = 1;
+
+        ctx.font = isBest ? "700 13.5px Georgia, serif" : "600 13px Georgia, serif";
+        ctx.fillStyle = "#241c15";
+        ctx.fillText(row.word, col3X + 10, ry + Math.min(22, rh * 0.52));
+
+        ctx.font = "700 11.5px ui-monospace, monospace";
+        ctx.textAlign = "right";
+        ctx.fillStyle = ribColor;
+        ctx.fillText(`${(row.prob * 100).toFixed(1)}%`, col3X + col3W - 10, ry + Math.min(22, rh * 0.52));
+        ctx.textAlign = "left";
+      });
+
+      // Update live readouts
+      rSkel.textContent = entry.label;
+      rTop.textContent = `${top1.word} (${(top1.prob * 100).toFixed(1)}%)`;
+      rEnt.textContent = `${entropy.toFixed(2)} bits (margin ${(margin * 100).toFixed(0)}%)`;
+      rGate.textContent = flagged ? "FLAG FOR HISTORIAN" : "AUTO-ACCEPT";
+      rGate.className = "readout-v " + (flagged ? "rust" : "teal");
+      verdictBadge.textContent = flagged ? "FLAG FOR HISTORIAN" : "AUTO-ACCEPT";
+      verdictBadge.style.color = flagged ? "#9b341d" : "#1b5e54";
+      verdictBadge.style.background = flagged ? "rgba(155, 52, 29, 0.12)" : "rgba(27, 94, 84, 0.12)";
+    }
+
+    function resize() {
+      const rect = canvas.parentElement.getBoundingClientRect();
+      state.cssW = Math.max(280, rect.width);
+      state.cssH = Math.max(300, rect.height);
+      state.dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(state.cssW * state.dpr);
+      canvas.height = Math.round(state.cssH * state.dpr);
+      draw();
+    }
+
+    root.querySelectorAll("[data-outline]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.outlineKey = btn.dataset.outline;
+        root.querySelectorAll("[data-outline]").forEach(b => b.classList.toggle("is-selected", b === btn));
+        triggerTransition();
+      });
+    });
+
+    root.querySelectorAll("[data-domain]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.domain = btn.dataset.domain;
+        root.querySelectorAll("[data-domain]").forEach(b => b.classList.toggle("is-selected", b === btn));
+        triggerTransition();
+      });
+    });
+
+    noiseSlider.addEventListener("input", () => {
+      const v = Number(noiseSlider.value);
+      state.noise = v / 100;
+      const tag = v < 25 ? "crisp" : v < 60 ? "faded" : "pencil blur";
+      noiseVal.textContent = `${v}% (${tag})`;
+      state.currProbs = computeTargets().probs.slice();
+      draw();
+    });
+
+    const io = new IntersectionObserver(entries => {
+      state.visible = entries[0].isIntersecting;
+      if (!state.visible && state.rafId) {
+        cancelAnimationFrame(state.rafId);
+        state.rafId = null;
+      }
+    }, { threshold: 0.01 });
+    io.observe(canvas);
+
+    // Initialize probabilities
+    state.currProbs = computeTargets().probs.slice();
+    state.targetProbs = state.currProbs.slice();
+    new ResizeObserver(resize).observe(canvas.parentElement);
+    resize();
+  })();
+
+  /* =========================================================================
+     INTERACTIVE ARCHIVE EXPLORER TABLE (Verified Primary Inventory)
+     ========================================================================= */
+  const ARCHIVES = [
+    {
+      tier: "green", shorthand: true,
+      name: "BYU HBLL CONTENTdm (Vault MSS 772, MMD, Diaries)",
+      script: "Pitman + 19th-c Pioneer Cursive (1830s-1898)",
+      scale: "Bullock 1858 Pitman (89 pp. paired!); MMD 378 diaries (>63k target pp.); Overland Trails 9,350 pp.",
+      posture: "Open IIIF 2 + unauthenticated dmwebservices JSON API; filter strictly to copyri = Public Domain."
+    },
+    {
+      tier: "green", shorthand: false,
+      name: "Library of Congress By The People (Concordia)",
+      script: "18th-20th c. American Cursive",
+      scale: "38 datasets, 643,000+ completed page transcriptions (Blackwell 56k, Lincoln 28k, Douglass 9k).",
+      posture: "CC0 1.0 bulk CSV/JSON/Parquet + IIIF image pointers; page-level (needs forced line alignment)."
+    },
+    {
+      tier: "green", shorthand: true,
+      name: "Internet Archive 1840-1865 Pitman Manuals",
+      script: "Engraved Pre-1857 & Post-1857 Pitman Plates",
+      scale: "25+ verified Isaac & Benn Pitman manuals, including 1856 Deseret News Great Salt Lake City edition.",
+      posture: "Public Domain (pre-1931, PDM 1.0) + public Archive.org IIIF & metadata API."
+    },
+    {
+      tier: "green", shorthand: true,
+      name: "Newberry Library (Midwest MS 265: Ferdinand Kilbourne)",
+      script: "Pitman Shorthand Civil War Diaries (1861, 1864)",
+      scale: "2 pocket diaries digitized; partial volunteer paired transcription via Newberry Transcribe.",
+      posture: "No Copyright - United States; only verified open paired non-LDS historical Pitman manuscript."
+    },
+    {
+      tier: "green", shorthand: true,
+      name: "LION Dataset (Uppsala / Zenodo 8249845)",
+      script: "Swedish Melin Shorthand (Astrid Lindgren)",
+      scale: "198 pages, ~2,900 lines (best HTR: 24.49% CER / 44.82% WER with stenographic token encoding).",
+      posture: "CC BY-NC-ND 4.0 (research benchmark only; non-commercial, no derivative weights)."
+    },
+    {
+      tier: "yellow", shorthand: true,
+      name: "Wilford Woodruff Papers (FromThePage / CHD)",
+      script: "19th-c Pioneer Longhand + Skipped Pitman/Taylor Shorthand (1833-1898)",
+      scale: ">114,000 digitized pages in pipeline (14,511 docs / 56,912 published pp. gifted to CHD Nov 2026); FromThePage instructs volunteers to type \"{shorthand}\" and skip Pitman/Taylor passages.",
+      posture: "Read-only beta API by application; All Rights Reserved; robots.txt blocks AI crawlers. BYU RLL (Joseph Price) worked on longhand/symbol detection, not shorthand decoding."
+    },
+    {
+      tier: "yellow", shorthand: true,
+      name: "BYU L. Tom Perry Special Collections: MSS 6857 (David W. Evans)",
+      script: "David W. Evans Pitman Shorthand (1842-1876) + misc. BYU Pitman notebooks",
+      scale: "MSS 6857: 2 boxes / 1 linear ft. (1842-1876), explicitly \"Open for public research\"; plus Whitaker, Smith, Done, and Burton notebooks.",
+      posture: "Open for public research on-site (undigitized on CONTENTdm). Top-priority BYU digitization & partnership target (requires 400-600 ppi 16-bit grayscale/color masters)."
+    },
+    {
+      tier: "yellow", shorthand: false,
+      name: "Utah Digital Newspapers (Univ. of Utah Marriott)",
+      script: "Printed Newspaper OCR (1850-2025)",
+      scale: "8.7M-9M pages across ~400 titles (Deseret News has Watt's edited longhand, not shorthand).",
+      posture: "Marriott waives claims on PD scans; no public API or bulk dump; printed OCR (~80% char acc)."
+    },
+    {
+      tier: "red", shorthand: true,
+      name: "Joseph Smith Papers: 1845 Carthage Trial Shorthand (ms22726)",
+      script: "George D. Watt Pitman Shorthand (May 1845)",
+      scale: "4 notebooks, 232 physical pp. (311 web pp.) paired with Carruth transcription + outline footnotes.",
+      posture: "Intellectual Reserve copyright; Church ToU forbids scraping. Requires written research permission."
+    },
+    {
+      tier: "red", shorthand: true,
+      name: "Church History Library: MS 4534 (Watt) & MS 28233 (Long)",
+      script: "Pitman Shorthand Sermons (1845-1868)",
+      scale: ">=5 boxes / thousands of pages; internal digital scans exist; closed to public research.",
+      posture: "Closed to research. Pairing with CR 100 912 via formal CHD partnership unlocks >1.2M words."
+    },
+    {
+      tier: "red", shorthand: true,
+      name: "Church History Library: CR 100 912 (Pitman Transcriptions)",
+      script: "Typed Transcripts of Pitman (2013-2025)",
+      scale: "Hundreds of sermons + 50+ parallel columns by LaJean Purcell Carruth (text-only PDFs, no scans).",
+      posture: "Intellectual Reserve copyright; Church ToU anti-robot clause. Formal partnership required."
+    },
+    {
+      tier: "red", shorthand: false,
+      name: "FamilySearch & Full-Text Search (FTS)",
+      script: "Global Vital, Land, Probate Longhand (Zero Shorthand)",
+      scale: "~2.0B-2.3B FTS images across 6,819 collections (out of 27,861); no user uploads or tables.",
+      posture: "Closed API; strict ToU ban on bulk download/scraping; custodian contracts govern images."
+    }
+  ];
+
+  (function initArchiveExplorer() {
+    const tbody = document.getElementById("arch-tbody");
+    const searchIn = document.getElementById("arch-search");
+    const btns = document.querySelectorAll("#archives .filter-btn");
+    let activeFilter = "all";
+
+    function render() {
+      const q = (searchIn.value || "").trim().toLowerCase();
+      const filtered = ARCHIVES.filter(a => {
+        if (activeFilter === "shorthand" && !a.shorthand) return false;
+        if ((activeFilter === "green" || activeFilter === "yellow" || activeFilter === "red") && a.tier !== activeFilter) return false;
+        if (q) {
+          const hay = `${a.name} ${a.script} ${a.scale} ${a.posture}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      tbody.innerHTML = "";
+      if (!filtered.length) {
+        const tr = document.createElement("tr");
+        const td = document.createElement("td");
+        td.colSpan = 5;
+        td.style.textAlign = "center";
+        td.style.color = "#7a6a56";
+        td.textContent = "No matching archives. Clear the search filter to view all 12 entries.";
+        tr.appendChild(td);
+        tbody.appendChild(tr);
+        return;
+      }
+
+      for (const a of filtered) {
+        const tr = document.createElement("tr");
+        const tierLabel = a.tier === "green" ? "GREEN" : a.tier === "yellow" ? "YELLOW" : "RED";
+        tr.innerHTML = `
+          <td><span class="tier-pill tier-${a.tier}">${tierLabel}</span></td>
+          <td><strong>${a.name}</strong></td>
+          <td>${a.script}</td>
+          <td>${a.scale}</td>
+          <td>${a.posture}</td>
+        `;
+        tbody.appendChild(tr);
+      }
+    }
+
+    btns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeFilter = btn.dataset.tier;
+        btns.forEach(b => b.classList.toggle("is-on", b === btn));
+        render();
+      });
+    });
+    searchIn.addEventListener("input", render);
+    render();
+  })();
+})();
+</script>
+</body>
+</html>

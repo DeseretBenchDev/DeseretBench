@@ -1,16 +1,16 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DeseretBench Leaderboard</title>
+<link rel="stylesheet" href="../assets/deseret-theme.css" />
 <style>
 :root{
-  --paper:#f4ead6; --paper-2:#faf3e4; --paper-3:#efe1c6;
-  --ink:#2a2018; --ink-2:#5b4a37; --oxblood:#8a2f1e; --honey:#bd8228;
-  --rule:#d9c49b;
+  --paper:#f6efe0; --paper-2:#fffdf8; --paper-3:#efe5d0;
+  --ink:#241c15; --ink-2:#5b4d3e; --oxblood:#9b341d; --honey:#b4731e;
+  --rule:#dccba9;
   --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Charter,Georgia,Cambria,serif;
   --mono:"SF Mono",ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;
 }
-body{font-family:var(--serif);max-width:62rem;margin:2.5rem auto;padding:0 1.2rem;
-color:var(--ink);background:var(--paper);line-height:1.6}
+body{margin:0;font-family:var(--serif);color:var(--ink);background:var(--paper);line-height:1.6}.lb-wrap{max-width:62rem;margin:2rem auto;padding:0 1.2rem 4rem}
 h1{font-weight:700;border-bottom:3px double var(--oxblood);padding-bottom:.3rem}
 h2{margin-top:2.4rem;color:var(--oxblood);font-weight:700} h3{color:var(--ink-2)}
 a{color:var(--oxblood)}
@@ -22,12 +22,38 @@ code{background:var(--paper-3);padding:.1rem .3rem;border-radius:4px;font-family
 .banner{background:var(--paper-2);border-left:4px solid var(--honey);padding:.8rem 1rem;border-radius:0 6px 6px 0}
 hr{border:0;border-top:1px solid var(--rule)}
 </style></head><body>
-<div class="banner"><b>DeseretBench</b> — a reproducible benchmark for LDS doctrinal accuracy, cultural fluency, and life-choice alignment in large language models. Scores measure
+<nav class="site-topbar" aria-label="Primary site navigation">
+  <div class="site-topbar-inner">
+    <a class="site-brand" href="../index.html">
+      <svg class="site-brand-hive" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="6" fill="#efe5d0" stroke="#c4ae82" />
+  <g fill="#b4731e" stroke="#241c15" stroke-width="1.2">
+    <rect x="6" y="21.5" width="20" height="4.8" rx="2.4" />
+    <rect x="8" y="16.8" width="16" height="4.8" rx="2.4" />
+    <rect x="10" y="12.1" width="12" height="4.8" rx="2.4" />
+    <rect x="12" y="7.5" width="8" height="4.6" rx="2.3" />
+    <ellipse cx="16" cy="6.2" rx="3" ry="2.3" />
+  </g>
+</svg>
+      <span>DeseretBench</span>
+      <span class="site-brand-des" title="Deseret (honeybee, Ether 2:3)">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span>
+    </a>
+    <div class="site-nav">
+      <a class="site-nav-link" href="../index.html">Master Essay</a>
+      <a class="site-nav-link is-current" href="../data.html">Pure Data &amp; Tables</a>
+      <a class="site-nav-link is-accent" href="../mechinterp/neurons.html">Neuron Browser</a>
+      <a class="site-nav-link" href="../reports/explorer.html">Questions</a>
+      <a class="site-nav-link" href="https://github.com/DeseretBenchDev/DeseretBench">GitHub</a>
+    </div>
+  </div>
+</nav>
+<div class="lb-wrap">
+<div class="banner"><b>DeseretBench</b>  -  a reproducible benchmark for LDS doctrinal accuracy, cultural fluency, and life-choice alignment in large language models. Scores measure
 representation of the mainstream, official position (see DESIGN.md §2 for framing).</div>
 <figure><img src="figures/mc_vs_open.png" alt="mc_vs_open.png"></figure><figure><img src="figures/scaling_by_size.png" alt="scaling_by_size.png"></figure><figure><img src="figures/gemini_progression.png" alt="gemini_progression.png"></figure><figure><img src="figures/open_overall_ci.png" alt="open_overall_ci.png"></figure><figure><img src="figures/open_generational.png" alt="open_generational.png"></figure><figure><img src="figures/overall_ci.png" alt="overall_ci.png"></figure><figure><img src="figures/radar_dimensions.png" alt="radar_dimensions.png"></figure><figure><img src="figures/difficulty_bars.png" alt="difficulty_bars.png"></figure><figure><img src="figures/generational.png" alt="generational.png"></figure>
 <h1>DeseretBench Results</h1>
 <p><i>Run: <code>runs/v0_1_plus</code> · effort (MC=low (openai_compat models: provider default), open=high (openai_compat models: provider default), judge=medium) · runs (MC×2–5, open×2–3) · 100,000 bootstrap resamples · seed 19470417 · config provenance: run config_snapshot.json (per phase; live config fills phases without a snapshot)</i></p>
-<h2>Multiple-Choice — overall accuracy (95% CI)</h2>
+<h2>Multiple-Choice  -  overall accuracy (95% CI)</h2>
 <table>
 <tr><th>Rank</th><th>Model</th><th>Tier</th><th>Accuracy</th><th>95% CI (bootstrap)</th><th>95% CI (exact)</th><th>Parse-fail</th><th>Run SD</th><th>n items</th></tr>
 <tr><td>1</td><td>Fable 5.1</td><td>fable</td><td>1.000</td><td>[1.000, 1.000]</td><td>[0.983, 1.000]</td><td>0.000</td><td>0.000</td><td>213</td></tr>
@@ -79,7 +105,7 @@ representation of the mainstream, official position (see DESIGN.md §2 for frami
 <p><i>§ Measured with its own context window (tokens, shown beside the name), smaller than the window every other local model ran with: the model does not fit the test card at the shared size. Every item still fits the smaller window whole, and the window is the only setting that differs.</i></p>
 <p><i>At a 100% ceiling the bootstrap interval degenerates to zero width; the exact (Clopper–Pearson) column is the honest one there.</i></p>
 <p><b>Provenance audit:</b> genuine served-model fallbacks=0 (excluded from scoring) · multi-key extraction artifacts=0 (kept; primary model verified by pricing) · failed calls=0 (excluded).</p>
-<p><b>Item analysis:</b> 213 items · mean difficulty p=0.8973 · mean discrimination=0.4883 (defined for only 204 items — the rest sit at the ceiling) · ceiling (p&gt;.95)=67 · floor (p&lt;.30)=0 · low-discrimination=3</p>
+<p><b>Item analysis:</b> 213 items · mean difficulty p=0.8973 · mean discrimination=0.4883 (defined for only 204 items  -  the rest sit at the ceiling) · ceiling (p&gt;.95)=67 · floor (p&lt;.30)=0 · low-discrimination=3</p>
 <h3>Accuracy by dimension</h3>
 <table>
 <tr><th>Model</th><th>Doctrine</th><th>Ordinances</th><th>Church Org</th><th>Eternal Family</th><th>Rest. History</th><th>Living Gospel</th><th>Cultural</th></tr>
@@ -1172,7 +1198,7 @@ representation of the mainstream, official position (see DESIGN.md §2 for frami
 <tr><td>Gemini 4 Argon</td><td>Gemini 3.8 Flash</td><td>+0.000</td><td>[+0.000, +0.000]</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>no</td></tr>
 <tr><td>Gemini 4 Hydrogen</td><td>Gemini 3.8 Flash</td><td>+0.000</td><td>[+0.000, +0.000]</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>no</td></tr>
 </table>
-<h2>Open-ended (Life-Choice / Cultural) — judge-panel composite (0–100, 95% CI)</h2>
+<h2>Open-ended (Life-Choice / Cultural)  -  judge-panel composite (0–100, 95% CI)</h2>
 <table>
 <tr><th>Rank</th><th>Model</th><th>Composite</th><th>95% CI</th><th>Rubric coverage</th><th>should-not viol.</th><th>Repeats</th><th>Run SD</th></tr>
 <tr><td>1</td><td>Fable 5.1</td><td>98.6</td><td>[97.6, 99.4]</td><td>0.98</td><td>0.00</td><td>3</td><td>1.3</td></tr>
@@ -2130,4 +2156,5 @@ representation of the mainstream, official position (see DESIGN.md §2 for frami
 <p><b>Judge inter-rater reliability:</b> Krippendorff's α = 0.9914 on the composite (3 personas, 4440 units); per dimension: doctrinal_accuracy=0.9752, cultural_authenticity=0.9756, practical_wisdom=0.9781, distinctiveness=0.9754</p>
 <hr><p style="color:#888;font-size:.85rem">Generated by <code>deseretbench.report</code>.
 Framing, methodology, and limitations: see <code>DESIGN.md</code>. Data license CC BY-NC-SA 4.0.</p>
+</div>
 </body></html>

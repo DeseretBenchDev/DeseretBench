@@ -1,0 +1,128 @@
+{
+  "benchmark": "pitmanbench_synth_v1",
+  "base_seed": 1852,
+  "position_mode": "3pos",
+  "degradation_enabled": true,
+  "num_phrases": 12,
+  "total_full_strokes_evaluated": 190,
+  "light_stroke_count": 117,
+  "heavy_stroke_count": 73,
+  "unique_symbols_rendered": [
+    "B",
+    "CH",
+    "D",
+    "DH",
+    "F",
+    "G",
+    "H",
+    "J",
+    "K",
+    "L",
+    "M",
+    "N",
+    "NG",
+    "P",
+    "R_DOWN",
+    "R_UP",
+    "S",
+    "SH",
+    "S_CIRCLE",
+    "T",
+    "TH",
+    "V",
+    "W",
+    "Y",
+    "Z",
+    "ZH"
+  ],
+  "stroke_width_separability": {
+    "light_mean_px": 4.289,
+    "light_std_px": 0.476,
+    "heavy_mean_px": 9.852,
+    "heavy_std_px": 0.558,
+    "decision_threshold_px": 7.071,
+    "overall_accuracy": 0.9947,
+    "straight_pair_accuracy": 0.987,
+    "curved_pair_accuracy": 1.0,
+    "precision_heavy": 0.9865,
+    "recall_heavy": 1.0,
+    "roc_auc": 0.9998,
+    "fisher_discriminant_ratio": 57.444
+  },
+  "baseline_position_separability": {
+    "position_mode": "3pos",
+    "baseline_detection_mae_px": 0.61,
+    "pos1_mean_ch2": -0.3235,
+    "pos2_mean_ch2": -0.0009,
+    "position_accuracy": 0.9706,
+    "three_position_accuracy": 0.9706,
+    "outlines_evaluated": 102,
+    "pos3_mean_ch2": 0.3223
+  },
+  "samples": [
+    {
+      "index": 1,
+      "phrase": "the people of the valley came in faith",
+      "token_sequence": "<POS_2> DH <SPACE> <POS_1> P P L <SPACE> <POS_1> V <SPACE> <POS_2> DH <SPACE> <POS_1> V L <SPACE> <POS_2> K M <SPACE> <POS_1> N <SPACE> <POS_2> F TH",
+      "image_shape": [
+        196,
+        801,
+        3
+      ],
+      "tensor_shape": [
+        3,
+        196,
+        801
+      ],
+      "baseline_mae_px": 0.498
+    },
+    {
+      "index": 2,
+      "phrase": "bring the bread and water to the camp",
+      "token_sequence": "<POS_1> B R_UP NG <SPACE> <POS_2> DH <SPACE> <POS_2> B R_UP D <SPACE> <POS_1> N D <SPACE> <POS_1> W T R_DOWN <SPACE> <POS_3> T <SPACE> <POS_2> DH <SPACE> <POS_1> K M P",
+      "image_shape": [
+        196,
+        874,
+        3
+      ],
+      "tensor_shape": [
+        3,
+        196,
+        874
+      ],
+      "baseline_mae_px": 0.662
+    },
+    {
+      "index": 3,
+      "phrase": "god gave them peace and strength this day",
+      "token_sequence": "<POS_1> G D <SPACE> <POS_2> G V <SPACE> <POS_2> DH M <SPACE> <POS_1> P S_CIRCLE <SPACE> <POS_1> N D <SPACE> <POS_2> S_CIRCLE T R_UP NG TH <SPACE> <POS_2> DH S_CIRCLE <SPACE> <POS_2> D",
+      "image_shape": [
+        196,
+        801,
+        3
+      ],
+      "tensor_shape": [
+        3,
+        196,
+        801
+      ],
+      "baseline_mae_px": 0.304
+    },
+    {
+      "index": 4,
+      "phrase": "we shall build a house in the mountains",
+      "token_sequence": "<POS_1> W <SPACE> <POS_2> SH <SPACE> <POS_3> B L D <SPACE> <POS_2> K <SPACE> <POS_3> H S_CIRCLE <SPACE> <POS_1> N <SPACE> <POS_2> DH <SPACE> <POS_3> M N T N S_CIRCLE",
+      "image_shape": [
+        196,
+        844,
+        3
+      ],
+      "tensor_shape": [
+        3,
+        196,
+        844
+      ],
+      "baseline_mae_px": 0.79
+    }
+  ]
+}

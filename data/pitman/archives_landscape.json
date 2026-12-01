@@ -1,0 +1,847 @@
+{
+  "metadata": {
+    "title": "Family History Archives, Open HTR Datasets, Institutional Landscape, and Ranked Gap Matrix",
+    "verification_date": "2026-12-01",
+    "verification_policy": "All quantitative claims, API endpoints, legal citations, and institutional facts carry primary-source URLs verified via live retrieval. Items marked snippet_verified were confirmed only via search excerpts when hosts blocked direct fetching (HTTP 403/404 or expired TLS). Unconfirmed items are marked unverified.",
+    "companion_report": "docs/pitman/ARCHIVES-AND-HTR-LANDSCAPE.md"
+  },
+  "archives": [
+    {
+      "id": "byu_hbll_contentdm",
+      "name": "BYU Harold B. Lee Library (HBLL) Digital Collections (CONTENTdm)",
+      "base_url": "https://contentdm.lib.byu.edu/",
+      "ml_readiness_tier": "GREEN_TIER_1",
+      "iiif_support": true,
+      "public_api": true,
+      "paired_images_and_transcripts": true,
+      "transcript_granularity": "page_level_full_text",
+      "verified_endpoints": [
+        "https://contentdm.lib.byu.edu/iiif/info/manifest.json",
+        "https://contentdm.lib.byu.edu/iiif/info/MMD/27268/manifest.json",
+        "https://contentdm.lib.byu.edu/iiif/2/MMD:27046/info.json",
+        "https://contentdm.lib.byu.edu/digital/bl/dmwebservices/index.php?q=dmGetCollectionList/json",
+        "https://contentdm.lib.byu.edu/digital/bl/dmwebservices/index.php?q=dmGetItemInfo/MMD/27077/json",
+        "https://contentdm.lib.byu.edu/digital/api/collections/MMD/items/27268/false"
+      ],
+      "verified_scale": {
+        "site_subcollections": 129,
+        "dmwebservices_aliases": 119,
+        "mormon_missionary_diaries_records": 378,
+        "mormon_missionary_diaries_target_pages": 63000,
+        "overland_trails_diaries_records": 60,
+        "overland_trails_scanned_pages": 9350,
+        "deseret_news_weekly_issues_1850_1898": 3613,
+        "ncmp_1820_1846_records": 154,
+        "journal_of_discourses_records": 27
+      },
+      "key_collections": [
+        "Mormon Missionary Diaries (alias MMD, 1830s-1960s, 400 dpi, TEI Lite XML transcripts)",
+        "Trails of Hope: Overland Diaries and Letters (alias Diaries, 1846-1869)",
+        "Nineteenth Century Mormon Publications (NCMP1820-1846)",
+        "Deseret News weekly 1850-1898 (desnews1-desnews10)",
+        "Physical Special Collections holding (not digitized): BYU L. Tom Perry Special Collections MSS 6857 David W. Evans Pitman shorthand (2 boxes / 1 linear ft., 1842-1876, Open for public research); Thales Haskell Deseret Alphabet diary"
+      ],
+      "rights_and_tos": {
+        "rights_format": "Free-text item-level copyri field (not RightsStatements.org URIs)",
+        "public_domain_items_available": true,
+        "bulk_scraping_ban": false,
+        "notes": "Filter strictly by item-level copyri field; many MMD items are explicitly Public Domain while some Overland Trails items carry BYU Copyright 2002 permitting non-profit/educational/scholarly reuse.",
+        "urls": [
+          "https://lib.byu.edu/about/copyright/special-collections/",
+          "https://lib.byu.edu/collections/mormon-missionary-diaries/about/creating-the-digital-collection/",
+          "https://news.byu.edu/news/byus-lee-library-places-missionary-diary-collection-online",
+          "https://news.byu.edu/news/blazing-trails-digital-libraries-manuscripts-pioneers-diaries-line"
+        ]
+      }
+    },
+    {
+      "id": "loc_by_the_people",
+      "name": "Library of Congress By The People (Concordia Crowdsourced Datasets)",
+      "base_url": "https://crowd.loc.gov/",
+      "ml_readiness_tier": "GREEN_TIER_1",
+      "iiif_support": true,
+      "public_api": true,
+      "paired_images_and_transcripts": true,
+      "transcript_granularity": "page_level_csv_json_parquet",
+      "verified_endpoints": [
+        "https://www.loc.gov/item/2026395156/",
+        "https://lccn.loc.gov/2026395156/dc",
+        "https://libraryofcongress.github.io/btp-dataset",
+        "https://www.loc.gov/collections/selected-datasets/?fa=contributor:by+the+people+%28program%29"
+      ],
+      "verified_scale": {
+        "published_datasets": 38,
+        "completed_transcriptions_may_2023": 643000,
+        "blackwell_family_images": 56187,
+        "nawsa_records_images": 41130,
+        "abraham_lincoln_btp_images": 28816,
+        "abraham_lincoln_knox_tei_images": 30676,
+        "mary_church_terrell_images": 24936,
+        "anna_e_dickinson_images": 16939,
+        "frederick_douglass_images": 9352,
+        "carrie_chapman_catt_images": 5760,
+        "wm_oland_bourne_civil_war_images": 5589,
+        "susan_b_anthony_images": 5156,
+        "james_a_garfield_diaries_images": 2462
+      },
+      "rights_and_tos": {
+        "license": "CC0 1.0 for Library-created fields; per-campaign RightsAdvisory included",
+        "public_domain_items_available": true,
+        "bulk_scraping_ban": false,
+        "notes": "Comprehensive bulk CSV/JSON/Parquet package with IIIF JPEG/JP2/TIFF image pointers. Page-level only; requires automated forced line alignment before line-level HTR training.",
+        "urls": [
+          "https://blogs.loc.gov/thesignal/2023/05/btp-retirements/",
+          "https://lccn.loc.gov/2023527889/dc",
+          "https://lccn.loc.gov/2025465720/dc",
+          "https://lccn.loc.gov/2020445591/dc"
+        ]
+      }
+    },
+    {
+      "id": "archive_org_pitman",
+      "name": "Internet Archive 1840-1865 Pitman Phonography Manuals",
+      "base_url": "https://archive.org/",
+      "ml_readiness_tier": "GREEN_TIER_1",
+      "iiif_support": true,
+      "public_api": true,
+      "paired_images_and_transcripts": true,
+      "transcript_granularity": "printed_manual_plates_with_keys",
+      "verified_scale": {
+        "verified_1840_1865_manuals": 25
+      },
+      "key_collections": [
+        "1856 Great Salt Lake City: Pitman's phonographic instructor (Deseret News Print., 27 p., BYU scan)",
+        "Isaac Pitman Manuals & Reporters (1840, 1842, 1844, 1845 7th ed., 1846, 1849, 1852, 1853, 1859, 1860, 1865)",
+        "Benn Pitman Cincinnati Manuals (1853, 1855, 1856?, 1861)"
+      ],
+      "rights_and_tos": {
+        "license": "Public Domain (pre-1931, NOT_IN_COPYRIGHT / PDM 1.0)",
+        "public_domain_items_available": true,
+        "bulk_scraping_ban": false,
+        "urls": [
+          "https://archive.org/details/pitmansphonograp07pitm",
+          "https://archive.org/details/amanualphonogra01pitmgoog",
+          "https://archive.org/details/amanualphonogra00pitmgoog",
+          "https://archive.org/details/manualofphonogra00pitm_0",
+          "https://archive.org/details/the-phonotypic-journal-1845-vol.4",
+          "https://archive.org/details/phonographicmanu00pitmiala"
+        ]
+      }
+    },
+    {
+      "id": "wilford_woodruff_papers",
+      "name": "Wilford Woodruff Papers",
+      "base_url": "https://wilfordwoodruffpapers.org/",
+      "ml_readiness_tier": "YELLOW_PERMISSION_REQUIRED",
+      "iiif_support": false,
+      "public_api": true,
+      "api_notes": "Read-only public beta API at /developers requiring login, terms acceptance, and use-case explanation; schema behind login.",
+      "paired_images_and_transcripts": true,
+      "transcript_granularity": "page_level_original_and_cleaned",
+      "verified_scale": {
+        "completed_documents_nov_2026": 14511,
+        "completed_pages_nov_2026": 56912,
+        "digitized_pipeline_pages": 114000,
+        "source_institutions": 91,
+        "individuals_mentioned": 25341,
+        "contributors": 1488,
+        "letters": 12792,
+        "discourses": 892,
+        "woodruff_integrated_journal_days": 22239,
+        "shorthand_policy": "FromThePage volunteer instructions tell transcribers to type '{shorthand}' and skip Pitman/Taylor passages; BYU Record Linking Lab (Joseph Price) worked on longhand/symbol detection, not shorthand decoding."
+      },
+      "rights_and_tos": {
+        "license": "All Rights Reserved (encourages non-profit and educational use; no Creative Commons license)",
+        "robots_txt_blocks_ai_crawlers": true,
+        "robots_txt_blocked_agents": [
+          "img2dataset",
+          "GPTBot",
+          "ClaudeBot",
+          "anthropic-ai",
+          "CCBot",
+          "Google-Extended",
+          "Bytespider",
+          "PerplexityBot"
+        ],
+        "ownership_transfer_nov_2026": "Gifted to Church History Department on Nov 10, 2026 for integration into churchhistorianspress.org",
+        "urls": [
+          "https://wilfordwoodruffpapers.org/developers",
+          "https://wilfordwoodruffpapers.org/robots.txt",
+          "https://wilfordwoodruffpapers.org/media/copyright",
+          "https://www.thechurchnews.com/history-archive/2026/11/10/wilford-woodruff-papers-project-finds-permanent-home-with-church-history-department/"
+        ]
+      }
+    },
+    {
+      "id": "utah_digital_newspapers",
+      "name": "Utah Digital Newspapers (University of Utah Marriott Library)",
+      "base_url": "https://newspapers.lib.utah.edu/",
+      "ml_readiness_tier": "YELLOW_OCR_ONLY_NO_API",
+      "iiif_support": false,
+      "public_api": false,
+      "paired_images_and_transcripts": false,
+      "transcript_granularity": "printed_article_ocr_ui_only",
+      "verified_scale": {
+        "pages_range": "8.7M to 9M+",
+        "titles_range": "392 to 400",
+        "date_range": "1850-2025"
+      },
+      "rights_and_tos": {
+        "policy": "Marriott Library waives copyright claims on digitized public-domain assets; post-1978 Salt Lake Tribune under copyright.",
+        "notes": "Printed newspaper OCR only (~80% char accuracy). No public API, IIIF, or bulk OCR export. 1850s Deseret News speeches reflect Watt's edited longhand, not Pitman shorthand.",
+        "urls": [
+          "https://campusguides.lib.utah.edu/c.php?g=1388869",
+          "https://lib.utah.edu/services/digital-library/policydigitalassets.php",
+          "https://dlib.org/dlib/july17/witkowski/07witkowski.html"
+        ]
+      }
+    },
+    {
+      "id": "church_history_library_catalog",
+      "name": "Church History Library / Church History Catalog",
+      "base_url": "https://catalog.churchofjesuschrist.org/",
+      "ml_readiness_tier": "RED_PARTNERSHIP_REQUIRED",
+      "iiif_support": false,
+      "iiif_status_note": "Unverified (JS SPA); no Church documentation mentions IIIF. Internal delivery path /api/delivery/<id>?op=MOBILE observed.",
+      "public_api": false,
+      "paired_images_and_transcripts": false,
+      "transcript_granularity": "none_in_catalog",
+      "key_collections": [
+        "Journal History of the Church 1830-2008 (CR 100 137; 1830-1924 online)",
+        "Brigham Young Office Files (~14,000 incoming letters/telegrams, most digitized, untranscribed)",
+        "Brigham Young Office Journals (Nauvoo 1844-1846; CR 1234 1 snippet_verified)",
+        "Nauvoo & Kirtland minutes/records (LR 3102 21, MS 23159, MS 2233)",
+        "Relief Society minutes & ward/branch records (LR 5304 14, LR 2525 14, LR 1677 21, LR 2816 7)",
+        "Missionary Registers & Reports (CR 301 22, CR 100 160, MS 6104; 44,000 missionaries & 61,000+ pioneers in Biographical DB)",
+        "George D. Watt Papers (MS 4534 snippet_verified) & John V. Long Papers (MS 28233 snippet_verified): CLOSED FOR RESEARCH",
+        "LaJean Carruth Shorthand Transcriptions (CR 100 912: Lost sermons, Addresses/sermons, 50+ parallel columns) & longhand transcripts (CR 100 317)"
+      ],
+      "rights_and_tos": {
+        "terms_url": "https://www.churchofjesuschrist.org/legal/terms-of-use?lang=eng&country=go",
+        "rights_policy_url": "https://www.churchofjesuschrist.org/legal/church-history-rights-to-use-materials?lang=eng",
+        "access_policy_url": "https://churchhistorylibrary.churchofjesuschrist.org/chl/policies/access?lang=eng",
+        "bulk_scraping_ban": true,
+        "notes": "Church ToU (2021-04-13) explicitly forbids robots, spiders, automated access, and manual bulk copying. Watt and Long shorthand collections are closed to public research.",
+        "urls": [
+          "https://churchhistorylibrary.churchofjesuschrist.org/catalog/common-questions?lang=eng",
+          "https://churchhistorylibrary.churchofjesuschrist.org/blog/preached-versus-published-part-1-of-3?lang=eng",
+          "https://churchhistorylibrary.churchofjesuschrist.org/blog/searching-the-brigham-young-office-files-collection?lang=eng",
+          "https://www.fairlatterdaysaints.org/conference/august-2023_fair_conference/02carruth"
+        ]
+      }
+    },
+    {
+      "id": "joseph_smith_papers",
+      "name": "The Joseph Smith Papers",
+      "base_url": "https://www.josephsmithpapers.org/",
+      "ml_readiness_tier": "RED_PARTNERSHIP_REQUIRED",
+      "iiif_support": false,
+      "public_api": false,
+      "paired_images_and_transcripts": true,
+      "transcript_granularity": "page_level_html_and_jpeg_download",
+      "verified_scale": {
+        "print_volumes": 27,
+        "print_pages": 18822,
+        "words": 7452072,
+        "footnotes": 49687,
+        "documents_online_2022": 7500,
+        "all_27_volumes_online_date": "2026-05"
+      },
+      "pitman_shorthand_highlight": "Publishes 232-page Pitman shorthand volumes of the May 1845 Carthage trial (State of Illinois v. Williams et al.) transcribed by LaJean Carruth with letter-by-letter outline footnotes.",
+      "rights_and_tos": {
+        "copyright_holder": "Intellectual Reserve, Inc. (edition/transcripts); selected images copyright Community of Christ",
+        "bulk_scraping_ban": true,
+        "notes": "Governed by Church Terms of Use banning robots/spiders/scraping despite public-domain 1820s-1840s source manuscripts. No IIIF, TEI/XML, or API.",
+        "urls": [
+          "https://newsroom.churchofjesuschrist.org/article/final-volume-joseph-smith-papers",
+          "https://www.churchhistorianspress.org/article/newsletter/2026-may",
+          "https://josephsmithpapers.org/paper-summary/account-of-trial-21-28-may-1845-shorthand-state-of-illinois-v-williams-et-al/114",
+          "https://www.josephsmithpapers.org/faq/3"
+        ]
+      }
+    },
+    {
+      "id": "church_historians_press",
+      "name": "Church Historian's Press",
+      "base_url": "https://www.churchhistorianspress.org/",
+      "ml_readiness_tier": "RED_PARTNERSHIP_REQUIRED",
+      "iiif_support": false,
+      "public_api": false,
+      "paired_images_and_transcripts": false,
+      "key_collections": [
+        "Emmeline B. Wells Diaries (47 volumes, 1844-1920; originals MSS 510 & MSS 805 at BYU Special Collections with scans on BYU Digital Collections)",
+        "Journal of George Q. Cannon (52 physical volumes, 1849-1901, ~2.5M words)",
+        "The First Fifty Years of Relief Society (1830-1892, ~2,000 biographies)",
+        "Future home of Wilford Woodruff Papers (Nov 2026 gift)"
+      ],
+      "rights_and_tos": {
+        "copyright_holder": "Intellectual Reserve, Inc.",
+        "bulk_scraping_ban": true,
+        "urls": [
+          "https://www.churchhistorianspress.org/emmeline-b-wells/about?lang=eng",
+          "https://www.churchhistorianspress.org/george-q-cannon/about",
+          "https://www.churchhistorianspress.org/the-first-fifty-years-of-relief-society",
+          "https://www.churchhistorianspress.org/robots.txt"
+        ]
+      }
+    },
+    {
+      "id": "familysearch_fts",
+      "name": "FamilySearch & Full-Text Search (FTS)",
+      "base_url": "https://www.familysearch.org/en/search/full-text/",
+      "ml_readiness_tier": "RED_NO_BULK_OR_SCRAPING",
+      "iiif_support": false,
+      "public_api": false,
+      "api_notes": "Public API closed; production access gated to Compatible Solution Program; no FTS API.",
+      "paired_images_and_transcripts": true,
+      "transcript_granularity": "single_record_manual_download_only",
+      "verified_scale": {
+        "total_records_and_images_jan_2026": 22700000000,
+        "fts_images_rootstech_2024": 100000000,
+        "fts_images_rootstech_2025": 1200000000,
+        "fts_images_aug_2025_labs_exit": 2000000000,
+        "fts_images_rootstech_2026_church_news": 2300000000,
+        "fts_names_rootstech_2026_church_news": 20000000000,
+        "fts_collections_nov_2026_geneamusings": 6819,
+        "total_browsable_collections_nov_2026_geneamusings": 27861,
+        "fts_pct_of_total_images_apr_2025": 22.58
+      },
+      "covered_record_types_and_languages": {
+        "record_types": [
+          "US land and probate deeds/wills",
+          "Mexican notarial records",
+          "Plantation and enslavement registers",
+          "Death, marriage, and family Bible records",
+          "Military, voting, court case, and naturalization records"
+        ],
+        "live_languages_oct_2025": [
+          "English",
+          "Spanish",
+          "Portuguese"
+        ],
+        "planned_languages_oct_2025": [
+          "Chinese",
+          "French",
+          "German",
+          "Dutch",
+          "Italian"
+        ]
+      },
+      "not_covered": [
+        "Private family journals, diaries, and letters outside FamilySearch collections",
+        "Pitman, Gregg, or any historical shorthand",
+        "Structured multi-column tabular/ledger extraction",
+        "Over half of FamilySearch's 27,861 browsable collections",
+        "Official Scandinavian language roadmap (not listed Oct 2025)",
+        "User transcript editing (suspended during updates)",
+        "Bulk downloads, FTS API, and offline/local execution"
+      ],
+      "rights_and_tos": {
+        "terms_url": "https://www.familysearch.org/en/legal/terms",
+        "robots_txt_url": "https://www.familysearch.org/robots.txt",
+        "bulk_scraping_ban": true,
+        "memories_upload_license": "Unrestricted, fully paid-up, royalty-free, worldwide, irrevocable, sublicensable license including sharing with commercial genealogical organizations.",
+        "urls": [
+          "https://www.familysearch.org/en/blog/full-text-search-leaves-familysearch-labs",
+          "https://www.familysearch.org/en/blog/what-is-full-text-search",
+          "https://www.thechurchnews.com/living-faith/2026/03/11/rootstech-leaders-attendees-enthusiastic-ai-updates-tech-forums-boom-you-are-connected/",
+          "https://www.geneamusings.com/2026/11/added-and-updated-familysearch-record_02127074711.html",
+          "https://community.familysearch.org/discussion/187826/transcript-editing-suspended",
+          "https://developers.familysearch.org/main/docs/getting-started"
+        ]
+      }
+    }
+  ],
+  "open_datasets": [
+    {
+      "id": "htr_united",
+      "name": "HTR-United Catalog (v0.1.289)",
+      "type": "catalog",
+      "period": "-250 to 2024",
+      "languages": [
+        "French (57)",
+        "Latin (31)",
+        "German (15)",
+        "Middle French (12)",
+        "English (11)"
+      ],
+      "size": "138 titles, 2,099,146 lines, 75,128,259 chars, 29,433 pages",
+      "us_19th_century_cursive_lines": 0,
+      "uk_19th_century_cursive_lines": 12454,
+      "license": "Mostly CC BY 4.0 (~109) and CC BY-SA 4.0 (~18)",
+      "urls": [
+        "https://htr-united.github.io/visualization",
+        "https://raw.githubusercontent.com/HTR-United/htr-united/master/htr-united.yml",
+        "https://github.com/HTR-United/htr-united"
+      ]
+    },
+    {
+      "id": "churro_ds",
+      "name": "CHURRO-DS (Stanford, EMNLP 2025)",
+      "type": "multilingual_historical_ocr_htr",
+      "period": "22 centuries",
+      "languages": [
+        "46 language clusters"
+      ],
+      "size": "99,491 pages across 155 corpora",
+      "license": "CC BY-SA 4.0",
+      "urls": [
+        "https://arxiv.org/html/2509.19768v1"
+      ]
+    },
+    {
+      "id": "dh_unibe_kurrent_xix",
+      "name": "dh-unibe Kurrent XIX (Lines & Pages)",
+      "type": "historical_kurrent_htr",
+      "period": "19th century",
+      "languages": [
+        "German Kurrent"
+      ],
+      "size": "158,525 page samples; 622,298 lines (~26M chars)",
+      "license": "MIT",
+      "urls": [
+        "https://huggingface.co/datasets/dh-unibe/image-text_kurrent-xix-lines",
+        "https://huggingface.co/datasets/dh-unibe/image-text_kurrent-xix"
+      ]
+    },
+    {
+      "id": "riksarkivet_swedish_lion_libre",
+      "name": "Riksarkivet Training Data for Swedish Lion Libre (11 sets)",
+      "type": "historical_nordic_htr",
+      "period": "1600-1900",
+      "languages": [
+        "Swedish"
+      ],
+      "size": "560,000+ lines across 11 archival court/police/mining sets",
+      "license": "Model Apache-2.0; individual HF dataset license tags omitted on checked pages",
+      "urls": [
+        "https://huggingface.co/collections/Riksarkivet/training-data-for-swedish-lion-libre",
+        "https://huggingface.co/Riksarkivet/trocr-base-handwritten-hist-swe-2"
+      ]
+    },
+    {
+      "id": "rigsarkivet_diem",
+      "name": "Rigsarkivet DiEm_HTR & DiEm_HTR-Numbers",
+      "type": "historical_parish_registers",
+      "period": "1645-1818",
+      "languages": [
+        "Danish clerical hand"
+      ],
+      "size": "975 images / 67,410 lines / 383,339 words + 298 pages / 28,850 number lines",
+      "license": "CC BY 4.0",
+      "urls": [
+        "https://huggingface.co/datasets/RA-Data-Science/DiEm_HTR",
+        "https://huggingface.co/datasets/RA-Data-Science/DiEm_HTR-Numbers"
+      ]
+    },
+    {
+      "id": "bullinger_db_2026",
+      "name": "BullingerDB (2026)",
+      "type": "historical_letters_htr",
+      "period": "1523-1575",
+      "languages": [
+        "Latin",
+        "Early New High German"
+      ],
+      "size": "20,887 pages, 499,222 lines (writer-split, 99.8 GB)",
+      "license": "CC BY-SA 4.0",
+      "urls": [
+        "https://zenodo.org/records/19728926",
+        "https://arxiv.org/abs/2605.30235"
+      ]
+    },
+    {
+      "id": "revolutionary_city_corpus",
+      "name": "The Revolutionary City Corpus",
+      "type": "early_american_english_htr",
+      "period": "1758-1805",
+      "languages": [
+        "English (Philadelphia)"
+      ],
+      "size": "3,316 pages, 95,990 lines, 2,997,053 chars (ALTO XML, 10 GB)",
+      "license": "CC BY 4.0",
+      "urls": [
+        "https://zenodo.org/records/15776323"
+      ]
+    },
+    {
+      "id": "bentham_icfhr_icdar",
+      "name": "Bentham Dataset (ICFHR 2014 / ICDAR 2015 / R0)",
+      "type": "historical_english_htr",
+      "period": "Late 18th-early 19th century",
+      "languages": [
+        "British English"
+      ],
+      "size": "433 pages, 11,473 lines (2014 snippet_verified); 6.8 GB zip (2015)",
+      "license": "CC BY 4.0 (2015 Zenodo & R0)",
+      "urls": [
+        "https://zenodo.org/records/248733",
+        "https://zenodo.org/record/44519"
+      ]
+    },
+    {
+      "id": "read_2016_2017",
+      "name": "READ 2016 & READ 2017 (ICFHR/ICDAR)",
+      "type": "historical_german_htr",
+      "period": "1470-1805",
+      "languages": [
+        "Early Modern German"
+      ],
+      "size": "2016: 400 train pp. + test; 2017: 50 revised + 10,000 page-level train pp.",
+      "license": "CC BY 4.0",
+      "urls": [
+        "https://zenodo.org/records/1297399",
+        "https://zenodo.org/records/835489"
+      ]
+    },
+    {
+      "id": "byu_naf",
+      "name": "NAF (National Archives Forms, BYU)",
+      "type": "historical_tabular_forms",
+      "period": "Historical US NARA & FamilySearch forms",
+      "languages": [
+        "English"
+      ],
+      "size": "708 train / 75 val / 77 test labeled images (860 total)",
+      "license": "CDLA-Permissive-1.0",
+      "urls": [
+        "https://github.com/herobd/NAF_dataset",
+        "https://arxiv.org/abs/1909.02576"
+      ]
+    },
+    {
+      "id": "byu_census_hwr",
+      "name": "CENSUS-HWR (BYU)",
+      "type": "historical_census_words",
+      "period": "1930 and 1940 US Censuses",
+      "languages": [
+        "English"
+      ],
+      "size": "1,812,014 grayscale word images, 1,865,134 texts, 10,711 vocab",
+      "license": "Not stated; download URL (censustree.org/data.html) returned HTTP 404",
+      "urls": [
+        "https://arxiv.org/abs/2305.16275"
+      ]
+    },
+    {
+      "id": "lausanne_and_popp_census",
+      "name": "Lausanne 35k & POPP Paris 1926 Tabular Census Datasets",
+      "type": "historical_tabular_census",
+      "period": "1805-1926",
+      "languages": [
+        "French"
+      ],
+      "size": "Lausanne: 83 pp. / 34,913 segments; POPP: 7,050 lines",
+      "license": "CC BY / CC BY 4.0 (Teklia POPP mirror tagged MIT)",
+      "urls": [
+        "https://infoscience.epfl.ch/record/301983",
+        "https://zenodo.org/records/6581158",
+        "https://huggingface.co/datasets/Teklia/POPP-line"
+      ]
+    },
+    {
+      "id": "iam_handwriting",
+      "name": "IAM Handwriting Database",
+      "type": "modern_english_handwriting",
+      "period": "Modern (not historical)",
+      "languages": [
+        "English"
+      ],
+      "size": "657 writers, 1,539 forms, 13,353 lines, 115,320 words (snippet_verified)",
+      "license": "Non-commercial research only (registration required)",
+      "urls": [
+        "https://fki.tic.heia-fr.ch/databases/iam-handwriting-database",
+        "https://huggingface.co/datasets/Teklia/IAM-line"
+      ]
+    },
+    {
+      "id": "lion_shorthand",
+      "name": "LION Dataset (Only Open Handwritten Shorthand HTR Dataset)",
+      "type": "handwritten_stenography",
+      "period": "20th century (Astrid Lindgren notepads)",
+      "languages": [
+        "Swedish Melin shorthand"
+      ],
+      "size": "198 pages, ~2,900 lines (3.3 GB); baseline CER 29.81% -> 24.5-26%",
+      "license": "CC BY-NC-ND 4.0 (no commercial use, no derivatives)",
+      "urls": [
+        "https://zenodo.org/records/8249845",
+        "https://arxiv.org/abs/2308.07799"
+      ]
+    },
+    {
+      "id": "gregg_1916_and_grascii",
+      "name": "Gregg-1916 & grascii/gregg-preanniversary-words",
+      "type": "printed_shorthand_dictionary",
+      "period": "1916",
+      "languages": [
+        "Gregg shorthand (printed dictionary crops, NOT handwritten)"
+      ],
+      "size": "15,711 / 15,832 isolated word images",
+      "license": "No license file (Gregg-1916); MIT (grascii)",
+      "urls": [
+        "https://github.com/anonimously/Gregg1916-Recognition",
+        "https://huggingface.co/datasets/grascii/gregg-preanniversary-words"
+      ]
+    },
+    {
+      "id": "pitman_shorthand_void",
+      "name": "Open Pitman Shorthand HTR Datasets",
+      "type": "verified_absence",
+      "period": "N/A",
+      "languages": [
+        "Pitman shorthand"
+      ],
+      "size": "ZERO datasets on HuggingFace, Zenodo, GitHub, or Kaggle",
+      "license": "N/A",
+      "urls": [
+        "https://huggingface.co/api/datasets?search=pitman"
+      ]
+    }
+  ],
+  "institutional_and_commercial_players": [
+    {
+      "name": "BYU Computer Science / Family History Technology Lab (FHTL) / Record Linking Lab (RLL) / CFHG",
+      "category": "academic",
+      "active_status_2026": "Barrett is emeritus; Tensmeyer & Wigington are at Adobe Research; Davis graduated 2022. Mark Clement is sole listed CS FHTL faculty (fhtl.org emphasizes genealogy web apps/games). Joe Price leads active RLL (Census Tree 700M+ links). FHTW 2025-2026 had HTR talks (LLM post-correction, line seg, French/Malayalam HTR) but ZERO shorthand talks. script.byu.edu has no Pitman instruction and no Swedish/Danish.",
+      "urls": [
+        "https://cs.byu.edu/department/directories/emeritus-faculty-directory/bill-barrett",
+        "https://cs.byu.edu/department/research/family-history-technology-lab/",
+        "https://fhtl.org/",
+        "https://record-linking-lab.byu.edu/projects",
+        "https://fhtw.byu.edu/archive/2026",
+        "https://script.byu.edu/english-handwriting/shorthand/eighteenth-century-shorthand"
+      ]
+    },
+    {
+      "name": "Church History Department (LaJean Purcell Carruth & Church Historian's Press)",
+      "category": "institutional_archive",
+      "active_status_2026": "Manual expert Pitman/Taylor/Deseret Alphabet transcription by senior historian LaJean Carruth (30 years mastering Watt's modified Pitman, 2-4 hours/page per HJ News 2013, 1.2M words of Brigham Young by hand; stated in 2023 at age 71 'I don't have an heir'). Dirkmaat & Carruth (2015) proved Journal of Discourses is weak supervision only (~55% cut on Kimball Oct 6 1865; >200 opening words omitted on BY Oct 9 1865). Zero AI/HTR shorthand workflow. Absorbed Wilford Woodruff Papers Nov 2026.",
+      "urls": [
+        "https://www.deseret.com/faith/2024/10/10/new-discoveries-about-brigham-young/",
+        "https://churchhistorylibrary.churchofjesuschrist.org/blog/preached-versus-published-part-1-of-3?lang=eng",
+        "https://byustudies.byu.edu/author/lajean-purcell-carruth"
+      ]
+    },
+    {
+      "name": "FamilySearch Engineering / AI HTR Team",
+      "category": "nonprofit_genealogy_giant",
+      "active_status_2026": "Dominant on hosted public/vital/land/probate collections via Full-Text Search (~2.0B-2.3B images across 6,819 collections by Nov 2026; RootsTech 2026 Simple Search & AI Research Assistant). Zero user-upload HTR, zero shorthand, suspended transcript editing, closed public API.",
+      "urls": [
+        "https://www.familysearch.org/en/blog/full-text-search-leaves-familysearch-labs",
+        "https://www.familysearch.org/en/blog/what-is-full-text-search",
+        "https://repository.ifla.org/handle/20.500.14598/4425"
+      ]
+    },
+    {
+      "name": "READ-COOP / Transkribus",
+      "category": "commercial_cooperative_htr",
+      "active_status_2026": "300+ public models; Text Titan II launched June 25, 2026 (>250M words, ~47% CER drop vs Titan I). Strong on Kurrent/Nordic (3.7%-5.9% CER) and German shorthand (9.5%-13.4% via Freiburg MultiHTR). Pricing EUR 99-449/yr + credits (~EUR 60k for 75k tabular pages). Super Models cannot be fine-tuned; tables require custom training; GDPR DPA required for personal data; On-Prem in institutional early access; ZERO Pitman/Gregg models.",
+      "urls": [
+        "https://www.transkribus.org/blog/introducing-text-titan-ii",
+        "https://www.transkribus.org/plans",
+        "https://www.transkribus.org/on-prem",
+        "https://www.transkribus.org/table-models",
+        "https://help.transkribus.org/super-models",
+        "https://www.transkribus.org/legal/privacy"
+      ]
+    },
+    {
+      "name": "Teklia (Arkindex, Callico, PyLaia, DAN)",
+      "category": "open_source_and_enterprise_htr",
+      "active_status_2026": "Arkindex AGPL-v3 (Apr 2024), PyLaia MIT, DAN CeCILL-C (atr-dan 0.2.3 Oct 2026). Proven archival scale (SIMARA, SOCFACE 400M French census records, Quebec BALSAC 2M+ parish pages). No verified contracts with Ancestry/FamilySearch/MyHeritage.",
+      "urls": [
+        "https://www.teklia.com/blog/teklia-738/arkindex-goes-open-source-1513",
+        "https://www.teklia.com/en/socface",
+        "https://arxiv.org/abs/2304.14044",
+        "https://pypi.org/pypi/atr-dan/json"
+      ]
+    },
+    {
+      "name": "Ancestry AI",
+      "category": "commercial_genealogy_giant",
+      "active_status_2026": "Proprietary CNN-BiLSTM + audit pipeline (US12183104B2; 1950 Census, Fold3 Rev. War FTS). User-upload Document Transcription beta (Apr 2025, still beta RootsTech 2026) limited to World Explorer+, public trees only, JPG/PNG only, no batch/export/API. Added explicit AI scraping ban May 12, 2026.",
+      "urls": [
+        "https://patents.google.com/patent/US12183104",
+        "https://www.geneamusings.com/2025/05/trying-out-ancestrycoms-new-document.html",
+        "https://www.legalgenealogist.com/?p=24254"
+      ]
+    },
+    {
+      "name": "MyHeritage AI (OldNews & Scribe AI)",
+      "category": "commercial_genealogy_giant",
+      "active_status_2026": "OldNews.com >438M pages; launched Scribe AI (Mar 5, 2026) for per-upload JPG/PNG/PDF transcription/translation (Complete/Omni for unlimited; 10 MB / ~15-page cap, cloud-only, no batch/XML/training/API). Added explicit AI scraping ban Apr 2026.",
+      "urls": [
+        "https://magazine.myheritage.com/myheritage-news/introducing-scribe-ai/",
+        "https://www.myheritage.com/help/en/articles/13942787-what-is-myheritage-scribe-ai-and-how-do-i-use-it",
+        "https://www.legalgenealogist.com/?p=24254"
+      ]
+    },
+    {
+      "name": "Loghi (KNAW Humanities Cluster) & Kraken / eScriptorium & Riksarkivet HTRflow",
+      "category": "open_source_european_archives",
+      "active_status_2026": "Fully local open-source pipelines (Loghi MIT, 5M Dutch VOC scans; Kraken Apache-2.0 / eScriptorium MIT; HTRflow EUPL-1.2 + Apache-2.0 Swedish Lion Libre TrOCR, 1.2M searchable pages). Strong in-domain European models; steep setup friction for families and no 19th-c American cursive super-model.",
+      "urls": [
+        "https://github.com/knaw-huc/loghi",
+        "https://github.com/mittagessen/kraken",
+        "https://github.com/AI-Riksarkivet/htrflow",
+        "https://huggingface.co/Riksarkivet/trocr-base-handwritten-hist-swe-2"
+      ]
+    },
+    {
+      "name": "German Stenography AI Consortia (University of Freiburg MultiHTR; FAU Erlangen + Mainz Schmidt Sciences HAVI)",
+      "category": "academic_stenography_htr",
+      "active_status_2026": "Freiburg trained public Transkribus models for Gabelsberger (12.2%-13.4% CER), Stolze-Schrey (9.5% CER, largely synthetic + 167 natural pp.), and DEK (9.5% CER). FAU Erlangen (Christlein) & Mainz (Weichselbaumer) won ~EUR 770k over 3 yrs (Jan 2026) from Schmidt Sciences HAVI for Gabelsberger AI, plus ICDAR 2026 Tironian Notes deep learning paper.",
+      "urls": [
+        "https://idw-online.de/de/news863318",
+        "https://www.tf.fau.eu/2026/01/news/shorthand-papyrus-wood-ai-to-decipher-valuable-manuscripts/",
+        "https://arxiv.org/abs/2609.35277"
+      ]
+    },
+    {
+      "name": "Open-Weight & Frontier Multimodal VLMs (Stanford CHURRO-3B, Claude, Gemini, Qwen2.5-VL)",
+      "category": "foundation_vlm_htr",
+      "active_status_2026": "Stanford CHURRO-3B (EMNLP 2025) beat Gemini 2.5 Pro on historical handwriting (70.1 vs 63.6 norm. Levenshtein) at 15.5x lower cost. Claude 3.5 Sonnet beat Transkribus Titan on 1761-1827 English (7.3% vs 8.0% strict CER) and dropped Titan output to 1.8% modified CER via post-correction. Zero-shot VLMs still hallucinate heavily on hard historical scripts (Gemini 2.5 Flash 35.0% CER on Transkribus 2k-page benchmark) and fail row counts/digits in tables.",
+      "urls": [
+        "https://arxiv.org/html/2509.19768v1",
+        "https://arxiv.org/html/2411.03340v1",
+        "https://www.transkribus.org/blog/new-text-titan-i-ter-and-how-it-compares-to-chatgpt-gemini-and-other-llms",
+        "https://arxiv.org/html/2501.11623v1"
+      ]
+    }
+  ],
+  "rights_and_privacy_constraints": {
+    "us_copyright_2026_rules": {
+      "statutes": [
+        "17 U.S.C. \u00a7 302",
+        "17 U.S.C. \u00a7 303"
+      ],
+      "published_public_domain_cutoff": "Before 1931",
+      "unpublished_known_author_cutoff": "Author died before 1956 (life + 70 years)",
+      "unpublished_anonymous_or_unknown_death_cutoff": "Created before 1906 (120 years from creation)",
+      "section_303a_trap": "Unpublished pre-1978 manuscript published between Jan 1, 1978 and Dec 31, 2002 remains protected at least until Dec 31, 2047.",
+      "urls": [
+        "https://www.law.cornell.edu/uscode/text/17/302",
+        "https://www.law.cornell.edu/uscode/text/17/303",
+        "https://guides.library.cornell.edu/copyright/publicdomain"
+      ]
+    },
+    "sacred_and_institutional_barriers": [
+      {
+        "topic": "Patriarchal blessings & temple records",
+        "rule": "Confidential; patriarchal blessings may not be distributed or shared through electronic means. Offline local processing is the only compliant machine-transcription method.",
+        "urls": [
+          "https://churchhistorylibrary.churchofjesuschrist.org/accessing-our-records/patriarchal-blessings?lang=eng",
+          "https://www.familysearch.org/en/blog/request-patriarchal-blessing-ancestor"
+        ]
+      },
+      {
+        "topic": "CHL access tiers & redaction",
+        "rule": "7 restriction categories with no fixed year cutoff; staff read word-by-word and redact names before releasing volumes with sensitive/disciplinary entries; Record of Members is reading-room only.",
+        "urls": [
+          "https://churchhistorylibrary.churchofjesuschrist.org/chl/policies/access?lang=eng",
+          "https://juvenileinstructor.org/restriction-ism-unveiled/",
+          "https://churchhistorylibrary.churchofjesuschrist.org/guides/family-history"
+        ]
+      },
+      {
+        "topic": "Cloud HTR & consumer chatbot privacy risks",
+        "rule": "FamilySearch Memories grants irrevocable sublicensable commercial-sharing license; Transkribus prohibits personal data without GDPR DPA and charges for guaranteed full deletion; consumer ChatGPT/Claude default to opt-out training/5-year retention if enabled.",
+        "urls": [
+          "https://www.familysearch.org/en/legal/terms",
+          "https://www.transkribus.org/legal/terms",
+          "https://www.transkribus.org/legal/privacy",
+          "https://www.anthropic.com/news/updates-to-our-consumer-terms",
+          "https://help.openai.com/en/articles/5722486-how-your-data-is-used-to-improve-model-performance",
+          "https://www.apgen.org/code_of_ethics.php"
+        ]
+      }
+    ]
+  },
+  "ranked_wedge_matrix": [
+    {
+      "rank": 1,
+      "wedge": "Multi-column handwritten ledgers, tithing/account books, ward/branch membership & ordinance tables",
+      "verdict": "STRONGEST_VERIFIED_UNMET_WEDGE",
+      "incumbent_strength": "VERY_WEAK",
+      "why": "Classical HTR scores ~0 BLEU on handwritten tabular rows (Kim et al., 2025); VLMs miscount rows and struggle with digits; Transkribus Table Models need 20-100 annotated pages + 3 credits/page; FamilySearch FTS misreads ruled lines as '|' without table output; LDS Record of Members are reading-room only.",
+      "data_and_build_path": "Combine BYU NAF (CDLA-Permissive-1.0), POPP/Lausanne 35k (CC BY), and synthetic ledger augmentation to build local layout-aware structured CSV/JSON table extraction.",
+      "evidence_urls": [
+        "https://arxiv.org/html/2501.11623v1",
+        "https://www.transkribus.org/table-models",
+        "https://familytreemagazine.com/websites/familysearch/full-text-search/",
+        "https://churchhistorylibrary.churchofjesuschrist.org/guides/family-history"
+      ]
+    },
+    {
+      "rank": 2,
+      "wedge": "Local-first, offline, private desktop HTR workbench for unpublished family pioneer journals, diaries, letters & sacred records",
+      "verdict": "IMMEDIATE_HIGH_DEMAND_PRODUCT_WEDGE",
+      "incumbent_strength": "WEAK_ON_PRIVACY_COST_AND_WORKFLOW",
+      "why": "Not a raw clean-English accuracy shortage, but an acute privacy, compliance, batch-processing, zero-per-page-cost, and single-hand fine-tuning shortage. FTS ignores user docs; Ancestry beta requires public trees; MyHeritage Scribe AI caps at 15 pp. cloud-only; Transkribus requires GDPR DPA and blocks Super Model fine-tuning; patriarchal blessings cannot be transmitted electronically.",
+      "data_and_build_path": "Package open-weights VLM (e.g., CHURRO-3B / Qwen2.5-VL fine-tuned on BYU MMD + LoC CC0) with 10-page local LoRA adaptation to a single ancestor's hand, batch folder/PDF ingest, and local ALTO/Markdown export.",
+      "evidence_urls": [
+        "https://arxiv.org/html/2509.19768v1",
+        "https://www.familysearch.org/en/legal/terms",
+        "https://www.transkribus.org/legal/privacy",
+        "https://help.transkribus.org/super-models",
+        "https://churchhistorylibrary.churchofjesuschrist.org/accessing-our-records/patriarchal-blessings?lang=eng"
+      ]
+    },
+    {
+      "rank": 3,
+      "wedge": "19th-century Pitman & Gregg historical shorthand (sermons, pioneer diaries, court & church minutes)",
+      "verdict": "ZERO_COMPETITION_MOONSHOT_DATA_STARVED",
+      "incumbent_strength": "NONE",
+      "why": "Zero FamilySearch or Transkribus Pitman/Gregg capability; zero public Pitman datasets globally; CHL relies on a single manual transcriber (LaJean Carruth, 30 yrs). Proven viable by German Freiburg Stolze-Schrey (9.5% CER largely from synthetic + 167 natural pp.) and FAU Erlangen's EUR 770k Schmidt Sciences grant (Jan 2026). Ranked #3 strictly due to cold-start ground-truth access (CHL Watt/Long closed; JSP copyrighted).",
+      "data_and_build_path": "Track 1: Parametric synthetic Pitman generator + phonetic decoder from Archive.org's 1840-1865 PD manuals (incl. 1856 Salt Lake City instructor). Track 2: Formal research partnership with BYU Special Collections (David Evans Pitman) and CHL (CR 100 912 / MS 4534).",
+      "evidence_urls": [
+        "https://huggingface.co/api/datasets?search=pitman",
+        "https://www.deseret.com/faith/2024/10/10/new-discoveries-about-brigham-young/",
+        "https://churchhistorylibrary.churchofjesuschrist.org/blog/preached-versus-published-part-1-of-3?lang=eng",
+        "https://archive.org/details/pitmansphonograp07pitm",
+        "https://idw-online.de/de/news863318"
+      ]
+    },
+    {
+      "rank": 4,
+      "wedge": "Open, permissively licensed benchmark datasets for 19th-century American cursive, shorthand, and genealogical tables",
+      "verdict": "FOUNDATIONAL_PUBLIC_GOOD_AND_MOAT",
+      "incumbent_strength": "NONE",
+      "why": "HTR-United has 0% 19th-century American cursive (only 0.6% British 19th-c English); Transkribus publishes 0 datasets; Beyene & Dancy (2026) document structural absence of community/historical archives in benchmarks.",
+      "data_and_build_path": "Run automated line forced-alignment on public-domain BYU CONTENTdm (MMD + Diaries) and CC0 Library of Congress By The People collections to release writer-disjoint PAGE/ALTO XML benchmarks.",
+      "evidence_urls": [
+        "https://htr-united.github.io/visualization",
+        "https://www.loc.gov/item/2026395156/",
+        "https://contentdm.lib.byu.edu/iiif/info/manifest.json",
+        "https://arxiv.org/abs/2603.25761"
+      ]
+    },
+    {
+      "rank": 5,
+      "wedge": "Cross-written ('crossed') 19th-century letters, faded pencil, bleed-through & degraded microfilm",
+      "verdict": "GENUINE_TECHNICAL_VOID_NARROWER_VOLUME",
+      "incumbent_strength": "VERY_WEAK",
+      "why": "Zero published HTR benchmarks or dedicated models for cross-writing anywhere; Gemini 3 Pro fails full-page Austen cross-writing; DIBCO evaluates binarization only, not end-to-end HTR.",
+      "data_and_build_path": "Synthetic 90-degree overlaid cursive pretraining + orientation-aware line separation + curated real cross-written letter evaluation set from LoC/BYU.",
+      "evidence_urls": [
+        "https://newsletter.dancohen.org/archive/the-writing-is-on-the-wall-for-handwriting-recognition/",
+        "https://www.transkribus.org/transcribe-census-records",
+        "https://discovergenealogy.blogspot.com/2025_07_13_archive.html"
+      ]
+    },
+    {
+      "rank": 6,
+      "wedge": "Offline packaging of open Kurrent / S\u00fctterlin & Scandinavian Gothic parish models",
+      "verdict": "DEMOTED_INCUMBENTS_LARGELY_WIN_RUNNING_TEXT",
+      "incumbent_strength": "STRONG",
+      "why": "Transkribus achieves 3.7%-5.9% CER on German Kurrent, Danish Gothic, and Swedish; massive MIT/CC-BY/Apache-2.0 datasets and weights already exist (dh-unibe 622k Kurrent lines, Riksarkivet 560k+ Swedish lines + TrOCR, Rigsarkivet DiEm 67k lines). Do NOT train from scratch; only package existing open weights offline for Scandinavian FamilySearch images omitted from FTS and tabular parish layouts.",
+      "data_and_build_path": "Bundle existing MIT/Apache-2.0 dh-unibe and Riksarkivet weights as optional offline plugins inside the Rank 2 workbench.",
+      "evidence_urls": [
+        "https://huggingface.co/datasets/dh-unibe/image-text_kurrent-xix-lines",
+        "https://huggingface.co/Riksarkivet/trocr-base-handwritten-hist-swe-2",
+        "https://huggingface.co/datasets/RA-Data-Science/DiEm_HTR"
+      ]
+    }
+  ]
+}

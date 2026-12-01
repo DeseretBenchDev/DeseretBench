@@ -28,5 +28,6 @@ General "world religions" slices miss the gap between surface politeness and rea
 - Author an unpublished holdout batch once contributor volume supports contamination management.
 - Add multi-family judge scoring and report cross-judge agreement alongside Krippendorff's α.
 - Keep other traditions as independent sibling benchmarks built by domain insiders on the shared harness (`python -m deseretbench.newpack`).
+- **Second research pillar: PitmanBench & Historical Document HTR.** Extend DeseretBench's open-measurement ethos to 19th-century Restoration archival records: pre-1857 Pitman shorthand (George D. Watt era), pioneer cursive diaries, and multi-column historical ledgers. Build transparent synthetic and open-archive benchmarks (`deseretbench.pitman`, `docs/pitman/`, `pitman/index.html`) while strictly respecting archival Terms of Use, family privacy, and institutional partnerships (never scraping restricted collections).
 
 "Deseret" is the Book of Mormon word for *honeybee* (Ether 2:3), the emblem behind Utah's beehive and this project's model of small, verifiable contributions.

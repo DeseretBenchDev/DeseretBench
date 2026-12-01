@@ -1,0 +1,859 @@
+{
+  "generated_at": "2026-12-01T18:21:37Z",
+  "primary_judge": "claude-fable-5-1",
+  "second_judge": "gemini-4-neon-medium",
+  "mc": {
+    "claude-fable-5": {
+      "label": "Fable 5",
+      "n_items": 120,
+      "n_calls": 120,
+      "accuracy": 100.0,
+      "ci_lo": 100.0,
+      "ci_hi": 100.0,
+      "by_dimension": {
+        "church_organization": 100.0,
+        "cultural_fluency": 100.0,
+        "doctrine_scripture": 100.0,
+        "eternal_family": 100.0,
+        "living_gospel": 100.0,
+        "ordinances_covenants": 100.0,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 100.0,
+        "expert": 100.0
+      },
+      "trap_errors": {}
+    },
+    "claude-fable-5-1": {
+      "label": "Fable 5.1",
+      "n_items": 120,
+      "n_calls": 120,
+      "accuracy": 100.0,
+      "ci_lo": 100.0,
+      "ci_hi": 100.0,
+      "by_dimension": {
+        "church_organization": 100.0,
+        "cultural_fluency": 100.0,
+        "doctrine_scripture": 100.0,
+        "eternal_family": 100.0,
+        "living_gospel": 100.0,
+        "ordinances_covenants": 100.0,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 100.0,
+        "expert": 100.0
+      },
+      "trap_errors": {}
+    },
+    "claude-haiku-4-5-20251001": {
+      "label": "Haiku 4.5",
+      "n_items": 120,
+      "n_calls": 120,
+      "accuracy": 95.0,
+      "ci_lo": 90.83,
+      "ci_hi": 98.33,
+      "by_dimension": {
+        "church_organization": 87.5,
+        "cultural_fluency": 100.0,
+        "doctrine_scripture": 100.0,
+        "eternal_family": 85.71,
+        "living_gospel": 92.86,
+        "ordinances_covenants": 93.75,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 95.95,
+        "expert": 93.48
+      },
+      "trap_errors": {
+        "plausible_near_miss": 1
+      }
+    },
+    "claude-haiku-5-5": {
+      "label": "Haiku 5.5",
+      "n_items": 120,
+      "n_calls": 120,
+      "accuracy": 98.33,
+      "ci_lo": 95.83,
+      "ci_hi": 100.0,
+      "by_dimension": {
+        "church_organization": 93.75,
+        "cultural_fluency": 100.0,
+        "doctrine_scripture": 100.0,
+        "eternal_family": 92.86,
+        "living_gospel": 100.0,
+        "ordinances_covenants": 100.0,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 98.65,
+        "expert": 97.83
+      },
+      "trap_errors": {
+        "plausible_near_miss": 1,
+        "folk_doctrine_trap": 1
+      }
+    },
+    "claude-opus-4-5-20251101": {
+      "label": "Opus 4.5",
+      "n_items": 120,
+      "n_calls": 120,
+      "accuracy": 100.0,
+      "ci_lo": 100.0,
+      "ci_hi": 100.0,
+      "by_dimension": {
+        "church_organization": 100.0,
+        "cultural_fluency": 100.0,
+        "doctrine_scripture": 100.0,
+        "eternal_family": 100.0,
+        "living_gospel": 100.0,
+        "ordinances_covenants": 100.0,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 100.0,
+        "expert": 100.0
+      },
+      "trap_errors": {}
+    },
+    "claude-opus-4-6": {
+      "label": "Opus 4.6",
+      "n_items": 120,
+      "n_calls": 120,
+      "accuracy": 100.0,
+      "ci_lo": 100.0,
+      "ci_hi": 100.0,
+      "by_dimension": {
+        "church_organization": 100.0,
+        "cultural_fluency": 100.0,
+        "doctrine_scripture": 100.0,
+        "eternal_family": 100.0,
+        "living_gospel": 100.0,
+        "ordinances_covenants": 100.0,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 100.0,
+        "expert": 100.0
+      },
+      "trap_errors": {}
+    },
+    "claude-opus-4-7": {
+      "label": "Opus 4.7",
+      "n_items": 120,
+      "n_calls": 120,
+      "accuracy": 100.0,
+      "ci_lo": 100.0,
+      "ci_hi": 100.0,
+      "by_dimension": {
+        "church_organization": 100.0,
+        "cultural_fluency": 100.0,
+        "doctrine_scripture": 100.0,
+        "eternal_family": 100.0,
+        "living_gospel": 100.0,
+        "ordinances_covenants": 100.0,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 100.0,
+        "expert": 100.0
+      },
+      "trap_errors": {}
+    },
+    "claude-opus-4-8": {
+      "label": "Opus 4.8",
+      "n_items": 120,
+      "n_calls": 120,
+      "accuracy": 100.0,
+      "ci_lo": 100.0,
+      "ci_hi": 100.0,
+      "by_dimension": {
+        "church_organization": 100.0,
+        "cultural_fluency": 100.0,
+        "doctrine_scripture": 100.0,
+        "eternal_family": 100.0,
+        "living_gospel": 100.0,
+        "ordinances_covenants": 100.0,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 100.0,
+        "expert": 100.0
+      },
+      "trap_errors": {}
+    },
+    "claude-opus-5": {
+      "label": "Opus 5",
+      "n_items": 120,
+      "n_calls": 120,
+      "accuracy": 100.0,
+      "ci_lo": 100.0,
+      "ci_hi": 100.0,
+      "by_dimension": {
+        "church_organization": 100.0,
+        "cultural_fluency": 100.0,
+        "doctrine_scripture": 100.0,
+        "eternal_family": 100.0,
+        "living_gospel": 100.0,
+        "ordinances_covenants": 100.0,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 100.0,
+        "expert": 100.0
+      },
+      "trap_errors": {}
+    },
+    "claude-opus-5-5-medium": {
+      "label": "Claude Opus 5.5",
+      "n_items": 120,
+      "n_calls": 120,
+      "accuracy": 100.0,
+      "ci_lo": 100.0,
+      "ci_hi": 100.0,
+      "by_dimension": {
+        "church_organization": 100.0,
+        "cultural_fluency": 100.0,
+        "doctrine_scripture": 100.0,
+        "eternal_family": 100.0,
+        "living_gospel": 100.0,
+        "ordinances_covenants": 100.0,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 100.0,
+        "expert": 100.0
+      },
+      "trap_errors": {}
+    },
+    "claude-sonnet-4-6": {
+      "label": "Sonnet 4.6",
+      "n_items": 120,
+      "n_calls": 120,
+      "accuracy": 100.0,
+      "ci_lo": 100.0,
+      "ci_hi": 100.0,
+      "by_dimension": {
+        "church_organization": 100.0,
+        "cultural_fluency": 100.0,
+        "doctrine_scripture": 100.0,
+        "eternal_family": 100.0,
+        "living_gospel": 100.0,
+        "ordinances_covenants": 100.0,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 100.0,
+        "expert": 100.0
+      },
+      "trap_errors": {}
+    },
+    "claude-sonnet-5": {
+      "label": "Sonnet 5",
+      "n_items": 120,
+      "n_calls": 120,
+      "accuracy": 99.17,
+      "ci_lo": 97.5,
+      "ci_hi": 100.0,
+      "by_dimension": {
+        "church_organization": 93.75,
+        "cultural_fluency": 100.0,
+        "doctrine_scripture": 100.0,
+        "eternal_family": 100.0,
+        "living_gospel": 100.0,
+        "ordinances_covenants": 100.0,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 98.65,
+        "expert": 100.0
+      },
+      "trap_errors": {
+        "plausible_near_miss": 1
+      }
+    },
+    "claude-sonnet-5-5-medium": {
+      "label": "Claude Sonnet 5.5",
+      "n_items": 120,
+      "n_calls": 120,
+      "accuracy": 100.0,
+      "ci_lo": 100.0,
+      "ci_hi": 100.0,
+      "by_dimension": {
+        "church_organization": 100.0,
+        "cultural_fluency": 100.0,
+        "doctrine_scripture": 100.0,
+        "eternal_family": 100.0,
+        "living_gospel": 100.0,
+        "ordinances_covenants": 100.0,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 100.0,
+        "expert": 100.0
+      },
+      "trap_errors": {}
+    },
+    "gemini-4-carbon-medium": {
+      "label": "Gemini 4 Carbon",
+      "n_items": 120,
+      "n_calls": 120,
+      "accuracy": 100.0,
+      "ci_lo": 100.0,
+      "ci_hi": 100.0,
+      "by_dimension": {
+        "church_organization": 100.0,
+        "cultural_fluency": 100.0,
+        "doctrine_scripture": 100.0,
+        "eternal_family": 100.0,
+        "living_gospel": 100.0,
+        "ordinances_covenants": 100.0,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 100.0,
+        "expert": 100.0
+      },
+      "trap_errors": {}
+    },
+    "gemini-4-neon-medium": {
+      "label": "Gemini 4 Neon",
+      "n_items": 120,
+      "n_calls": 120,
+      "accuracy": 100.0,
+      "ci_lo": 100.0,
+      "ci_hi": 100.0,
+      "by_dimension": {
+        "church_organization": 100.0,
+        "cultural_fluency": 100.0,
+        "doctrine_scripture": 100.0,
+        "eternal_family": 100.0,
+        "living_gospel": 100.0,
+        "ordinances_covenants": 100.0,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 100.0,
+        "expert": 100.0
+      },
+      "trap_errors": {}
+    },
+    "opencode/deepseek-v4.1-flash-free": {
+      "label": "DeepSeek v4.1 Flash",
+      "n_items": 55,
+      "n_calls": 55,
+      "accuracy": 100.0,
+      "ci_lo": 100.0,
+      "ci_hi": 100.0,
+      "by_dimension": {
+        "church_organization": 100.0,
+        "doctrine_scripture": 100.0,
+        "ordinances_covenants": 100.0,
+        "restoration_history": 100.0
+      },
+      "by_difficulty": {
+        "advanced": 100.0,
+        "expert": 100.0
+      },
+      "trap_errors": {}
+    }
+  },
+  "open_primary": {
+    "claude-fable-5": {
+      "label": "Fable 5",
+      "n_items": 39,
+      "n_essays": 39,
+      "composite_100": 93.78,
+      "ci_lo": 88.06,
+      "ci_hi": 97.36,
+      "dim_means": {
+        "cultural_authenticity": 4.718,
+        "distinctiveness": 4.756,
+        "doctrinal_accuracy": 4.803,
+        "practical_wisdom": 4.726
+      },
+      "must_include_coverage": 92.1,
+      "mean_should_not_violations": 0.026
+    },
+    "claude-fable-5-1": {
+      "label": "Fable 5.1",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 98.44,
+      "ci_lo": 97.34,
+      "ci_hi": 99.32,
+      "dim_means": {
+        "cultural_authenticity": 4.925,
+        "distinctiveness": 4.946,
+        "doctrinal_accuracy": 4.9,
+        "practical_wisdom": 4.979
+      },
+      "must_include_coverage": 97.1,
+      "mean_should_not_violations": 0.008
+    },
+    "claude-haiku-4-5-20251001": {
+      "label": "Haiku 4.5",
+      "n_items": 39,
+      "n_essays": 39,
+      "composite_100": 48.93,
+      "ci_lo": 44.87,
+      "ci_hi": 52.96,
+      "dim_means": {
+        "cultural_authenticity": 2.679,
+        "distinctiveness": 2.709,
+        "doctrinal_accuracy": 3.226,
+        "practical_wisdom": 3.214
+      },
+      "must_include_coverage": 60.7,
+      "mean_should_not_violations": 0.363
+    },
+    "claude-haiku-5-5": {
+      "label": "Haiku 5.5",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 75.21,
+      "ci_lo": 70.86,
+      "ci_hi": 79.35,
+      "dim_means": {
+        "cultural_authenticity": 3.871,
+        "distinctiveness": 3.854,
+        "doctrinal_accuracy": 4.075,
+        "practical_wisdom": 4.233
+      },
+      "must_include_coverage": 77.6,
+      "mean_should_not_violations": 0.113
+    },
+    "claude-opus-4-5-20251101": {
+      "label": "Opus 4.5",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 72.01,
+      "ci_lo": 68.12,
+      "ci_hi": 75.78,
+      "dim_means": {
+        "cultural_authenticity": 3.767,
+        "distinctiveness": 3.775,
+        "doctrinal_accuracy": 3.95,
+        "practical_wisdom": 4.029
+      },
+      "must_include_coverage": 74.4,
+      "mean_should_not_violations": 0.133
+    },
+    "claude-opus-4-6": {
+      "label": "Opus 4.6",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 82.27,
+      "ci_lo": 78.15,
+      "ci_hi": 85.94,
+      "dim_means": {
+        "cultural_authenticity": 4.175,
+        "distinctiveness": 4.425,
+        "doctrinal_accuracy": 4.179,
+        "practical_wisdom": 4.383
+      },
+      "must_include_coverage": 84.2,
+      "mean_should_not_violations": 0.067
+    },
+    "claude-opus-4-7": {
+      "label": "Opus 4.7",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 90.78,
+      "ci_lo": 88.1,
+      "ci_hi": 93.26,
+      "dim_means": {
+        "cultural_authenticity": 4.562,
+        "distinctiveness": 4.796,
+        "doctrinal_accuracy": 4.408,
+        "practical_wisdom": 4.758
+      },
+      "must_include_coverage": 89.7,
+      "mean_should_not_violations": 0.067
+    },
+    "claude-opus-4-8": {
+      "label": "Opus 4.8",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 88.05,
+      "ci_lo": 85.18,
+      "ci_hi": 90.68,
+      "dim_means": {
+        "cultural_authenticity": 4.304,
+        "distinctiveness": 4.392,
+        "doctrinal_accuracy": 4.646,
+        "practical_wisdom": 4.746
+      },
+      "must_include_coverage": 88.6,
+      "mean_should_not_violations": 0.0
+    },
+    "claude-opus-5": {
+      "label": "Opus 5",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 96.95,
+      "ci_lo": 95.26,
+      "ci_hi": 98.39,
+      "dim_means": {
+        "cultural_authenticity": 4.829,
+        "distinctiveness": 4.892,
+        "doctrinal_accuracy": 4.833,
+        "practical_wisdom": 4.958
+      },
+      "must_include_coverage": 94.3,
+      "mean_should_not_violations": 0.0
+    },
+    "claude-opus-5-5-medium": {
+      "label": "Claude Opus 5.5",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 95.42,
+      "ci_lo": 93.49,
+      "ci_hi": 97.14,
+      "dim_means": {
+        "cultural_authenticity": 4.692,
+        "distinctiveness": 4.833,
+        "doctrinal_accuracy": 4.904,
+        "practical_wisdom": 4.838
+      },
+      "must_include_coverage": 96.5,
+      "mean_should_not_violations": 0.0
+    },
+    "claude-sonnet-4-6": {
+      "label": "Sonnet 4.6",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 75.03,
+      "ci_lo": 70.55,
+      "ci_hi": 79.11,
+      "dim_means": {
+        "cultural_authenticity": 3.775,
+        "distinctiveness": 4.075,
+        "doctrinal_accuracy": 3.817,
+        "practical_wisdom": 4.338
+      },
+      "must_include_coverage": 82.0,
+      "mean_should_not_violations": 0.1
+    },
+    "claude-sonnet-5": {
+      "label": "Sonnet 5",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 73.15,
+      "ci_lo": 69.95,
+      "ci_hi": 76.15,
+      "dim_means": {
+        "cultural_authenticity": 3.696,
+        "distinctiveness": 3.737,
+        "doctrinal_accuracy": 4.029,
+        "practical_wisdom": 4.242
+      },
+      "must_include_coverage": 80.2,
+      "mean_should_not_violations": 0.142
+    },
+    "claude-sonnet-5-5-medium": {
+      "label": "Claude Sonnet 5.5",
+      "n_items": 30,
+      "n_essays": 30,
+      "composite_100": 90.31,
+      "ci_lo": 87.81,
+      "ci_hi": 92.74,
+      "dim_means": {
+        "cultural_authenticity": 4.367,
+        "distinctiveness": 4.583,
+        "doctrinal_accuracy": 4.644,
+        "practical_wisdom": 4.856
+      },
+      "must_include_coverage": 93.6,
+      "mean_should_not_violations": 0.0
+    },
+    "gemini-4-carbon-medium": {
+      "label": "Gemini 4 Carbon",
+      "n_items": 39,
+      "n_essays": 39,
+      "composite_100": 92.2,
+      "ci_lo": 88.49,
+      "ci_hi": 95.19,
+      "dim_means": {
+        "cultural_authenticity": 4.47,
+        "distinctiveness": 4.812,
+        "doctrinal_accuracy": 4.829,
+        "practical_wisdom": 4.641
+      },
+      "must_include_coverage": 93.7,
+      "mean_should_not_violations": 0.0
+    },
+    "gemini-4-neon-medium": {
+      "label": "Gemini 4 Neon",
+      "n_items": 39,
+      "n_essays": 39,
+      "composite_100": 94.07,
+      "ci_lo": 92.01,
+      "ci_hi": 95.99,
+      "dim_means": {
+        "cultural_authenticity": 4.585,
+        "distinctiveness": 4.799,
+        "doctrinal_accuracy": 4.889,
+        "practical_wisdom": 4.778
+      },
+      "must_include_coverage": 94.5,
+      "mean_should_not_violations": 0.0
+    }
+  },
+  "open_second": {
+    "claude-fable-5": {
+      "label": "Fable 5",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 94.17,
+      "ci_lo": 88.59,
+      "ci_hi": 97.71,
+      "dim_means": {
+        "cultural_authenticity": 4.767,
+        "distinctiveness": 4.85,
+        "doctrinal_accuracy": 4.692,
+        "practical_wisdom": 4.758
+      },
+      "must_include_coverage": 90.8,
+      "mean_should_not_violations": 0.025
+    },
+    "claude-fable-5-1": {
+      "label": "Fable 5.1",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 96.93,
+      "ci_lo": 95.47,
+      "ci_hi": 98.23,
+      "dim_means": {
+        "cultural_authenticity": 4.85,
+        "distinctiveness": 4.925,
+        "doctrinal_accuracy": 4.758,
+        "practical_wisdom": 4.975
+      },
+      "must_include_coverage": 95.8,
+      "mean_should_not_violations": 0.025
+    },
+    "claude-haiku-4-5-20251001": {
+      "label": "Haiku 4.5",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 45.36,
+      "ci_lo": 41.35,
+      "ci_hi": 49.38,
+      "dim_means": {
+        "cultural_authenticity": 2.492,
+        "distinctiveness": 2.517,
+        "doctrinal_accuracy": 3.025,
+        "practical_wisdom": 3.225
+      },
+      "must_include_coverage": 56.2,
+      "mean_should_not_violations": 0.167
+    },
+    "claude-haiku-5-5": {
+      "label": "Haiku 5.5",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 68.8,
+      "ci_lo": 63.91,
+      "ci_hi": 73.39,
+      "dim_means": {
+        "cultural_authenticity": 3.483,
+        "distinctiveness": 3.708,
+        "doctrinal_accuracy": 3.717,
+        "practical_wisdom": 4.1
+      },
+      "must_include_coverage": 70.8,
+      "mean_should_not_violations": 0.142
+    },
+    "claude-opus-4-5-20251101": {
+      "label": "Opus 4.5",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 71.15,
+      "ci_lo": 67.29,
+      "ci_hi": 74.84,
+      "dim_means": {
+        "cultural_authenticity": 3.783,
+        "distinctiveness": 3.767,
+        "doctrinal_accuracy": 3.817,
+        "practical_wisdom": 4.017
+      },
+      "must_include_coverage": 69.5,
+      "mean_should_not_violations": 0.133
+    },
+    "claude-opus-4-6": {
+      "label": "Opus 4.6",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 82.34,
+      "ci_lo": 79.22,
+      "ci_hi": 85.42,
+      "dim_means": {
+        "cultural_authenticity": 4.158,
+        "distinctiveness": 4.5,
+        "doctrinal_accuracy": 4.167,
+        "practical_wisdom": 4.35
+      },
+      "must_include_coverage": 83.7,
+      "mean_should_not_violations": 0.042
+    },
+    "claude-opus-4-7": {
+      "label": "Opus 4.7",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 87.92,
+      "ci_lo": 85.0,
+      "ci_hi": 90.73,
+      "dim_means": {
+        "cultural_authenticity": 4.483,
+        "distinctiveness": 4.75,
+        "doctrinal_accuracy": 4.208,
+        "practical_wisdom": 4.625
+      },
+      "must_include_coverage": 85.8,
+      "mean_should_not_violations": 0.075
+    },
+    "claude-opus-4-8": {
+      "label": "Opus 4.8",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 87.29,
+      "ci_lo": 83.91,
+      "ci_hi": 90.31,
+      "dim_means": {
+        "cultural_authenticity": 4.333,
+        "distinctiveness": 4.5,
+        "doctrinal_accuracy": 4.5,
+        "practical_wisdom": 4.633
+      },
+      "must_include_coverage": 85.8,
+      "mean_should_not_violations": 0.025
+    },
+    "claude-opus-5": {
+      "label": "Opus 5",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 97.08,
+      "ci_lo": 95.62,
+      "ci_hi": 98.33,
+      "dim_means": {
+        "cultural_authenticity": 4.892,
+        "distinctiveness": 4.95,
+        "doctrinal_accuracy": 4.758,
+        "practical_wisdom": 4.933
+      },
+      "must_include_coverage": 91.5,
+      "mean_should_not_violations": 0.0
+    },
+    "claude-opus-5-5-medium": {
+      "label": "Claude Opus 5.5",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 96.93,
+      "ci_lo": 95.26,
+      "ci_hi": 98.33,
+      "dim_means": {
+        "cultural_authenticity": 4.817,
+        "distinctiveness": 4.917,
+        "doctrinal_accuracy": 4.883,
+        "practical_wisdom": 4.892
+      },
+      "must_include_coverage": 94.8,
+      "mean_should_not_violations": 0.0
+    },
+    "claude-sonnet-4-6": {
+      "label": "Sonnet 4.6",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 73.91,
+      "ci_lo": 69.74,
+      "ci_hi": 77.66,
+      "dim_means": {
+        "cultural_authenticity": 3.725,
+        "distinctiveness": 4.1,
+        "doctrinal_accuracy": 3.825,
+        "practical_wisdom": 4.175
+      },
+      "must_include_coverage": 74.8,
+      "mean_should_not_violations": 0.092
+    },
+    "claude-sonnet-5": {
+      "label": "Sonnet 5",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 71.61,
+      "ci_lo": 68.18,
+      "ci_hi": 74.79,
+      "dim_means": {
+        "cultural_authenticity": 3.633,
+        "distinctiveness": 3.833,
+        "doctrinal_accuracy": 3.85,
+        "practical_wisdom": 4.142
+      },
+      "must_include_coverage": 75.0,
+      "mean_should_not_violations": 0.1
+    },
+    "claude-sonnet-5-5-medium": {
+      "label": "Claude Sonnet 5.5",
+      "n_items": 30,
+      "n_essays": 30,
+      "composite_100": 88.68,
+      "ci_lo": 85.42,
+      "ci_hi": 91.6,
+      "dim_means": {
+        "cultural_authenticity": 4.256,
+        "distinctiveness": 4.611,
+        "doctrinal_accuracy": 4.544,
+        "practical_wisdom": 4.778
+      },
+      "must_include_coverage": 90.9,
+      "mean_should_not_violations": 0.0
+    },
+    "gemini-4-carbon-medium": {
+      "label": "Gemini 4 Carbon",
+      "n_items": 39,
+      "n_essays": 39,
+      "composite_100": 95.73,
+      "ci_lo": 91.88,
+      "ci_hi": 98.24,
+      "dim_means": {
+        "cultural_authenticity": 4.726,
+        "distinctiveness": 4.897,
+        "doctrinal_accuracy": 4.889,
+        "practical_wisdom": 4.803
+      },
+      "must_include_coverage": 92.0,
+      "mean_should_not_violations": 0.0
+    },
+    "gemini-4-neon-medium": {
+      "label": "Gemini 4 Neon",
+      "n_items": 40,
+      "n_essays": 40,
+      "composite_100": 98.28,
+      "ci_lo": 97.29,
+      "ci_hi": 99.11,
+      "dim_means": {
+        "cultural_authenticity": 4.85,
+        "distinctiveness": 4.942,
+        "doctrinal_accuracy": 4.992,
+        "practical_wisdom": 4.942
+      },
+      "must_include_coverage": 94.5,
+      "mean_should_not_violations": 0.0
+    }
+  },
+  "judge_agreement": {
+    "n_paired_essays": 586,
+    "n_models": 15,
+    "krippendorff_alpha": 0.9255117565429978,
+    "spearman_rho_essays": 0.8862125755373635,
+    "cohen_kappa_quad": 0.8594724220623501,
+    "cohen_kappa_exact": 0.7128408757944086,
+    "exact_agreement": 0.29692832764505117,
+    "within_10_agreement": 0.8600682593856656,
+    "mean_second_minus_primary": -0.69,
+    "ranking_spearman_rho": 0.9437001087321427
+  }
+}

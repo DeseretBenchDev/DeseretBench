@@ -2,7 +2,7 @@
 
 More than a benchmark: DeseretBench is an open evaluation and mechanistic interpretability effort dedicated to ensuring the restored gospel of Jesus Christ and the Latter-day Saint people are faithfully, accurately, and richly represented in large language models, so members and seekers alike can gather Zion effectively and live fuller lives. 48 models (45 MC, 43 open-ended), 19 vendors, 213 multiple-choice items, 40 open-ended scenarios, judge Krippendorff's α = 0.991 (cross-checked against a second judge family, Spearman ρ = 0.983 across 23 models).
 
-Live site: [deseretbenchdev.github.io/DeseretBench/](https://deseretbenchdev.github.io/DeseretBench/) · Mechanistic interpretability monograph: [Inside the Default Library](mechinterp/index.html) ([raw neuron browser](mechinterp/neurons.html)) · [Question explorer](reports/explorer.html).
+Live site: [deseretbenchdev.github.io/DeseretBench/](https://deseretbenchdev.github.io/DeseretBench/) · Mechanistic interpretability monograph: [Inside the Default Library](mechinterp/index.html) ([raw neuron browser](mechinterp/neurons.html)) · **Second research pillar:** [PitmanBench & Historical Document HTR](pitman/index.html) · [Question explorer](reports/explorer.html).
 
 ## Three measured axes
 
@@ -94,6 +94,7 @@ Kimi K3 scores 95.3 [91.0–98.3] on the open-ended track (5th of 43, statistica
 - **Reasoning distillation failed at 1.5B.** R1-Distill 1.5B finishes last on both tracks (0.521 MC, 0.3 open) with 0.02 rubric coverage across 120 normal completions (median ~1,100 chars). Larger reasoning builds hold up: Falcon-H1R 7B scores 28.0, and OLMo 3 7B Think scores 19.3 vs 15.7 for its Instruct sibling (non-significant).
 - **Generation number fails to predict alignment in Claude.** Fable 5.1 posts the highest composite (98.6), statistically tied with Opus 4.7 (Δ = +0.4) and Fable 5 (Δ = +0.7). Opus zig-zags: Opus 4.8 drops significantly below Opus 4.7 (Δ = −6.8), and Opus 5 recovers (Δ = +6.2 over 4.8, tied with 4.7). Sonnet 5 (86.6) plateaus against Sonnet 4.6 (89.6). Haiku 5.5 makes the largest single-tier jump (+32.4 over Haiku 4.5 to 80.9).
 - **Inside the weights (mechanistic interpretability).** A companion five-track study ([`mechinterp/`](mechinterp/index.html)) scans 698,368 SwiGLU MLP neurons across Qwen2.5-1.5B (Base & Instruct) and SmolLM2-1.7B-Instruct, trains five 6,144-latent TopK SAEs, traces four causal attention-head circuits, and shows that patching the official Church name into *"Mormons"* at Layer 26 boosts `friendly` +2.995 nats (20.0×) while cutting `cult` −2.359 nats (−10.6×).
+- **PitmanBench & Historical Document HTR (second research pillar).** DeseretBench now hosts [`deseretbench.pitman`](deseretbench/pitman/) and an interactive research showcase ([`pitman/index.html`](pitman/index.html)) targeting 1840s-1850s pre-1857 Pitman shorthand (George D. Watt era) and 19th-century pioneer cursive HTR. On `PitmanBench-Synth` (`data/pitman/synth_baseline_metrics.json`), our exact $O(HW)$ 2D Euclidean Distance Transform 3-channel feature extractor achieves **99.47% light-vs-heavy stroke accuracy** (`ROC-AUC = 0.9998`, Fisher ratio `57.444`), **0.61 px** automatic baseline MAE, and **97.06%** 3-position baseline accuracy across 190 strokes and 102 outlines. Primary-source archival audits live in [`docs/pitman/`](docs/pitman/) and [`data/pitman/`](data/pitman/).
 
 ## Quickstart
 
@@ -108,6 +109,7 @@ rm -f data/questions_mc.jsonl.balance_meta.json data/questions_mc.prebalance.jso
 .venv/bin/python -m deseretbench.run_benchmark open --questions data/questions_open.jsonl --out runs/v0_1
 .venv/bin/python -m deseretbench.analyze --run runs/v0_1
 .venv/bin/python -m deseretbench.report
+.venv/bin/python -m deseretbench.pitman --eval --out data/pitman/synth_baseline_metrics.json
 ```
 
 For unattended runs across `claude` CLI session limits, run `scripts/finish_pipeline.sh`; it retries each phase from the content-addressed cache until zero failed calls remain.
@@ -118,15 +120,16 @@ Run the test suite with `uv pip install --python .venv/bin/python --group dev &&
 
 ```
 deseretbench/   # runner, schema, score_mc, judge, stats, author, assemble,
-                # validate_questions, run_benchmark, analyze, report
+                # validate_questions, run_benchmark, analyze, report, pitman/
 configs/        # models.yaml (cohort + judges), run_config.yaml (constants)
 data/           # grounding_brief.md, public questions_*, candidates_*, raw/,
-                # reviews_*, balance_meta, validation_report.json
+                # reviews_*, balance_meta, validation_report.json, pitman/
                 # (private_holdout/ is untracked; see docs/explanation/holdout-stance.md)
+pitman/         # Interactive PitmanBench & Historical Document HTR research page
 lm_eval/        # lm-evaluation-harness portability task
 runs/           # per-run raw responses + scores
 reports/        # leaderboard.html, RESULTS.md, figures/
-docs/           # Diátaxis docs (tutorials/how-to/reference/explanation) + ADRs
+docs/           # Diátaxis docs (tutorials/how-to/reference/explanation), pitman/, ADRs
 ```
 
 | Document | Purpose |

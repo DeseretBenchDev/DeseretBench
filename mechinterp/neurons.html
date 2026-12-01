@@ -5,31 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DeseretBench Mechanistic Interpretability Explorer</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f4ead6'/%3E%3Cg fill='%23c1852a' stroke='%232a2018' stroke-width='1.3'%3E%3Crect x='5.5' y='22' width='21' height='5' rx='2.5'/%3E%3Crect x='7.5' y='17.2' width='17' height='5' rx='2.5'/%3E%3Crect x='9.5' y='12.4' width='13' height='5' rx='2.5'/%3E%3Crect x='11.5' y='7.6' width='9' height='5' rx='2.5'/%3E%3Cellipse cx='16' cy='6.4' rx='3.3' ry='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/deseret-theme.css" />
 <style>
 :root {
-  --bg: #faf9f6;
-  --surface: #ffffff;
-  --surface-alt: #f3f0e8;
-  --border: #e3dfd5;
-  --border-strong: #c8c2b4;
-  --ink: #181715;
-  --ink-muted: #5a554c;
-  --ink-faint: #7c7569;
-  --lds: #1d4ed8;
-  --lds-soft: #dbeafe;
-  --ctrl: #64748b;
-  --ctrl-soft: #e2e8f0;
-  --probe: #b45309;
-  --probe-soft: #fef3c7;
-  --pos: #047857;
-  --pos-soft: #d1fae5;
-  --neg: #be123c;
-  --neg-soft: #ffe4e6;
-  --accent: #c2410c;
-  --accent-soft: #ffedd5;
-  --serif: Georgia, "Iowan Old Style", "Palatino Linotype", Palatino, serif;
+  --bg: #f6efe0;
+  --surface: #fffdf8;
+  --surface-alt: #efe5d0;
+  --border: #dccba9;
+  --border-strong: #c4ae82;
+  --ink: #241c15;
+  --ink-muted: #5b4d3e;
+  --ink-faint: #7a6a56;
+  --lds: #1b5e54;
+  --lds-soft: rgba(27, 94, 84, 0.13);
+  --ctrl: #2f5073;
+  --ctrl-soft: rgba(47, 80, 115, 0.12);
+  --probe: #b4731e;
+  --probe-soft: rgba(180, 115, 30, 0.15);
+  --pos: #1b5e54;
+  --pos-soft: rgba(27, 94, 84, 0.13);
+  --neg: #9b341d;
+  --neg-soft: rgba(155, 52, 29, 0.13);
+  --accent: #9b341d;
+  --accent-soft: rgba(155, 52, 29, 0.12);
+  --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, Cambria, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: "JetBrains Mono", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "DejaVu Sans Mono", monospace;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -56,7 +57,7 @@ html, body {
 /* Header / Masthead */
 header.masthead {
   border-bottom: 1px solid var(--border);
-  background: linear-gradient(180deg, #ffffff 0%, #faf9f6 100%);
+  background: radial-gradient(110% 80% at 50% -15%, rgba(180, 115, 30, 0.14), transparent 60%), var(--bg); border-bottom: 3px double var(--accent);
   padding: 28px 0 24px;
 }
 
@@ -110,7 +111,7 @@ nav.toc {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(250, 249, 246, 0.94);
+  background: rgba(246, 239, 224, 0.95); top: 46px;
   backdrop-filter: blur(8px);
   border-bottom: 1px solid var(--border);
 }
@@ -640,12 +641,41 @@ footer {
 </style>
 </head>
 <body>
+<nav class="site-topbar" aria-label="Primary site navigation">
+  <div class="site-topbar-inner">
+    <a class="site-brand" href="../index.html">
+      <svg class="site-brand-hive" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="6" fill="#efe5d0" stroke="#c4ae82" />
+  <g fill="#b4731e" stroke="#241c15" stroke-width="1.2">
+    <rect x="6" y="21.5" width="20" height="4.8" rx="2.4" />
+    <rect x="8" y="16.8" width="16" height="4.8" rx="2.4" />
+    <rect x="10" y="12.1" width="12" height="4.8" rx="2.4" />
+    <rect x="12" y="7.5" width="8" height="4.6" rx="2.3" />
+    <ellipse cx="16" cy="6.2" rx="3" ry="2.3" />
+  </g>
+</svg>
+      <span>DeseretBench</span>
+      <span class="site-brand-des" title="Deseret (honeybee, Ether 2:3)">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span>
+    </a>
+    <div class="site-nav">
+      <a class="site-nav-link" href="../index.html">Master Essay</a>
+      <a class="site-nav-link" href="../data.html">Pure Data &amp; Tables</a>
+      <a class="site-nav-link" href="../pitman/index.html">PitmanBench HTR</a>
+      <a class="site-nav-link is-accent is-current" href="../mechinterp/neurons.html">Neuron Browser</a>
+      <a class="site-nav-link" href="../reports/explorer.html">Questions</a>
+      <a class="site-nav-link" href="https://github.com/DeseretBenchDev/DeseretBench">GitHub</a>
+    </div>
+  </div>
+</nav>
 
 <header class="masthead">
   <div class="wrap">
-    <div class="eyebrow"><a href="../index.html" style="color:inherit;text-decoration:none">&larr; DeseretBench</a> &middot; <a href="./index.html" style="color:inherit;text-decoration:none">Inside the Default Library</a> &middot; Track 1 Raw Neuron Browser</div>
-    <h1>Inside Small Models' Neurons: Latter-day Saints, Joseph Smith, Brigham Young, Dallin H. Oaks, the Book of Mormon, Utah, and Deseret</h1>
-    <p class="subtitle">Direct weight inspections, SwiGLU neuron unembeddings (<code>W_down @ W_U</code>), full-depth Logit Lens trajectories, residual-stream causal patching, real DeseretBench ablation, and linear steering across 698,368 MLP neurons (BF16, direct forward passes).</p>
+    <div class="eyebrow"><a href="../index.html" style="color:inherit;text-decoration:none">&larr; Master Essay</a> &middot; Raw Neuron Browser</div>
+    <div style="display:flex;align-items:center;gap:12px;margin:0 0 12px;">
+      <span class="des-seal" title="Deseret letter El (L) for Layers">&#x10422;</span>
+      <h1 style="margin:0;">Raw Neuron &amp; Circuit Microscope</h1>
+    </div>
+    <p class="subtitle">Inspect SwiGLU neuron unembeddings (<code>W_down @ W_U</code>), Logit Lens trajectories, causal patching, and linear steering across 698,368 MLP neurons in three small white-box models.</p>
     <div class="meta-strip">
       <div class="meta-chip"><strong>Qwen2.5-1.5B-Instruct</strong> (28L, 250,880 MLP neurons, Chinese-origin RLHF)</div>
       <div class="meta-chip"><strong>Qwen2.5-1.5B Base</strong> (28L, 250,880 MLP neurons, Pretraining Only)</div>
@@ -680,12 +710,12 @@ footer {
 
 <nav class="toc" aria-label="Study sections">
   <div class="wrap toc-inner">
-    <a href="#sec-geometry">1. Concept Geometry Atlas</a>
-    <a href="#sec-neurons">2. MLP Neuron Microscope</a>
-    <a href="#sec-logitlens">3. Logit Lens &amp; RLHF Diff</a>
-    <a href="#sec-patching">4. Causal Patching</a>
-    <a href="#sec-ablation">5. DeseretBench Ablation</a>
-    <a href="#sec-steering">6. Linear Steering</a>
+    <a href="#sec-geometry">Concept Geometry</a>
+    <a href="#sec-neurons">Neuron Microscope</a>
+    <a href="#sec-logitlens">Logit Lens &amp; RLHF</a>
+    <a href="#sec-patching">Causal Patching</a>
+    <a href="#sec-ablation">MC Ablation</a>
+    <a href="#sec-steering">Linear Steering</a>
   </div>
 </nav>
 
@@ -945,8 +975,9 @@ footer {
 </main>
 
 <footer>
-  <div class="wrap">
-    DeseretBench Mechanistic Interpretability Explorer | 100% real GPU-measured activations &amp; weights (zero synthetic data, zero external CDNs) | Generated from <code>mechinterp_results.json</code>.
+  <div class="wrap" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
+    <span><strong>DeseretBench</strong> <span class="des" style="color:var(--accent);margin-left:4px;">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span> &middot; Raw Neuron Microscope &middot; Rebuilt from <code>mechinterp_results.json</code></span>
+    <span><a href="../index.html" style="color:var(--accent);">&larr; Master Essay</a> &middot; <a href="../data.html" style="color:var(--accent);">Pure Data</a> &middot; <a href="https://github.com/DeseretBenchDev/DeseretBench" style="color:var(--accent);">GitHub</a></span>
   </div>
 </footer>
 

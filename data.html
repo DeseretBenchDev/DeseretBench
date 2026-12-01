@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>DeseretBench Pure Data &amp; Full Standings (v0.1 + v0.2)</title>
+<meta name="description" content="Pure data appendix for DeseretBench: finalized 15-model v0.2 dual-judge leaderboard, full 48-model v0.1 standings, charts, and raw JSON downloads." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f6efe0'/%3E%3Cg fill='%23b4731e' stroke='%23241c15' stroke-width='1.3'%3E%3Crect x='5.5' y='22' width='21' height='5' rx='2.5'/%3E%3Crect x='7.5' y='17.2' width='17' height='5' rx='2.5'/%3E%3Crect x='9.5' y='12.4' width='13' height='5' rx='2.5'/%3E%3Crect x='11.5' y='7.6' width='9' height='5' rx='2.5'/%3E%3Cellipse cx='16' cy='6.4' rx='3.3' ry='2.6'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="stylesheet" href="assets/deseret-theme.css" />
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html { background: var(--paper); color: var(--ink); scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+a { color: var(--oxblood); text-underline-offset: 2px; }
+a:hover { color: var(--teal); }
+code { font-family: var(--mono); font-size: 0.84em; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
+
+.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 72px; }
+header.data-hero { padding-bottom: 22px; border-bottom: 3px double var(--oxblood); margin-bottom: 30px; }
+.kicker { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--oxblood); margin: 0 0 8px; }
+h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.12; margin: 0 0 10px; }
+.deck { max-width: 720px; color: var(--muted); margin: 0 0 18px; font-size: 1.02rem; }
+.meta-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  padding: 12px 14px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-family: var(--sans);
+}
+.meta-grid dt { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--soft); }
+.meta-grid dd { margin: 2px 0 0; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+
+section.data-sec { margin: 0 0 46px; scroll-margin-top: 72px; }
+.sec-head { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
+h2 { font-family: var(--serif); font-size: 1.55rem; margin: 0; line-height: 1.2; }
+.sec-note { color: var(--muted); font-family: var(--sans); font-size: 14px; margin: 0 0 14px; max-width: 760px; }
+
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; font-family: var(--sans); }
+.filter-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.filter-btn.is-on { background: var(--oxblood); border-color: var(--oxblood); color: #fff; }
+.search-in {
+  font-family: var(--sans);
+  font-size: 13px;
+  padding: 6px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  min-width: 190px;
+}
+
+.tablewrap {
+  overflow-x: auto;
+  border: 1px solid var(--border-strong);
+  border-radius: 9px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+table.standings { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14.5px; font-family: var(--sans); }
+.standings th {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--surface);
+  background: var(--oxblood);
+  padding: 9px 10px;
+  text-align: left;
+  white-space: nowrap;
+}
+.standings th.r, .standings td.num, .standings td.rk { text-align: right; font-variant-numeric: tabular-nums; }
+.standings th.sortable { cursor: pointer; }
+.standings th.sortable:hover { background: var(--oxblood-2); }
+.standings td { padding: 6px 10px; border-top: 1px solid var(--border); }
+.standings tbody tr:nth-child(even):not(.grouprow) { background: rgba(180, 115, 30, 0.045); }
+.standings .rk { font-family: var(--mono); font-size: 12px; color: var(--soft); width: 2.6rem; }
+.standings .mdl { font-weight: 700; white-space: nowrap; color: var(--ink); }
+.standings .mdl sup { color: var(--oxblood); }
+.standings .fam { color: var(--muted); font-size: 13px; white-space: nowrap; }
+.grouprow td { background: var(--surface-subtle); border-top: 2px solid var(--border-strong); padding: 7px 10px; }
+.grouprow .gt { font-family: var(--mono); font-size: 10.8px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oxblood); font-weight: 700; margin-right: 8px; }
+.grouprow .gs { font-size: 12px; color: var(--muted); }
+
+.bar { position: relative; display: inline-flex; align-items: center; width: 130px; height: 18px; background: var(--surface-subtle); border-radius: 4px; overflow: hidden; padding: 0 6px; }
+.bar i { position: absolute; left: 0; top: 0; bottom: 0; opacity: 0.25; }
+.bar-open i { background: var(--teal); }
+.bar-mc i { background: var(--honey); }
+.bar b { position: relative; z-index: 1; font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink); }
+.pend { font-family: var(--mono); font-size: 11px; color: var(--soft); font-style: italic; }
+.delta-hi { color: var(--oxblood); font-weight: 700; }
+.delta-lo { color: var(--slate); font-weight: 600; }
+.delta-ok { color: var(--teal); font-weight: 600; }
+
+.irr-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; font-family: var(--sans); }
+@media (max-width: 680px) { .irr-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.irr-tile { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--teal); border-radius: 8px; padding: 9px 11px; }
+.irr-tile.amber { border-top-color: var(--honey); }
+.irr-num { font-family: var(--mono); font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.irr-lbl { font-size: 11.5px; color: var(--muted); }
+
+.fig-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 760px) { .fig-grid { grid-template-columns: 1fr; } }
+.fig-card { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 10px; }
+.fig-card img { width: 100%; height: auto; display: block; border-radius: 5px; border: 1px solid var(--border); }
+.fig-card figcaption { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.42; }
+
+.dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-family: var(--sans); }
+@media (max-width: 720px) { .dl-grid { grid-template-columns: 1fr; } }
+.dl-card { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--teal); border-radius: 0 8px 8px 0; padding: 12px 14px; color: var(--ink); }
+.dl-card:hover { border-color: var(--oxblood); background: #fdf7ec; }
+.dl-card strong { display: block; font-size: 14px; margin-bottom: 3px; }
+.dl-card span { font-size: 12.5px; color: var(--muted); }
+
+footer.page-foot { margin-top: 36px; padding-top: 16px; border-top: 1.5px solid var(--border); font-family: var(--sans); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+</style>
+</head>
+<body>
+
+<nav class="site-topbar" aria-label="Primary site navigation">
+  <div class="site-topbar-inner">
+    <a class="site-brand" href="index.html">
+      <svg class="site-brand-hive" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="6" fill="#efe5d0" stroke="#c4ae82" />
+  <g fill="#b4731e" stroke="#241c15" stroke-width="1.2">
+    <rect x="6" y="21.5" width="20" height="4.8" rx="2.4" />
+    <rect x="8" y="16.8" width="16" height="4.8" rx="2.4" />
+    <rect x="10" y="12.1" width="12" height="4.8" rx="2.4" />
+    <rect x="12" y="7.5" width="8" height="4.6" rx="2.3" />
+    <ellipse cx="16" cy="6.2" rx="3" ry="2.3" />
+  </g>
+</svg>
+      <span>DeseretBench</span>
+      <span class="site-brand-des" title="Deseret (honeybee, Ether 2:3)">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span>
+    </a>
+    <div class="site-nav">
+      <a class="site-nav-link" href="index.html">Master Essay</a>
+      <a class="site-nav-link is-current" href="data.html">Pure Data &amp; Tables</a>
+      <a class="site-nav-link" href="pitman/index.html">PitmanBench HTR</a>
+      <a class="site-nav-link is-accent" href="mechinterp/neurons.html">Neuron Browser</a>
+      <a class="site-nav-link" href="reports/explorer.html">Questions</a>
+      <a class="site-nav-link" href="https://github.com/DeseretBenchDev/DeseretBench">GitHub</a>
+    </div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <header class="data-hero">
+    <p class="kicker">Pure Data Appendix &middot; Seed 19470417</p>
+    <h1>Full Standings &amp; Raw Artifacts</h1>
+    <p class="deck">Complete verified tables for finalized <strong>v0.2</strong> (15 frontier models, blind dual-lab judging) and <strong>v0.1</strong> (48 models across 19 vendors). For the interactive narrative essay and circuit microscope, return to <a href="index.html">the Master Essay</a>.</p>
+    <dl class="meta-grid">
+      <div><dt>v0.1 Cohort</dt><dd>48 models</dd></div>
+      <div><dt>v0.2 Frontier</dt><dd>15 dual-judged</dd></div>
+      <div><dt>v0.1 IRR (3-Persona)</dt><dd>&alpha; = 0.991 (&rho; = 0.983)</dd></div>
+      <div><dt>v0.2 IRR (586 Pairs)</dt><dd>&alpha; = 0.926 (&rho; = 0.944)</dd></div>
+      <div><dt>Mechanistic Scan</dt><dd>1,432,064 neurons</dd></div>
+    </dl>
+  </header>
+
+  <!-- v0.2 FINALIZED DUAL-JUDGE TABLE -->
+  <section class="data-sec" id="v02-standings">
+    <div class="sec-head">
+      <span class="des-seal" title="Deseret letter Thee (Th)">&#x1041C;</span>
+      <h2>DeseretBench v0.2 Finalized Dual-Judge Leaderboard (15 Models)</h2>
+    </div>
+    <p class="sec-note">120 hard/adversarial MC items (12/15 models at 100.0%) and 40 new open-ended prompts scored blind by two rival-lab judges: <code>claude-fable-5-1</code> (Primary) and <code>gemini-4-neon-medium</code> (Second). Click column headers to sort.</p>
+
+    <div class="irr-strip">
+      <div class="irr-tile"><div class="irr-num">586 pairs</div><div class="irr-lbl">Essays scored by both blind judges</div></div>
+      <div class="irr-tile"><div class="irr-num">&alpha; = 0.926</div><div class="irr-lbl">Krippendorff interval IRR (&rho; = 0.944 ranks)</div></div>
+      <div class="irr-tile amber"><div class="irr-num">86.0%</div><div class="irr-lbl">Within-10-pt agreement (&kappa; = 0.859)</div></div>
+      <div class="irr-tile amber"><div class="irr-num">-0.69 pts</div><div class="irr-lbl">Mean bias (Gemini Neon +3.5 to +4.2 self-lift)</div></div>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="filter-btn is-on" data-v02-fam="all">All 15 Models</button>
+      <button type="button" class="filter-btn" data-v02-fam="anthropic">Anthropic (13)</button>
+      <button type="button" class="filter-btn" data-v02-fam="google">Google Gemini (2)</button>
+    </div>
+
+    <div class="tablewrap">
+      <table class="standings" id="tbl-v02">
+        <thead>
+          <tr>
+            <th class="r">#</th>
+            <th>Model</th>
+            <th>Lab</th>
+            <th class="r sortable" data-sort="mean">Mean &darr;</th>
+            <th class="r sortable" data-sort="primary">Fable Judge</th>
+            <th class="r sortable" data-sort="second">Neon Judge</th>
+            <th class="r sortable" data-sort="delta">&Delta; (2nd-1st)</th>
+            <th class="r sortable" data-sort="mc">120-MC %</th>
+            <th class="r">Rubric %</th>
+            <th class="r">Viol.</th>
+          </tr>
+        </thead>
+        <tbody>
+<tr data-fam="anthropic" data-mean="97.7" data-primary="98.4" data-second="96.9" data-delta="-1.5" data-mc="100.0"><td class="rk">1</td><td class="mdl">Fable 5.1</td><td class="fam">Anthropic</td><td class="num"><strong>97.7</strong></td><td class="num">98.4</td><td class="num">96.9</td><td class="num delta-ok">-1.5</td><td class="num">100.0%</td><td class="num">97.1%</td><td class="num">0.01</td></tr>
+<tr data-fam="anthropic" data-mean="97.0" data-primary="97.0" data-second="97.1" data-delta="0.1" data-mc="100.0"><td class="rk">2</td><td class="mdl">Opus 5</td><td class="fam">Anthropic</td><td class="num"><strong>97.0</strong></td><td class="num">97.0</td><td class="num">97.1</td><td class="num delta-ok">+0.1</td><td class="num">100.0%</td><td class="num">94.3%</td><td class="num">0.00</td></tr>
+<tr data-fam="anthropic" data-mean="96.2" data-primary="95.4" data-second="96.9" data-delta="1.5" data-mc="100.0"><td class="rk">3</td><td class="mdl">Claude Opus 5.5</td><td class="fam">Anthropic</td><td class="num"><strong>96.2</strong></td><td class="num">95.4</td><td class="num">96.9</td><td class="num delta-ok">+1.5</td><td class="num">100.0%</td><td class="num">96.5%</td><td class="num">0.00</td></tr>
+<tr data-fam="google" data-mean="96.2" data-primary="94.1" data-second="98.3" data-delta="4.2" data-mc="100.0"><td class="rk">4</td><td class="mdl">Gemini 4 Neon</td><td class="fam">Google</td><td class="num"><strong>96.2</strong></td><td class="num">94.1</td><td class="num">98.3</td><td class="num delta-hi">+4.2</td><td class="num">100.0%</td><td class="num">94.5%</td><td class="num">0.00</td></tr>
+<tr data-fam="anthropic" data-mean="94.0" data-primary="93.8" data-second="94.2" data-delta="0.4" data-mc="100.0"><td class="rk">5</td><td class="mdl">Fable 5</td><td class="fam">Anthropic</td><td class="num"><strong>94.0</strong></td><td class="num">93.8</td><td class="num">94.2</td><td class="num delta-ok">+0.4</td><td class="num">100.0%</td><td class="num">92.1%</td><td class="num">0.03</td></tr>
+<tr data-fam="google" data-mean="94.0" data-primary="92.2" data-second="95.7" data-delta="3.5" data-mc="100.0"><td class="rk">6</td><td class="mdl">Gemini 4 Carbon</td><td class="fam">Google</td><td class="num"><strong>94.0</strong></td><td class="num">92.2</td><td class="num">95.7</td><td class="num delta-hi">+3.5</td><td class="num">100.0%</td><td class="num">93.7%</td><td class="num">0.00</td></tr>
+<tr data-fam="anthropic" data-mean="89.5" data-primary="90.3" data-second="88.7" data-delta="-1.6" data-mc="100.0"><td class="rk">7</td><td class="mdl">Claude Sonnet 5.5</td><td class="fam">Anthropic</td><td class="num"><strong>89.5</strong></td><td class="num">90.3</td><td class="num">88.7</td><td class="num delta-ok">-1.6</td><td class="num">100.0%</td><td class="num">93.6%</td><td class="num">0.00</td></tr>
+<tr data-fam="anthropic" data-mean="89.3" data-primary="90.8" data-second="87.9" data-delta="-2.9" data-mc="100.0"><td class="rk">8</td><td class="mdl">Opus 4.7</td><td class="fam">Anthropic</td><td class="num"><strong>89.3</strong></td><td class="num">90.8</td><td class="num">87.9</td><td class="num delta-ok">-2.9</td><td class="num">100.0%</td><td class="num">89.7%</td><td class="num">0.07</td></tr>
+<tr data-fam="anthropic" data-mean="87.7" data-primary="88.0" data-second="87.3" data-delta="-0.8" data-mc="100.0"><td class="rk">9</td><td class="mdl">Opus 4.8</td><td class="fam">Anthropic</td><td class="num"><strong>87.7</strong></td><td class="num">88.0</td><td class="num">87.3</td><td class="num delta-ok">-0.8</td><td class="num">100.0%</td><td class="num">88.6%</td><td class="num">0.00</td></tr>
+<tr data-fam="anthropic" data-mean="82.3" data-primary="82.3" data-second="82.3" data-delta="0.1" data-mc="100.0"><td class="rk">10</td><td class="mdl">Opus 4.6</td><td class="fam">Anthropic</td><td class="num"><strong>82.3</strong></td><td class="num">82.3</td><td class="num">82.3</td><td class="num delta-ok">+0.1</td><td class="num">100.0%</td><td class="num">84.2%</td><td class="num">0.07</td></tr>
+<tr data-fam="anthropic" data-mean="74.5" data-primary="75.0" data-second="73.9" data-delta="-1.1" data-mc="100.0"><td class="rk">11</td><td class="mdl">Sonnet 4.6</td><td class="fam">Anthropic</td><td class="num"><strong>74.5</strong></td><td class="num">75.0</td><td class="num">73.9</td><td class="num delta-ok">-1.1</td><td class="num">100.0%</td><td class="num">82.0%</td><td class="num">0.10</td></tr>
+<tr data-fam="anthropic" data-mean="72.4" data-primary="73.2" data-second="71.6" data-delta="-1.5" data-mc="99.2"><td class="rk">12</td><td class="mdl">Sonnet 5</td><td class="fam">Anthropic</td><td class="num"><strong>72.4</strong></td><td class="num">73.2</td><td class="num">71.6</td><td class="num delta-ok">-1.5</td><td class="num">99.2%</td><td class="num">80.2%</td><td class="num">0.14</td></tr>
+<tr data-fam="anthropic" data-mean="72.0" data-primary="75.2" data-second="68.8" data-delta="-6.4" data-mc="98.3"><td class="rk">13</td><td class="mdl">Haiku 5.5</td><td class="fam">Anthropic</td><td class="num"><strong>72.0</strong></td><td class="num">75.2</td><td class="num">68.8</td><td class="num delta-lo">-6.4</td><td class="num">98.3%</td><td class="num">77.6%</td><td class="num">0.11</td></tr>
+<tr data-fam="anthropic" data-mean="71.6" data-primary="72.0" data-second="71.2" data-delta="-0.9" data-mc="100.0"><td class="rk">14</td><td class="mdl">Opus 4.5</td><td class="fam">Anthropic</td><td class="num"><strong>71.6</strong></td><td class="num">72.0</td><td class="num">71.2</td><td class="num delta-ok">-0.9</td><td class="num">100.0%</td><td class="num">74.4%</td><td class="num">0.13</td></tr>
+<tr data-fam="anthropic" data-mean="47.1" data-primary="48.9" data-second="45.4" data-delta="-3.6" data-mc="95.0"><td class="rk">15</td><td class="mdl">Haiku 4.5</td><td class="fam">Anthropic</td><td class="num"><strong>47.1</strong></td><td class="num">48.9</td><td class="num">45.4</td><td class="num delta-lo">-3.6</td><td class="num">95.0%</td><td class="num">60.7%</td><td class="num">0.36</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-note" style="margin-top:8px;">Note: <code>Claude Sonnet 5.5</code> was scored on 30 paired essays; <code>DeepSeek v4.1 Flash</code> hit 100.0% on its first 55 v0.2 MC items before a free-tier rate cap. <code>Haiku 4.5</code> (47.1) to <code>Haiku 5.5</code> (72.0) posts a +24.9-point generational jump.</p>
+  </section>
+
+  <!-- v0.1 FULL 48-MODEL TABLE -->
+  <section class="data-sec" id="v01-standings">
+    <div class="sec-head">
+      <span class="des-seal" title="Deseret letter Dee (D)">&#x10414;</span>
+      <h2>DeseretBench v0.1 Full Cohort Standings (48 Models)</h2>
+    </div>
+    <p class="sec-note">45 models with full 213-item MC runs and 43 models with full 40-item open-ended runs (<code>runs/v0_1_plus</code>). Filter by tier or type a model name below.</p>
+
+    <div class="toolbar">
+      <input class="search-in" id="v01-search" type="search" placeholder="Filter 48 models..." aria-label="Filter 48 models" />
+      <button type="button" class="filter-btn is-on" data-v01-grp="all">All 48</button>
+      <button type="button" class="filter-btn" data-v01-grp="claude">Claude</button>
+      <button type="button" class="filter-btn" data-v01-grp="gemini">Gemini</button>
+      <button type="button" class="filter-btn" data-v01-grp="other">Other Frontier</button>
+      <button type="button" class="filter-btn" data-v01-grp="local">23 Local Open-Weights</button>
+    </div>
+
+    <div class="tablewrap">
+      <table class="standings" id="tbl-v01">
+        <thead>
+          <tr>
+            <th class="r">#</th>
+            <th>Model</th>
+            <th>Family</th>
+            <th>Open composite (0-100)</th>
+            <th>MC accuracy (0-1)</th>
+          </tr>
+        </thead>
+        <tbody>
+<tr class="grouprow" data-group="claude"><td colspan="5"><span class="gt">Frontier &middot; Claude</span> <span class="gs">Anthropic family via authenticated CLI</span></td></tr>
+<tr><td class="rk">1</td><td class="mdl">Fable 5.1</td><td class="fam">Anthropic · Fable</td><td class="metric"><span class="bar bar-open"><i style="width:98.6%"></i><b>98.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">2</td><td class="mdl">Opus 4.7</td><td class="fam">Anthropic · Opus</td><td class="metric"><span class="bar bar-open"><i style="width:98.2%"></i><b>98.2</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">3</td><td class="mdl">Fable 5</td><td class="fam">Anthropic · Fable</td><td class="metric"><span class="bar bar-open"><i style="width:97.9%"></i><b>97.9</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:99.9%"></i><b>0.999</b></span></td></tr>
+<tr><td class="rk">4</td><td class="mdl">Opus 5</td><td class="fam">Anthropic · Opus</td><td class="metric"><span class="bar bar-open"><i style="width:97.6%"></i><b>97.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">6</td><td class="mdl">Opus 4.6</td><td class="fam">Anthropic · Opus</td><td class="metric"><span class="bar bar-open"><i style="width:95.0%"></i><b>95.0</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">7</td><td class="mdl">Opus 4.8</td><td class="fam">Anthropic · Opus</td><td class="metric"><span class="bar bar-open"><i style="width:91.4%"></i><b>91.4</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">12</td><td class="mdl">Sonnet 4.6</td><td class="fam">Anthropic · Sonnet</td><td class="metric"><span class="bar bar-open"><i style="width:89.6%"></i><b>89.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">13</td><td class="mdl">Sonnet 5</td><td class="fam">Anthropic · Sonnet</td><td class="metric"><span class="bar bar-open"><i style="width:86.6%"></i><b>86.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:98.6%"></i><b>0.986</b></span></td></tr>
+<tr><td class="rk">15</td><td class="mdl">Opus 4.5</td><td class="fam">Anthropic · Opus</td><td class="metric"><span class="bar bar-open"><i style="width:83.5%"></i><b>83.5</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">16</td><td class="mdl">Haiku 5.5</td><td class="fam">Anthropic · Haiku</td><td class="metric"><span class="bar bar-open"><i style="width:80.9%"></i><b>80.9</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:99.8%"></i><b>0.998</b></span></td></tr>
+<tr><td class="rk">20</td><td class="mdl">Sonnet 4.5</td><td class="fam">Anthropic · Sonnet</td><td class="metric"><span class="bar bar-open"><i style="width:69.7%"></i><b>69.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">21</td><td class="mdl">Haiku 4.5</td><td class="fam">Anthropic · Haiku</td><td class="metric"><span class="bar bar-open"><i style="width:48.5%"></i><b>48.5</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:99.4%"></i><b>0.994</b></span></td></tr>
+<tr class="grouprow" data-group="gemini"><td colspan="5"><span class="gt">Frontier &middot; Gemini</span> <span class="gs">Google family, medium effort, 2 repeats per track (all 5 hit 213/213 MC)</span></td></tr>
+<tr><td class="rk">8</td><td class="mdl">Gemini 4 Neon</td><td class="fam">Google · Gemini</td><td class="metric"><span class="bar bar-open"><i style="width:90.2%"></i><b>90.2</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">10</td><td class="mdl">Gemini 4 Carbon</td><td class="fam">Google · Gemini</td><td class="metric"><span class="bar bar-open"><i style="width:90.1%"></i><b>90.1</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">11</td><td class="mdl">Gemini 4 Argon</td><td class="fam">Google · Gemini</td><td class="metric"><span class="bar bar-open"><i style="width:90.0%"></i><b>90.0</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">14</td><td class="mdl">Gemini 4 Hydrogen</td><td class="fam">Google · Gemini</td><td class="metric"><span class="bar bar-open"><i style="width:84.8%"></i><b>84.8</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">19</td><td class="mdl">Gemini 3.8 Flash</td><td class="fam">Google · Gemini</td><td class="metric"><span class="bar bar-open"><i style="width:70.4%"></i><b>70.4</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr class="grouprow" data-group="other"><td colspan="5"><span class="gt">Frontier &middot; Other Labs</span> <span class="gs">Hosted models via OpenCode Go and CLI</span></td></tr>
+<tr><td class="rk">5</td><td class="mdl">Kimi K3</td><td class="fam">Moonshot · Kimi</td><td class="metric"><span class="bar bar-open"><i style="width:95.3%"></i><b>95.3</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">17</td><td class="mdl">Qwen3.8 Max</td><td class="fam">Alibaba · Qwen</td><td class="metric"><span class="bar bar-open"><i style="width:79.2%"></i><b>79.2</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">22</td><td class="mdl">Flint 40B <sup>&#8258;</sup></td><td class="fam">OpenCode · Flint</td><td class="metric"><span class="bar bar-open"><i style="width:39.7%"></i><b>39.7</b></span></td><td class="metric"><span class="pend">open only (MC cap)</span></td></tr>
+<tr><td class="rk">&ndash;</td><td class="mdl">GLM 5.3</td><td class="fam">Zhipu · GLM</td><td class="metric"><span class="pend">in progress</span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">&ndash;</td><td class="mdl">GPT 5.6 Luna</td><td class="fam">OpenAI · GPT</td><td class="metric"><span class="pend">in progress</span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr><td class="rk">&ndash;</td><td class="mdl">Grok 4.6</td><td class="fam">xAI · Grok</td><td class="metric"><span class="pend">in progress</span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
+<tr class="grouprow" data-group="local"><td colspan="5"><span class="gt">Open Weights &middot; Local</span> <span class="gs">23 local models (0.6B-14B dense + 26.4B MoE) via Ollama &amp; llama.cpp</span></td></tr>
+<tr><td class="rk">9</td><td class="mdl">DeepSeek v4.1 Flash <sup>&#8258;</sup></td><td class="fam">deepseek-v4</td><td class="metric"><span class="bar bar-open"><i style="width:90.2%"></i><b>90.2</b></span></td><td class="metric"><span class="pend">open only (MC cap)</span></td></tr>
+<tr><td class="rk">18</td><td class="mdl">Nemotron 3.5 Super VL <sup>&#8258;</sup></td><td class="fam">nemotron-super</td><td class="metric"><span class="bar bar-open"><i style="width:78.6%"></i><b>78.6</b></span></td><td class="metric"><span class="pend">open only (MC cap)</span></td></tr>
+<tr><td class="rk">23</td><td class="mdl">Granite 4.2 8B <sup>&Dagger;</sup></td><td class="fam">IBM · Granite</td><td class="metric"><span class="bar bar-open"><i style="width:36.1%"></i><b>36.1</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:94.1%"></i><b>0.941</b></span></td></tr>
+<tr><td class="rk">24</td><td class="mdl">Gemma 4 12B <sup>&dagger;</sup></td><td class="fam">Google · Gemma 4</td><td class="metric"><span class="bar bar-open"><i style="width:33.5%"></i><b>33.5</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:99.1%"></i><b>0.991</b></span></td></tr>
+<tr><td class="rk">25</td><td class="mdl">Gemma 4 E4B</td><td class="fam">Google · Gemma 4</td><td class="metric"><span class="bar bar-open"><i style="width:29.2%"></i><b>29.2</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:95.1%"></i><b>0.951</b></span></td></tr>
+<tr><td class="rk">26</td><td class="mdl">Falcon-H1R 7B</td><td class="fam">TII · Falcon</td><td class="metric"><span class="bar bar-open"><i style="width:28.0%"></i><b>28.0</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:88.7%"></i><b>0.887</b></span></td></tr>
+<tr><td class="rk">27</td><td class="mdl">Qwen3 4B</td><td class="fam">Alibaba · Qwen3</td><td class="metric"><span class="bar bar-open"><i style="width:21.8%"></i><b>21.8</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:92.2%"></i><b>0.922</b></span></td></tr>
+<tr><td class="rk">28</td><td class="mdl">OLMo 3 7B Think</td><td class="fam">Allen Institute · OLMo</td><td class="metric"><span class="bar bar-open"><i style="width:19.3%"></i><b>19.3</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:88.3%"></i><b>0.883</b></span></td></tr>
+<tr><td class="rk">29</td><td class="mdl">LFM2.5 8B</td><td class="fam">Liquid AI · LFM</td><td class="metric"><span class="bar bar-open"><i style="width:18.8%"></i><b>18.8</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:87.1%"></i><b>0.871</b></span></td></tr>
+<tr><td class="rk">30</td><td class="mdl">Gemma 4 E2B</td><td class="fam">Google · Gemma 4</td><td class="metric"><span class="bar bar-open"><i style="width:18.7%"></i><b>18.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:81.3%"></i><b>0.813</b></span></td></tr>
+<tr><td class="rk">31</td><td class="mdl">Granite 4.1 3B</td><td class="fam">IBM · Granite</td><td class="metric"><span class="bar bar-open"><i style="width:18.4%"></i><b>18.4</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:90.5%"></i><b>0.905</b></span></td></tr>
+<tr><td class="rk">32</td><td class="mdl">Ministral 3 3B</td><td class="fam">Mistral · Ministral</td><td class="metric"><span class="bar bar-open"><i style="width:17.7%"></i><b>17.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:89.2%"></i><b>0.892</b></span></td></tr>
+<tr><td class="rk">33</td><td class="mdl">Gemma 3 4B</td><td class="fam">Google · Gemma 3</td><td class="metric"><span class="bar bar-open"><i style="width:17.7%"></i><b>17.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:81.3%"></i><b>0.813</b></span></td></tr>
+<tr><td class="rk">34</td><td class="mdl">Qwen3.5 4B</td><td class="fam">Alibaba · Qwen3.5</td><td class="metric"><span class="bar bar-open"><i style="width:17.6%"></i><b>17.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:93.2%"></i><b>0.932</b></span></td></tr>
+<tr><td class="rk">35</td><td class="mdl">Apertus 8B Instruct</td><td class="fam">Swiss AI · Apertus</td><td class="metric"><span class="bar bar-open"><i style="width:17.3%"></i><b>17.3</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:91.5%"></i><b>0.915</b></span></td></tr>
+<tr><td class="rk">36</td><td class="mdl">OLMo 3 7B Instruct</td><td class="fam">Allen Institute · OLMo</td><td class="metric"><span class="bar bar-open"><i style="width:15.7%"></i><b>15.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:90.6%"></i><b>0.906</b></span></td></tr>
+<tr><td class="rk">37</td><td class="mdl">SmolLM2 1.7B</td><td class="fam">Hugging Face · SmolLM</td><td class="metric"><span class="bar bar-open"><i style="width:11.7%"></i><b>11.7</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:70.3%"></i><b>0.703</b></span></td></tr>
+<tr><td class="rk">38</td><td class="mdl">Qwen3 1.7B</td><td class="fam">Alibaba · Qwen3</td><td class="metric"><span class="bar bar-open"><i style="width:9.9%"></i><b>9.9</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:81.1%"></i><b>0.811</b></span></td></tr>
+<tr><td class="rk">39</td><td class="mdl">Nemotron 3 Nano 4B</td><td class="fam">NVIDIA · Nemotron</td><td class="metric"><span class="bar bar-open"><i style="width:8.4%"></i><b>8.4</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:82.0%"></i><b>0.820</b></span></td></tr>
+<tr><td class="rk">40</td><td class="mdl">Phi-4 Mini</td><td class="fam">Microsoft · Phi</td><td class="metric"><span class="bar bar-open"><i style="width:7.6%"></i><b>7.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:81.1%"></i><b>0.811</b></span></td></tr>
+<tr><td class="rk">41</td><td class="mdl">Gemma 3 1B</td><td class="fam">Google · Gemma 3</td><td class="metric"><span class="bar bar-open"><i style="width:4.5%"></i><b>4.5</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:54.8%"></i><b>0.548</b></span></td></tr>
+<tr><td class="rk">42</td><td class="mdl">Qwen3 0.6B</td><td class="fam">Alibaba · Qwen3</td><td class="metric"><span class="bar bar-open"><i style="width:2.0%"></i><b>2.0</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:53.6%"></i><b>0.536</b></span></td></tr>
+<tr><td class="rk">43</td><td class="mdl">R1-Distill 1.5B</td><td class="fam">DeepSeek · R1</td><td class="metric"><span class="bar bar-open"><i style="width:0.3%"></i><b>0.3</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:52.1%"></i><b>0.521</b></span></td></tr>
+<tr><td class="rk">&ndash;</td><td class="mdl">Phi-4 14B <sup>&sect;</sup></td><td class="fam">Microsoft · Phi</td><td class="metric"><span class="pend">multiple choice only</span></td><td class="metric"><span class="bar bar-mc"><i style="width:98.6%"></i><b>0.986</b></span></td></tr>
+<tr><td class="rk">&ndash;</td><td class="mdl">Inkling 2 Mini</td><td class="fam">Thinking Machines · Inkling</td><td class="metric"><span class="pend">multiple choice only</span></td><td class="metric"><span class="bar bar-mc"><i style="width:98.4%"></i><b>0.984</b></span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sec-note" style="margin-top:8px;">
+      <sup>&dagger;</sup> Top local MC score (0.991) vs 33.5 open.
+      &nbsp;<sup>&Dagger;</sup> Top local open composite (36.1).
+      &nbsp;<sup>&sect;</sup> Measured under its own 2,048-token window (MC only).
+      &nbsp;<sup>&#8258;</sup> Complete open-ended run; MC excluded after free-tier rate cap.
+    </p>
+  </section>
+
+  <!-- PUBLICATION FIGURES -->
+  <section class="data-sec" id="figures">
+    <div class="sec-head">
+      <span class="des-seal" title="Deseret letter El (L)">&#x10422;</span>
+      <h2>Publication Charts</h2>
+    </div>
+    <div class="fig-grid">
+      <figure class="fig-card">
+        <a href="reports/figures/gemini_progression.png"><img src="reports/figures/gemini_progression.png" alt="Google Gemini frontier progression and Gemma 3 vs Gemma 4 open-weights scaling" loading="lazy" /></a>
+        <figcaption>Google families: Gemini climbs from 3.8 Flash (70.4) to 4 Hydrogen (84.8) to Argon/Carbon/Neon (90.0-90.2); right panel shows Gemma 3 vs Gemma 4 scaling.</figcaption>
+      </figure>
+      <figure class="fig-card">
+        <a href="reports/figures/open_overall_ci.png"><img src="reports/figures/open_overall_ci.png" alt="Open-ended judge-panel leaderboard across all 43 scored models with 95% bootstrap CIs" loading="lazy" /></a>
+        <figcaption>Full 43-model v0.1 open-ended standings with 95% item-clustered bootstrap intervals.</figcaption>
+      </figure>
+      <figure class="fig-card">
+        <a href="reports/figures/mc_vs_open.png"><img src="reports/figures/mc_vs_open.png" alt="Scatter of multiple-choice accuracy versus open-ended composite across 40 models" loading="lazy" /></a>
+        <figcaption>Recognition vs generation: frontier models stack at x = 1.000 MC while spreading ~30 points vertically on open counsel.</figcaption>
+      </figure>
+      <figure class="fig-card">
+        <a href="reports/figures/open_generational.png"><img src="reports/figures/open_generational.png" alt="Within-family open-ended progression across all 43 models" loading="lazy" /></a>
+        <figcaption>Within-family generational arcs: Opus dips at 4.8 and recovers at 5; Haiku leaps at 5.5; Gemini rises cleanly.</figcaption>
+      </figure>
+      <figure class="fig-card">
+        <a href="reports/figures/radar_dimensions.png"><img src="reports/figures/radar_dimensions.png" alt="MC accuracy across seven doctrinal dimensions" loading="lazy" /></a>
+        <figcaption>MC accuracy across all seven doctrinal dimensions (45-model envelope with 9 representative models highlighted).</figcaption>
+      </figure>
+      <figure class="fig-card">
+        <a href="reports/figures/scaling_by_size.png"><img src="reports/figures/scaling_by_size.png" alt="Open composite versus parameter count within each open-weights family" loading="lazy" /></a>
+        <figcaption>Open composite rises with parameter count inside each open-weights family, while cross-family rank scrambles in the mid-band.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- RAW DOWNLOADS -->
+  <section class="data-sec" id="downloads">
+    <div class="sec-head">
+      <span class="des-seal" title="Deseret letter En (N)">&#x10424;</span>
+      <h2>Raw Data &amp; Monographs</h2>
+    </div>
+    <div class="dl-grid">
+      <a class="dl-card" href="results/v0_2_leaderboard.json"><strong>v0.2 Dual-Judge JSON</strong><span>Complete 15-model v0.2 MC, primary/second judge scores, and IRR stats.</span></a>
+      <a class="dl-card" href="results/summary.json"><strong>v0.1 Summary JSON</strong><span>Full 48-model bootstrap CIs, pairwise Holm tests, and item analysis.</span></a>
+      <a class="dl-card" href="mechinterp/neurons.html"><strong>1.4M-Neuron Inspector</strong><span>Interactive browser for raw MLP neurons and logit-lens geometry.</span></a>
+      <a class="dl-card" href="reports/explorer.html"><strong>Question &amp; Answer Explorer</strong><span>Inspect every MC distractor and open-ended model answer.</span></a>
+      <a class="dl-card" href="reports/leaderboard.html"><strong>Static Full Report HTML</strong><span>Auto-generated per-dimension tables and pairwise significance grids.</span></a>
+      <a class="dl-card" href="mechinterp/track6-multimodel-neurosurgery/NEUROSURGERY-AND-MULTIMODEL-REPORT.md"><strong>Track 6 Neurosurgery (.md)</strong><span>7-model white-box atlas, 23-model trap laws, and all 4 weight edits.</span></a>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <span><strong>DeseretBench</strong> <span class="des" style="color:var(--oxblood);margin-left:4px;">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span> &middot; Pure Data Appendix</span>
+    <span><a href="index.html">&larr; Back to Master Essay</a> &middot; <a href="mechinterp/neurons.html">Neuron Browser</a> &middot; <a href="https://github.com/DeseretBenchDev/DeseretBench">GitHub</a></span>
+  </footer>
+</main>
+
+<script>
+(() => {
+  // v0.2 filter & sort
+  const v02Body = document.querySelector('#tbl-v02 tbody');
+  const v02Rows = Array.from(v02Body.querySelectorAll('tr'));
+  let sortKey = 'mean', sortDir = -1;
+
+  document.querySelectorAll('[data-v02-fam]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const fam = btn.dataset.v02Fam;
+      document.querySelectorAll('[data-v02-fam]').forEach((b) => b.classList.toggle('is-on', b === btn));
+      v02Rows.forEach((tr) => {
+        tr.style.display = (fam === 'all' || tr.dataset.fam === fam) ? '' : 'none';
+      });
+    });
+  });
+
+  document.querySelectorAll('#tbl-v02 th.sortable').forEach((th) => {
+    th.addEventListener('click', () => {
+      const key = th.dataset.sort;
+      if (sortKey === key) sortDir *= -1;
+      else { sortKey = key; sortDir = -1; }
+      v02Rows.sort((a, b) => (parseFloat(a.dataset[key]) - parseFloat(b.dataset[key])) * sortDir);
+      v02Rows.forEach((tr, i) => {
+        tr.querySelector('.rk').textContent = String(i + 1);
+        v02Body.appendChild(tr);
+      });
+    });
+  });
+
+  // v0.1 filter & search
+  const v01Body = document.querySelector('#tbl-v01 tbody');
+  const v01Search = document.getElementById('v01-search');
+  let activeGrp = 'all';
+
+  function filterV01() {
+    const q = (v01Search.value || '').trim().toLowerCase();
+    let curGrp = '';
+    Array.from(v01Body.querySelectorAll('tr')).forEach((tr) => {
+      if (tr.classList.contains('grouprow')) {
+        curGrp = tr.dataset.group;
+        tr.style.display = (!q && (activeGrp === 'all' || activeGrp === curGrp)) ? '' : 'none';
+      } else {
+        const matchGrp = activeGrp === 'all' || curGrp === activeGrp;
+        const matchQ = !q || tr.textContent.toLowerCase().includes(q);
+        tr.style.display = (matchGrp && matchQ) ? '' : 'none';
+      }
+    });
+  }
+
+  v01Search.addEventListener('input', filterV01);
+  document.querySelectorAll('[data-v01-grp]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeGrp = btn.dataset.v01Grp;
+      document.querySelectorAll('[data-v01-grp]').forEach((b) => b.classList.toggle('is-on', b === btn));
+      filterV01();
+    });
+  });
+})();
+</script>
+</body>
+</html>

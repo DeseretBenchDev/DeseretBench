@@ -1,10 +1,8 @@
-"""The home page (`index.html`) is hand-maintained HTML, not a generated report.
+"""The pure-data standings page (`data.html`) and master essay (`index.html`) are
+hand-maintained HTML, not generated reports.
 
-Its standings table therefore drifts whenever `results/summary.json` is
-regenerated and the page is not touched: the November 2026 cohort was folded
-into every generated report while the page still showed thirty models. These
-tests pin the table and the cohort count to the summary, so that drift fails
-the suite. Prose on the page is not checked here.
+These tests pin the 48-model v0.1 standings table and cohort count in `data.html`
+strictly to `results/summary.json`, and enforce static hygiene on `index.html`.
 """
 
 import json
@@ -22,7 +20,7 @@ def _summary():
 
 
 def _page():
-    return (ROOT / "index.html").read_text(encoding="utf-8")
+    return (ROOT / "data.html").read_text(encoding="utf-8")
 
 
 def _rows():
@@ -69,3 +67,35 @@ def test_home_page_scores_and_ranks_match_the_summary():
             assert open_pending and not mc_pending, f"{o['label']} has no open score but is not marked pending"
             assert rk == "&ndash;", o["label"]
             assert nums == [f"{mc[m]['mean']:.3f}"], o["label"]
+
+
+def test_master_essay_hygiene_and_links():
+    essay = (ROOT / "index.html").read_text(encoding="utf-8")
+    assert "\u2014" not in essay, "Found forbidden U+2014 em-dash in index.html"
+    assert "&mdash;" not in essay.lower(), "Found forbidden &mdash; in index.html"
+    assert not re.search(r"https?://(cdn|unpkg|jsdelivr|fonts\.googleapis|cdnjs)", essay, re.I)
+    for forbidden in ("/home/office", "akashic", "smoke test", "quietly"):
+        assert forbidden not in essay.lower(), f"Forbidden token {forbidden!r} in index.html"
+    for target in ("data.html", "pitman/index.html", "mechinterp/neurons.html", "reports/explorer.html"):
+        assert target in essay, f"Missing link to {target} in index.html"
+        assert (ROOT / target).exists(), f"Linked target missing on disk: {target}"
+    assert (ROOT / "mechinterp/index.html").exists(), "Zero-404 /mechinterp/ landing missing"
+
+
+def test_pitman_research_page_hygiene_and_artifacts():
+    page = (ROOT / "pitman" / "index.html").read_text(encoding="utf-8")
+    assert "\u2014" not in page, "Found forbidden U+2014 em-dash in pitman/index.html"
+    assert ("&" + "mdash;") not in page.lower(), "Found forbidden HTML em-dash in pitman/index.html"
+    assert not re.search(r"https?://(cdn|unpkg|jsdelivr|fonts\.googleapis|cdnjs)", page, re.I)
+    assert not re.search(r"/(?:home|Users)/[a-z0-9_-]+", page, re.I), "Found local home path in pitman/index.html"
+    assert not re.search(r"\bquiet(?:ly)?\b|\bseam\w*\b", page, re.I), "Found banned style word in pitman/index.html"
+    for rel in (
+        "docs/pitman/PITMAN-CORPUS-AND-SHORTHAND.md",
+        "docs/pitman/ARCHIVES-AND-HTR-LANDSCAPE.md",
+        "docs/pitman/PITMANBENCH-ARCHITECTURE.md",
+        "data/pitman/synth_baseline_metrics.json",
+        "data/pitman/pitman_corpus_inventory.json",
+        "data/pitman/archives_landscape.json",
+    ):
+        assert rel in page, f"Missing artifact link {rel} in pitman/index.html"
+        assert (ROOT / rel).exists(), f"Linked Pitman artifact missing on disk: {rel}"
