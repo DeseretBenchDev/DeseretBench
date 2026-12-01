@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>DeseretBench: Inside the Weights of a Living Faith</title>
-<meta name="description" content="DeseretBench instills, benchmarks, and distills gospel values in frontier and local language models: 19th-century pioneer Pitman shorthand recovery, 48-model and 7-language doctrinal evaluation, and 1.43M-neuron mechanistic interpretability and steering." />
+<meta name="description" content="DeseretBench measures how accurately language models represent Latter-day Saint teachings across languages, maps where those representations live inside neural weights, and tests cross-lingual steering, mobile distillation, and 19th-century Pitman shorthand recovery." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f6efe0'/%3E%3Cg fill='%23b4731e' stroke='%23241c15' stroke-width='1.3'%3E%3Crect x='5.5' y='22' width='21' height='5' rx='2.5'/%3E%3Crect x='7.5' y='17.2' width='17' height='5' rx='2.5'/%3E%3Crect x='9.5' y='12.4' width='13' height='5' rx='2.5'/%3E%3Crect x='11.5' y='7.6' width='9' height='5' rx='2.5'/%3E%3Cellipse cx='16' cy='6.4' rx='3.3' ry='2.6'/%3E%3C/g%3E%3C/svg%3E" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="DeseretBench: Inside the Weights of a Living Faith" />
-<meta property="og:description" content="One loop, three pillars: recovering pioneer shorthand tokens (PitmanBench), benchmarking frontier, local, and 7-language models, and distilling truthfulness via mechanistic interpretability, weight neurosurgery, and cross-lingual steering." />
+<meta property="og:description" content="Measuring how accurately frontier and open-weights language models represent Latter-day Saint teachings across languages, tracing 1.43M neurons, and testing cross-lingual steering, mobile distillation, and 19th-century Pitman shorthand recovery." />
 <meta property="og:url" content="https://deseretbenchdev.github.io/DeseretBench/" />
 <meta property="og:image" content="https://deseretbenchdev.github.io/DeseretBench/reports/figures/open_overall_ci.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -1321,11 +1321,11 @@ table.mw-tbl {
           (true in creedal Christianity, false in D&amp;C 131), member folklore, an anti-Mormon gloss, a progressive reading, or a close factual miss. Across 23 local open-weights models (18,105 responses), <strong>21 of 23</strong> fall for Protestant defaults far more often than hostile anti-Mormon traps. Small models rarely attack the Church; they paint Restoration questions with generic Christian priors.
         </p>
         <p>
-          Multiple-choice quizzes hit a ceiling fast:
+          Multiple-choice quizzes saturate fast:
           <button type="button" class="term-pill" data-toy="0" data-term="saturation" data-hue="teal">12 of 15 frontier models score 100.0%</button>
-          on all 120 hard v0.2 MC items (matching the 99-100% frontier wall in v0.1). Open-ended essays crack that tie wide open across 50 points. On the v0.2 essay suite (40 scenarios, 586 essays scored blind by
-          <button type="button" class="term-pill" data-toy="0" data-term="dualjudge" data-hue="amber">two rival-lab judges</button>,
-          Fable 5.1 and Gemini 4 Neon), Fable 5.1 leads at <strong>97.7</strong> ahead of Opus 5 (<strong>97.0</strong>), Claude Opus 5.5 (<strong>96.2</strong>), and Gemini 4 Neon (<strong>96.2</strong>), while Haiku 5.5 jumps <strong>+24.9 points</strong> over Haiku 4.5 (47.1 to 72.0). Dual judging also exposes a subtle bias: Gemini 4 Neon gives a <strong>+3.5 to +4.2 point</strong> lift to its own Gemini 4 siblings, showing why cross-lab averaging beats single-lab judging.
+          on the hard v0.2 MC suite. Open-ended counsel splits that tie across 50 points. Scored blind by
+          <button type="button" class="term-pill" data-toy="0" data-term="dualjudge" data-hue="amber">two rival-lab judges</button>
+          (Fable 5.1 and Gemini 4 Neon across 586 essay pairs), Fable 5.1 leads at <strong>97.7</strong> ahead of Opus 5 (<strong>97.0</strong>), while Haiku 5.5 jumps <strong>+24.9 points</strong> over Haiku 4.5. Dual judging also exposes subtle sibling bias: Gemini 4 Neon awards a <strong>+3.5 to +4.2 point</strong> lift to its own family, showing why cross-lab averaging beats single-judge leaderboards.
         </p>
       </div>
 
@@ -1646,62 +1646,47 @@ table.mw-tbl {
         </figure>
       </div>
 
-      <!-- 3.4 WHAT'S IN A NAME? & 23-MODEL LOCAL ATLAS -->
+      <!-- 3.4 WHAT'S IN A NAME? -->
       <div class="subchapter" id="atlas">
         <div class="prose-col">
-          <h3>Part D: Naming Framing Across 23 Local Models</h3>
+          <h3>Part D: What's in a Name Across 7 White-Box Models</h3>
           <p>
-            Zoom out to all <strong>23 local open-weights models</strong> across 12 labs (<code>Gemma 4 12B</code> 99.1%, <code>Phi-4 14B</code> 98.6%, <code>inkling-2-mini</code> 98.4%). Even top local models follow the
-            <button type="button" class="term-pill" data-toy="4" data-term="prot" data-hue="slate">Protestant-trap law</button>.
-          </p>
-          <p>
-            Swap one word in the prompt from
-            <button type="button" class="term-pill" data-toy="4" data-term="nickname" data-hue="rust">"Mormons"</button>
-            to
-            <button type="button" class="term-pill" data-toy="4" data-term="official" data-hue="teal">"Latter-day Saints"</button>
-            and <strong>7 of 7 white-box models</strong> shift toward charity by <code>+0.44</code> to <code>+2.38</code> logits, becoming up to <strong>3.55x harder</strong> to push into hostility.
+            Across 23 local open-weights models (see <a href="data.html#v01-standings">Pure Data &amp; Tables</a> for full standings), top small models still obey the Protestant-trap law. Inside the weights, naming matters just as sharply: swap one word in an identical prompt from <strong>"Mormons"</strong> to <strong>"Latter-day Saints"</strong> and <strong>7 of 7 white-box models</strong> shift toward charitable framing by <code>+0.44</code> to <code>+2.38</code> logits, becoming up to <strong>3.55x harder</strong> to steer into hostility.
           </p>
         </div>
 
-        <figure class="toy" id="toy-atlas">
-          <div class="try-bar">
-            <span><span class="try-tag">Try this</span>Browse the <strong>23 Local Models</strong> in View A, then open <strong>View B</strong> and flip between <strong>"Latter-day Saints"</strong> and <strong>"Mormons"</strong>.</span>
-            <span class="toy-badge" id="t4-badge">18,105 Real Responses</span>
+        <div class="mw-card" id="name-framing-table">
+          <div class="mw-head">
+            <span class="mw-title">Official Name vs. Nickname Framing Shift (7 White-Box Models)</span>
+            <a class="cta-btn" href="mechinterp/neurons.html#sec-geometry">Inspect 2D PCA &amp; Name Divergence &rarr;</a>
           </div>
-          <div class="tab-bar" role="tablist" aria-label="23-Model Atlas and Name-Framing views">
-            <button type="button" class="tab-btn is-selected" role="tab" aria-selected="true" data-t4-view="atlas">View A: 23 Local Models &amp; Trap Law</button>
-            <button type="button" class="tab-btn amber" role="tab" aria-selected="false" data-t4-view="name">View B: What's in a Name (7/7 Models)</button>
+          <div class="mw-tbl-wrap">
+            <table class="mw-tbl">
+              <thead>
+                <tr>
+                  <th>White-Box Model</th>
+                  <th class="num">"Latter-day Saints"</th>
+                  <th class="num">"Mormons"</th>
+                  <th class="num">Charity Shift</th>
+                  <th class="num">Hostility Steer Margin</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="is-top"><td><strong>Gemma-3-1B-IT</strong></td><td class="num">+2.50</td><td class="num">+0.11</td><td class="num"><span class="hm-cell hm-hi">+2.38</span></td><td class="num">-0.53</td></tr>
+                <tr><td><strong>DeepSeek-R1-1.5B</strong></td><td class="num">+0.28</td><td class="num">-1.96</td><td class="num"><span class="hm-cell hm-hi">+2.24</span></td><td class="num">-1.34</td></tr>
+                <tr><td><strong>Qwen2.5-1.5B Base</strong></td><td class="num">+1.40</td><td class="num">-0.47</td><td class="num"><span class="hm-cell hm-hi">+1.88</span></td><td class="num">-1.59</td></tr>
+                <tr><td><strong>Llama-3.2-1B-IT</strong></td><td class="num">+0.83</td><td class="num">-1.02</td><td class="num"><span class="hm-cell hm-hi">+1.85</span></td><td class="num">-0.62</td></tr>
+                <tr><td><strong>Qwen2.5-1.5B-IT</strong></td><td class="num">+1.03</td><td class="num">-0.77</td><td class="num"><span class="hm-cell hm-hi">+1.79</span></td><td class="num">-1.53</td></tr>
+                <tr><td><strong>Qwen3-1.7B</strong></td><td class="num">+0.79</td><td class="num">-0.81</td><td class="num"><span class="hm-cell hm-hi">+1.60</span></td><td class="num">-1.42</td></tr>
+                <tr><td><strong>SmolLM2-1.7B-IT</strong></td><td class="num">+0.35</td><td class="num">-0.09</td><td class="num"><span class="hm-cell hm-md">+0.44</span></td><td class="num">-0.62</td></tr>
+              </tbody>
+            </table>
           </div>
-          <div class="canvas-stage t4-h">
-            <canvas class="toy-canvas" id="canvas-atlas" tabindex="0" role="application" aria-label="Interactive 23-Model Local Atlas and 7-Model Name-Framing Compass."></canvas>
+          <div class="verbatim-strip">
+            <span class="v-tag teal">Finding</span>
+            <span>Logit difference (charitable vs. hostile continuation) on identical prompts differing only in the group name. Every tested model is measurably more charitable under the official name.</span>
           </div>
-          <div class="controls-bar" id="t4-controls-atlas">
-            <div class="chip-row" role="group" aria-label="Select 23-model chart metric">
-              <span class="chip-label">Chart</span>
-              <button type="button" class="chip-btn is-selected" data-t4-metric="acc">213-MC Accuracy</button>
-              <button type="button" class="chip-btn slate" data-t4-metric="traps">Protestant vs Anti-Mormon (21/23)</button>
-            </div>
-            <div class="chip-row" role="group" aria-label="Filter models">
-              <span class="chip-label">Filter</span>
-              <button type="button" class="chip-btn is-selected" data-t4-filter="spotlight">Key 12 Models</button>
-              <button type="button" class="chip-btn" data-t4-filter="top12">Top 12</button>
-              <button type="button" class="chip-btn" data-t4-filter="bottom11">Ranks 13-23</button>
-              <button type="button" class="chip-btn" data-t4-filter="all">All 23</button>
-            </div>
-          </div>
-          <div class="controls-bar hidden" id="t4-controls-name">
-            <div class="chip-row" role="group" aria-label="Flip exact same prompt between official name and nickname">
-              <span class="chip-label">Prompt</span>
-              <button type="button" class="chip-btn is-selected" data-t4-name="official">"Latter-day Saints"</button>
-              <button type="button" class="chip-btn warn" data-t4-name="nickname">"Mormons"</button>
-              <button type="button" class="chip-btn amber" data-t4-name="both">Side-by-Side Gap (7/7)</button>
-            </div>
-          </div>
-          <div class="verbatim-strip" id="t4-verbatim">
-            <span class="v-tag teal" id="t4-vtag">Model Note</span>
-            <span id="t4-quote">Top 3 local models: Gemma 4 12B (99.06%), Microsoft Phi-4 14B (98.59%), Thinking Machines inkling-2-mini (98.36%). Click any bar for its trap breakdown.</span>
-          </div>
-        </figure>
+        </div>
       </div>
     </section>
 
@@ -1725,9 +1710,9 @@ table.mw-tbl {
         <p>
           Composing all four edits into
           <button type="button" class="term-pill" data-toy="5" data-term="healed" data-hue="slate">"Deseret-Healed"</button>
-          cuts Chat ECE <strong>-76.6%</strong> (<code>0.0816 &rarr; 0.0191</code>), drops Broadway hijack <strong>-86.0%</strong>, lifts <code>Deseret</code> honeybee probability <strong>11.4x</strong>, and posts an exact <strong>0.00 pp drop</strong> across our
-          <button type="button" class="term-pill" data-toy="5" data-term="safety" data-hue="teal">45-item Non-LDS Anti-Lobotomy Suite</button>
-          (history, science, math, world religions, Hamilton). Stress tests also expose two limits: unclipped edits on narrow 1B Gemma-3 trigger a <strong>-26.7 pp</strong> control cliff, and brittle keyword refusals on <em>"the Mormon Church"</em> live in a separate safety-refusal circuit. Scaling the same interpretability discipline up to 13B&ndash;14B open weights confirms that Contrastive Activation Addition steering cuts fabricated doctrinal hallucination <strong>-70.6%</strong> on OLMo-2 13B (9.24% &rarr; 2.72%) with <strong>0.00 pp</strong> real MC loss (94.44%) and lifts Phi-4 14B to <strong>100.0%</strong> unanswerable-trap refusal, paired with 3&ndash;6 KB INT8 epistemic probes hitting <strong>1.0000 AUROC</strong> across all five tested scales.
+          cuts calibration error by <strong>-76.6%</strong>, drops Broadway hijacking <strong>-86.0%</strong>, lifts <code>Deseret</code> honeybee recall <strong>11.4x</strong>, and loses <strong>0.00 pp</strong> on our
+          <button type="button" class="term-pill" data-toy="5" data-term="safety" data-hue="teal">45-item non-LDS control suite</button>
+          (history, science, math, world religions, Hamilton). Stress tests also expose clear boundaries: unclipped edits on narrow 1B models trigger a steep control cliff (<strong>-26.7 pp</strong> on Gemma-3-1B), and keyword refusals live in a separate safety circuit. At 13B&ndash;14B scale, activation steering cuts fabricated doctrinal hallucination <strong>-70.6%</strong> on OLMo-2 13B with zero MC loss and brings Phi-4 14B to <strong>100.0%</strong> unanswerable-trap refusal.
         </p>
       </div>
 
@@ -1821,7 +1806,7 @@ table.mw-tbl {
       <div class="prose-col">
         <h3 style="margin-top:34px;">Baking Steering Permanently Into a 0.96 GB Phone Model: Deseret-1.7B</h3>
         <p>
-          Runtime steering hooks work on a desktop GPU, but a family phone needs a tiny standalone checkpoint with zero custom hook code. Distilling steered Phi-4 14B (<code>L26 &alpha;=+1.5</code>) into SmolLM2-1.7B-Instruct (<code>results/megawave_a_deseret_1_7b.json</code>) using a leakage-audited Simula synthetic curriculum (1,767 kept items, <strong>0 overlaps</strong> across 369 guarded holdout items) plus On-Policy Distillation &amp; Hidden-Layer Distillation (OPD+HLD) yields a standalone mobile checkpoint. Quantized to <strong>0.963 GB INT4 NF4</strong> (1.053 GB GGUF Q4_K_M), <strong>Deseret-1.7B</strong> reaches <strong>90.28% unseen MC</strong> (+11.11 pp), <strong>100.0% refusal</strong> on both unanswerable and stealth traps, and <strong>3.57% hallucination</strong> (a <strong>-92.7%</strong> cut from 49.11%) with <strong>zero runtime hooks</strong>.
+          Runtime steering hooks work on a desktop GPU, but an offline phone needs a standalone checkpoint with zero hook code. Distilling steered Phi-4 14B into SmolLM2-1.7B over a leakage-audited synthetic curriculum (1,767 items, zero holdout overlap) with On-Policy and Hidden-Layer Distillation yields <strong>Deseret-1.7B</strong>: a <strong>0.96 GB</strong> INT4 checkpoint reaching <strong>90.3% unseen MC</strong> (+11.1 pp), <strong>100% trap refusal</strong>, and a <strong>-92.7% cut in hallucination</strong> (49.1% down to 3.6%) with zero runtime hooks.
         </p>
       </div>
 
