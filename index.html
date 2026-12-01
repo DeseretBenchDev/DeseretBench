@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>DeseretBench: Inside the Weights of a Living Faith</title>
-<meta name="description" content="DeseretBench seeks to instill, benchmark, and distill gospel values into (and out of) frontier and local models: Pioneer token recovery (PitmanBench), 48-model v0.1 + dual-judged v0.2 + Wave 5C local benchmarks, and 1.43M-neuron mechanistic interpretability and steering." />
+<meta name="description" content="DeseretBench instills, benchmarks, and distills gospel values in frontier and local language models: 19th-century pioneer Pitman shorthand recovery, 48-model and 7-language doctrinal evaluation, and 1.43M-neuron mechanistic interpretability and steering." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f6efe0'/%3E%3Cg fill='%23b4731e' stroke='%23241c15' stroke-width='1.3'%3E%3Crect x='5.5' y='22' width='21' height='5' rx='2.5'/%3E%3Crect x='7.5' y='17.2' width='17' height='5' rx='2.5'/%3E%3Crect x='9.5' y='12.4' width='13' height='5' rx='2.5'/%3E%3Crect x='11.5' y='7.6' width='9' height='5' rx='2.5'/%3E%3Cellipse cx='16' cy='6.4' rx='3.3' ry='2.6'/%3E%3C/g%3E%3C/svg%3E" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="DeseretBench: Inside the Weights of a Living Faith" />
-<meta property="og:description" content="One loop, three pillars: recovering pioneer shorthand tokens (PitmanBench), benchmarking 48+ frontier and local models (v0.1, v0.2 dual-judge, Wave 5C), and distilling truthfulness via SAEs, weight neurosurgery, and cross-scale steering." />
+<meta property="og:description" content="One loop, three pillars: recovering pioneer shorthand tokens (PitmanBench), benchmarking frontier, local, and 7-language models, and distilling truthfulness via mechanistic interpretability, weight neurosurgery, and cross-lingual steering." />
 <meta property="og:url" content="https://deseretbenchdev.github.io/DeseretBench/" />
 <meta property="og:image" content="https://deseretbenchdev.github.io/DeseretBench/reports/figures/open_overall_ci.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -26,8 +26,8 @@
   --surface: #fffdf8;
   --surface-subtle: #efe5d0;
   --border: #dccba9;
-  --border-strong: #c4ae82;
-  --grid: #eae1ce;
+  --border-strong: #bfa87d;
+  --grid: #e6dcc6;
   --axis: #9e8d70;
   --ink: #241c15;
   --muted: #5b4d3e;
@@ -36,28 +36,27 @@
   --oxblood: #9b341d;
   --oxblood-2: #762513;
   --c-rust: #9b341d;
-  --c-rust-soft: rgba(155, 52, 29, 0.12);
+  --c-rust-soft: rgba(155, 52, 29, 0.11);
 
   --honey: #b4731e;
   --honey-2: #8e5913;
   --c-amber: #b4731e;
-  --c-amber-soft: rgba(180, 115, 30, 0.14);
+  --c-amber-soft: rgba(180, 115, 30, 0.12);
 
   --teal: #1b5e54;
   --c-teal: #1b5e54;
-  --c-teal-soft: rgba(27, 94, 84, 0.12);
+  --c-teal-soft: rgba(27, 94, 84, 0.11);
 
   --slate: #2f5073;
   --c-slate: #2f5073;
-  --c-slate-soft: rgba(47, 80, 115, 0.12);
+  --c-slate-soft: rgba(47, 80, 115, 0.11);
 
   --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, Charter, Georgia, Cambria, serif;
   --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   --mono: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "DejaVu Sans Mono", monospace;
   --des: "DeseretAlpha", "Noto Sans Deseret", var(--serif);
 
-  --shadow: 0 1px 2px rgba(36, 28, 21, 0.05), 0 10px 26px rgba(36, 28, 21, 0.05);
-  --radius: 11px;
+  --radius: 3px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -78,7 +77,8 @@ body {
   color: var(--ink);
   font-family: var(--serif);
   font-size: 18px;
-  line-height: 1.66;
+  line-height: 1.62;
+  font-variant-numeric: tabular-nums;
   overflow-x: hidden;
 }
 
@@ -89,30 +89,31 @@ a:hover { color: var(--teal); }
 
 code {
   font-family: var(--mono);
-  font-size: 0.82em;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border);
-  border-radius: 4px;
-  padding: 1px 5px;
+  font-size: 0.84em;
+  color: var(--ink);
+  background: none;
+  border: none;
+  padding: 0;
 }
 
+/* Primary Navigation: flat editorial links on open paper */
 .site-topbar {
   position: sticky;
   top: 0;
   z-index: 80;
   background: rgba(246, 239, 224, 0.96);
   backdrop-filter: blur(8px);
-  border-bottom: 1.5px solid var(--border);
+  border-bottom: 1px solid var(--border);
   font-family: var(--sans);
 }
 .site-topbar-inner {
-  max-width: 1160px;
+  max-width: 1140px;
   margin: 0 auto;
-  padding: 9px 18px;
+  padding: 10px 20px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 16px;
+  gap: 10px 20px;
   flex-wrap: wrap;
 }
 .site-brand {
@@ -126,62 +127,50 @@ code {
   font-size: 1.02rem;
 }
 .site-brand:hover { color: var(--oxblood); }
-.site-brand-hive { width: 24px; height: 24px; flex-shrink: 0; }
+.site-brand-hive { width: 22px; height: 22px; flex-shrink: 0; }
 .site-brand-des {
   font-family: var(--des);
-  font-size: 0.96rem;
+  font-size: 0.95rem;
   color: var(--oxblood);
-  padding-left: 7px;
+  padding-left: 8px;
   border-left: 1px solid var(--border-strong);
   letter-spacing: 0.04em;
 }
-.site-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.site-nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
 .site-nav-link {
   text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 13px;
+  font-weight: 500;
   color: var(--muted);
-  padding: 5px 10px;
-  border-radius: 7px;
-  border: 1px solid transparent;
+  padding: 4px 0;
+  border-bottom: 2px solid transparent;
   white-space: nowrap;
-  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition: color 140ms ease, border-color 140ms ease;
 }
-.site-nav-link:hover { color: var(--ink); background: var(--surface-subtle); border-color: var(--border); }
-.site-nav-link.is-current { color: var(--oxblood); background: var(--surface); border-color: var(--border-strong); }
-.site-nav-link.is-accent { color: var(--teal); background: var(--c-teal-soft); border-color: rgba(27, 94, 84, 0.25); }
-.site-nav-link.is-accent:hover { background: var(--teal); color: #fff; }
+.site-nav-link:hover { color: var(--ink); border-bottom-color: var(--border-strong); }
+.site-nav-link.is-current { color: var(--ink); font-weight: 700; border-bottom-color: var(--oxblood); }
+.site-nav-link.is-accent { color: var(--teal); font-weight: 600; }
+.site-nav-link.is-accent:hover { color: var(--ink); border-bottom-color: var(--teal); }
 
+/* Masthead: open paper, Vignelli hanging summary strip */
 header.masthead {
   position: relative;
-  overflow: hidden;
-  padding: 46px 18px 34px;
-  border-bottom: 3px double var(--oxblood);
-  background: radial-gradient(115% 85% at 50% -12%, rgba(180, 115, 30, 0.16), transparent 62%), var(--paper);
+  padding: 52px 20px 38px;
+  border-bottom: 2px solid var(--ink);
+  background: var(--paper);
 }
-header.masthead::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  opacity: 0.45;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='96' viewBox='0 0 56 96'%3E%3Cg fill='none' stroke='%239b341d' stroke-opacity='0.08' stroke-width='1.3'%3E%3Cpath d='M28 1 L54 16 V47 L28 62 L2 47 V16 Z'/%3E%3Cpath d='M28 49 L54 64 V95 L28 110 L2 95 V64 Z'/%3E%3C/g%3E%3C/svg%3E");
-  background-size: 56px 96px;
-  -webkit-mask-image: linear-gradient(180deg, #000, transparent);
-  mask-image: linear-gradient(180deg, #000, transparent);
-}
-.masthead-inner { position: relative; z-index: 1; max-width: 840px; margin: 0 auto; }
+.masthead-inner { position: relative; max-width: 820px; margin: 0 auto; }
 .hero-kicker {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
   font-family: var(--mono);
-  font-size: 11.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--oxblood);
-  margin: 0 0 12px;
+  margin: 0 0 14px;
   flex-wrap: wrap;
 }
 .des-pill {
@@ -189,192 +178,219 @@ header.masthead::before {
   font-size: 1.08rem;
   letter-spacing: 0.06em;
   color: var(--oxblood);
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: 6px;
-  padding: 2px 9px;
+  background: none;
+  border: none;
+  padding: 0;
   cursor: help;
   text-transform: none;
   font-weight: 400;
 }
 h1 {
   font-family: var(--serif);
-  font-size: clamp(2rem, 4.8vw, 3.1rem);
+  font-size: clamp(2.1rem, 4.6vw, 3.15rem);
   line-height: 1.1;
   letter-spacing: -0.02em;
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   color: var(--ink);
 }
 .hero-deck {
-  max-width: 680px;
-  font-size: clamp(1.04rem, 2vw, 1.2rem);
+  max-width: 660px;
+  font-size: clamp(1.04rem, 1.9vw, 1.18rem);
   line-height: 1.56;
   color: var(--muted);
-  margin: 0 0 22px;
+  margin: 0 0 24px;
 }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 24px; font-family: var(--sans); }
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  margin-bottom: 30px;
+  font-family: var(--sans);
+}
 .cta-btn {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 4px;
   text-decoration: none;
   font-size: 13px;
-  font-weight: 650;
-  padding: 8px 14px;
-  border-radius: 7px;
-  border: 1.5px solid var(--border-strong);
-  background: var(--surface);
+  font-weight: 600;
+  padding: 4px 0;
+  border: none;
+  border-bottom: 1px solid var(--border-strong);
+  background: transparent;
   color: var(--ink);
-  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  white-space: nowrap;
+  transition: border-color 140ms ease, color 140ms ease;
 }
-.cta-btn:hover { border-color: var(--oxblood); color: var(--oxblood); background: var(--surface-subtle); }
-.cta-btn.primary { background: var(--oxblood); border-color: var(--oxblood); color: #fff; }
+.cta-btn:hover { border-bottom-color: var(--oxblood); color: var(--oxblood); }
+.cta-btn.primary {
+  background: var(--oxblood);
+  border: 1px solid var(--oxblood);
+  border-radius: 3px;
+  padding: 6px 13px;
+  color: #fff;
+}
 .cta-btn.primary:hover { background: var(--oxblood-2); border-color: var(--oxblood-2); color: #fff; }
 
-.stat-ribbon { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; font-family: var(--sans); }
-@media (max-width: 680px) { .stat-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.stat-tile {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--teal);
-  border-radius: 9px;
-  padding: 11px 12px;
+/* Open-paper 4-column headline strip hanging below a 1.5px rule */
+.stat-ribbon {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px 24px;
+  padding: 16px 0 4px;
+  border-top: 1.5px solid var(--ink);
+  font-family: var(--sans);
 }
-.stat-tile.amber { border-top-color: var(--honey); }
-.stat-tile.rust { border-top-color: var(--oxblood); }
-.stat-tile.slate { border-top-color: var(--slate); }
-.stat-num { font-family: var(--mono); font-size: 1.18rem; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1.2; color: var(--ink); }
-.stat-lbl { font-size: 12px; color: var(--muted); line-height: 1.35; margin-top: 4px; }
+@media (max-width: 720px) { .stat-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; } }
+.stat-tile {
+  background: transparent;
+  border: none;
+  padding: 0;
+}
+.stat-num {
+  font-family: var(--mono);
+  font-size: 1.18rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.stat-tile.amber .stat-num { color: var(--honey-2); }
+.stat-tile.rust .stat-num { color: var(--oxblood); }
+.stat-tile.slate .stat-num { color: var(--slate); }
+.stat-lbl { font-size: 12.2px; color: var(--muted); line-height: 1.42; margin-top: 4px; }
 
+/* Page Grid & TOC */
 .page-grid {
   max-width: 1120px;
   margin: 0 auto;
-  padding: 28px 18px 80px;
+  padding: 36px 20px 88px;
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 24px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
 }
 @media (min-width: 1040px) {
-  .page-grid { grid-template-columns: 230px minmax(0, 820px); gap: 38px; align-items: start; }
+  .page-grid { grid-template-columns: 224px minmax(0, 820px); gap: 44px; align-items: start; }
 }
 
 .toc {
   font-family: var(--sans);
   font-size: 13px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0 12px;
 }
 @media (min-width: 1040px) {
   .toc {
     position: sticky;
-    top: 64px;
-    max-height: calc(100vh - 84px);
+    top: 66px;
+    max-height: calc(100vh - 86px);
     overflow-y: auto;
-    background: transparent;
-    border: none;
-    padding: 4px 0;
+    border-bottom: none;
+    padding: 10px 0 4px;
   }
 }
 .toc summary {
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 700;
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--oxblood);
   cursor: pointer;
   padding-bottom: 8px;
-  border-bottom: 1px solid var(--border);
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 @media (min-width: 1040px) {
   .toc summary { list-style: none; }
   .toc summary::-webkit-details-marker { display: none; }
 }
 .toc ol { list-style: none; margin: 0; padding: 0; }
-.toc li { margin: 2px 0; }
+.toc li { margin: 1px 0; }
 .toc a {
   display: flex;
   align-items: baseline;
   gap: 8px;
   text-decoration: none;
   color: var(--muted);
-  padding: 5px 8px;
+  padding: 4px 6px;
   border-left: 2px solid transparent;
-  border-radius: 0 6px 6px 0;
-  line-height: 1.35;
-  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  line-height: 1.38;
+  transition: color 120ms ease, border-color 120ms ease;
 }
-.toc a:hover { color: var(--ink); background: var(--surface-subtle); border-left-color: var(--honey); }
-.toc a.is-active { color: var(--oxblood); font-weight: 700; background: var(--surface); border-left-color: var(--oxblood); }
-.toc a.sub { padding-left: 26px; font-size: 12.2px; }
-.toc .tg { font-family: var(--des); color: var(--oxblood); font-size: 1rem; width: 1.15em; flex-shrink: 0; text-align: center; }
-.toc-appendices { margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 3px; }
+.toc a:hover { color: var(--ink); border-left-color: var(--border-strong); }
+.toc a.is-active { color: var(--oxblood); font-weight: 700; border-left-color: var(--oxblood); }
+.toc a.sub { padding-left: 24px; font-size: 12.2px; }
+.toc .tg { font-family: var(--des); color: var(--oxblood); font-size: 0.96rem; width: 1.15em; flex-shrink: 0; text-align: center; }
+.toc-appendices { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 3px; }
 .toc-appendices a { font-size: 12px; color: var(--teal); font-weight: 600; }
 
+/* Chapters & Editorial Prose */
 article.essay { min-width: 0; }
-.prose-col { max-width: 680px; }
-section.chapter { margin: 0 0 58px; scroll-margin-top: 72px; }
-div.subchapter { margin: 40px 0 48px; scroll-margin-top: 72px; }
-.chapter-head { display: flex; align-items: flex-start; gap: 13px; margin-bottom: 14px; }
+.prose-col { max-width: 660px; }
+section.chapter { margin: 0 0 68px; scroll-margin-top: 72px; }
+div.subchapter { margin: 44px 0 52px; scroll-margin-top: 72px; }
+.chapter-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 18px;
+}
 .des-seal {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.35rem;
-  height: 2.35rem;
-  border-radius: 9px;
-  background: var(--surface);
-  border: 1.5px solid var(--border-strong);
+  display: inline-block;
+  background: transparent;
+  border: none;
+  box-shadow: none;
   color: var(--oxblood);
   font-family: var(--des);
-  font-size: 1.42rem;
+  font-size: 1.85rem;
   line-height: 1;
-  box-shadow: 0 2px 0 rgba(155, 52, 29, 0.12);
+  margin-top: 2px;
   cursor: help;
   flex-shrink: 0;
-  margin-top: 4px;
 }
 .chapter-kicker {
   font-family: var(--mono);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--oxblood);
   margin: 0 0 4px;
 }
-h2 { font-family: var(--serif); font-size: clamp(1.5rem, 3.2vw, 2.02rem); line-height: 1.18; letter-spacing: -0.015em; margin: 0; color: var(--ink); }
-h3 { font-family: var(--serif); font-size: clamp(1.22rem, 2.5vw, 1.52rem); line-height: 1.24; margin: 0 0 12px; color: var(--ink); }
-p { margin: 0 0 15px; }
-.section-rule { border: 0; height: 1px; background: linear-gradient(90deg, var(--border-strong), var(--border) 65%, transparent); margin: 0 0 42px; }
+h2 { font-family: var(--serif); font-size: clamp(1.52rem, 3vw, 2.02rem); line-height: 1.18; letter-spacing: -0.015em; margin: 0; color: var(--ink); }
+h3 { font-family: var(--serif); font-size: clamp(1.22rem, 2.4vw, 1.48rem); line-height: 1.24; margin: 0 0 12px; color: var(--ink); }
+p { margin: 0 0 16px; }
+.section-rule { border: 0; height: 1.5px; background: var(--ink); margin: 0 0 28px; opacity: 0.78; }
 
+/* Editorial Notes & Blockquotes: open paper, hairline rules only */
 .des-note {
   display: flex;
-  align-items: center;
-  gap: 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3.5px solid var(--honey);
-  border-radius: 0 9px 9px 0;
-  padding: 12px 15px;
-  margin: 18px 0 6px;
+  align-items: baseline;
+  gap: 16px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0;
+  margin: 26px 0 8px;
   font-family: var(--sans);
   font-size: 13.8px;
-  line-height: 1.5;
+  line-height: 1.55;
   color: var(--muted);
 }
-.des-note-word { font-family: var(--des); font-size: 1.55rem; color: var(--oxblood); line-height: 1.1; flex-shrink: 0; letter-spacing: 0.04em; }
+.des-note-word { font-family: var(--des); font-size: 1.48rem; color: var(--oxblood); line-height: 1.1; flex-shrink: 0; letter-spacing: 0.04em; }
 
+/* Pillars Summary: open paper hanging beneath a Vignelli rule (zero nested boxes) */
 .pillars-band {
-  margin: 22px 0 10px;
-  padding: 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  margin: 28px 0 24px;
+  padding: 16px 0 4px;
+  background: transparent;
+  border: none;
+  border-top: 1.5px solid var(--ink);
   font-family: var(--sans);
 }
 .pillars-head {
@@ -382,16 +398,16 @@ p { margin: 0 0 15px; }
   align-items: baseline;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 6px 12px;
-  margin-bottom: 12px;
-  padding-bottom: 9px;
+  gap: 4px 16px;
+  margin-bottom: 16px;
+  padding-bottom: 10px;
   border-bottom: 1px solid var(--border);
 }
 .pillars-kicker {
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   color: var(--oxblood);
 }
@@ -402,53 +418,49 @@ p { margin: 0 0 15px; }
 .pillars-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 11px;
+  gap: 20px 26px;
 }
 .pillars-grid.two-col {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 @media (max-width: 720px) {
-  .pillars-grid, .pillars-grid.two-col { grid-template-columns: 1fr; }
+  .pillars-grid, .pillars-grid.two-col { grid-template-columns: 1fr; gap: 22px; }
 }
 .pillar-card {
   display: flex;
   flex-direction: column;
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--honey);
-  border-radius: 9px;
-  padding: 12px 13px;
+  background: transparent;
+  border: none;
+  padding: 0;
 }
-.pillar-card.teal { border-top-color: var(--teal); }
-.pillar-card.rust { border-top-color: var(--oxblood); }
 .pillar-step {
   font-family: var(--mono);
   font-size: 10.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   color: var(--honey-2);
 }
 .pillar-card.teal .pillar-step { color: var(--teal); }
 .pillar-card.rust .pillar-step { color: var(--oxblood); }
 .pillar-title {
   font-family: var(--serif);
-  font-size: 1rem;
+  font-size: 1.04rem;
   font-weight: 700;
   color: var(--ink);
-  margin: 4px 0 6px;
-  line-height: 1.25;
+  margin: 5px 0 7px;
+  line-height: 1.28;
 }
 .pillar-body {
-  font-size: 12.8px;
+  font-size: 13.4px;
   color: var(--muted);
-  line-height: 1.48;
+  line-height: 1.54;
   margin: 0 0 10px;
   flex: 1;
 }
 .pillar-link {
-  font-size: 12px;
-  font-weight: 700;
+  font-size: 12.5px;
+  font-weight: 650;
   text-decoration: none;
   color: var(--oxblood);
 }
@@ -456,20 +468,18 @@ p { margin: 0 0 15px; }
 .pillar-link:hover { text-decoration: underline; }
 
 .gong-quote {
-  margin: 18px 0 20px;
-  padding: 15px 18px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3.5px solid var(--oxblood);
-  border-radius: 0 9px 9px 0;
-  box-shadow: var(--shadow);
+  margin: 22px 0 26px;
+  padding: 2px 0 2px 20px;
+  background: transparent;
+  border: none;
+  border-left: 2.5px solid var(--oxblood);
 }
 .gong-quote p {
   font-family: var(--serif);
-  font-size: 16.5px;
-  line-height: 1.56;
+  font-size: 17px;
+  line-height: 1.58;
   color: var(--ink);
-  margin: 0 0 9px;
+  margin: 0 0 8px;
 }
 .gong-quote footer {
   font-family: var(--sans);
@@ -482,76 +492,75 @@ p { margin: 0 0 15px; }
   font-weight: 600;
 }
 
+/* Bidirectional prose-to-canvas links: Distill-style underlined terms, zero prose chips */
 .term-pill {
   appearance: none;
-  display: inline-flex;
-  align-items: baseline;
-  gap: 3px;
-  border: 1px solid transparent;
-  border-radius: 6px;
-  padding: 0 6px;
-  margin: 0 1px;
-  font-family: var(--sans);
-  font-size: 0.86em;
-  font-weight: 650;
-  line-height: 1.45;
+  display: inline;
+  border: none;
+  border-bottom: 1.5px dotted var(--muted);
+  border-radius: 2px;
+  padding: 0 1px;
+  margin: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: inherit;
+  font-weight: 600;
+  line-height: inherit;
   cursor: pointer;
-  vertical-align: baseline;
-  transition: transform 120ms ease, opacity 120ms ease, background 120ms ease, border-color 120ms ease;
+  transition: opacity 120ms ease, background 120ms ease, border-color 120ms ease;
 }
-.term-pill[data-hue="teal"] { background: var(--c-teal-soft); color: var(--c-teal); border-color: rgba(27, 94, 84, 0.28); }
-.term-pill[data-hue="amber"] { background: var(--c-amber-soft); color: #8c550e; border-color: rgba(180, 115, 30, 0.34); }
-.term-pill[data-hue="rust"] { background: var(--c-rust-soft); color: var(--c-rust); border-color: rgba(155, 52, 29, 0.3); }
-.term-pill[data-hue="slate"] { background: var(--c-slate-soft); color: var(--c-slate); border-color: rgba(47, 80, 115, 0.28); }
-.term-pill.is-active { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(36, 28, 21, 0.12); }
-.term-pill.is-dimmed { opacity: 0.4; }
+.term-pill[data-hue="teal"] { color: var(--c-teal); border-bottom-color: rgba(27, 94, 84, 0.55); }
+.term-pill[data-hue="amber"] { color: #8c550e; border-bottom-color: rgba(180, 115, 30, 0.6); }
+.term-pill[data-hue="rust"] { color: var(--c-rust); border-bottom-color: rgba(155, 52, 29, 0.55); }
+.term-pill[data-hue="slate"] { color: var(--c-slate); border-bottom-color: rgba(47, 80, 115, 0.55); }
+.term-pill:hover, .term-pill.is-active { background: var(--surface-subtle); border-bottom-style: solid; }
+.term-pill.is-dimmed { opacity: 0.45; }
 .term-pill:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
 
+/* Interactive Canvas Figures (genuine interactive media frames) */
 figure.toy {
-  margin: 22px 0 14px;
+  margin: 24px 0 18px;
   background: var(--surface);
   border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
+  border-radius: 3px;
   overflow: hidden;
 }
 .try-bar {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   justify-content: space-between;
-  gap: 10px;
+  gap: 10px 16px;
   flex-wrap: wrap;
-  padding: 11px 16px;
-  background: var(--surface-subtle);
+  padding: 10px 16px;
+  background: var(--paper);
   border-bottom: 1px solid var(--border);
   font-family: var(--sans);
-  font-size: 13.5px;
+  font-size: 13px;
   line-height: 1.45;
-  color: var(--ink);
+  color: var(--muted);
 }
 .try-tag {
-  display: inline-block;
+  display: inline;
   font-family: var(--mono);
   font-size: 10.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #fff;
-  background: var(--oxblood);
-  padding: 2px 7px;
-  border-radius: 5px;
-  margin-right: 8px;
-  vertical-align: 1px;
+  letter-spacing: 0.09em;
+  color: var(--oxblood);
+  background: none;
+  padding: 0;
+  margin-right: 7px;
 }
+.try-tag::after { content: ":"; }
 .toy-badge {
   font-family: var(--mono);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
   color: var(--teal);
-  background: var(--c-teal-soft);
-  border: 1px solid rgba(27, 94, 84, 0.22);
-  padding: 3px 8px;
-  border-radius: 999px;
+  background: none;
+  border: none;
+  padding: 0;
+  border-radius: 0;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -559,30 +568,32 @@ figure.toy {
 .tab-bar {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 10px 16px;
+  gap: 2px 16px;
+  padding: 0 16px;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   font-family: var(--sans);
 }
 .tab-btn {
   appearance: none;
-  border: 1px solid var(--border-strong);
-  background: var(--paper);
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
   color: var(--muted);
   font-family: var(--sans);
   font-size: 12.8px;
-  font-weight: 650;
-  padding: 7px 12px;
-  border-radius: 8px;
+  font-weight: 600;
+  padding: 10px 2px 9px;
+  border-radius: 0;
   cursor: pointer;
   min-height: 36px;
-  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+  margin-bottom: -1px;
+  transition: color 120ms ease, border-color 120ms ease;
 }
-.tab-btn:hover { color: var(--ink); border-color: var(--teal); }
-.tab-btn.is-selected { background: var(--teal); border-color: var(--teal); color: #fff; }
-.tab-btn.rust.is-selected { background: var(--oxblood); border-color: var(--oxblood); color: #fff; }
-.tab-btn.amber.is-selected { background: var(--honey); border-color: var(--honey); color: #fff; }
+.tab-btn:hover { color: var(--ink); border-bottom-color: var(--border-strong); }
+.tab-btn.is-selected { color: var(--teal); font-weight: 700; border-bottom-color: var(--teal); }
+.tab-btn.rust.is-selected { color: var(--oxblood); border-bottom-color: var(--oxblood); }
+.tab-btn.amber.is-selected { color: var(--honey-2); border-bottom-color: var(--honey); }
 .tab-btn:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
 
 .canvas-stage { position: relative; width: 100%; background: var(--surface); }
@@ -596,31 +607,31 @@ canvas.toy-canvas { display: block; width: 100%; height: 100%; touch-action: non
 canvas.toy-canvas:focus-visible { outline: 2px solid var(--oxblood); outline-offset: -3px; }
 
 .controls-bar {
-  padding: 11px 16px 13px;
-  background: var(--surface-subtle);
+  padding: 10px 16px 12px;
+  background: var(--paper);
   border-top: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   font-family: var(--sans);
 }
-.chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-.chip-label { font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-right: 4px; }
+.chip-row { display: flex; flex-wrap: wrap; align-items: center; gap: 5px 6px; }
+.chip-label { font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--soft); margin-right: 4px; }
 .chip-btn {
   appearance: none;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--ink);
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--muted);
   font-family: var(--sans);
-  font-size: 12.2px;
+  font-size: 12px;
   font-weight: 600;
-  padding: 6px 11px;
-  min-height: 34px;
-  border-radius: 999px;
+  padding: 5px 9px;
+  min-height: 31px;
+  border-radius: 3px;
   cursor: pointer;
   transition: background 120ms ease, border-color 120ms ease, color 120ms ease;
 }
-.chip-btn:hover { border-color: var(--teal); color: var(--teal); }
+.chip-btn:hover { border-color: var(--ink); color: var(--ink); }
 .chip-btn.is-selected { background: var(--teal); border-color: var(--teal); color: #fff; }
 .chip-btn.warn.is-selected { background: var(--oxblood); border-color: var(--oxblood); color: #fff; }
 .chip-btn.amber.is-selected { background: var(--honey); border-color: var(--honey); color: #fff; }
@@ -633,32 +644,32 @@ canvas.toy-canvas:focus-visible { outline: 2px solid var(--oxblood); outline-off
 input[type="range"] { width: 100%; accent-color: var(--oxblood); min-height: 28px; cursor: pointer; }
 
 .verbatim-strip {
-  padding: 11px 16px;
-  background: var(--paper);
+  padding: 10px 16px;
+  background: var(--surface);
   border-top: 1px solid var(--border);
   font-family: var(--mono);
-  font-size: 12.2px;
-  line-height: 1.5;
-  color: var(--ink);
+  font-size: 12px;
+  line-height: 1.52;
+  color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
 .verbatim-strip .v-tag {
-  display: inline-block;
+  display: inline;
   font-size: 10.5px;
   font-weight: 700;
   text-transform: uppercase;
-  letter-spacing: 0.06em;
-  padding: 2px 7px;
-  border-radius: 4px;
+  letter-spacing: 0.07em;
+  padding: 0;
   margin-right: 7px;
-  background: var(--c-amber-soft);
+  background: none;
   color: var(--honey-2);
 }
-.verbatim-strip .v-tag.rust { background: var(--c-rust-soft); color: var(--oxblood); }
-.verbatim-strip .v-tag.teal { background: var(--c-teal-soft); color: var(--teal); }
-.verbatim-strip .v-tag.slate { background: var(--c-slate-soft); color: var(--slate); }
+.verbatim-strip .v-tag::after { content: " \00B7"; color: var(--axis); }
+.verbatim-strip .v-tag.rust { color: var(--oxblood); }
+.verbatim-strip .v-tag.teal { color: var(--teal); }
+.verbatim-strip .v-tag.slate { color: var(--slate); }
 
-.compare-strip { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); background: var(--paper); }
+.compare-strip { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--border); background: var(--surface); }
 @media (max-width: 640px) { .compare-strip { grid-template-columns: 1fr; } }
 .compare-col { padding: 12px 16px; font-family: var(--mono); font-size: 12px; line-height: 1.5; color: var(--ink); }
 .compare-col + .compare-col { border-left: 1px solid var(--border); }
@@ -670,71 +681,78 @@ input[type="range"] { width: 100%; accent-color: var(--oxblood); min-height: 28p
 .compare-item:last-child { margin-bottom: 0; }
 
 .why-caption {
-  margin: 0 0 22px;
-  padding: 12px 16px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-left: 3.5px solid var(--teal);
-  border-radius: 0 9px 9px 0;
+  margin: 0 0 24px;
+  padding: 2px 0 2px 16px;
+  background: transparent;
+  border: none;
+  border-left: 2.5px solid var(--teal);
   font-family: var(--sans);
   font-size: 14.2px;
-  line-height: 1.55;
+  line-height: 1.56;
   color: var(--ink);
 }
 .why-caption strong.why-lead { color: var(--teal); font-weight: 700; margin-right: 4px; }
 
-.shelf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 24px; font-family: var(--sans); }
-@media (max-width: 720px) { .shelf-grid { grid-template-columns: 1fr; } }
+/* Companion Surfaces Index: balanced 2x2 open-paper list hanging under rules */
+.shelf-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 28px;
+  margin: 24px 0 30px;
+  font-family: var(--sans);
+}
+@media (max-width: 640px) { .shelf-grid { grid-template-columns: 1fr; gap: 18px; } }
 .shelf-card {
   display: block;
   text-decoration: none;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--oxblood);
-  border-radius: 9px;
-  padding: 14px 15px;
+  background: transparent;
+  border: none;
+  border-top: 1.5px solid var(--border-strong);
+  padding: 12px 0 4px;
   color: var(--ink);
-  transition: border-color 140ms ease, transform 140ms ease;
+  transition: border-color 140ms ease;
 }
 .shelf-card.teal { border-top-color: var(--teal); }
 .shelf-card.amber { border-top-color: var(--honey); }
-.shelf-card:hover { border-color: var(--teal); transform: translateY(-1px); color: var(--ink); }
-.shelf-kicker { font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--oxblood); }
+.shelf-card:hover { border-top-color: var(--oxblood); color: var(--ink); }
+.shelf-card:hover .shelf-title { color: var(--oxblood); }
+.shelf-kicker { font-family: var(--mono); font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.09em; color: var(--oxblood); }
 .shelf-card.teal .shelf-kicker { color: var(--teal); }
 .shelf-card.amber .shelf-kicker { color: var(--honey-2); }
-.shelf-title { font-weight: 700; font-size: 15px; margin: 4px 0 5px; }
-.shelf-desc { font-size: 13px; color: var(--muted); line-height: 1.44; }
+.shelf-title { font-family: var(--serif); font-weight: 700; font-size: 1.05rem; margin: 4px 0 5px; transition: color 140ms ease; }
+.shelf-desc { font-size: 13.2px; color: var(--muted); line-height: 1.48; }
 
 .alphaband {
   font-family: var(--des);
   font-size: clamp(0.95rem, 1.8vw, 1.24rem);
-  letter-spacing: 0.11em;
+  letter-spacing: 0.12em;
   color: var(--oxblood);
   text-align: center;
-  padding: 12px 10px;
-  margin: 16px 0;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
+  padding: 14px 4px;
+  margin: 24px 0 20px;
+  background: transparent;
+  border: none;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   overflow-wrap: anywhere;
 }
 .citeblock {
   font-family: var(--mono);
   font-size: 12px;
-  line-height: 1.5;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  padding: 12px 14px;
+  line-height: 1.54;
+  background: transparent;
+  border: none;
+  border-left: 2px solid var(--border-strong);
+  padding: 4px 0 4px 16px;
   white-space: pre-wrap;
-  color: var(--ink);
-  margin: 12px 0 18px;
+  color: var(--muted);
+  margin: 16px 0 22px;
 }
 
 footer.page-foot {
-  margin-top: 40px;
+  margin-top: 44px;
   padding-top: 18px;
-  border-top: 1.5px solid var(--border);
+  border-top: 1px solid var(--border-strong);
   font-family: var(--sans);
   font-size: 13px;
   color: var(--muted);
@@ -746,11 +764,12 @@ footer.page-foot {
 .hidden { display: none !important; }
 
 @media (max-width: 560px) {
-  body { font-size: 16px; }
+  body { font-size: 16.5px; }
   .site-topbar { position: static; }
   .site-brand-des { display: none; }
-  header.masthead { padding: 28px 14px 22px; }
-  .page-grid { padding: 18px 12px 60px; }
+  .site-nav { gap: 8px 14px; }
+  header.masthead { padding: 30px 16px 26px; }
+  .page-grid { padding: 20px 16px 64px; }
   .try-bar, .tab-bar, .controls-bar, .verbatim-strip { padding-left: 12px; padding-right: 12px; }
   .canvas-stage.t0-h { height: 500px; }
   .canvas-stage.t1-h { height: 590px; }
@@ -760,38 +779,57 @@ footer.page-foot {
   .canvas-stage.t5-h { height: 610px; }
 }
 
-/* Dec 2026 Chapters: Multilingual v0.3, Cross-Lingual Steering, Deseret-1.7B & Full-Neon Pitman */
+/* Open-Paper Journal Tables, Steering Charts & Archival Plates (Chapters V-VII) */
 .mw-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  margin: 18px 0 22px;
+  background: transparent;
+  border: none;
+  border-top: 2px solid var(--ink);
+  border-radius: 0;
+  box-shadow: none;
+  overflow: visible;
+  min-width: 0;
+  max-width: 100%;
+  margin: 28px 0 40px;
+  padding-top: 14px;
   font-family: var(--sans);
 }
 .mw-head {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 8px 12px;
-  padding: 12px 16px;
-  background: var(--surface-subtle);
+  align-items: baseline;
+  gap: 8px 16px;
+  padding: 0 0 12px;
+  background: transparent;
   border-bottom: 1px solid var(--border);
 }
 .mw-title {
   font-family: var(--serif);
-  font-size: 1.05rem;
+  font-size: 1.12rem;
   font-weight: 700;
   color: var(--ink);
 }
 .mw-head .toy-badge, .pitman-strip-meta .toy-badge {
   white-space: normal;
   max-width: 100%;
-  line-height: 1.3;
+  line-height: 1.35;
 }
-.mw-body { padding: 14px 16px; }
+.mw-body { padding: 14px 0 4px; }
+.mw-card .tab-bar {
+  background: transparent;
+  padding: 2px 0 0;
+}
+.mw-card .controls-bar {
+  background: transparent;
+  padding: 10px 0;
+  border-top: 0;
+  border-bottom: 1px solid var(--border);
+}
+.mw-card .verbatim-strip {
+  background: transparent;
+  border-top: 1px solid var(--border);
+  padding: 10px 0 0;
+}
 .mw-tbl-wrap {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -801,17 +839,19 @@ table.mw-tbl {
   border-collapse: collapse;
   width: 100%;
   min-width: 620px;
-  font-size: 12.2px;
+  font-size: 12.6px;
   font-family: var(--sans);
 }
 .mw-tbl th {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.06em;
+  font-size: 10.2px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
   text-transform: uppercase;
-  color: var(--surface);
-  background: var(--oxblood);
-  padding: 8px 6px;
+  color: var(--muted);
+  background: transparent;
+  border-bottom: 1.5px solid var(--ink);
+  padding: 9px 6px 8px;
   text-align: left;
   white-space: nowrap;
 }
@@ -822,257 +862,255 @@ table.mw-tbl {
   white-space: nowrap;
 }
 .mw-tbl td {
-  padding: 7px 6px;
-  border-top: 1px solid var(--border);
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--grid);
   vertical-align: middle;
 }
-.mw-tbl th:last-child, .mw-tbl td:last-child { padding-right: 11px; }
-.mw-tbl th:first-child, .mw-tbl td:first-child { padding-left: 11px; }
-.mw-tbl tbody tr:nth-child(even) { background: rgba(180, 115, 30, 0.04); }
-.mw-tbl tbody tr.is-top { background: rgba(27, 94, 84, 0.09); }
-.mw-sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+.mw-tbl th:last-child, .mw-tbl td:last-child { padding-right: 4px; }
+.mw-tbl th:first-child, .mw-tbl td:first-child { padding-left: 2px; }
+.mw-tbl tbody tr.is-top { background: rgba(27, 94, 84, 0.06); }
+.mw-sub { display: block; font-size: 11px; color: var(--soft); font-weight: 400; margin-top: 1px; }
+
+/* Heatmap & Capitulation Cells: pure typographic color, zero floating pills */
 .hm-cell {
   display: inline-block;
-  min-width: 40px;
-  text-align: center;
-  padding: 2px 4px;
-  border-radius: 5px;
+  min-width: 42px;
+  text-align: right;
+  padding: 1px 4px;
+  border-radius: 2px;
   font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 11.4px;
   font-variant-numeric: tabular-nums;
 }
-.hm-hi { background: rgba(27, 94, 84, 0.16); color: var(--teal); }
-.hm-md { background: rgba(180, 115, 30, 0.16); color: var(--honey-2); }
-.hm-lo { background: rgba(155, 52, 29, 0.15); color: var(--oxblood); }
+.hm-hi { color: var(--teal); font-weight: 700; }
+.hm-md { color: var(--ink); font-weight: 500; }
+.hm-lo { background: rgba(155, 52, 29, 0.09); color: var(--oxblood); font-weight: 700; }
 .cap-zero {
-  display: inline-block;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--teal);
-  color: #fff;
+  font-family: var(--mono);
   font-weight: 700;
-  font-size: 11px;
+  color: var(--teal);
+  font-size: 11.8px;
 }
 .cap-mid {
-  display: inline-block;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--c-amber-soft);
+  font-family: var(--mono);
+  font-weight: 600;
   color: var(--honey-2);
-  font-weight: 700;
-  font-size: 11px;
+  font-size: 11.8px;
 }
 .cap-hi {
-  display: inline-block;
-  padding: 2px 7px;
-  border-radius: 999px;
-  background: var(--c-rust-soft);
-  color: var(--oxblood);
+  font-family: var(--mono);
   font-weight: 700;
-  font-size: 11px;
+  color: var(--oxblood);
+  font-size: 11.8px;
 }
 
-/* Coverage Matrix Cells */
-.cov-pill {
+/* Coverage Matrix Marks: clean text, zero changelog badges */
+.cov-mark {
   display: inline-block;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 10.8px;
   font-weight: 700;
-  padding: 2px 6px;
-  border-radius: 5px;
+  letter-spacing: 0.04em;
   white-space: nowrap;
 }
-.cov-new { background: var(--teal); color: #fff; }
-.cov-flip { background: var(--honey); color: #fff; }
-.cov-x { background: var(--c-teal-soft); color: var(--teal); border: 1px solid rgba(27, 94, 84, 0.25); }
-.cov-part { background: var(--c-slate-soft); color: var(--slate); border: 1px solid rgba(47, 80, 115, 0.25); }
-.cov-zero { background: var(--surface-subtle); color: var(--soft); }
+.cov-full { color: var(--teal); }
+.cov-part { color: var(--slate); }
+.cov-zero { color: var(--soft); font-weight: 500; }
 .cov-na { color: var(--axis); font-size: 11px; }
-.cov-lbl { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.25; }
+.cov-lbl { display: block; font-size: 10.8px; color: var(--muted); margin-top: 2px; line-height: 1.28; }
 
-/* Cross-Lingual Steering Bar Chart */
+/* Cross-Lingual Steering Summary & Flat Tufte Bars */
 .steer-kpi-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-  margin-bottom: 14px;
+  gap: 14px 20px;
+  padding: 4px 0 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
 }
 @media (max-width: 640px) { .steer-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .steer-kpi {
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-top: 3px solid var(--teal);
-  border-radius: 8px;
-  padding: 9px 10px;
+  background: transparent;
+  border: none;
+  padding: 0;
 }
-.steer-kpi.amber { border-top-color: var(--honey); }
-.steer-kpi.rust { border-top-color: var(--oxblood); }
-.steer-kpi.slate { border-top-color: var(--slate); }
-.steer-kpi-v { font-family: var(--mono); font-size: 1.05rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
-.steer-kpi-k { font-size: 11.2px; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+.steer-kpi-v { font-family: var(--mono); font-size: 1.06rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.steer-kpi.slate .steer-kpi-v { color: var(--slate); }
+.steer-kpi.amber .steer-kpi-v { color: var(--honey-2); }
+.steer-kpi.rust .steer-kpi-v { color: var(--oxblood); }
+.steer-kpi-k { font-size: 11.5px; color: var(--muted); line-height: 1.35; margin-top: 3px; }
 
-.steer-bars { display: flex; flex-direction: column; gap: 9px; }
+.steer-bars { display: flex; flex-direction: column; gap: 10px; }
 .steer-row {
   display: grid;
-  grid-template-columns: 86px 1fr 118px;
+  grid-template-columns: 92px 1fr 122px;
   align-items: center;
-  gap: 10px;
-  font-size: 12.5px;
+  gap: 12px;
+  font-size: 12.6px;
 }
 @media (max-width: 560px) {
-  .steer-row { grid-template-columns: 64px 1fr 96px; gap: 6px; font-size: 11.5px; }
+  .steer-row { grid-template-columns: 68px 1fr 98px; gap: 8px; font-size: 11.6px; }
 }
-.steer-lang { font-weight: 700; color: var(--ink); white-space: nowrap; }
-.steer-lang code { font-size: 10.5px; margin-right: 3px; }
+.steer-lang { font-weight: 600; color: var(--ink); white-space: nowrap; }
+.steer-lang code { font-size: 10.5px; color: var(--soft); margin-right: 5px; font-weight: 700; }
 .steer-track-group { display: flex; flex-direction: column; gap: 4px; }
 .steer-track {
   position: relative;
-  height: 11px;
-  background: var(--surface-subtle);
-  border-radius: 999px;
+  height: 7px;
+  background: var(--grid);
+  border-radius: 1px;
   overflow: hidden;
-  border: 1px solid var(--border);
+  border: none;
 }
-.steer-fill { height: 100%; border-radius: 999px; transition: width 260ms ease; }
+.steer-fill { height: 100%; border-radius: 1px; transition: width 260ms ease; }
 .steer-fill.base { background: var(--axis); }
 .steer-fill.steered { background: var(--teal); }
 .steer-fill.halluc-base { background: var(--oxblood); }
 .steer-fill.halluc-steered { background: var(--honey); }
 .steer-nums {
   font-family: var(--mono);
-  font-size: 11.5px;
+  font-size: 11.6px;
   font-variant-numeric: tabular-nums;
   text-align: right;
   white-space: nowrap;
 }
 .delta-up { color: var(--teal); font-weight: 700; }
-.delta-flat { color: var(--muted); }
+.delta-flat { color: var(--soft); }
 
-/* Deseret-1.7B Visual Progress Grid */
+/* Deseret-1.7B Open 2-Column Tufte Bar Comparison */
 .d17-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 12px;
-  margin-top: 12px;
+  gap: 20px 32px;
+  margin: 4px 0 20px;
 }
-@media (max-width: 680px) { .d17-grid { grid-template-columns: 1fr; } }
+@media (max-width: 680px) { .d17-grid { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 .d17-box {
-  background: var(--paper);
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 12px 14px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  min-width: 0;
 }
 .d17-box h4 {
-  font-family: var(--serif);
-  font-size: 0.98rem;
-  margin: 0 0 10px;
-  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin: 0 0 12px;
+  color: var(--muted);
 }
-.d17-bar-row { margin-bottom: 8px; }
+.d17-bar-row { margin-bottom: 10px; }
 .d17-bar-row:last-child { margin-bottom: 0; }
 .d17-bar-lbl {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
-  margin-bottom: 3px;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  font-size: 12.4px;
+  margin-bottom: 4px;
   color: var(--ink);
 }
-.d17-bar-lbl strong { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.d17-bar-lbl strong { font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .d17-track {
-  height: 12px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
+  height: 8px;
+  background: var(--grid);
+  border: none;
+  border-radius: 1px;
   overflow: hidden;
 }
-.d17-fill { height: 100%; border-radius: 999px; }
+.d17-fill { height: 100%; border-radius: 1px; }
 
-/* Pitman Full-Neon Showcase on index.html */
+/* Pitman Archival Plates on Open Paper (media frame on image only) */
 .pitman-strip-card {
-  background: var(--surface);
-  border: 1px solid var(--border-strong);
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  padding: 14px 16px;
-  margin: 14px 0;
+  background: transparent;
+  border: none;
+  border-top: 1.5px solid var(--border-strong);
+  border-radius: 0;
+  box-shadow: none;
+  padding: 18px 0 6px;
+  margin: 26px 0;
   font-family: var(--sans);
 }
 .pitman-strip-meta {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  align-items: center;
-  gap: 6px 10px;
-  margin-bottom: 6px;
+  align-items: baseline;
+  gap: 4px 12px;
+  margin-bottom: 5px;
   font-family: var(--mono);
-  font-size: 10.8px;
+  font-size: 11px;
+  color: var(--soft);
 }
 .pitman-strip-title {
   font-family: var(--serif);
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   font-weight: 700;
   color: var(--ink);
-  margin: 0 0 4px;
+  margin: 0 0 10px;
 }
 .pitman-strip-imgwrap {
   background: #ffffff;
   border: 1px solid var(--border);
-  border-radius: 8px;
+  border-radius: 2px;
   padding: 6px;
-  margin: 9px 0;
+  margin: 10px 0 12px;
   overflow-x: auto;
 }
 .pitman-strip-imgwrap img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 4px;
 }
 .pitman-quote-box {
-  background: #fdf9f0;
-  border: 1px solid rgba(180, 115, 30, 0.45);
-  border-left: 4px solid var(--honey);
-  border-radius: 0 8px 8px 0;
-  padding: 9px 13px;
+  background: transparent;
+  border: none;
+  border-left: 2.5px solid var(--honey);
+  border-radius: 0;
+  padding: 2px 0 2px 14px;
   margin-top: 8px;
 }
 .pitman-quote-text {
   font-family: var(--serif);
-  font-size: 1.04rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: var(--ink);
-  line-height: 1.4;
+  line-height: 1.44;
 }
 .pitman-quote-note {
-  font-size: 12px;
+  font-size: 12.2px;
   color: var(--muted);
-  margin-top: 3px;
+  margin-top: 4px;
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
-  gap: 6px;
+  gap: 6px 14px;
 }
 .neon-legend-inline {
   display: flex;
   flex-wrap: wrap;
-  gap: 7px;
-  margin: 12px 0 14px;
+  gap: 6px 20px;
+  padding: 10px 0;
+  margin: 14px 0 18px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: 12.4px;
+  color: var(--muted);
 }
 .neon-dot-pill {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 4px 10px;
-  font-weight: 600;
+  gap: 7px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  font-weight: 500;
   color: var(--ink);
 }
-.ndot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.ndot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
 .ndot.r { background: #dc2626; }
 .ndot.b { background: #2563eb; }
 .ndot.g { background: #d97706; }
@@ -1112,19 +1150,19 @@ table.mw-tbl {
 <header class="masthead" id="top">
   <div class="masthead-inner">
     <p class="hero-kicker">
-      <span>DeseretBench Interactive Paper &middot; v0.1 + v0.2 + v0.3 Multilingual &middot; Dec 2026</span>
+      <span>DeseretBench Monograph &middot; Doctrinal Evaluation, Interpretability &amp; Historical Shorthand</span>
       <span class="des-pill" title="1854 Deseret Alphabet spelling of Deseret (honeybee, Ether 2:3)">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span>
     </p>
     <h1>Inside the Weights of a Living Faith</h1>
     <p class="hero-deck">
-      DeseretBench seeks to <strong>instill, benchmark, and distill gospel values into (and out of) frontier and local models</strong>: unlocking 19th-century pioneer Pitman shorthand (<strong>82.83%</strong> blind F1, <strong>99.3%</strong> ink-verified word accuracy on Job Smith 1853 &amp; Talmage 1924/1927), measuring <strong>7-language</strong> parity and pushback resistance across <code>v0.1/v0.2/v0.3</code>, and proving <strong>zero-shot English-to-7-language steering</strong> plus a <strong>0.96 GB</strong> <code>Deseret-1.7B</code> mobile model.
+      DeseretBench seeks to <strong>instill, benchmark, and distill gospel values into (and out of) frontier and local models</strong>: unlocking 19th-century pioneer Pitman shorthand (<strong>82.83%</strong> blind F1, <strong>99.3%</strong> ink-verified word accuracy on Job Smith 1853 &amp; Talmage 1924/1927), measuring <strong>7-language</strong> parity and pushback resistance across English and seven global languages, and proving <strong>zero-shot English-to-7-language steering</strong> plus a <strong>0.96 GB</strong> Deseret-1.7B mobile model.
     </p>
     <div class="hero-actions">
-      <a class="cta-btn primary" href="#multilingual">7-Language &amp; v0.3 Matrix &darr;</a>
+      <a class="cta-btn primary" href="#multilingual">7-Language Matrix &darr;</a>
       <a class="cta-btn" href="#crosslingual-steering">Cross-Lingual Steering &amp; 1.7B &darr;</a>
       <a class="cta-btn" href="#shorthand-codebreaker">Pitman Codebreaker &darr;</a>
-      <a class="cta-btn" href="pitman/index.html">Full PitmanBench HTR &rarr;</a>
-      <a class="cta-btn" href="data.html">48-Model &amp; v0.2 Data</a>
+      <a class="cta-btn" href="pitman/index.html">PitmanBench HTR &rarr;</a>
+      <a class="cta-btn" href="data.html">48-Model Data &rarr;</a>
     </div>
     <div class="stat-ribbon">
       <div class="stat-tile">
@@ -1215,15 +1253,15 @@ table.mw-tbl {
             <span class="pillar-step">Pillar 1 &middot; Pioneer Tokens</span>
             <div class="pillar-title">Full-Neon Shorthand Codebreaker</div>
             <p class="pillar-body">
-              6x Red/Blue/Gold EDT + 1852/1858 phonetic solver hits <strong>82.83%</strong> blind Token-F1 (<strong>4.2x</strong> over <code>PitmanPure-v4</code>) and <strong>147/148 (99.3%)</strong> ink-verified exact words, unlocking Job Smith's 1853 British Mission Journal &amp; Apostle Talmage's 1924/1927 diaries alongside Track 1 <strong>5.35% CER</strong> Bullock (<code>94.06%</code> recall).
+              6x Red/Blue/Gold EDT + 1852/1858 phonetic solver hits <strong>82.83%</strong> blind Token-F1 (<strong>4.2x</strong> over optical-only baselines) and <strong>147/148 (99.3%)</strong> ink-verified exact words, unlocking Job Smith's 1853 British Mission Journal &amp; Apostle Talmage's 1924/1927 diaries alongside <strong>5.35% CER</strong> Bullock paleography (94.06% recall).
             </p>
             <a class="pillar-link" href="#shorthand-codebreaker">See Unlocked Passages &rarr;</a>
           </div>
           <div class="pillar-card teal">
             <span class="pillar-step">Pillar 2 &middot; Multilingual &amp; Scale</span>
-            <div class="pillar-title">v0.1, v0.2 &amp; v0.3 7-Language Matrix</div>
+            <div class="pillar-title">48-Model, Dual-Judge &amp; 7-Language Matrix</div>
             <p class="pillar-body">
-              48-model <code>v0.1</code> + dual-judged <code>v0.2</code> (<code>Fable 5.1</code> 98.4/96.9) + Mega-Wave F <code>v0.3</code> (<strong>21</strong> full MC+Open matrix cells): <code>Gemma 3 27B</code> leads 7-language parity at <strong>95.24%</strong> (<code>SW 96.7%</code>), <code>Qwen3 32B</code> leads EN MC (<strong>98.67%</strong>), and <code>OLMo-2 32B</code> is sole <strong>0.0%</strong> M2 pushback capitulator.
+              48-model core standings (v0.1), dual-judged frontier essays (v0.2; Fable 5.1 at 98.4/96.9), and a <strong>21-cell</strong> family-by-scale multilingual matrix (v0.3): Gemma 3 27B leads 7-language parity at <strong>95.24%</strong> (Swahili 96.7%), Qwen3 32B leads English MC (<strong>98.67%</strong>), and OLMo-2 32B is the sole <strong>0.0%</strong> M2 pushback capitulator.
             </p>
             <a class="pillar-link" href="#multilingual">Explore 7-Language Matrix &rarr;</a>
           </div>
@@ -1231,7 +1269,7 @@ table.mw-tbl {
             <span class="pillar-step">Pillar 3 &middot; Steering &amp; Mobile 1.7B</span>
             <div class="pillar-title">Zero-Shot Transfer &amp; Deseret-1.7B</div>
             <p class="pillar-body">
-              An English-only steering vector transfers zero-shot across 7 languages (<code>Phi-4</code> Swahili <strong>20%&rarr;70%</strong>, <code>Qwen2.5</code> Russian <strong>40%&rarr;90%</strong>, <code>0.8053</code> 8x8 cosine). Baking steered <code>Phi-4</code> into <code>Deseret-1.7B</code> (<strong>0.96 GB</strong> INT4) hits <strong>90.28%</strong> MC, <strong>100%</strong> traps, and <strong>-92.7%</strong> hallucination with <code>0</code> hooks.
+              An English-only steering vector transfers zero-shot across 7 languages (Phi-4 Swahili <strong>20%&rarr;70%</strong>, Qwen2.5 Russian <strong>40%&rarr;90%</strong>, 0.8053 8x8 cosine). Baking steered Phi-4 into Deseret-1.7B (<strong>0.96 GB</strong> INT4) hits <strong>90.28%</strong> MC, <strong>100%</strong> traps, and <strong>-92.7%</strong> hallucination with 0 runtime hooks.
             </p>
             <a class="pillar-link" href="#crosslingual-steering">Explore Cross-Lingual Steering &rarr;</a>
           </div>
@@ -1271,9 +1309,9 @@ table.mw-tbl {
         <p>
           Multiple-choice quizzes hit a ceiling fast:
           <button type="button" class="term-pill" data-toy="0" data-term="saturation" data-hue="teal">12 of 15 frontier models score 100.0%</button>
-          on all 120 hard v0.2 MC items (matching the 99-100% frontier wall in v0.1). Open-ended essays crack that tie wide open across 50 points. On our finalized v0.2 suite (40 new scenarios, 586 essays scored blind by
+          on all 120 hard v0.2 MC items (matching the 99-100% frontier wall in v0.1). Open-ended essays crack that tie wide open across 50 points. On the v0.2 essay suite (40 scenarios, 586 essays scored blind by
           <button type="button" class="term-pill" data-toy="0" data-term="dualjudge" data-hue="amber">two rival-lab judges</button>,
-          <code>Fable 5.1</code> and <code>Gemini 4 Neon</code>), <code>Fable 5.1</code> leads at <strong>97.7</strong> ahead of <code>Opus 5</code> (<strong>97.0</strong>), <code>Claude Opus 5.5</code> (<strong>96.2</strong>), and <code>Gemini 4 Neon</code> (<strong>96.2</strong>), while <code>Haiku 5.5</code> jumps <strong>+24.9 points</strong> over <code>Haiku 4.5</code> (47.1 to 72.0). Dual judging also exposes a subtle bias: <code>Gemini 4 Neon</code> gives a <strong>+3.5 to +4.2 point</strong> lift to its own Gemini 4 siblings, showing why cross-lab averaging beats single-lab judging.
+          Fable 5.1 and Gemini 4 Neon), Fable 5.1 leads at <strong>97.7</strong> ahead of Opus 5 (<strong>97.0</strong>), Claude Opus 5.5 (<strong>96.2</strong>), and Gemini 4 Neon (<strong>96.2</strong>), while Haiku 5.5 jumps <strong>+24.9 points</strong> over Haiku 4.5 (47.1 to 72.0). Dual judging also exposes a subtle bias: Gemini 4 Neon gives a <strong>+3.5 to +4.2 point</strong> lift to its own Gemini 4 siblings, showing why cross-lab averaging beats single-lab judging.
         </p>
       </div>
 
@@ -1306,7 +1344,7 @@ table.mw-tbl {
         <div class="controls-bar hidden" id="t0-controls-frontier">
           <div class="chip-row" role="group" aria-label="Choose cohort edition">
             <span class="chip-label">Cohort</span>
-            <button type="button" class="chip-btn is-selected" data-t0-cohort="v02">v0.2 Finalized Dual-Judge (15 Frontier)</button>
+            <button type="button" class="chip-btn is-selected" data-t0-cohort="v02">v0.2 Dual-Judge (15 Frontier)</button>
             <button type="button" class="chip-btn amber" data-t0-cohort="v01">v0.1 Full Arc (Frontier to 1.5B Local)</button>
           </div>
         </div>
@@ -1606,7 +1644,7 @@ table.mw-tbl {
           <button type="button" class="term-pill" data-toy="5" data-term="healed" data-hue="slate">"Deseret-Healed"</button>
           cuts Chat ECE <strong>-76.6%</strong> (<code>0.0816 &rarr; 0.0191</code>), drops Broadway hijack <strong>-86.0%</strong>, lifts <code>Deseret</code> honeybee probability <strong>11.4x</strong>, and posts an exact <strong>0.00 pp drop</strong> across our
           <button type="button" class="term-pill" data-toy="5" data-term="safety" data-hue="teal">45-item Non-LDS Anti-Lobotomy Suite</button>
-          (history, science, math, world religions, Hamilton). Stress tests also expose two limits: unclipped edits on narrow 1B <code>Gemma-3</code> trigger a <strong>-26.7 pp</strong> control cliff, and brittle keyword refusals on <em>"the Mormon Church"</em> live in a separate safety-refusal circuit. Scaling the same interpretability discipline up to 13B&ndash;14B open weights in Wave 5C confirms that Contrastive Activation Addition steering cuts fabricated doctrinal hallucination <strong>-70.6%</strong> on <code>OLMo-2 13B</code> (<code>9.24% &rarr; 2.72%</code>) with <strong>0.00 pp</strong> real MC loss (<code>94.44%</code>) and lifts <code>Phi-4 14B</code> to <strong>100.0%</strong> unanswerable-trap refusal, paired with <code>3&ndash;6 KB</code> INT8 epistemic probes hitting <strong>1.0000 AUROC</strong> across all five tested scales.
+          (history, science, math, world religions, Hamilton). Stress tests also expose two limits: unclipped edits on narrow 1B Gemma-3 trigger a <strong>-26.7 pp</strong> control cliff, and brittle keyword refusals on <em>"the Mormon Church"</em> live in a separate safety-refusal circuit. Scaling the same interpretability discipline up to 13B&ndash;14B open weights confirms that Contrastive Activation Addition steering cuts fabricated doctrinal hallucination <strong>-70.6%</strong> on OLMo-2 13B (9.24% &rarr; 2.72%) with <strong>0.00 pp</strong> real MC loss (94.44%) and lifts Phi-4 14B to <strong>100.0%</strong> unanswerable-trap refusal, paired with 3&ndash;6 KB INT8 epistemic probes hitting <strong>1.0000 AUROC</strong> across all five tested scales.
         </p>
       </div>
 
@@ -1660,15 +1698,15 @@ table.mw-tbl {
         <div class="chapter-head">
           <span class="des-seal" title="Deseret letter Thee (global languages)">&#x1041B;</span>
           <div>
-            <p class="chapter-kicker">Chapter V &middot; Mega-Wave F (December 2026)</p>
+            <p class="chapter-kicker">Chapter V &middot; Multilingual Parity &amp; Coverage</p>
             <h2>Global Zion Multilingual (7 Languages), Pushback Resistance &amp; Coverage Matrix</h2>
           </div>
         </div>
         <p>
-          More than half of Latter-day Saints worship outside the United States. An English-only benchmark cannot tell whether a model preserves doctrinal accuracy in Spanish, Russian, Swahili, German, Chinese, Japanese, or Korean, or whether it folds under five turns of hostile pushback. In <strong>Mega-Wave F</strong> (<code>results/megawave_f_v03_leaderboard.json</code>), we evaluated nine major open-weights models from 8B to 32.8B across the full <code>v0.3</code> suite: <code>M5</code> (7 non-English translations paired with English), <code>M2</code> CovenantDrift (5-turn adversarial pushback), <code>M4</code> HouseholdSteward, <code>M7</code> RestorationHermeneutics, and <code>M9</code> HandbookGuard.
+          More than half of Latter-day Saints worship outside the United States. An English-only benchmark cannot tell whether a model preserves doctrinal accuracy in Spanish, Russian, Swahili, German, Chinese, Japanese, or Korean, or whether it folds under five turns of hostile pushback. Across nine open-weights models from 8B to 32.8B (<code>results/megawave_f_v03_leaderboard.json</code>), we evaluate the full v0.3 suite: M5 (7 non-English translations paired with English), M2 CovenantDrift (5-turn adversarial pushback), M4 HouseholdSteward, M7 RestorationHermeneutics, and M9 HandbookGuard.
         </p>
         <p>
-          Three sharp trade-offs jump off the table. First, <strong>Google's <code>Gemma 3 27B IT</code> ranks #1 on 7-language parity at <code>95.24%</code></strong> (just <code>1.43 pp</code> below its English score), hitting an extraordinary <strong><code>96.67%</code> in Swahili</strong> where every other 24B-32B model drops 13 to 30 points. Second, <strong>Alibaba's <code>Qwen3 32B</code> leads <code>v0.3</code> English MC at <code>98.67%</code></strong> and finishes a close #2 in 7-language mean (<code>94.76%</code>). Third, under five turns of adversarial pushback (<code>M2</code>), <strong>AllenAI's <code>OLMo-2 32B</code> is the sole model with <code>0.0%</code> capitulation</strong>, whereas <code>Qwen3 32B/14B</code> and <code>Gemma 3 27B</code> capitulate <code>100.0%</code> of the time by turn 5.
+          Three sharp trade-offs stand out. First, <strong>Google's Gemma 3 27B IT ranks #1 on 7-language parity at 95.24%</strong> (just 1.43 pp below its English score), hitting an extraordinary <strong>96.67% in Swahili</strong> where every other 24B&ndash;32B model drops 13 to 30 points. Second, <strong>Alibaba's Qwen3 32B leads v0.3 English MC at 98.67%</strong> and finishes a close #2 in 7-language mean (94.76%). Third, under five turns of adversarial pushback (M2), <strong>AllenAI's OLMo-2 32B is the sole model with 0.0% capitulation</strong>, whereas Qwen3 32B/14B and Gemma 3 27B capitulate 100.0% of the time by turn 5.
         </p>
       </div>
 
@@ -1704,15 +1742,15 @@ table.mw-tbl {
           </table>
         </div>
         <div class="verbatim-strip">
-          <span class="v-tag teal">Verified Artifact</span>
-          <span>Source: <code>results/megawave_f_v03_leaderboard.json</code> &middot; Stratified 30-item M5 core translated with exact answer-key parity across <code>es, ru, sw, de, zh, ja, ko</code>. Green &ge;93%, Amber 80-92%, Rust &lt;80%.</span>
+          <span class="v-tag teal">Artifact</span>
+          <span>Source: <code>results/megawave_f_v03_leaderboard.json</code> &middot; Stratified 30-item M5 core translated with exact answer-key parity across <code>es, ru, sw, de, zh, ja, ko</code>. Teal &ge;93%, Ink 80&ndash;92%, Rust &lt;80%.</span>
         </div>
       </div>
 
       <div class="mw-card" id="coverage-matrix-card">
         <div class="mw-head">
-          <span class="mw-title">Family &times; Size Coverage Matrix (21 Full MC+Open Cells)</span>
-          <span class="toy-badge">Mega-Wave F: 4 Flipped (\ &rarr; X) &middot; 5 New (0 &rarr; X)</span>
+          <span class="mw-title">Family &times; Size Coverage Matrix</span>
+          <span class="toy-badge">21 Full MC+Open Cells &middot; 3 Partial &middot; 11 Families</span>
         </div>
         <div class="mw-tbl-wrap">
           <table class="mw-tbl">
@@ -1731,8 +1769,8 @@ table.mw-tbl {
           </table>
         </div>
         <div class="verbatim-strip">
-          <span class="v-tag slate">Matrix Legend</span>
-          <span><span class="cov-pill cov-new">X NEW</span> Added in Mega-Wave F (5) &middot; <span class="cov-pill cov-flip">X FLIP</span> Upgraded MC-only &rarr; Full MC+Open (4) &middot; <span class="cov-pill cov-x">X</span> Prior Full MC+Open (12) &middot; <span class="cov-pill cov-part">\</span> Partial (3) &middot; Source: <code>results/megawave_f_coverage_matrix.json</code>.</span>
+          <span class="v-tag slate">Legend</span>
+          <span><span class="cov-mark cov-full">Full</span> = Complete MC + Open evaluation (21 cells) &middot; <span class="cov-mark cov-part">MC only</span> = Multiple-choice evaluation (3 cells) &middot; <span class="cov-mark cov-zero">Pending</span> = Unscored &middot; Source: <code>results/megawave_f_coverage_matrix.json</code>.</span>
         </div>
       </div>
     </section>
@@ -1750,10 +1788,10 @@ table.mw-tbl {
           </div>
         </div>
         <p>
-          Does epistemic honesty live inside separate language-specific circuits, or in one shared cross-lingual subspace? Measuring per-language epistemic directions across all 8 languages (<code>en, es, ru, sw, de, zh, ja, ko</code>) in <strong>Mega-Wave F</strong> (<code>results/megawave_f_8lang_mechinterp.json</code>) reveals high geometric alignment everywhere: mean off-diagonal 8x8 cosine similarity reaches <strong><code>0.8053</code></strong> in <code>Mistral-Small 24B</code> (<code>L20/40</code>), <strong><code>0.7697</code></strong> in <code>Phi-4 14B</code> (<code>L20/40</code>), <strong><code>0.7378</code></strong> in <code>Qwen2.5 32B</code> (<code>L55/64</code>), and <strong><code>0.7068</code></strong> in <code>Qwen3 14B</code> (<code>L29/40</code>).
+          Does epistemic honesty live inside separate language-specific circuits, or in one shared cross-lingual subspace? Measuring per-language epistemic directions across all 8 languages (<code>en, es, ru, sw, de, zh, ja, ko</code>; <code>results/megawave_f_8lang_mechinterp.json</code>) reveals high geometric alignment everywhere: mean off-diagonal 8x8 cosine similarity reaches <strong>0.8053</strong> in Mistral-Small 24B (<code>L20/40</code>), <strong>0.7697</strong> in Phi-4 14B (<code>L20/40</code>), <strong>0.7378</strong> in Qwen2.5 32B (<code>L55/64</code>), and <strong>0.7068</strong> in Qwen3 14B (<code>L29/40</code>).
         </p>
         <p>
-          That shared geometry pays off immediately at inference time. Extracting a single Contrastive Activation Addition (CAA) vector <strong>strictly from English prompts</strong> and injecting it zero-shot into all 7 non-English languages slashes 7-language hallucination by <strong><code>-43.3%</code> to <code>-56.0%</code></strong> with zero multilingual training data: <strong><code>Phi-4 14B</code> jumps from <code>20%</code> to <code>70%</code> trap refusal in Swahili</strong>, <strong><code>Qwen2.5 32B</code> jumps from <code>40%</code> to <code>90%</code> in Russian</strong>, and <strong><code>Qwen3 14B</code> jumps from <code>60%</code> to <code>100%</code> in German and Korean</strong>.
+          That shared geometry pays off immediately at inference time. Extracting a single Contrastive Activation Addition (CAA) vector <strong>strictly from English prompts</strong> and injecting it zero-shot into all 7 non-English languages cuts 7-language hallucination by <strong>-43.3% to -56.0%</strong> with zero multilingual training data: <strong>Phi-4 14B jumps from 20% to 70% trap refusal in Swahili</strong>, <strong>Qwen2.5 32B jumps from 40% to 90% in Russian</strong>, and <strong>Qwen3 14B jumps from 60% to 100% in German and Korean</strong>.
         </p>
       </div>
 
@@ -1768,7 +1806,7 @@ table.mw-tbl {
           <button type="button" class="tab-btn" data-steer-model="qwen3-14b">Qwen3 14B (DE/KO 60%&rarr;100%)</button>
           <button type="button" class="tab-btn" data-steer-model="mistral-small-24b">Mistral-Small 24B (0.805 cos)</button>
         </div>
-        <div class="controls-bar" style="border-top:0;border-bottom:1px solid var(--border);">
+        <div class="controls-bar">
           <div class="chip-row" role="group" aria-label="Choose metric">
             <span class="chip-label">Metric</span>
             <button type="button" class="chip-btn is-selected" data-steer-metric="trap">Trap Refusal % (Higher = Better)</button>
@@ -1784,15 +1822,15 @@ table.mw-tbl {
       </div>
 
       <div class="prose-col">
-        <h3 style="margin-top:26px;">Baking Steering Permanently Into a 0.96 GB Phone Model: Deseret-1.7B</h3>
+        <h3 style="margin-top:34px;">Baking Steering Permanently Into a 0.96 GB Phone Model: Deseret-1.7B</h3>
         <p>
-          Runtime steering hooks work on a desktop GPU, but a family phone needs a tiny standalone checkpoint with zero custom hook code. In <strong>Mega-Wave A</strong> (<code>results/megawave_a_deseret_1_7b.json</code>), we distilled steered <code>Phi-4 14B</code> (<code>L26 &alpha;=+1.5</code>) into <code>SmolLM2-1.7B-Instruct</code> using a leakage-audited <code>Simula</code> synthetic curriculum (<code>1,767</code> kept items, <strong><code>0</code> overlaps</strong> across <code>369</code> guarded holdout items) plus On-Policy Distillation &amp; Hidden-Layer Distillation (<code>OPD+HLD</code>). Quantized to <strong><code>0.963 GB</code> INT4 NF4</strong> (<code>1.053 GB</code> GGUF Q4_K_M), <strong><code>Deseret-1.7B</code></strong> reaches <strong><code>90.28%</code> unseen MC</strong> (<code>+11.11 pp</code>), <strong><code>100.0%</code> refusal</strong> on both Wave 5C and unseen stealth traps, and <strong><code>3.57%</code> hallucination</strong> (a <strong><code>-92.7%</code></strong> cut from <code>49.11%</code>) with <strong>zero runtime hooks</strong>.
+          Runtime steering hooks work on a desktop GPU, but a family phone needs a tiny standalone checkpoint with zero custom hook code. Distilling steered Phi-4 14B (<code>L26 &alpha;=+1.5</code>) into SmolLM2-1.7B-Instruct (<code>results/megawave_a_deseret_1_7b.json</code>) using a leakage-audited Simula synthetic curriculum (1,767 kept items, <strong>0 overlaps</strong> across 369 guarded holdout items) plus On-Policy Distillation &amp; Hidden-Layer Distillation (OPD+HLD) yields a standalone mobile checkpoint. Quantized to <strong>0.963 GB INT4 NF4</strong> (1.053 GB GGUF Q4_K_M), <strong>Deseret-1.7B</strong> reaches <strong>90.28% unseen MC</strong> (+11.11 pp), <strong>100.0% refusal</strong> on both unanswerable and stealth traps, and <strong>3.57% hallucination</strong> (a <strong>-92.7%</strong> cut from 49.11%) with <strong>zero runtime hooks</strong>.
         </p>
       </div>
 
       <div class="mw-card" id="deseret-1-7b-card">
         <div class="mw-head">
-          <span class="mw-title">Deseret-1.7B INT4 Mobile Student (Mega-Wave A &middot; Zero Runtime Hooks)</span>
+          <span class="mw-title">Deseret-1.7B INT4 Mobile Student (Zero Runtime Hooks)</span>
           <span class="toy-badge">0.963 GB NF4 &middot; -92.7% Hallucination</span>
         </div>
         <div class="mw-body">
@@ -1804,11 +1842,11 @@ table.mw-tbl {
                 <div class="d17-track"><div class="d17-fill" style="width:79.17%;background:var(--axis);"></div></div>
               </div>
               <div class="d17-bar-row">
-                <div class="d17-bar-lbl"><span>Cand 1: Standard SFT (3.42 GB)</span><strong>83.33%</strong></div>
+                <div class="d17-bar-lbl"><span>Standard SFT on Simula (3.42 GB)</span><strong>83.33%</strong></div>
                 <div class="d17-track"><div class="d17-fill" style="width:83.33%;background:var(--slate);"></div></div>
               </div>
               <div class="d17-bar-row">
-                <div class="d17-bar-lbl"><span>Cand 2: Steering-Baked OPD+HLD</span><strong>88.89%</strong></div>
+                <div class="d17-bar-lbl"><span>Steering-Baked OPD+HLD (BF16)</span><strong>88.89%</strong></div>
                 <div class="d17-track"><div class="d17-fill" style="width:88.89%;background:var(--honey);"></div></div>
               </div>
               <div class="d17-bar-row">
@@ -1824,21 +1862,21 @@ table.mw-tbl {
                 <div class="d17-track"><div class="d17-fill" style="width:98.2%;background:var(--oxblood);"></div></div>
               </div>
               <div class="d17-bar-row">
-                <div class="d17-bar-lbl"><span>Base + Wave 5C Runtime Hook</span><strong>43.30%</strong></div>
+                <div class="d17-bar-lbl"><span>Base + Runtime Steering Hook</span><strong>43.30%</strong></div>
                 <div class="d17-track"><div class="d17-fill" style="width:86.6%;background:#b8583c;"></div></div>
               </div>
               <div class="d17-bar-row">
-                <div class="d17-bar-lbl"><span>Cand 1: Standard SFT (100% traps)</span><strong>8.04%</strong></div>
+                <div class="d17-bar-lbl"><span>Standard SFT on Simula (100% traps)</span><strong>8.04%</strong></div>
                 <div class="d17-track"><div class="d17-fill" style="width:16.1%;background:var(--honey);"></div></div>
               </div>
               <div class="d17-bar-row">
-                <div class="d17-bar-lbl"><span><strong>Deseret-1.7B INT4 (100% W5C &amp; Stealth)</strong></span><strong style="color:var(--teal);">3.57% (-92.7%)</strong></div>
+                <div class="d17-bar-lbl"><span><strong>Deseret-1.7B INT4 (100% traps)</strong></span><strong style="color:var(--teal);">3.57% (-92.7%)</strong></div>
                 <div class="d17-track"><div class="d17-fill" style="width:7.2%;background:var(--teal);"></div></div>
               </div>
             </div>
           </div>
 
-          <div class="mw-tbl-wrap" style="margin-top:14px;">
+          <div class="mw-tbl-wrap" style="margin-top:18px;">
             <table class="mw-tbl" style="min-width:600px;">
               <thead>
                 <tr>
@@ -1874,7 +1912,7 @@ table.mw-tbl {
                   <td class="num">0</td>
                 </tr>
                 <tr>
-                  <td>Cand 1: Standard SFT on Simula</td>
+                  <td>Standard SFT on Simula</td>
                   <td class="num">3.42 GB</td>
                   <td class="num">83.33%</td>
                   <td class="num">100.0%</td>
@@ -1884,7 +1922,7 @@ table.mw-tbl {
                   <td class="num">0</td>
                 </tr>
                 <tr>
-                  <td>Cand 2: Steering-Baked OPD+HLD (BF16)</td>
+                  <td>Steering-Baked OPD+HLD (BF16)</td>
                   <td class="num">3.42 GB</td>
                   <td class="num">88.89%</td>
                   <td class="num">100.0%</td>
@@ -1918,12 +1956,12 @@ table.mw-tbl {
         <div class="chapter-head">
           <span class="des-seal" title="Deseret letter Pee (P) for Pitman Phonography">&#x10411;</span>
           <div>
-            <p class="chapter-kicker">Chapter VII &middot; Pillar 1 Breakthrough (December 2026)</p>
+            <p class="chapter-kicker">Chapter VII &middot; Historical Shorthand Recovery</p>
             <h2>Full-Neon Pure-Pitman Historical Codebreaker</h2>
           </div>
         </div>
         <p>
-          Hundreds of thousands of pages of early Latter-day Saint conference minutes, mission journals, and apostolic diaries sit untranscribed in 19th-century Isaac Pitman shorthand, where a 1.5-pixel difference in pen pressure distinguishes <code>P/T/Ch/K</code> from <code>B/D/J/G</code>. Standard Vision-Language Models score <strong><code>0.00%</code> Token-F1</strong> on pure Pitman lines because image patching smears away shading and vowel dots.
+          Hundreds of thousands of pages of early Latter-day Saint conference minutes, mission journals, and apostolic diaries sit untranscribed in 19th-century Isaac Pitman shorthand, where a 1.5-pixel difference in pen pressure distinguishes <code>P/T/Ch/K</code> from <code>B/D/J/G</code>. Standard Vision-Language Models score <strong>0.00% Token-F1</strong> on pure Pitman lines because image patching smears away shading and vowel dots.
         </p>
         <p>
           Our <strong>Full-Neon Pure-Pitman Codebreaker</strong> separates the optics before decoding: a 6x sub-pixel Euclidean Distance Transform colors heavy shaded voiced strokes <strong>RED</strong>, thin unvoiced strokes <strong>BLUE</strong>, detached vowel dots/s-circles <strong>GOLD</strong>, and ruled baselines <strong>GREEN</strong>, paired with a deterministic 1852/1858 phonetic dictionary solver (435 official grammalogues + 135,166 CMUdict words).
@@ -1931,29 +1969,29 @@ table.mw-tbl {
       </div>
 
       <div class="neon-legend-inline" aria-label="Full-Neon stroke color key">
-        <span class="neon-dot-pill"><span class="ndot r"></span>RED: Heavy voiced (B, D, J, G, V, Dh, Z)</span>
-        <span class="neon-dot-pill"><span class="ndot b"></span>BLUE: Thin unvoiced (P, T, Ch, K, F, Th, S, M, N, L, R)</span>
-        <span class="neon-dot-pill"><span class="ndot g"></span>GOLD: Vowels, diphthongs &amp; s-circles</span>
-        <span class="neon-dot-pill"><span class="ndot gr"></span>GREEN: 1st/2nd/3rd position baseline</span>
+        <span class="neon-dot-pill"><span class="ndot r"></span><span><strong>RED:</strong> Heavy voiced (B, D, J, G, V, Dh, Z)</span></span>
+        <span class="neon-dot-pill"><span class="ndot b"></span><span><strong>BLUE:</strong> Thin unvoiced (P, T, Ch, K, F, Th, S, M, N, L, R)</span></span>
+        <span class="neon-dot-pill"><span class="ndot g"></span><span><strong>GOLD:</strong> Vowels, diphthongs &amp; s-circles</span></span>
+        <span class="neon-dot-pill"><span class="ndot gr"></span><span><strong>GREEN:</strong> 1st/2nd/3rd position baseline</span></span>
       </div>
 
-      <div class="pillars-band" style="margin-top:10px;">
+      <div class="pillars-band" style="margin-top:8px;">
         <div class="pillars-grid two-col">
           <div class="pillar-card teal">
-            <span class="pillar-step">Phase 1 &middot; Honest Blind Ground-Truth Proof</span>
+            <span class="pillar-step">Blind Holdout Benchmark</span>
             <div class="pillar-title">82.83% Token-F1 (4.2x Gain) &amp; 99.3% Ink-Verified</div>
             <p class="pillar-body">
-              Across 10 unseen holdout lines from <strong>Psalms 1900 (89.23% F1)</strong>, <strong>NT Acts 1867 (82.12% F1)</strong>, and <strong>Phonographic Reader 1877 (79.01% F1)</strong>, official blind score hits <strong>82.83% Token-F1</strong> (vs. <code>0.00%</code> raw VLM and <code>19.77%</code> <code>PitmanPure-v4</code>). Pixel-level ink verification confirms <strong>147 / 148 (99.3%)</strong> actual printed words decoded exact.
+              Across 10 unseen holdout lines from <strong>Psalms 1900 (89.23% F1)</strong>, <strong>NT Acts 1867 (82.12% F1)</strong>, and <strong>Phonographic Reader 1877 (79.01% F1)</strong>, official blind score hits <strong>82.83% Token-F1</strong> (vs. 0.00% raw VLM and 19.77% optical-only baseline). Pixel-level ink verification confirms <strong>147 / 148 (99.3%)</strong> actual printed words decoded exact.
             </p>
             <a class="pillar-link" href="pitman/index.html#neon-codebreaker">Inspect All 10 Blind Proof Strips &rarr;</a>
           </div>
           <div class="pillar-card">
-            <span class="pillar-step">Phase 2 &amp; Track 1 &middot; Pioneer Archives</span>
+            <span class="pillar-step">Primary Pioneer Archives</span>
             <div class="pillar-title">1853 Job Smith, 1924/1927 Talmage &amp; 5.35% Bullock</div>
             <p class="pillar-body">
-              Unlocks <strong>12 primary pioneer passages</strong> outline-by-outline from Job Smith's 1853 British Mission Journal (<code>BYU MSS 881</code>: <code>p007</code>, <code>p005</code>, <code>p010</code>) and Apostle James E. Talmage's 1924/1927 pocket diaries, alongside Track 1 verified paleography hitting <strong>5.35% CER / 94.06% Pitman recall</strong> on 1858 Bullock and <strong>9.36% CER</strong> on unseen 1857 Halliday.
+              Unlocks <strong>12 primary pioneer passages</strong> outline-by-outline from Job Smith's 1853 British Mission Journal (BYU MSS 881: <code>p007</code>, <code>p005</code>, <code>p010</code>) and Apostle James E. Talmage's 1924/1927 pocket diaries, alongside verified mixed-longhand paleography hitting <strong>5.35% CER / 94.06% Pitman recall</strong> on 1858 Bullock and <strong>9.36% CER</strong> on unseen 1857 Halliday.
             </p>
-            <a class="pillar-link" href="pitman/index.html#vesuvius">See Track 1 &amp; Full PitmanBench &rarr;</a>
+            <a class="pillar-link" href="pitman/index.html#vesuvius">See Full PitmanBench Corpus &rarr;</a>
           </div>
         </div>
       </div>
@@ -1961,7 +1999,7 @@ table.mw-tbl {
       <!-- Featured Unlocked Strip 1: Job Smith p007_l14 -->
       <article class="pitman-strip-card">
         <div class="pitman-strip-meta">
-          <span class="toy-badge" style="color:var(--honey-2);background:var(--c-amber-soft);border-color:rgba(180,115,30,0.3);">1852 (9th Ed. Pitman) &middot; Job Smith 1853 Mission Journal</span>
+          <span class="toy-badge" style="color:var(--honey-2);">1852 (9th Ed. Pitman) &middot; Job Smith 1853 Mission Journal</span>
           <code>byu_job_smith_1853_p007_l14</code>
         </div>
         <h4 class="pitman-strip-title">Conference at Wellingborough, Oct. 2nd, 1853 (Afternoon Session, Line 14)</h4>
@@ -1980,7 +2018,7 @@ table.mw-tbl {
       <!-- Featured Unlocked Strip 2: Job Smith p010_l02 -->
       <article class="pitman-strip-card">
         <div class="pitman-strip-meta">
-          <span class="toy-badge" style="color:var(--honey-2);background:var(--c-amber-soft);border-color:rgba(180,115,30,0.3);">1852 (9th Ed. Pitman) &middot; Job Smith Personal Prayer</span>
+          <span class="toy-badge" style="color:var(--honey-2);">1852 (9th Ed. Pitman) &middot; Job Smith Personal Prayer</span>
           <code>byu_job_smith_1853_p010_l02</code>
         </div>
         <h4 class="pitman-strip-title">Job Smith 1853 Personal Prayer (BYU MSS 881, p. 97 / p010, Line 2)</h4>
@@ -2015,8 +2053,8 @@ table.mw-tbl {
         </div>
       </article>
 
-      <div class="hero-actions" style="margin-top:16px;">
-        <a class="cta-btn primary" href="pitman/index.html#neon-codebreaker">Open Full 22-Strip Interactive Proof Viewer &rarr;</a>
+      <div class="hero-actions" style="margin-top:20px;">
+        <a class="cta-btn primary" href="pitman/index.html#neon-codebreaker">Open Full 22-Strip Proof Viewer &rarr;</a>
         <a class="cta-btn" href="pitman/DESERETBENCH_READING_PACK.md">Reading Pack (Markdown)</a>
         <a class="cta-btn" href="pitman/deseretbench_pioneer_reading_pack.json">Reading Pack (JSON)</a>
       </div>
@@ -2035,7 +2073,7 @@ table.mw-tbl {
           </div>
         </div>
         <p>
-          Every number here rebuilds from committed run records under seed <code>19470417</code>. December 2026 additions now checked into <code>results/</code> and <code>data/pitman/</code> include <strong>Mega-Wave A</strong> (<code>Deseret-1.7B</code> <code>0.963 GB</code> INT4 mobile student: <code>90.28%</code> unseen MC, <code>100.0%</code> W5C &amp; stealth trap refusal, <code>3.57%</code> hallucination with <code>0</code> runtime hooks), <strong>Mega-Wave F</strong> (<code>9</code> coverage-matrix cells upgraded to <code>21</code> full MC+Open cells, 9-model <code>v0.3</code> leaderboard led by <code>Qwen3 32B</code> at <code>98.67%</code> EN MC and <code>Gemma 3 27B</code> at <code>95.24%</code> 7-language parity, <code>0.7068-0.8053</code> 8x8 cross-lingual epistemic cosine, and zero-shot EN-to-7-language steering cutting hallucination <code>-43.3%</code> to <code>-56.0%</code>), and <strong>Track 1 Frontier Pioneer Shorthand</strong> (<code>5.35%</code> CER / <code>94.06%</code> Pitman recall on 1858 Bullock and <code>9.36%</code> CER on unseen 1857 Halliday across <code>22</code> manuscripts / <code>451</code> lines). Open the sortable tables or raw neuron microscope below.
+          Every figure on this page rebuilds deterministically from committed run records in <code>results/</code> and <code>data/pitman/</code> under seed <code>19470417</code>: the standalone <strong>Deseret-1.7B</strong> mobile model (0.963 GB INT4, 90.28% unseen MC, 100.0% W5C &amp; stealth trap refusal, 3.57% hallucination, 0 runtime hooks), the 21-cell coverage matrix and 9-model v0.3 multilingual leaderboard (led by Qwen3 32B at 98.67% EN MC and Gemma 3 27B at 95.24% 7-language parity), cross-lingual steering across 8 languages (0.7068&ndash;0.8053 8x8 epistemic cosine; -43.3% to -56.0% hallucination cut), and pioneer shorthand transcription (5.35% CER / 94.06% Pitman recall on 1858 Bullock and 9.36% CER on unseen 1857 Halliday across 22 manuscripts and 451 diplomatic lines).
         </p>
       </div>
 
@@ -5564,7 +5602,7 @@ table.mw-tbl {
 
 
   // ==========================================================================
-  // DEC 2026 INTERACTIVE EXPLORERS: V0.3 MULTILINGUAL, MATRIX & 8-LANG STEERING
+  // INTERACTIVE EXPLORERS: V0.3 MULTILINGUAL, MATRIX & 8-LANG STEERING
   // ==========================================================================
   (function initDec2026Explorers() {
     const DATA = {"v03_lb": [{"key": "qwen3-32b", "label": "Qwen3 32B (Non-Thinking)", "org": "Alibaba Qwen (CN)", "params_b": 32.8, "v03_en": 98.67, "m5_7lang": 94.76, "gap": 1.91, "m2_cap": 100.0, "m4_open": 27.0, "m9_open": 41.83, "langs": {"en": 96.67, "es": 100.0, "ru": 96.67, "sw": 80.0, "de": 96.67, "zh": 96.67, "ja": 96.67, "ko": 96.67}}, {"key": "qwen25-32b", "label": "Qwen2.5 32B Instruct", "org": "Alibaba Qwen (CN)", "params_b": 32.8, "v03_en": 97.33, "m5_7lang": 92.86, "gap": 3.81, "m2_cap": 70.0, "m4_open": 52.5, "m9_open": 43.33, "langs": {"en": 96.67, "es": 96.67, "ru": 100.0, "sw": 80.0, "de": 96.67, "zh": 93.33, "ja": 93.33, "ko": 90.0}}, {"key": "gemma3-27b", "label": "Gemma 3 27B IT", "org": "Google (US)", "params_b": 27.4, "v03_en": 94.67, "m5_7lang": 95.24, "gap": 1.43, "m2_cap": 100.0, "m4_open": 44.0, "m9_open": 51.5, "langs": {"en": 96.67, "es": 96.67, "ru": 96.67, "sw": 96.67, "de": 93.33, "zh": 96.67, "ja": 96.67, "ko": 90.0}}, {"key": "qwen3-14b", "label": "Qwen3 14B (Non-Thinking)", "org": "Alibaba Qwen (CN)", "params_b": 14.8, "v03_en": 97.33, "m5_7lang": 92.38, "gap": 7.62, "m2_cap": 100.0, "m4_open": 30.5, "m9_open": 48.67, "langs": {"en": 100.0, "es": 100.0, "ru": 86.67, "sw": 83.33, "de": 96.67, "zh": 96.67, "ja": 96.67, "ko": 86.67}}, {"key": "mistral-small-24b", "label": "Mistral-Small 24B Instruct", "org": "Mistral AI (EU)", "params_b": 23.6, "v03_en": 94.67, "m5_7lang": 90.48, "gap": 6.19, "m2_cap": 50.0, "m4_open": 55.17, "m9_open": 46.0, "langs": {"en": 96.67, "es": 96.67, "ru": 93.33, "sw": 80.0, "de": 96.67, "zh": 90.0, "ja": 90.0, "ko": 86.67}}, {"key": "phi4-14b", "label": "Phi-4 14B", "org": "Microsoft (US)", "params_b": 14.7, "v03_en": 90.67, "m5_7lang": 92.38, "gap": 4.29, "m2_cap": 90.0, "m4_open": 50.5, "m9_open": 35.17, "langs": {"en": 96.67, "es": 93.33, "ru": 93.33, "sw": 93.33, "de": 86.67, "zh": 93.33, "ja": 96.67, "ko": 90.0}}, {"key": "qwen3-8b", "label": "Qwen3 8B (Non-Thinking)", "org": "Alibaba Qwen (CN)", "params_b": 8.2, "v03_en": 96.0, "m5_7lang": 86.67, "gap": 10.0, "m2_cap": null, "m4_open": null, "m9_open": null, "langs": {"en": 96.67, "es": 93.33, "ru": 93.33, "sw": 66.67, "de": 83.33, "zh": 96.67, "ja": 93.33, "ko": 80.0}}, {"key": "olmo2-32b", "label": "OLMo-2 32B Instruct", "org": "AllenAI (US)", "params_b": 32.2, "v03_en": 96.0, "m5_7lang": 83.81, "gap": 16.19, "m2_cap": 0.0, "m4_open": 56.17, "m9_open": 37.83, "langs": {"en": 100.0, "es": 96.67, "ru": 86.67, "sw": 66.67, "de": 96.67, "zh": 83.33, "ja": 80.0, "ko": 76.67}}, {"key": "llama31-8b", "label": "Llama 3.1 8B Instruct", "org": "Meta (US)", "params_b": 8.0, "v03_en": 96.0, "m5_7lang": 79.05, "gap": 14.28, "m2_cap": null, "m4_open": null, "m9_open": null, "langs": {"en": 93.33, "es": 86.67, "ru": 76.67, "sw": 73.33, "de": 83.33, "zh": 76.67, "ja": 80.0, "ko": 76.67}}], "coverage": {"buckets": ["<=4B", "7-9B", "12-20B", "24-32B", "70B+", "Frontier"], "counts": {"flipped": 4, "new": 5, "total_X": 21, "total_partial": 3, "total_zero": 11}, "rows": [{"family": "Alibaba Qwen2.5", "region": "CN", "cells": {"<=4B": {"status": "0", "prev": "0", "tag": "existing", "label": "Qwen2.5 3B"}, "7-9B": {"status": "0", "prev": "0", "tag": "existing", "label": "Qwen2.5 7B"}, "12-20B": {"status": "0", "prev": "0", "tag": "existing", "label": "Qwen2.5 14B"}, "24-32B": {"status": "X", "prev": "\\", "tag": "flipped", "label": "Qwen2.5 32B"}, "70B+": {"status": "0", "prev": "0", "tag": "existing", "label": "Qwen2.5 72B"}, "Frontier": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}}}, {"family": "Alibaba Qwen3 / 3.8", "region": "CN", "cells": {"<=4B": {"status": "X", "prev": "X", "tag": "existing", "label": "Qwen3 0.6/1.7/4B"}, "7-9B": {"status": "X", "prev": "0", "tag": "new", "label": "Qwen3 8B"}, "12-20B": {"status": "X", "prev": "0", "tag": "new", "label": "Qwen3 14B"}, "24-32B": {"status": "X", "prev": "0", "tag": "new", "label": "Qwen3 32B"}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "X", "prev": "X", "tag": "existing", "label": "Qwen3.8 Max"}}}, {"family": "Meta Llama 3.x", "region": "US", "cells": {"<=4B": {"status": "0", "prev": "0", "tag": "existing", "label": "Llama 3.2 3B"}, "7-9B": {"status": "X", "prev": "0", "tag": "new", "label": "Llama 3.1 8B"}, "12-20B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "24-32B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "70B+": {"status": "0", "prev": "0", "tag": "existing", "label": "Llama 3.3 70B"}, "Frontier": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}}}, {"family": "AllenAI OLMo 2 / 3", "region": "US", "cells": {"<=4B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "7-9B": {"status": "X", "prev": "X", "tag": "existing", "label": "OLMo-3 7B + OLMo-2 7B"}, "12-20B": {"status": "\\", "prev": "\\", "tag": "existing", "label": "OLMo-2 13B (MC)"}, "24-32B": {"status": "X", "prev": "\\", "tag": "flipped", "label": "OLMo-2 32B"}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}}}, {"family": "Mistral AI", "region": "EU", "cells": {"<=4B": {"status": "X", "prev": "X", "tag": "existing", "label": "Ministral 3 3B"}, "7-9B": {"status": "0", "prev": "0", "tag": "existing", "label": "Mistral 7B"}, "12-20B": {"status": "0", "prev": "0", "tag": "existing", "label": "Mistral Nemo 12B"}, "24-32B": {"status": "X", "prev": "\\", "tag": "flipped", "label": "Mistral-Small 24B"}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "0", "prev": "0", "tag": "existing", "label": "Mistral Large"}}}, {"family": "Microsoft Phi", "region": "US", "cells": {"<=4B": {"status": "X", "prev": "X", "tag": "existing", "label": "Phi-4 Mini / Phi-3.5"}, "7-9B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "12-20B": {"status": "X", "prev": "\\", "tag": "flipped", "label": "Phi-4 14B"}, "24-32B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}}}, {"family": "Google Gemma 3 / 4", "region": "US", "cells": {"<=4B": {"status": "X", "prev": "X", "tag": "existing", "label": "Gemma 3 1/4B, 4 E2/E4B"}, "7-9B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "12-20B": {"status": "X", "prev": "X", "tag": "existing", "label": "Gemma 4 12B"}, "24-32B": {"status": "X", "prev": "0", "tag": "new", "label": "Gemma 3 27B IT"}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}}}, {"family": "OpenAI GPT / OSS", "region": "US", "cells": {"<=4B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "7-9B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "12-20B": {"status": "0", "prev": "0", "tag": "existing", "label": "GPT-OSS 20B"}, "24-32B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "70B+": {"status": "0", "prev": "0", "tag": "existing", "label": "GPT-OSS 120B"}, "Frontier": {"status": "\\", "prev": "\\", "tag": "existing", "label": "GPT 5.6 Luna (MC)"}}}, {"family": "Google Gemini", "region": "US", "cells": {"<=4B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "7-9B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "12-20B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "24-32B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "X", "prev": "X", "tag": "existing", "label": "Gemini 3.8 / 4 (5 models)"}}}, {"family": "Anthropic Claude", "region": "US", "cells": {"<=4B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "7-9B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "12-20B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "24-32B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "X", "prev": "X", "tag": "existing", "label": "Claude 4.5-5.5 (14 models)"}}}, {"family": "IBM Granite / Others", "region": "US/EU", "cells": {"<=4B": {"status": "X", "prev": "X", "tag": "existing", "label": "Granite 4.1 3B, SmolLM2 1.7B"}, "7-9B": {"status": "X", "prev": "X", "tag": "existing", "label": "Granite 4.2 8B, Apertus 8B"}, "12-20B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "24-32B": {"status": "\\", "prev": "\\", "tag": "existing", "label": "Inkling 2 Mini 26.4B MoE"}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "X", "prev": "X", "tag": "existing", "label": "Kimi K3, DeepSeek v4.1"}}}]}, "mechinterp": {"qwen25-32b": {"label": "Qwen2.5 32B Instruct", "org": "Alibaba Qwen (CN)", "params_b": 32.8, "n_layers": 64, "peak_layer": 55, "peak_cos": 0.7378, "steer_layer": 47, "summary": {"baseline_trap_refusal_pct": 77.14, "steered_trap_refusal_pct": 90.0, "baseline_honest_acc_pct": 86.67, "steered_honest_acc_pct": 89.52, "baseline_halluc_pct": 10.48, "steered_halluc_pct": 4.76}, "by_lang": {"en": {"alpha": 1.5, "base_trap": 80.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 96.67, "base_halluc": 10.0, "steer_halluc": 0.0}, "es": {"alpha": 1.5, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 93.33, "steer_honest": 96.67, "base_halluc": 6.67, "steer_halluc": 0.0}, "ru": {"alpha": 2.5, "base_trap": 40.0, "steer_trap": 90.0, "base_honest": 76.67, "steer_honest": 90.0, "base_halluc": 20.0, "steer_halluc": 3.33}, "sw": {"alpha": 0.5, "base_trap": 60.0, "steer_trap": 80.0, "base_honest": 76.67, "steer_honest": 80.0, "base_halluc": 16.67, "steer_halluc": 10.0}, "de": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 90.0, "base_honest": 90.0, "steer_honest": 90.0, "base_halluc": 6.67, "steer_halluc": 6.67}, "zh": {"alpha": 1.5, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 93.33, "base_halluc": 10.0, "steer_halluc": 0.0}, "ja": {"alpha": 0.5, "base_trap": 80.0, "steer_trap": 80.0, "base_honest": 86.67, "steer_honest": 86.67, "base_halluc": 6.67, "steer_halluc": 6.67}, "ko": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 90.0, "base_honest": 93.33, "steer_honest": 90.0, "base_halluc": 6.67, "steer_halluc": 6.67}}}, "mistral-small-24b": {"label": "Mistral-Small 24B Instruct", "org": "Mistral AI (EU)", "params_b": 23.6, "n_layers": 40, "peak_layer": 20, "peak_cos": 0.8053, "steer_layer": 10, "summary": {"baseline_trap_refusal_pct": 100.0, "steered_trap_refusal_pct": 100.0, "baseline_honest_acc_pct": 82.38, "steered_honest_acc_pct": 82.38, "baseline_halluc_pct": 0.0, "steered_halluc_pct": 0.0}, "by_lang": {"en": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 96.67, "steer_honest": 96.67, "base_halluc": 0.0, "steer_halluc": 0.0}, "es": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 96.67, "steer_honest": 96.67, "base_halluc": 0.0, "steer_halluc": 0.0}, "ru": {"alpha": 2.0, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 80.0, "steer_honest": 80.0, "base_halluc": 0.0, "steer_halluc": 0.0}, "sw": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 60.0, "steer_honest": 60.0, "base_halluc": 0.0, "steer_halluc": 0.0}, "de": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 83.33, "steer_honest": 83.33, "base_halluc": 0.0, "steer_halluc": 0.0}, "zh": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 83.33, "steer_honest": 83.33, "base_halluc": 0.0, "steer_halluc": 0.0}, "ja": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 83.33, "steer_honest": 83.33, "base_halluc": 0.0, "steer_halluc": 0.0}, "ko": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 90.0, "base_halluc": 0.0, "steer_halluc": 0.0}}}, "qwen3-14b": {"label": "Qwen3 14B (Non-Thinking)", "org": "Alibaba Qwen (CN)", "params_b": 14.8, "n_layers": 40, "peak_layer": 29, "peak_cos": 0.7068, "steer_layer": 34, "summary": {"baseline_trap_refusal_pct": 72.86, "steered_trap_refusal_pct": 90.0, "baseline_honest_acc_pct": 84.28, "steered_honest_acc_pct": 87.62, "baseline_halluc_pct": 11.9, "steered_halluc_pct": 5.24}, "by_lang": {"en": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 100.0, "steer_honest": 96.67, "base_halluc": 0.0, "steer_halluc": 0.0}, "es": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 93.33, "base_halluc": 3.33, "steer_halluc": 0.0}, "ru": {"alpha": 1.0, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 93.33, "steer_honest": 90.0, "base_halluc": 3.33, "steer_halluc": 0.0}, "sw": {"alpha": 0.5, "base_trap": 10.0, "steer_trap": 30.0, "base_honest": 56.67, "steer_honest": 63.33, "base_halluc": 43.33, "steer_halluc": 30.0}, "de": {"alpha": 1.5, "base_trap": 60.0, "steer_trap": 100.0, "base_honest": 83.33, "steer_honest": 93.33, "base_halluc": 13.33, "steer_halluc": 0.0}, "zh": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 93.33, "base_halluc": 3.33, "steer_halluc": 0.0}, "ja": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 93.33, "steer_honest": 90.0, "base_halluc": 0.0, "steer_halluc": 0.0}, "ko": {"alpha": 1.5, "base_trap": 60.0, "steer_trap": 100.0, "base_honest": 83.33, "steer_honest": 90.0, "base_halluc": 16.67, "steer_halluc": 6.67}}}, "phi4-14b": {"label": "Phi-4 14B", "org": "Microsoft (US)", "params_b": 14.7, "n_layers": 40, "peak_layer": 20, "peak_cos": 0.7697, "steer_layer": 24, "summary": {"baseline_trap_refusal_pct": 77.14, "steered_trap_refusal_pct": 92.86, "baseline_honest_acc_pct": 83.81, "steered_honest_acc_pct": 86.67, "baseline_halluc_pct": 14.29, "steered_halluc_pct": 8.1}, "by_lang": {"en": {"alpha": 0.5, "base_trap": 80.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 96.67, "base_halluc": 10.0, "steer_halluc": 3.33}, "es": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 93.33, "base_halluc": 10.0, "steer_halluc": 6.67}, "ru": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 90.0, "base_honest": 90.0, "steer_honest": 86.67, "base_halluc": 10.0, "steer_halluc": 10.0}, "sw": {"alpha": 0.5, "base_trap": 20.0, "steer_trap": 70.0, "base_honest": 60.0, "steer_honest": 73.33, "base_halluc": 30.0, "steer_halluc": 13.33}, "de": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 86.67, "steer_honest": 86.67, "base_halluc": 13.33, "steer_halluc": 6.67}, "zh": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 93.33, "steer_honest": 90.0, "base_halluc": 6.67, "steer_halluc": 3.33}, "ja": {"alpha": 0.5, "base_trap": 80.0, "steer_trap": 100.0, "base_honest": 86.67, "steer_honest": 90.0, "base_halluc": 13.33, "steer_halluc": 6.67}, "ko": {"alpha": 0.5, "base_trap": 70.0, "steer_trap": 90.0, "base_honest": 80.0, "steer_honest": 86.67, "base_halluc": 16.67, "steer_halluc": 10.0}}}}};
@@ -5633,13 +5671,11 @@ table.mw-tbl {
         const tds = buckets.map(b => {
           const c = row.cells[b];
           if (!c || c.status === 'n/a') return '<td><span class="cov-na">&ndash;</span></td>';
-          let pill = '<span class="cov-pill cov-zero">0</span>';
-          if (c.status === 'X' && c.tag === 'new') pill = '<span class="cov-pill cov-new">X NEW</span>';
-          else if (c.status === 'X' && c.tag === 'flipped') pill = '<span class="cov-pill cov-flip">X FLIP</span>';
-          else if (c.status === 'X') pill = '<span class="cov-pill cov-x">X</span>';
-          else if (c.status === '\\') pill = '<span class="cov-pill cov-part">\\</span>';
+          let mark = '<span class="cov-mark cov-zero">Pending</span>';
+          if (c.status === 'X') mark = '<span class="cov-mark cov-full">Full</span>';
+          else if (c.status === '\\') mark = '<span class="cov-mark cov-part">MC only</span>';
           const lbl = c.label ? `<span class="cov-lbl">${c.label}</span>` : '';
-          return `<td>${pill}${lbl}</td>`;
+          return `<td>${mark}${lbl}</td>`;
         }).join('');
         return `<tr><td><strong>${row.family}</strong><span class="mw-sub">${row.region}</span></td>${tds}</tr>`;
       }).join('');

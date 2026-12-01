@@ -1,6 +1,6 @@
 {
   "title": "DeseretBench Full-Neon Pure-Pitman Reading Pack",
-  "method": "6x Red/Blue/Gold EDT Stroke-Thickness Strips + Green Baseline Rule + Interactive 1852/1858 Phonetic Dictionary Solver",
+  "method": "6x Red/Blue/Gold EDT Stroke-Thickness Strips + Green Baseline Rule + Deterministic 1852/1858 Phonetic Dictionary Solver",
   "phase1_blind_benchmark": {
     "overall": {
       "n": 10,
@@ -35,7 +35,7 @@
       },
       "pitman_pure_v4_neural": {
         "token_f1": 0.1977,
-        "note": "Best local/Colab trained neural baseline"
+        "note": "Prior local neural baseline"
       },
       "neon_pitman_cracker_blind": {
         "token_f1": 0.8283,
@@ -174,13 +174,18 @@
       "collection": "job_smith_1853",
       "manuscript": "Job Smith 1853 British Mission Journal (BYU MSS 881, p. 46 / p007)",
       "date_header": "Conference at Wellingborough, Oct. 2nd, 1853 (Line 1)",
-      "edition": "1852 (9th Ed. Pitman: pos 1 = IY/IH/the, pos 2 = EY/EH/a)",
+      "edition": "1852 (9th Ed. Pitman: pos 1 = ee/ih/the, pos 2 = ay/eh/a)",
       "decoded_text": "[? M+T] by O. M. [Dorr/Duel?] [?] the [? P+J] [a] sustain Elder Job Smith as President",
       "readable_highlight": "... Elder Job Smith as President",
-      "confidence": "High on named core (11/16 outlines locked); [?] kept where proper names or clipped strokes remain open",
+      "confidence": "11 of 16 outlines locked on the named core; [?] kept where proper names or clipped strokes remain open.",
+      "web_img": "assets/neon/byu_job_smith_1853_p007_l01_web_3x.webp",
+      "banded_img": "assets/neon/byu_job_smith_1853_p007_l01_crypto_6x_banded.webp",
       "proofs": [
         {
           "num": "#1",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_1_edt.webp",
+          "stroke_names": "Em + Dee/Tee (halved or hooked, 2nd-pos)",
           "obs": "BLUE M arch + RED vertical/hook, pos 2",
           "cands": "met, meeting, morning",
           "chosen": "[? M+T]",
@@ -188,6 +193,9 @@
         },
         {
           "num": "#2",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_2_edt.webp",
+          "stroke_names": "Bee + 1st-pos diphthong (ay) [grammalogue]",
           "obs": "RED B (\\60) + GOLD V diphthong (AY)",
           "cands": "by (B+AY)",
           "chosen": "by",
@@ -195,6 +203,9 @@
         },
         {
           "num": "#3-#4",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_3_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_3_4_edt.webp",
+          "stroke_names": "Longhand initials (O. M.) + Pitman x-stops",
           "obs": "Longhand cursive capitals O. M. (or A. M.) with x stops",
           "cands": "O. M. / A. M. (initials)",
           "chosen": "O. M.",
@@ -202,6 +213,9 @@
         },
         {
           "num": "#5",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_5_edt.webp",
+          "stroke_names": "Dee + Ray + 1st/3rd-pos dash vowel",
           "obs": "RED D (|) + BLUE R_UP (/30) + GOLD dash (AO/UW)",
           "cands": "Dorr, Dore, Duel, Deuel",
           "chosen": "[Dorr/Duel?]",
@@ -209,6 +223,9 @@
         },
         {
           "num": "#7",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_7_edt.webp",
+          "stroke_names": "1st-pos heavy dot [1852 grammalogue: the]",
           "obs": "GOLD heavy dot, pos 1 (1852 scale)",
           "cands": "the",
           "chosen": "the",
@@ -216,6 +233,9 @@
         },
         {
           "num": "#8",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_8_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_8_edt.webp",
+          "stroke_names": "Pee + Jay/Chay + proper-noun double tick",
           "obs": "BLUE P (\\60) + RED J/CH (/60) + double tick (=)",
           "cands": "Page, pledge, motion [proper/special]",
           "chosen": "[? P+J]",
@@ -223,6 +243,9 @@
         },
         {
           "num": "#10",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_10_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_10_edt.webp",
+          "stroke_names": "circle-s + Ess + Tee + En + 2nd-pos heavy dot",
           "obs": "GOLD S-circle + BLUE S + T + N dish + EY dot",
           "cands": "sustain",
           "chosen": "sustain",
@@ -230,6 +253,9 @@
         },
         {
           "num": "#11",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_11_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_11_edt.webp",
+          "stroke_names": "El + Dee + 2nd-pos light dot [pioneer contraction]",
           "obs": "BLUE L (/) + RED D (|) + GOLD EH dot",
           "cands": "Elder (pioneer contraction L+D)",
           "chosen": "Elder",
@@ -237,6 +263,9 @@
         },
         {
           "num": "#12",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_12_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_12_edt.webp",
+          "stroke_names": "Jay + 2nd-pos heavy dash + Bee",
           "obs": "RED J (/60) + GOLD OW dash + RED B (\\60)",
           "cands": "Job (J+OW+B)",
           "chosen": "Job",
@@ -244,6 +273,9 @@
         },
         {
           "num": "#13-#14",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_13_14_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_13_14_edt.webp",
+          "stroke_names": "circle-s + Em + Ith",
           "obs": "GOLD S-circle + BLUE M arch + BLUE TH (() curve",
           "cands": "Smith (S+M+TH)",
           "chosen": "Smith",
@@ -251,6 +283,9 @@
         },
         {
           "num": "#15",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_15_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_15_edt.webp",
+          "stroke_names": "2nd-pos small circle-s [grammalogue: as/has]",
           "obs": "GOLD small circle, pos 2 (1852 scale)",
           "cands": "as, has",
           "chosen": "as",
@@ -258,14 +293,15 @@
         },
         {
           "num": "#16",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_16_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l01_16_edt.webp",
+          "stroke_names": "Pee (r-hook) + 2nd-pos light dot + circle-s + Dee + n-hook (halved: t)",
           "obs": "BLUE PR hook + GOLD EH dot + GOLD S-circle + RED D/NT",
           "cands": "President (PR+S+D+N+T)",
           "chosen": "President",
           "conf": "high"
         }
-      ],
-      "web_img": "assets/neon/byu_job_smith_1853_p007_l01_web_3x.webp",
-      "banded_img": "assets/neon/byu_job_smith_1853_p007_l01_crypto_6x_banded.webp"
+      ]
     },
     {
       "id": "byu_job_smith_1853_p007_l02",
@@ -275,10 +311,15 @@
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "of the Bedfordshire Conference. Carried unanimously.",
       "readable_highlight": "of the Bedfordshire Conference. Carried unanimously.",
-      "confidence": "100% locked across all 7 ink outlines on the line",
+      "confidence": "All 7 ink outlines locked across the line.",
+      "web_img": "assets/neon/byu_job_smith_1853_p007_l02_web_3x.webp",
+      "banded_img": "assets/neon/byu_job_smith_1853_p007_l02_crypto_6x_banded.webp",
       "proofs": [
         {
           "num": "#1",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l02_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l02_1_edt.webp",
+          "stroke_names": "1st-pos light oblique dash [grammalogue: of]",
           "obs": "MAGENTA light \\ dash, pos 1",
           "cands": "of",
           "chosen": "of",
@@ -286,6 +327,9 @@
         },
         {
           "num": "#2",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l02_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l02_2_edt.webp",
+          "stroke_names": "1st-pos heavy dot [1852 grammalogue: the]",
           "obs": "GOLD heavy dot, pos 1 (1852)",
           "cands": "the",
           "chosen": "the",
@@ -293,6 +337,9 @@
         },
         {
           "num": "#3",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l02_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l02_3_edt.webp",
+          "stroke_names": "Bee + Dee + Ef + Ray + Ish + proper-noun ticks",
           "obs": "RED B (\\60) + D + F + R + SH + proper-noun ticks",
           "cands": "Bedfordshire, Bedford",
           "chosen": "Bedfordshire",
@@ -300,6 +347,9 @@
         },
         {
           "num": "#4",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l02_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l02_4_edt.webp",
+          "stroke_names": "con- prefix dot + Ef + Ray + n-hook + circle-s + Pitman x-stop",
           "obs": "GOLD con- prefix dot + BLUE F + R_UP + N-hook + S-circle + RED x",
           "cands": "Conference.",
           "chosen": "Conference.",
@@ -307,6 +357,9 @@
         },
         {
           "num": "#5",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l02_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l02_5_edt.webp",
+          "stroke_names": "Kay + Ray + Dee + 3rd-pos light dot + 1st-pos light dot",
           "obs": "BLUE K (--) + BLUE R_UP (/30) + RED D (|) + GOLD dots",
           "cands": "Carried (K+R+D)",
           "chosen": "Carried",
@@ -314,6 +367,9 @@
         },
         {
           "num": "#6",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l02_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l02_6_edt.webp",
+          "stroke_names": "En + En + Em + circle-s + El",
           "obs": "BLUE N + N + M + GOLD S-circle + BLUE L (/)",
           "cands": "unanimously (Y+N+N+M+S+L)",
           "chosen": "unanimously",
@@ -321,14 +377,15 @@
         },
         {
           "num": "#7",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l02_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l02_7_edt.webp",
+          "stroke_names": "Pitman x-stop (baseline full stop)",
           "obs": "RED x cross on baseline",
           "cands": "full stop (.)",
           "chosen": ".",
           "conf": "high"
         }
-      ],
-      "web_img": "assets/neon/byu_job_smith_1853_p007_l02_web_3x.webp",
-      "banded_img": "assets/neon/byu_job_smith_1853_p007_l02_crypto_6x_banded.webp"
+      ]
     },
     {
       "id": "byu_job_smith_1853_p007_l14",
@@ -338,10 +395,15 @@
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "Commenced 1/2 past 2. Meeting opened by singing, prayer by President Smith.",
       "readable_highlight": "Commenced 1/2 past 2. Meeting opened by singing, prayer by President Smith.",
-      "confidence": "100% locked across all 14 ink outlines (complete historical sentence!)",
+      "confidence": "All 14 ink outlines locked across a complete historical sentence.",
+      "web_img": "assets/neon/byu_job_smith_1853_p007_l14_web_3x.webp",
+      "banded_img": "assets/neon/byu_job_smith_1853_p007_l14_crypto_6x_banded.webp",
       "proofs": [
         {
           "num": "#1",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_1_edt.webp",
+          "stroke_names": "com- prefix dot + Em + En + circle-s + halving (t/d)",
           "obs": "Faint com- dot + BLUE/RED M + N dish + S-circle (halved)",
           "cands": "Commenced (K+M+N+S+T)",
           "chosen": "Commenced",
@@ -349,6 +411,9 @@
         },
         {
           "num": "#2",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_2_edt.webp",
+          "stroke_names": "Longhand fraction (1/2)",
           "obs": "Longhand fraction 1/2",
           "cands": "1/2 (half)",
           "chosen": "1/2",
@@ -356,6 +421,9 @@
         },
         {
           "num": "#3",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_3_edt.webp",
+          "stroke_names": "Pee + st-loop + 3rd-pos light dot (1852 scale)",
           "obs": "BLUE P (\\60) + GOLD ST-loop + GOLD 3rd-place dot (AE/AA in 1852)",
           "cands": "past (P+AE+ST)",
           "chosen": "past",
@@ -363,6 +431,9 @@
         },
         {
           "num": "#4-#5",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_4_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_4_5_edt.webp",
+          "stroke_names": "Longhand numeral (2) + Pitman x-stop",
           "obs": "Longhand numeral 2 + GOLD x stop",
           "cands": "2.",
           "chosen": "2.",
@@ -370,6 +441,9 @@
         },
         {
           "num": "#6",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_6_edt.webp",
+          "stroke_names": "Em (halved: t) + 1st-pos heavy dot + final -ing dot",
           "obs": "BLUE halved M arch (MT) + GOLD IY dot (pos 1) + GOLD final -ing dot",
           "cands": "Meeting (M+IY+T+ing)",
           "chosen": "Meeting",
@@ -377,6 +451,9 @@
         },
         {
           "num": "#7",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_7_edt.webp",
+          "stroke_names": "2nd-pos heavy dash + Pee + n-hook + Dee",
           "obs": "BLUE P (\\) + RED N-loop/D + GOLD OW dash",
           "cands": "opened (OW+P+N+D)",
           "chosen": "opened",
@@ -384,6 +461,9 @@
         },
         {
           "num": "#8",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_8_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_8_edt.webp",
+          "stroke_names": "Bee (1st-pos heavy) [grammalogue: by]",
           "obs": "RED B (\\60 heavy)",
           "cands": "by (B pos 1)",
           "chosen": "by",
@@ -391,6 +471,9 @@
         },
         {
           "num": "#9",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_9_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_9_edt.webp",
+          "stroke_names": "circle-s + Ing + comma",
           "obs": "GOLD S-circle + BLUE/RED NG dish + comma",
           "cands": "singing,",
           "chosen": "singing,",
@@ -398,6 +481,9 @@
         },
         {
           "num": "#10",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_10_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_10_edt.webp",
+          "stroke_names": "Pee (r-hook) + 2nd-pos heavy dot + Ar",
           "obs": "BLUE PR initial R-hook + GOLD EY dot + BLUE/RED R_DOWN",
           "cands": "prayer (P+R+EY+R)",
           "chosen": "prayer",
@@ -405,6 +491,9 @@
         },
         {
           "num": "#11",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_11_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_11_edt.webp",
+          "stroke_names": "Bee + 1st-pos diphthong (ay) [grammalogue]",
           "obs": "RED B (\\60) + GOLD V diphthong (AY)",
           "cands": "by (B+AY)",
           "chosen": "by",
@@ -412,6 +501,9 @@
         },
         {
           "num": "#12",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_12_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_12_edt.webp",
+          "stroke_names": "Pee (r-hook) + circle-s + Dee + n-hook (halved: t)",
           "obs": "BLUE PR + GOLD S-circle + RED D/NT + dot",
           "cands": "President",
           "chosen": "President",
@@ -419,14 +511,15 @@
         },
         {
           "num": "#13-#14",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_13_14_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l14_13_14_edt.webp",
+          "stroke_names": "circle-s + Em + 1st-pos light dot + Ith + Pitman x-stop",
           "obs": "GOLD S-circle + BLUE M + GOLD IH dot + BLUE TH + GOLD x",
           "cands": "Smith.",
           "chosen": "Smith.",
           "conf": "high"
         }
-      ],
-      "web_img": "assets/neon/byu_job_smith_1853_p007_l14_web_3x.webp",
-      "banded_img": "assets/neon/byu_job_smith_1853_p007_l14_crypto_6x_banded.webp"
+      ]
     },
     {
       "id": "byu_job_smith_1853_p007_l15",
@@ -436,10 +529,15 @@
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "Proposed by President Smith and seconded by Elder [B-R-S-N?] that we sustain Elder",
       "readable_highlight": "Proposed by President Smith and seconded by Elder [B-R-S-N?] that we sustain Elder",
-      "confidence": "13/14 outlines locked; surname #10 kept phonetically bounded [B-R-S-N?]",
+      "confidence": "13 of 14 outlines locked; surname #10 kept phonetically bounded [B-R-S-N?].",
+      "web_img": "assets/neon/byu_job_smith_1853_p007_l15_web_3x.webp",
+      "banded_img": "assets/neon/byu_job_smith_1853_p007_l15_crypto_6x_banded.webp",
       "proofs": [
         {
           "num": "#1",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_1_edt.webp",
+          "stroke_names": "Pee (r-hook) + Pee + st-loop (voiced -zd) + 2nd-pos heavy dashes",
           "obs": "BLUE PR + P + GOLD ST/ZD-loop + two OW dashes",
           "cands": "Proposed (P+R+OW+P+OW+Z+D)",
           "chosen": "Proposed",
@@ -447,6 +545,9 @@
         },
         {
           "num": "#2",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_2_edt.webp",
+          "stroke_names": "Bee + 1st-pos diphthong (ay) [grammalogue]",
           "obs": "RED B + GOLD V diphthong (AY)",
           "cands": "by",
           "chosen": "by",
@@ -454,6 +555,9 @@
         },
         {
           "num": "#3",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_3_edt.webp",
+          "stroke_names": "Pee (r-hook) + circle-s + Dee + n-hook (halved: t)",
           "obs": "BLUE PR + GOLD S-circle + RED D/NT",
           "cands": "President",
           "chosen": "President",
@@ -461,6 +565,9 @@
         },
         {
           "num": "#4",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_4_edt.webp",
+          "stroke_names": "circle-s + Em + Ith",
           "obs": "GOLD S-circle + BLUE M + TH",
           "cands": "Smith",
           "chosen": "Smith",
@@ -468,6 +575,9 @@
         },
         {
           "num": "#5",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_5_edt.webp",
+          "stroke_names": "2nd-pos light dot [1852 grammalogue: and]",
           "obs": "GOLD light dot, pos 2 (1852)",
           "cands": "and",
           "chosen": "and",
@@ -475,6 +585,9 @@
         },
         {
           "num": "#6",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_6_edt.webp",
+          "stroke_names": "circle-s + Kay + En + Dee (halved: d) + vowel dots",
           "obs": "GOLD S-circle + BLUE K + N + RED halved D (DD) + dots",
           "cands": "seconded (S+K+N+D+D)",
           "chosen": "seconded",
@@ -482,6 +595,9 @@
         },
         {
           "num": "#8",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_8_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_8_edt.webp",
+          "stroke_names": "Bee + 1st-pos diphthong (ay) [grammalogue]",
           "obs": "RED B + GOLD V (AY)",
           "cands": "by",
           "chosen": "by",
@@ -489,6 +605,9 @@
         },
         {
           "num": "#9",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_9_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_9_edt.webp",
+          "stroke_names": "El + 2nd-pos light dot + Dee [pioneer contraction]",
           "obs": "BLUE L + GOLD EH dot + RED D",
           "cands": "Elder",
           "chosen": "Elder",
@@ -496,6 +615,9 @@
         },
         {
           "num": "#10",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_10_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_10_edt.webp",
+          "stroke_names": "Bee + Ray + circle-s + En + dash vowel",
           "obs": "RED B (\\60) + BLUE R_UP + GOLD S-circle + BLUE N + dash",
           "cands": "Benson, Beeson, Branson, Batson (B+R?+S+N)",
           "chosen": "[B-R-S-N?]",
@@ -503,6 +625,9 @@
         },
         {
           "num": "#11",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_11_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_11_edt.webp",
+          "stroke_names": "Thee (halved: t, 1st-pos) [grammalogue: that]",
           "obs": "RED halved DH (() curve",
           "cands": "that",
           "chosen": "that",
@@ -510,6 +635,9 @@
         },
         {
           "num": "#12",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_12_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_12_edt.webp",
+          "stroke_names": "1st-pos Way semicircle [grammalogue: we]",
           "obs": "GOLD open-right semicircle/angle, pos 1",
           "cands": "we",
           "chosen": "we",
@@ -517,6 +645,9 @@
         },
         {
           "num": "#13",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_13_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_13_edt.webp",
+          "stroke_names": "circle-s + Ess + Tee + En + 2nd-pos heavy dot",
           "obs": "GOLD S-circle + BLUE S + T + N dish + EY dot",
           "cands": "sustain",
           "chosen": "sustain",
@@ -524,14 +655,15 @@
         },
         {
           "num": "#14",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_14_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l15_14_edt.webp",
+          "stroke_names": "El + 2nd-pos light dot + Dee [pioneer contraction]",
           "obs": "BLUE L + GOLD EH dot + RED D",
           "cands": "Elder",
           "chosen": "Elder",
           "conf": "high"
         }
-      ],
-      "web_img": "assets/neon/byu_job_smith_1853_p007_l15_web_3x.webp",
-      "banded_img": "assets/neon/byu_job_smith_1853_p007_l15_crypto_6x_banded.webp"
+      ]
     },
     {
       "id": "byu_job_smith_1853_p007_l16",
@@ -541,10 +673,15 @@
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "Samuel [Parks/Perks?] as President of the [? Branch name] Branch. Carried.",
       "readable_highlight": "Samuel [Parks/Perks?] as President of the [? Branch name] Branch. Carried.",
-      "confidence": "11/13 outlines locked; surname #3 and local branch name #8 transparently marked",
+      "confidence": "11 of 13 outlines locked; surname #3 and local branch name #8 kept transparently marked.",
+      "web_img": "assets/neon/byu_job_smith_1853_p007_l16_web_3x.webp",
+      "banded_img": "assets/neon/byu_job_smith_1853_p007_l16_crypto_6x_banded.webp",
       "proofs": [
         {
           "num": "#1-#2",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_1_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_1_2_edt.webp",
+          "stroke_names": "circle-s + Em + 3rd-pos light dot + El",
           "obs": "GOLD S-circle + BLUE M + GOLD AE dot + BLUE L (/)",
           "cands": "Samuel (S+AE+M+Y+L)",
           "chosen": "Samuel",
@@ -552,6 +689,9 @@
         },
         {
           "num": "#3",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_3_edt.webp",
+          "stroke_names": "Pee + Ray + dot vowel + Kay + circle-s",
           "obs": "BLUE P (\\) + BLUE R_UP (/) + GOLD dot + BLUE K (--) + GOLD S-circle",
           "cands": "Parks, Perks, Prince (P+R+K/N+S)",
           "chosen": "[Parks/Perks?]",
@@ -559,6 +699,9 @@
         },
         {
           "num": "#4",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_4_edt.webp",
+          "stroke_names": "2nd-pos small circle-s [grammalogue: as/has]",
           "obs": "GOLD small circle, pos 2",
           "cands": "as",
           "chosen": "as",
@@ -566,6 +709,9 @@
         },
         {
           "num": "#5",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_5_edt.webp",
+          "stroke_names": "Pee (r-hook) + circle-s + Dee + n-hook (halved: t)",
           "obs": "BLUE PR + GOLD S-circle + RED D/NT",
           "cands": "President",
           "chosen": "President",
@@ -573,6 +719,9 @@
         },
         {
           "num": "#6",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_6_edt.webp",
+          "stroke_names": "1st-pos light oblique dash [grammalogue: of]",
           "obs": "GOLD light \\ dash, pos 1",
           "cands": "of",
           "chosen": "of",
@@ -580,6 +729,9 @@
         },
         {
           "num": "#7",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_7_edt.webp",
+          "stroke_names": "1st-pos heavy dot [1852 grammalogue: the]",
           "obs": "GOLD heavy dot, pos 1 (1852)",
           "cands": "the",
           "chosen": "the",
@@ -587,6 +739,9 @@
         },
         {
           "num": "#8-#9",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_8_9_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_8_9_edt.webp",
+          "stroke_names": "Way/El + En/Ing + Em/Bee + Dee (compound proper noun)",
           "obs": "Multi-stroke proper noun (W/L + N/NG + M/B + D)",
           "cands": "Wellingborough / local Bedfordshire branch",
           "chosen": "[? Branch name]",
@@ -594,6 +749,9 @@
         },
         {
           "num": "#10-#11",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_10_11_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_10_11_edt.webp",
+          "stroke_names": "Bee (r-hook) + En + 3rd-pos light dot + Chay + Pitman x-stop",
           "obs": "RED BR hook + BLUE N dish + GOLD dot + BLUE CH (/60) + RED x",
           "cands": "Branch. (B+R+AE+N+CH)",
           "chosen": "Branch.",
@@ -601,14 +759,15 @@
         },
         {
           "num": "#12-#13",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_12_13_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l16_12_13_edt.webp",
+          "stroke_names": "Kay + Ray + Dee + Pitman x-stop",
           "obs": "BLUE K (--) + BLUE R_UP (/) + RED D (|) + RED x",
           "cands": "Carried. (K+R+D)",
           "chosen": "Carried.",
           "conf": "high"
         }
-      ],
-      "web_img": "assets/neon/byu_job_smith_1853_p007_l16_web_3x.webp",
-      "banded_img": "assets/neon/byu_job_smith_1853_p007_l16_crypto_6x_banded.webp"
+      ]
     },
     {
       "id": "byu_job_smith_1853_p007_l17",
@@ -618,10 +777,15 @@
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "Also proposed and seconded that we sustain Elder Samuel [B-R-S-N?] as President of",
       "readable_highlight": "Also proposed and seconded that we sustain Elder Samuel [B-R-S-N?] as President of",
-      "confidence": "16/17 outlines locked (repeats verified sustaining template cleanly!)",
+      "confidence": "16 of 17 outlines locked (repeats verified sustaining template cleanly).",
+      "web_img": "assets/neon/byu_job_smith_1853_p007_l17_web_3x.webp",
+      "banded_img": "assets/neon/byu_job_smith_1853_p007_l17_crypto_6x_banded.webp",
       "proofs": [
         {
           "num": "#1",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_1_edt.webp",
+          "stroke_names": "El + Ess + 2nd-pos heavy dash",
           "obs": "BLUE L (/) + S ()) + GOLD OW dash",
           "cands": "Also (L+S+OW)",
           "chosen": "Also",
@@ -629,6 +793,9 @@
         },
         {
           "num": "#2",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_2_edt.webp",
+          "stroke_names": "Pee (r-hook) + Pee + st-loop (voiced -zd) + 2nd-pos heavy dashes",
           "obs": "BLUE PR + P + GOLD ST/ZD-loop + two OW dashes",
           "cands": "proposed",
           "chosen": "proposed",
@@ -636,6 +803,9 @@
         },
         {
           "num": "#3",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_3_edt.webp",
+          "stroke_names": "2nd-pos light dot [1852 grammalogue: and]",
           "obs": "GOLD light dot, pos 2 (1852)",
           "cands": "and",
           "chosen": "and",
@@ -643,6 +813,9 @@
         },
         {
           "num": "#4",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_4_edt.webp",
+          "stroke_names": "circle-s + Kay + En + Dee (halved: d) + vowel dots",
           "obs": "GOLD S-circle + BLUE K + N + RED DD + dots",
           "cands": "seconded",
           "chosen": "seconded",
@@ -650,6 +823,9 @@
         },
         {
           "num": "#5",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_5_edt.webp",
+          "stroke_names": "Thee (halved: t, 1st-pos) [grammalogue: that]",
           "obs": "RED halved DH (() curve",
           "cands": "that",
           "chosen": "that",
@@ -657,6 +833,9 @@
         },
         {
           "num": "#6",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_6_edt.webp",
+          "stroke_names": "1st-pos Way semicircle [grammalogue: we]",
           "obs": "GOLD semicircle/angle, pos 1",
           "cands": "we",
           "chosen": "we",
@@ -664,6 +843,9 @@
         },
         {
           "num": "#7",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_7_edt.webp",
+          "stroke_names": "circle-s + Ess + Tee + n-hook",
           "obs": "GOLD S-circle + S + T + N-hook",
           "cands": "sustain",
           "chosen": "sustain",
@@ -671,6 +853,9 @@
         },
         {
           "num": "#8-#10",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_8_10_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_8_10_edt.webp",
+          "stroke_names": "El + 2nd-pos light dot + Dee [pioneer contraction]",
           "obs": "BLUE L + GOLD EH dot + RED D",
           "cands": "Elder",
           "chosen": "Elder",
@@ -678,6 +863,9 @@
         },
         {
           "num": "#11-#12",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_11_12_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_11_12_edt.webp",
+          "stroke_names": "circle-s + Em + El",
           "obs": "GOLD S-circle + BLUE M + L",
           "cands": "Samuel",
           "chosen": "Samuel",
@@ -685,6 +873,9 @@
         },
         {
           "num": "#13",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_13_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_13_edt.webp",
+          "stroke_names": "Bee + Ray + circle-s + En",
           "obs": "RED B + BLUE R_UP + GOLD S-circle + BLUE N",
           "cands": "Beeson, Benson, Branson (same surname as l15 #10)",
           "chosen": "[B-R-S-N?]",
@@ -692,6 +883,9 @@
         },
         {
           "num": "#14",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_14_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_14_edt.webp",
+          "stroke_names": "2nd-pos small circle-s [grammalogue: as/has]",
           "obs": "GOLD small circle, pos 2",
           "cands": "as",
           "chosen": "as",
@@ -699,6 +893,9 @@
         },
         {
           "num": "#15-#16",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_15_16_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_15_16_edt.webp",
+          "stroke_names": "Pee (r-hook) + circle-s + Dee + n-hook (halved: t)",
           "obs": "BLUE PR + GOLD S-circle + RED D/NT",
           "cands": "President",
           "chosen": "President",
@@ -706,14 +903,15 @@
         },
         {
           "num": "#17",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_17_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p007_l17_17_edt.webp",
+          "stroke_names": "1st-pos light oblique dash [grammalogue: of]",
           "obs": "BLUE/RED light \\ dash, pos 1",
           "cands": "of",
           "chosen": "of",
           "conf": "high"
         }
-      ],
-      "web_img": "assets/neon/byu_job_smith_1853_p007_l17_web_3x.webp",
-      "banded_img": "assets/neon/byu_job_smith_1853_p007_l17_crypto_6x_banded.webp"
+      ]
     },
     {
       "id": "byu_job_smith_1853_p005_l04",
@@ -723,10 +921,15 @@
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "from Elder [Dorr/Duel?]. Monday 26th [in] to [? W-N-B-R] to from [a] [? K+S] of [? PR+AY+R] [? B+D+N]",
       "readable_highlight": "from Elder [Dorr/Duel?]. Monday 26th ...",
-      "confidence": "Calendar-verified! Sept 26, 1853 was indeed Monday; opening 7 outlines locked, trailing 4 outlines kept marked",
+      "confidence": "Calendar-verified: Sept. 26, 1853 fell on Monday. Opening 7 outlines locked; trailing outlines kept marked.",
+      "web_img": "assets/neon/byu_job_smith_1853_p005_l04_web_3x.webp",
+      "banded_img": "assets/neon/byu_job_smith_1853_p005_l04_crypto_6x_banded.webp",
       "proofs": [
         {
           "num": "#1",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_1_edt.webp",
+          "stroke_names": "Ef (r-hook, 2nd-pos) [grammalogue: from]",
           "obs": "BLUE FR initial R-hook curve",
           "cands": "from",
           "chosen": "from",
@@ -734,6 +937,9 @@
         },
         {
           "num": "#2",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_2_edt.webp",
+          "stroke_names": "El + 2nd-pos light dot + Dee [pioneer contraction]",
           "obs": "BLUE L + GOLD EH dot + RED D",
           "cands": "Elder",
           "chosen": "Elder",
@@ -741,6 +947,9 @@
         },
         {
           "num": "#3-#4",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_3_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_3_4_edt.webp",
+          "stroke_names": "Dee + Ray + dash vowel + Pitman x-stop",
           "obs": "RED D + BLUE R_UP + GOLD dash + RED x",
           "cands": "Dorr, Duel (same Elder as p007)",
           "chosen": "[Dorr/Duel?].",
@@ -748,13 +957,19 @@
         },
         {
           "num": "#5",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_5_edt.webp",
+          "stroke_names": "Em + n-hook + Dee + 2nd-pos heavy dot",
           "obs": "BLUE M + N-hook + RED D (|) + GOLD EY dot",
-          "cands": "Monday (M+AH+N+D+EY; Sept 26, 1853 was Monday!)",
+          "cands": "Monday (M+AH+N+D+EY; Sept 26, 1853 was Monday)",
           "chosen": "Monday",
           "conf": "high"
         },
         {
           "num": "#6-#7",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_6_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_6_7_edt.webp",
+          "stroke_names": "Longhand numeral (26) + Ith",
           "obs": "Longhand 26 + BLUE TH (() curve",
           "cands": "26th",
           "chosen": "26th",
@@ -762,6 +977,9 @@
         },
         {
           "num": "#8",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_8_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_8_edt.webp",
+          "stroke_names": "En (1st-pos) + dot vowel [grammalogue: in]",
           "obs": "BLUE N dish + GOLD dot",
           "cands": "in, went, morning",
           "chosen": "[in]",
@@ -769,6 +987,9 @@
         },
         {
           "num": "#9",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_9_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_9_edt.webp",
+          "stroke_names": "2nd-pos light oblique dash [grammalogue: to]",
           "obs": "GOLD light \\ dash, pos 2",
           "cands": "to",
           "chosen": "to",
@@ -776,6 +997,9 @@
         },
         {
           "num": "#10",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_10_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_10_edt.webp",
+          "stroke_names": "Way/Ith + En + Bee + Ray (place-name compound)",
           "obs": "RED/BLUE multi-stroke place name (W/TH + N + B + R_UP)",
           "cands": "Wellingborough / Northampton / Bedford",
           "chosen": "[? W-N-B-R]",
@@ -783,6 +1007,9 @@
         },
         {
           "num": "#11",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_11_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_11_edt.webp",
+          "stroke_names": "2nd-pos light oblique dash [grammalogue: to]",
           "obs": "RED/BLUE \\ dash, pos 2",
           "cands": "to",
           "chosen": "to",
@@ -790,6 +1017,9 @@
         },
         {
           "num": "#12-#13",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_12_13_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_12_13_edt.webp",
+          "stroke_names": "Ef (r-hook, 2nd-pos) [grammalogue: from]",
           "obs": "BLUE FR hook curve",
           "cands": "from",
           "chosen": "from",
@@ -797,6 +1027,9 @@
         },
         {
           "num": "#16",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_16_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_16_edt.webp",
+          "stroke_names": "1st-pos light oblique dash [grammalogue: of]",
           "obs": "GOLD \\ dash, pos 1",
           "cands": "of",
           "chosen": "of",
@@ -804,27 +1037,33 @@
         },
         {
           "num": "#17-#18",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_17_18_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p005_l04_17_18_edt.webp",
+          "stroke_names": "Pee (r-hook) + diphthong (ay) + Ar; Bee + Dee + En",
           "obs": "BLUE PR + V diphthong + R; RED B + D + N",
           "cands": "prayer/brother; bidden/burden/Bedford",
           "chosen": "[? PR+AY+R] [? B+D+N]",
           "conf": "low"
         }
-      ],
-      "web_img": "assets/neon/byu_job_smith_1853_p005_l04_web_3x.webp",
-      "banded_img": "assets/neon/byu_job_smith_1853_p005_l04_crypto_6x_banded.webp"
+      ]
     },
     {
       "id": "byu_job_smith_1853_p010_l02",
       "collection": "job_smith_1853",
       "manuscript": "Job Smith 1853 British Mission Journal (BYU MSS 881, p. 97 / p010)",
-      "date_header": "Prayer (Line 2)",
+      "date_header": "Personal Prayer (Line 2)",
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "[? MP/M] of. I ask thee, O God, if it please thee to deliver me from them, and [? T+AE]",
       "readable_highlight": "I ask thee, O God, if it please thee to deliver me from them,",
-      "confidence": "15/16 core prayer words locked with exact 1852 shading and vowel dots!",
+      "confidence": "15 of 16 core prayer words locked with exact 1852 shading and vowel dots.",
+      "web_img": "assets/neon/byu_job_smith_1853_p010_l02_web_3x.webp",
+      "banded_img": "assets/neon/byu_job_smith_1853_p010_l02_crypto_6x_banded.webp",
       "proofs": [
         {
           "num": "#4",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_4_edt.webp",
+          "stroke_names": "1st-pos diphthong (ay) [grammalogue: I]",
           "obs": "GOLD/RED V diphthong, pos 1",
           "cands": "I",
           "chosen": "I",
@@ -832,6 +1071,9 @@
         },
         {
           "num": "#5",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_5_edt.webp",
+          "stroke_names": "Ess + Kay (1852 unvocalized vowel)",
           "obs": "MAGENTA S ()) + BLUE K (--)",
           "cands": "ask, seek (S+K)",
           "chosen": "ask",
@@ -839,6 +1081,9 @@
         },
         {
           "num": "#6",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_6_edt.webp",
+          "stroke_names": "Thee + 1st-pos heavy dot (1852 scale: ee)",
           "obs": "RED DH (() + GOLD 1st-place dot (IY in 1852)",
           "cands": "thee (DH+IY)",
           "chosen": "thee",
@@ -846,6 +1091,9 @@
         },
         {
           "num": "#7",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_7_edt.webp",
+          "stroke_names": "2nd-pos heavy vertical dash [grammalogue: O/oh]",
           "obs": "RED heavy vertical dash, pos 2",
           "cands": "O, oh, owe",
           "chosen": "O",
@@ -853,6 +1101,9 @@
         },
         {
           "num": "#8",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_8_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_8_edt.webp",
+          "stroke_names": "Gay (halved: d, 1st-pos) [grammalogue: God]",
           "obs": "RED halved G (--), pos 1",
           "cands": "God (halved G pos 1)",
           "chosen": "God",
@@ -860,6 +1111,9 @@
         },
         {
           "num": "#9",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_9_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_9_edt.webp",
+          "stroke_names": "1st-pos light dot (1852 scale: ih) + Ef",
           "obs": "GOLD 1st-place dot (IH in 1852) + BLUE F curve",
           "cands": "if (IH+F)",
           "chosen": "if",
@@ -867,6 +1121,9 @@
         },
         {
           "num": "#10",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_10_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_10_edt.webp",
+          "stroke_names": "Tee (2nd-pos) [grammalogue: it]",
           "obs": "BLUE T (|) vertical, pos 2",
           "cands": "it",
           "chosen": "it",
@@ -874,6 +1131,9 @@
         },
         {
           "num": "#11",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_11_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_11_edt.webp",
+          "stroke_names": "Pee (l-hook) + 1st-pos heavy dot + circle-s",
           "obs": "BLUE PL initial L-hook + GOLD IY dot + GOLD S-circle",
           "cands": "please (P+L+IY+Z)",
           "chosen": "please",
@@ -881,6 +1141,9 @@
         },
         {
           "num": "#12",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_12_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_12_edt.webp",
+          "stroke_names": "Thee (heavy vertical curve) [grammalogue: thee]",
           "obs": "RED DH (() heavy vertical curve",
           "cands": "thee",
           "chosen": "thee",
@@ -888,6 +1151,9 @@
         },
         {
           "num": "#13",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_13_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_13_edt.webp",
+          "stroke_names": "2nd-pos light oblique dash [grammalogue: to]",
           "obs": "RED/light \\ dash, pos 2",
           "cands": "to",
           "chosen": "to",
@@ -895,6 +1161,9 @@
         },
         {
           "num": "#14-#15",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_14_15_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_14_15_edt.webp",
+          "stroke_names": "Dee + El + Vee [grammalogue: deliver]",
           "obs": "RED D (|) + BLUE L (/) + RED V (\\ curve)",
           "cands": "deliver (D+L+V)",
           "chosen": "deliver",
@@ -902,6 +1171,9 @@
         },
         {
           "num": "#16-#17",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_16_17_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_16_17_edt.webp",
+          "stroke_names": "Em + 1st-pos heavy dot (1852 scale: ee)",
           "obs": "BLUE M arch + GOLD 1st-place dot (IY in 1852)",
           "cands": "me (M+IY)",
           "chosen": "me",
@@ -909,6 +1181,9 @@
         },
         {
           "num": "#18",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_18_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_18_edt.webp",
+          "stroke_names": "Ef (r-hook, 2nd-pos) [grammalogue: from]",
           "obs": "BLUE FR initial R-hook curve",
           "cands": "from",
           "chosen": "from",
@@ -916,6 +1191,9 @@
         },
         {
           "num": "#19-#20",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_19_20_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_19_20_edt.webp",
+          "stroke_names": "Thee (2nd-pos) [grammalogue: them] + comma",
           "obs": "RED DH (() curve + comma",
           "cands": "them,",
           "chosen": "them,",
@@ -923,27 +1201,33 @@
         },
         {
           "num": "#21",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_21_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l02_21_edt.webp",
+          "stroke_names": "Upward oblique tick [grammalogue: and]",
           "obs": "RED upward / tick",
           "cands": "and, all",
           "chosen": "and",
           "conf": "med"
         }
-      ],
-      "web_img": "assets/neon/byu_job_smith_1853_p010_l02_web_3x.webp",
-      "banded_img": "assets/neon/byu_job_smith_1853_p010_l02_crypto_6x_banded.webp"
+      ]
     },
     {
       "id": "byu_job_smith_1853_p010_l03",
       "collection": "job_smith_1853",
       "manuscript": "Job Smith 1853 British Mission Journal (BYU MSS 881, p. 97 / p010)",
-      "date_header": "Prayer (Line 3)",
+      "date_header": "Personal Prayer (Line 3)",
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "[? N+K/M+S] my [spirit/servant?] that I may [? V+bar] thee. And that I may [? OW+V+bar] by [? D+K+S], I [? Z+M+AY] to [do?]",
       "readable_highlight": "... my [spirit?] that I may [?] thee. And that I may [?] by ...",
-      "confidence": "Parallel clause structure ('that I may [verb] thee. And that I may [verb] by ...') 100% locked; underlined RED V verb honestly kept [?]",
+      "confidence": "Parallel clause structure ('that I may [verb] thee. And that I may [verb] by ...') locked; underlined verb kept [?].",
+      "web_img": "assets/neon/byu_job_smith_1853_p010_l03_web_3x.webp",
+      "banded_img": "assets/neon/byu_job_smith_1853_p010_l03_crypto_6x_banded.webp",
       "proofs": [
         {
           "num": "#2",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_2_edt.webp",
+          "stroke_names": "Em + 1st-pos diphthong (ay)",
           "obs": "BLUE M arch + GOLD V diphthong (AY)",
           "cands": "my (M+AY)",
           "chosen": "my",
@@ -951,6 +1235,9 @@
         },
         {
           "num": "#3",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_3_edt.webp",
+          "stroke_names": "circle-s + Pee/Ef (r-hook) + Tee/Dee (halved)",
           "obs": "BLUE S-circle + curved F/P + R + T/D",
           "cands": "spirit, servant, suffered",
           "chosen": "[spirit/servant?]",
@@ -958,6 +1245,9 @@
         },
         {
           "num": "#4",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_4_edt.webp",
+          "stroke_names": "Thee (halved: t, 1st-pos) [grammalogue: that]",
           "obs": "RED halved DH (() curve",
           "cands": "that",
           "chosen": "that",
@@ -965,6 +1255,9 @@
         },
         {
           "num": "#5",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_5_edt.webp",
+          "stroke_names": "1st-pos diphthong (ay) [grammalogue: I]",
           "obs": "GOLD V diphthong, pos 1",
           "cands": "I",
           "chosen": "I",
@@ -972,6 +1265,9 @@
         },
         {
           "num": "#6",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_6_edt.webp",
+          "stroke_names": "Em + 2nd-pos heavy dot (ay)",
           "obs": "BLUE M arch + GOLD EY dot (pos 2)",
           "cands": "may (M+EY)",
           "chosen": "may",
@@ -979,6 +1275,9 @@
         },
         {
           "num": "#7",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_7_edt.webp",
+          "stroke_names": "Vee (or thickened Ar + Dee) + horizontal bar",
           "obs": "RED V curve (or thickened RD) + BLUE horizontal bar underneath",
           "cands": "serve/love/obey/overcome (ambiguous bar)",
           "chosen": "[? V+bar]",
@@ -986,6 +1285,9 @@
         },
         {
           "num": "#8-#9",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_8_9_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_8_9_edt.webp",
+          "stroke_names": "Thee (heavy curve) + Pitman x-stop",
           "obs": "RED DH (() + RED x stop",
           "cands": "thee.",
           "chosen": "thee.",
@@ -993,6 +1295,9 @@
         },
         {
           "num": "#10",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_10_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_10_edt.webp",
+          "stroke_names": "2nd-pos light dot [1852 grammalogue: and]",
           "obs": "GOLD light dot, pos 2 (1852)",
           "cands": "And",
           "chosen": "And",
@@ -1000,6 +1305,9 @@
         },
         {
           "num": "#11",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_11_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_11_edt.webp",
+          "stroke_names": "Thee (halved: t, 1st-pos) [grammalogue: that]",
           "obs": "RED halved DH (() curve",
           "cands": "that",
           "chosen": "that",
@@ -1007,6 +1315,9 @@
         },
         {
           "num": "#12",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_12_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_12_edt.webp",
+          "stroke_names": "1st-pos diphthong (ay) [grammalogue: I]",
           "obs": "RED V diphthong, pos 1",
           "cands": "I",
           "chosen": "I",
@@ -1014,6 +1325,9 @@
         },
         {
           "num": "#13",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_13_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_13_edt.webp",
+          "stroke_names": "Em + 2nd-pos heavy dot (ay)",
           "obs": "GOLD/BLUE M arch + GOLD EY dot",
           "cands": "may",
           "chosen": "may",
@@ -1021,6 +1335,9 @@
         },
         {
           "num": "#14",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_14_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_14_edt.webp",
+          "stroke_names": "Vee + 2nd-pos heavy dash + horizontal bar",
           "obs": "RED V curve + GOLD OW dash + BLUE bar",
           "cands": "same root verb as #7",
           "chosen": "[? OW+V+bar]",
@@ -1028,6 +1345,9 @@
         },
         {
           "num": "#15",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_15_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_15_edt.webp",
+          "stroke_names": "Bee + 1st-pos diphthong (ay) [grammalogue]",
           "obs": "RED B + GOLD V diphthong (AY)",
           "cands": "by",
           "chosen": "by",
@@ -1035,6 +1355,9 @@
         },
         {
           "num": "#17",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_17_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_17_edt.webp",
+          "stroke_names": "1st-pos diphthong (ay) [grammalogue: I]",
           "obs": "RED V diphthong, pos 1",
           "cands": "I",
           "chosen": "I",
@@ -1042,14 +1365,15 @@
         },
         {
           "num": "#19",
+          "ink_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_19_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/byu_job_smith_1853_p010_l03_19_edt.webp",
+          "stroke_names": "2nd-pos light oblique dash [grammalogue: to]",
           "obs": "GOLD light \\ dash, pos 2",
           "cands": "to",
           "chosen": "to",
           "conf": "high"
         }
-      ],
-      "web_img": "assets/neon/byu_job_smith_1853_p010_l03_web_3x.webp",
-      "banded_img": "assets/neon/byu_job_smith_1853_p010_l03_crypto_6x_banded.webp"
+      ]
     },
     {
       "id": "talmage_1924_p050_sun8_l03",
@@ -1059,10 +1383,15 @@
       "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
       "decoded_text": "U of U [baccalaureate?] sermon at 4 pm:",
       "readable_highlight": "U of U [baccalaureate?] sermon at 4 pm:",
-      "confidence": "High; corroborated by Talmage's own pencil margin note 'Bac U of U'",
+      "confidence": "High; corroborated by Talmage's own pencil margin note 'Bac U of U'.",
+      "web_img": "assets/neon/talmage_1924_p050_sun8_l03_web_3x.webp",
+      "banded_img": "assets/neon/talmage_1924_p050_sun8_l03_crypto_6x_banded.webp",
       "proofs": [
         {
           "num": "#1",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p050_sun8_l03_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p050_sun8_l03_1_edt.webp",
+          "stroke_names": "Longhand capital (U)",
           "obs": "Longhand capital U",
           "cands": "U (University)",
           "chosen": "U",
@@ -1070,6 +1399,9 @@
         },
         {
           "num": "#2",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p050_sun8_l03_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p050_sun8_l03_2_edt.webp",
+          "stroke_names": "1st-pos light oblique dash [grammalogue: of]",
           "obs": "GOLD light \\ dash, pos 1",
           "cands": "of",
           "chosen": "of",
@@ -1077,6 +1409,9 @@
         },
         {
           "num": "#3",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p050_sun8_l03_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p050_sun8_l03_3_edt.webp",
+          "stroke_names": "Longhand capital (U)",
           "obs": "Longhand capital U",
           "cands": "U (Utah)",
           "chosen": "U",
@@ -1084,6 +1419,9 @@
         },
         {
           "num": "#5",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p050_sun8_l03_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p050_sun8_l03_5_edt.webp",
+          "stroke_names": "Bee/En + circle-s + Kay/Ray [reporting contraction]",
           "obs": "Reporting contraction (N/B + S-circle + K/R)",
           "cands": "baccalaureate / service",
           "chosen": "[baccalaureate?]",
@@ -1091,6 +1429,9 @@
         },
         {
           "num": "#6",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p050_sun8_l03_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p050_sun8_l03_6_edt.webp",
+          "stroke_names": "Ess + 2nd-pos dot + Em + n-hook + dash vowel",
           "obs": "RED/MAGENTA S ()) + GOLD ER dot + BLUE M + N-hook + GOLD dash",
           "cands": "sermon (S+ER+M+N)",
           "chosen": "sermon",
@@ -1098,6 +1439,9 @@
         },
         {
           "num": "#7",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p050_sun8_l03_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p050_sun8_l03_7_edt.webp",
+          "stroke_names": "Tee (1st-pos, 1858 scale) [grammalogue: at]",
           "obs": "BLUE T (|) vertical, pos 1 (1858 scale)",
           "cands": "at",
           "chosen": "at",
@@ -1105,14 +1449,15 @@
         },
         {
           "num": "#8-#9",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p050_sun8_l03_8_9_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p050_sun8_l03_8_9_edt.webp",
+          "stroke_names": "Longhand time notation (4 pm:)",
           "obs": "Longhand '4 pm:'",
           "cands": "4 pm:",
           "chosen": "4 pm:",
           "conf": "high"
         }
-      ],
-      "web_img": "assets/neon/talmage_1924_p050_sun8_l03_web_3x.webp",
-      "banded_img": "assets/neon/talmage_1924_p050_sun8_l03_crypto_6x_banded.webp"
+      ]
     },
     {
       "id": "talmage_1924_p050_tue10_l01",
@@ -1122,10 +1467,15 @@
       "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
       "decoded_text": "Commencement exercises of U of U",
       "readable_highlight": "Commencement exercises of U of U",
-      "confidence": "100% locked across all shorthand + longhand outlines; corroborated by margin note 'Com. U of U'",
+      "confidence": "All shorthand and longhand outlines locked; corroborated by margin note 'Com. U of U'.",
+      "web_img": "assets/neon/talmage_1924_p050_tue10_l01_web_3x.webp",
+      "banded_img": "assets/neon/talmage_1924_p050_tue10_l01_crypto_6x_banded.webp",
       "proofs": [
         {
           "num": "#2",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p050_tue10_l01_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p050_tue10_l01_2_edt.webp",
+          "stroke_names": "com- prefix dot + Em + En + circle-s + n-hook (halved: t)",
           "obs": "GOLD com- prefix dot + RED/BLUE M/N + S-circle + final hook",
           "cands": "Commencement (con/com + M+N+S+M+N+T)",
           "chosen": "Commencement",
@@ -1133,6 +1483,9 @@
         },
         {
           "num": "#4",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p050_tue10_l01_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p050_tue10_l01_4_edt.webp",
+          "stroke_names": "Kay + circle-s + Ray + large circle-ses",
           "obs": "BLUE K (--) + GOLD S-circle + BLUE R_UP + LARGE GOLD SES-circle",
           "cands": "exercises (K+S+R+SES)",
           "chosen": "exercises",
@@ -1140,6 +1493,9 @@
         },
         {
           "num": "#6",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p050_tue10_l01_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p050_tue10_l01_6_edt.webp",
+          "stroke_names": "1st-pos light oblique dash [grammalogue: of]",
           "obs": "GOLD light \\ dash, pos 1",
           "cands": "of",
           "chosen": "of",
@@ -1147,14 +1503,15 @@
         },
         {
           "num": "#7-#8",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p050_tue10_l01_7_8_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p050_tue10_l01_7_8_edt.webp",
+          "stroke_names": "Longhand cursive (U of U)",
           "obs": "Longhand 'U of U'",
           "cands": "U of U",
           "chosen": "U of U",
           "conf": "high"
         }
-      ],
-      "web_img": "assets/neon/talmage_1924_p050_tue10_l01_web_3x.webp",
-      "banded_img": "assets/neon/talmage_1924_p050_tue10_l01_crypto_6x_banded.webp"
+      ]
     },
     {
       "id": "talmage_1927_p090_mon4_l04",
@@ -1164,10 +1521,15 @@
       "edition": "1858+ (Centenary Isaac Pitman)",
       "decoded_text": "Wimbledon tennis tournament.",
       "readable_highlight": "John R. [in?] London ... guest [of?] Ralph J. Pugh, [in?] attending Wimbledon tennis tournament.",
-      "confidence": "100% locked! Exact 1927 Wimbledon Championships week (July 4, 1927 in London!)",
+      "confidence": "All outlines locked; matches the exact 1927 Wimbledon Championships week (July 4, 1927 in London).",
+      "web_img": "assets/neon/talmage_1927_p090_mon4_l04_web_3x.webp",
+      "banded_img": "assets/neon/talmage_1927_p090_mon4_l04_crypto_6x_banded.webp",
       "proofs": [
         {
           "num": "#1",
+          "ink_glyph": "assets/neon/glyphs/talmage_1927_p090_mon4_l04_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1927_p090_mon4_l04_1_edt.webp",
+          "stroke_names": "Longhand cursive (Wimbledon)",
           "obs": "Longhand cursive 'Wimbledon'",
           "cands": "Wimbledon",
           "chosen": "Wimbledon",
@@ -1175,6 +1537,9 @@
         },
         {
           "num": "#2a",
+          "ink_glyph": "assets/neon/glyphs/talmage_1927_p090_mon4_l04_2a_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1927_p090_mon4_l04_2a_edt.webp",
+          "stroke_names": "Tee + 2nd-pos light dot + En + 3rd-pos light dot + circle-s",
           "obs": "BLUE T (|) + GOLD EH dot + BLUE N dish + GOLD IH dot + GOLD S-circle",
           "cands": "tennis (T+EH+N+IH+S)",
           "chosen": "tennis",
@@ -1182,6 +1547,9 @@
         },
         {
           "num": "#2b",
+          "ink_glyph": "assets/neon/glyphs/talmage_1927_p090_mon4_l04_2b_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1927_p090_mon4_l04_2b_edt.webp",
+          "stroke_names": "Tee + Ar/Ray + En + Em (halved with n-hook: -ment)",
           "obs": "BLUE T (|) + R + N dish + M arch halved with N-hook (-ment)",
           "cands": "tournament (T+R+N+M+N+T)",
           "chosen": "tournament",
@@ -1189,14 +1557,15 @@
         },
         {
           "num": "#3",
+          "ink_glyph": "assets/neon/glyphs/talmage_1927_p090_mon4_l04_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1927_p090_mon4_l04_3_edt.webp",
+          "stroke_names": "Pitman x-stop (baseline full stop)",
           "obs": "BLUE x cross on baseline",
           "cands": "full stop (.)",
           "chosen": ".",
           "conf": "high"
         }
-      ],
-      "web_img": "assets/neon/talmage_1927_p090_mon4_l04_web_3x.webp",
-      "banded_img": "assets/neon/talmage_1927_p090_mon4_l04_crypto_6x_banded.webp"
+      ]
     }
   ]
 }
