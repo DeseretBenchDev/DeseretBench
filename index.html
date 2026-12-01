@@ -107,9 +107,9 @@ code {
   font-family: var(--sans);
 }
 .site-topbar-inner {
-  max-width: 1140px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 10px 20px;
+  padding: 10px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -152,14 +152,46 @@ code {
 .site-nav-link.is-accent { color: var(--teal); font-weight: 600; }
 .site-nav-link.is-accent:hover { color: var(--ink); border-bottom-color: var(--teal); }
 
-/* Masthead: open paper, Vignelli hanging summary strip */
+/* Masthead: open paper aligned to the exact same 2-column grid as the essay */
 header.masthead {
   position: relative;
-  padding: 52px 20px 38px;
-  border-bottom: 2px solid var(--ink);
+  padding: 40px 0 32px;
+  border-bottom: 1.5px solid var(--ink);
   background: var(--paper);
 }
-.masthead-inner { position: relative; max-width: 820px; margin: 0 auto; }
+.masthead-inner {
+  position: relative;
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+@media (min-width: 1040px) {
+  .masthead-inner {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+  }
+}
+.masthead-margin {
+  display: none;
+}
+@media (min-width: 1040px) {
+  .masthead-margin {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding-top: 8px;
+    font-family: var(--mono);
+    font-size: 11px;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+}
+.masthead-main { min-width: 0; }
 .hero-kicker {
   display: flex;
   align-items: baseline;
@@ -194,18 +226,18 @@ h1 {
   color: var(--ink);
 }
 .hero-deck {
-  max-width: 660px;
+  max-width: 100%;
   font-size: clamp(1.04rem, 1.9vw, 1.18rem);
-  line-height: 1.56;
+  line-height: 1.58;
   color: var(--muted);
-  margin: 0 0 24px;
+  margin: 0 0 22px;
 }
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 8px 14px;
-  margin-bottom: 30px;
+  margin-bottom: 0;
   font-family: var(--sans);
 }
 .cta-btn {
@@ -233,45 +265,17 @@ h1 {
 }
 .cta-btn.primary:hover { background: var(--oxblood-2); border-color: var(--oxblood-2); color: #fff; }
 
-/* Open-paper 4-column headline strip hanging below a 1.5px rule */
-.stat-ribbon {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px 24px;
-  padding: 16px 0 4px;
-  border-top: 1.5px solid var(--ink);
-  font-family: var(--sans);
-}
-@media (max-width: 720px) { .stat-ribbon { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 18px; } }
-.stat-tile {
-  background: transparent;
-  border: none;
-  padding: 0;
-}
-.stat-num {
-  font-family: var(--mono);
-  font-size: 1.18rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.25;
-  color: var(--ink);
-}
-.stat-tile.amber .stat-num { color: var(--honey-2); }
-.stat-tile.rust .stat-num { color: var(--oxblood); }
-.stat-tile.slate .stat-num { color: var(--slate); }
-.stat-lbl { font-size: 12.2px; color: var(--muted); line-height: 1.42; margin-top: 4px; }
-
 /* Page Grid & TOC */
 .page-grid {
-  max-width: 1120px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 36px 20px 88px;
+  padding: 36px 28px 88px;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 28px;
 }
 @media (min-width: 1040px) {
-  .page-grid { grid-template-columns: 224px minmax(0, 820px); gap: 44px; align-items: start; }
+  .page-grid { grid-template-columns: 210px minmax(0, 1fr); gap: 56px; align-items: start; }
 }
 
 .toc {
@@ -330,7 +334,7 @@ h1 {
 
 /* Chapters & Editorial Prose */
 article.essay { min-width: 0; }
-.prose-col { max-width: 660px; }
+.prose-col { max-width: 100%; }
 section.chapter { margin: 0 0 68px; scroll-margin-top: 72px; }
 div.subchapter { margin: 44px 0 52px; scroll-margin-top: 72px; }
 .chapter-head {
@@ -1137,9 +1141,9 @@ table.mw-tbl {
       <span class="site-brand-des" title="Deseret (honeybee, Ether 2:3): Dee-e-z-uh-r-e-t">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span>
     </a>
     <div class="site-nav">
-      <a class="site-nav-link is-current" href="index.html">Master Essay</a>
+      <a class="site-nav-link is-current" aria-current="page" href="index.html">Master Essay</a>
       <a class="site-nav-link" href="data.html">Pure Data &amp; Tables</a>
-      <a class="site-nav-link" href="pitman/index.html">PitmanBench HTR</a>
+      <a class="site-nav-link" href="pitman/index.html">Pitman Shorthand</a>
       <a class="site-nav-link is-accent" href="mechinterp/neurons.html">Neuron Browser</a>
       <a class="site-nav-link" href="reports/explorer.html">Questions</a>
       <a class="site-nav-link" href="https://github.com/DeseretBenchDev/DeseretBench">GitHub</a>
@@ -1149,37 +1153,22 @@ table.mw-tbl {
 
 <header class="masthead" id="top">
   <div class="masthead-inner">
-    <p class="hero-kicker">
-      <span>DeseretBench Monograph &middot; Doctrinal Evaluation, Interpretability &amp; Historical Shorthand</span>
+    <div class="masthead-margin" aria-hidden="true">
       <span class="des-pill" title="1854 Deseret Alphabet spelling of Deseret (honeybee, Ether 2:3)">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span>
-    </p>
-    <h1>Inside the Weights of a Living Faith</h1>
-    <p class="hero-deck">
-      DeseretBench seeks to <strong>instill, benchmark, and distill gospel values into (and out of) frontier and local models</strong>: unlocking 19th-century pioneer Pitman shorthand (<strong>82.83%</strong> blind F1, <strong>99.3%</strong> ink-verified word accuracy on Job Smith 1853 &amp; Talmage 1924/1927), measuring <strong>7-language</strong> parity and pushback resistance across English and seven global languages, and proving <strong>zero-shot English-to-7-language steering</strong> plus a <strong>0.96 GB</strong> Deseret-1.7B mobile model.
-    </p>
-    <div class="hero-actions">
-      <a class="cta-btn primary" href="#multilingual">7-Language Matrix &darr;</a>
-      <a class="cta-btn" href="#crosslingual-steering">Cross-Lingual Steering &amp; 1.7B &darr;</a>
-      <a class="cta-btn" href="#shorthand-codebreaker">Pitman Codebreaker &darr;</a>
-      <a class="cta-btn" href="pitman/index.html">PitmanBench HTR &rarr;</a>
-      <a class="cta-btn" href="data.html">48-Model Data &rarr;</a>
+      <span>Monograph</span>
     </div>
-    <div class="stat-ribbon">
-      <div class="stat-tile">
-        <div class="stat-num">95.24% / 0%</div>
-        <div class="stat-lbl">Gemma 3 27B #1 across 7 languages (SW 96.7%); OLMo-2 32B &amp; Mistral Nemo 12B at 0% M2 capitulation</div>
-      </div>
-      <div class="stat-tile slate">
-        <div class="stat-num">20% &rarr; 70% SW</div>
-        <div class="stat-lbl">Zero-shot EN-only steering (Phi-4 Swahili; Qwen2.5 Russian 40%&rarr;90%; 0.805 8x8 cosine)</div>
-      </div>
-      <div class="stat-tile amber">
-        <div class="stat-num">0.96 GB / 100%</div>
-        <div class="stat-lbl">Deseret-1.7B INT4 (90.28% MC, 100% W5C &amp; stealth trap refusal, -92.7% halluc., 0 hooks)</div>
-      </div>
-      <div class="stat-tile rust">
-        <div class="stat-num">82.83% / 99.3%</div>
-        <div class="stat-lbl">Full-Neon Pitman Codebreaker (4.2x blind F1; 147/148 exact; 1853 Job Smith &amp; 1927 Talmage)</div>
+    <div class="masthead-main">
+      <p class="hero-kicker">
+        <span>DeseretBench &middot; Doctrinal Evaluation, Interpretability &amp; Pioneer Shorthand</span>
+      </p>
+      <h1>Inside the Weights of a Living Faith</h1>
+      <p class="hero-deck">
+        DeseretBench measures how accurately language models represent Latter-day Saint teachings across languages, maps where those concepts live inside neural weights, and transcribes previously unread 19th-century pioneer shorthand.
+      </p>
+      <div class="hero-actions">
+        <a class="cta-btn primary" href="#weights-matter">Read the Essay &darr;</a>
+        <a class="cta-btn" href="data.html">48-Model Data &rarr;</a>
+        <a class="cta-btn" href="pitman/index.html">19th-Century Shorthand &rarr;</a>
       </div>
     </div>
   </div>
@@ -1200,12 +1189,12 @@ table.mw-tbl {
         <li><a href="#neurosurgery"><span class="tg">&#x10424;</span>IV: Weight Neurosurgery</a></li>
         <li><a href="#multilingual"><span class="tg">&#x1041B;</span>V: 7-Lang &amp; Matrix</a></li>
         <li><a href="#crosslingual-steering"><span class="tg">&#x1041E;</span>VI: Steering &amp; 1.7B</a></li>
-        <li><a href="#shorthand-codebreaker"><span class="tg">&#x10411;</span>VII: Pitman Codebreaker</a></li>
+        <li><a href="#shorthand-codebreaker"><span class="tg">&#x10411;</span>VII: Pioneer Shorthand</a></li>
         <li><a href="#colophon"><span class="tg">&#x10400;</span>Data &amp; Colophon</a></li>
       </ol>
       <div class="toc-appendices">
         <a href="data.html">Pure Data &amp; Full Tables &rarr;</a>
-        <a href="pitman/index.html">PitmanBench HTR &rarr;</a>
+        <a href="pitman/index.html">Pitman Shorthand &rarr;</a>
         <a href="mechinterp/neurons.html">1.4M-Neuron Inspector &rarr;</a>
         <a href="reports/explorer.html">Question Explorer &rarr;</a>
       </div>
@@ -1250,28 +1239,28 @@ table.mw-tbl {
         </div>
         <div class="pillars-grid">
           <div class="pillar-card">
-            <span class="pillar-step">Pillar 1 &middot; Pioneer Tokens</span>
-            <div class="pillar-title">Full-Neon Shorthand Codebreaker</div>
+            <span class="pillar-step">Pillar 1 &middot; Primary Archives</span>
+            <div class="pillar-title">Reading Pioneer Shorthand</div>
             <p class="pillar-body">
-              6x Red/Blue/Gold EDT + 1852/1858 phonetic solver hits <strong>82.83%</strong> blind Token-F1 (<strong>4.2x</strong> over optical-only baselines) and <strong>147/148 (99.3%)</strong> ink-verified exact words, unlocking Job Smith's 1853 British Mission Journal &amp; Apostle Talmage's 1924/1927 diaries alongside <strong>5.35% CER</strong> Bullock paleography (94.06% recall).
+              Separating heavy and light pen strokes before decoding lets us transcribe previously unread 19th-century journals from Job Smith (1853) and Apostle James E. Talmage (1924 and 1927).
             </p>
-            <a class="pillar-link" href="#shorthand-codebreaker">See Unlocked Passages &rarr;</a>
+            <a class="pillar-link" href="#shorthand-codebreaker">See Manuscript Proofs &rarr;</a>
           </div>
           <div class="pillar-card teal">
-            <span class="pillar-step">Pillar 2 &middot; Multilingual &amp; Scale</span>
-            <div class="pillar-title">48-Model, Dual-Judge &amp; 7-Language Matrix</div>
+            <span class="pillar-step">Pillar 2 &middot; Global Evaluation</span>
+            <div class="pillar-title">48-Model &amp; 7-Language Matrix</div>
             <p class="pillar-body">
-              48-model core standings (v0.1), dual-judged frontier essays (v0.2; Fable 5.1 at 98.4/96.9), and a <strong>28-cell</strong> family-by-scale multilingual matrix (v0.3): Gemma 3 27B leads 7-language parity at <strong>95.24%</strong> (Swahili 96.7%), Qwen3 32B and Qwen2.5 14B tie on English MC (<strong>98.67%</strong>), and OLMo-2 32B plus Mistral Nemo 12B hold <strong>0.0%</strong> M2 pushback capitulation.
+              Measures doctrinal accuracy, citation honesty, and multi-turn pushback resistance across English, Spanish, Portuguese, French, German, Russian, Chinese, and Swahili.
             </p>
             <a class="pillar-link" href="#multilingual">Explore 7-Language Matrix &rarr;</a>
           </div>
           <div class="pillar-card rust">
-            <span class="pillar-step">Pillar 3 &middot; Steering &amp; Mobile 1.7B</span>
-            <div class="pillar-title">Zero-Shot Transfer &amp; Deseret-1.7B</div>
+            <span class="pillar-step">Pillar 3 &middot; Weight Interpretability</span>
+            <div class="pillar-title">Cross-Lingual Steering &amp; Mobile 1.7B</div>
             <p class="pillar-body">
-              An English-only steering vector transfers zero-shot across 7 languages (Phi-4 Swahili <strong>20%&rarr;70%</strong>, Qwen2.5 Russian <strong>40%&rarr;90%</strong>, 0.8053 8x8 cosine). Baking steered Phi-4 into Deseret-1.7B (<strong>0.96 GB</strong> INT4) hits <strong>90.28%</strong> MC, <strong>100%</strong> traps, and <strong>-92.7%</strong> hallucination with 0 runtime hooks.
+              Shows that an English-only faithfulness direction transfers zero-shot across seven languages, and distills those behaviors into a compact offline phone model.
             </p>
-            <a class="pillar-link" href="#crosslingual-steering">Explore Cross-Lingual Steering &rarr;</a>
+            <a class="pillar-link" href="#crosslingual-steering">Explore Steering &amp; 1.7B &rarr;</a>
           </div>
         </div>
       </div>
@@ -1883,7 +1872,7 @@ table.mw-tbl {
                   <th>Model Variant</th>
                   <th class="num">Size</th>
                   <th class="num">Unseen MC</th>
-                  <th class="num">W5C Traps</th>
+                  <th class="num">Refusal Traps</th>
                   <th class="num">Stealth Traps</th>
                   <th class="num">Comb-224 Acc</th>
                   <th class="num">Halluc.</th>
@@ -1950,53 +1939,53 @@ table.mw-tbl {
 
     <hr class="section-rule" />
 
-    <!-- CHAPTER 7: FULL-NEON PURE-PITMAN HISTORICAL CODEBREAKER -->
+    <!-- CHAPTER 7: READING 19TH-CENTURY PITMAN SHORTHAND -->
     <section class="chapter" id="shorthand-codebreaker">
       <div class="prose-col">
         <div class="chapter-head">
           <span class="des-seal" title="Deseret letter Pee (P) for Pitman Phonography">&#x10411;</span>
           <div>
-            <p class="chapter-kicker">Chapter VII &middot; Historical Shorthand Recovery</p>
-            <h2>Full-Neon Pure-Pitman Historical Codebreaker</h2>
+            <p class="chapter-kicker">Chapter VII &middot; Historical Shorthand</p>
+            <h2>Reading 19th-Century Pitman Shorthand</h2>
           </div>
         </div>
         <p>
-          Hundreds of thousands of pages of early Latter-day Saint conference minutes, mission journals, and apostolic diaries sit untranscribed in 19th-century Isaac Pitman shorthand, where a 1.5-pixel difference in pen pressure distinguishes <code>P/T/Ch/K</code> from <code>B/D/J/G</code>. Standard Vision-Language Models score <strong>0.00% Token-F1</strong> on pure Pitman lines because image patching smears away shading and vowel dots.
+          Hundreds of thousands of pages of early Latter-day Saint conference minutes, mission journals, and apostolic diaries sit untranscribed in 19th-century Pitman shorthand, where a 1.5-pixel difference in pen pressure separates thin voiceless strokes (P, T, Ch, K) from heavy voiced strokes (B, D, J, G). Standard vision models blur both signals together and miss nearly every word.
         </p>
         <p>
-          Our <strong>Full-Neon Pure-Pitman Codebreaker</strong> separates the optics before decoding: a 6x sub-pixel Euclidean Distance Transform colors heavy shaded voiced strokes <strong>RED</strong>, thin unvoiced strokes <strong>BLUE</strong>, detached vowel dots/s-circles <strong>GOLD</strong>, and ruled baselines <strong>GREEN</strong>, paired with a deterministic 1852/1858 phonetic dictionary solver (435 official grammalogues + 135,166 CMUdict words).
+          Separating ink thickness before reading solves the optics: heavy voiced strokes render in red, thin voiceless strokes in blue, detached vowel dots and circles in gold, and the ruled baseline in green, paired with an 1852 and 1858 phonetic dictionary solver.
         </p>
       </div>
 
-      <div class="neon-legend-inline" aria-label="Full-Neon stroke color key">
-        <span class="neon-dot-pill"><span class="ndot r"></span><span><strong>RED:</strong> Heavy voiced (B, D, J, G, V, Dh, Z)</span></span>
-        <span class="neon-dot-pill"><span class="ndot b"></span><span><strong>BLUE:</strong> Thin unvoiced (P, T, Ch, K, F, Th, S, M, N, L, R)</span></span>
-        <span class="neon-dot-pill"><span class="ndot g"></span><span><strong>GOLD:</strong> Vowels, diphthongs &amp; s-circles</span></span>
-        <span class="neon-dot-pill"><span class="ndot gr"></span><span><strong>GREEN:</strong> 1st/2nd/3rd position baseline</span></span>
+      <div class="neon-legend-inline" aria-label="Stroke thickness color key">
+        <span class="neon-dot-pill"><span class="ndot r"></span><span><strong>Red:</strong> Heavy voiced</span></span>
+        <span class="neon-dot-pill"><span class="ndot b"></span><span><strong>Blue:</strong> Light voiceless</span></span>
+        <span class="neon-dot-pill"><span class="ndot g"></span><span><strong>Gold:</strong> Vowels &amp; circles</span></span>
+        <span class="neon-dot-pill"><span class="ndot gr"></span><span><strong>Green:</strong> Ruled baseline</span></span>
       </div>
 
       <div class="pillars-band" style="margin-top:8px;">
         <div class="pillars-grid two-col">
           <div class="pillar-card teal">
-            <span class="pillar-step">Blind Holdout Benchmark</span>
-            <div class="pillar-title">82.83% Token-F1 (4.2x Gain) &amp; 99.3% Ink-Verified</div>
+            <span class="pillar-step">Blind Printed Verification</span>
+            <div class="pillar-title">147 of 148 Words Exact (99.3%)</div>
             <p class="pillar-body">
-              Across 10 unseen holdout lines from <strong>Psalms 1900 (89.23% F1)</strong>, <strong>NT Acts 1867 (82.12% F1)</strong>, and <strong>Phonographic Reader 1877 (79.01% F1)</strong>, official blind score hits <strong>82.83% Token-F1</strong> (vs. 0.00% raw VLM and 19.77% optical-only baseline). Pixel-level ink verification confirms <strong>147 / 148 (99.3%)</strong> actual printed words decoded exact.
+              Tested strictly blind on ten unseen lines from 19th-century printed Pitman books (Psalms 1900, Acts 1867, and the 1877 Phonographic Reader), scoring 82.83% Token-F1 and 147 of 148 printed words exact.
             </p>
-            <a class="pillar-link" href="pitman/index.html#neon-codebreaker">Inspect All 10 Blind Proof Strips &rarr;</a>
+            <a class="pillar-link" href="pitman/index.html#neon-codebreaker">Inspect Blind Proof Strips &rarr;</a>
           </div>
           <div class="pillar-card">
-            <span class="pillar-step">Primary Pioneer Archives</span>
-            <div class="pillar-title">1853 Job Smith, 1924/1927 Talmage &amp; 5.35% Bullock</div>
+            <span class="pillar-step">Previously Unread Diaries</span>
+            <div class="pillar-title">1853 Job Smith &amp; 1924/1927 Talmage</div>
             <p class="pillar-body">
-              Unlocks <strong>12 primary pioneer passages</strong> outline-by-outline from Job Smith's 1853 British Mission Journal (BYU MSS 881: <code>p007</code>, <code>p005</code>, <code>p010</code>) and Apostle James E. Talmage's 1924/1927 pocket diaries, alongside verified mixed-longhand paleography hitting <strong>5.35% CER / 94.06% Pitman recall</strong> on 1858 Bullock and <strong>9.36% CER</strong> on unseen 1857 Halliday.
+              Reads 12 primary pioneer passages stroke by stroke from Job Smith's 1853 British Mission Journal and Apostle James E. Talmage's 1924 and 1927 pocket diaries, alongside 1858 Bullock conference minutes.
             </p>
-            <a class="pillar-link" href="pitman/index.html#vesuvius">See Full PitmanBench Corpus &rarr;</a>
+            <a class="pillar-link" href="pitman/index.html">Open Shorthand Proof Viewer &rarr;</a>
           </div>
         </div>
       </div>
 
-      <!-- Featured Unlocked Strip 1: Job Smith p007_l14 -->
+      <!-- Featured Manuscript Strip 1: Job Smith p007_l14 -->
       <article class="pitman-strip-card">
         <div class="pitman-strip-meta">
           <span class="toy-badge" style="color:var(--honey-2);">1852 (9th Ed. Pitman) &middot; Job Smith 1853 Mission Journal</span>
@@ -2009,13 +1998,13 @@ table.mw-tbl {
         <div class="pitman-quote-box">
           <div class="pitman-quote-text">&ldquo;Commenced 1/2 past 2. Meeting opened by singing, prayer by President Smith.&rdquo;</div>
           <div class="pitman-quote-note">
-            <span>100% locked across all 14 ink outlines (BYU MSS 881, p. 46 / p007)</span>
-            <a href="pitman/assets/neon/byu_job_smith_1853_p007_l14_crypto_6x_banded.webp" target="_blank" rel="noopener">Open 6x Banded Strip &rarr;</a>
+            <span>All 14 ink outlines verified against the 1852 manual (BYU MSS 881, p. 46)</span>
+            <a href="pitman/assets/neon/byu_job_smith_1853_p007_l14_crypto_6x_banded.webp">Open 6x Banded Strip &rarr;</a>
           </div>
         </div>
       </article>
 
-      <!-- Featured Unlocked Strip 2: Job Smith p010_l02 -->
+      <!-- Featured Manuscript Strip 2: Job Smith p010_l02 -->
       <article class="pitman-strip-card">
         <div class="pitman-strip-meta">
           <span class="toy-badge" style="color:var(--honey-2);">1852 (9th Ed. Pitman) &middot; Job Smith Personal Prayer</span>
@@ -2028,13 +2017,13 @@ table.mw-tbl {
         <div class="pitman-quote-box">
           <div class="pitman-quote-text">&ldquo;[? MP/M] of. I ask thee, O God, if it please thee to deliver me from them, and [? T+AE]&rdquo;</div>
           <div class="pitman-quote-note">
-            <span>15/16 core prayer words locked with exact 1852 shading and vowel dots</span>
-            <a href="pitman/assets/neon/byu_job_smith_1853_p010_l02_crypto_6x_banded.webp" target="_blank" rel="noopener">Open 6x Banded Strip &rarr;</a>
+            <span>15 of 16 core prayer words verified with 1852 shading and vowel dots</span>
+            <a href="pitman/assets/neon/byu_job_smith_1853_p010_l02_crypto_6x_banded.webp">Open 6x Banded Strip &rarr;</a>
           </div>
         </div>
       </article>
 
-      <!-- Featured Unlocked Strip 3: Talmage 1927 Wimbledon -->
+      <!-- Featured Manuscript Strip 3: Talmage 1927 Wimbledon -->
       <article class="pitman-strip-card">
         <div class="pitman-strip-meta">
           <span class="toy-badge">Centenary Pitman &middot; Apostle James E. Talmage 1927 Diary</span>
@@ -2047,8 +2036,8 @@ table.mw-tbl {
         <div class="pitman-quote-box">
           <div class="pitman-quote-text">&ldquo;Wimbledon tennis tournament.&rdquo;</div>
           <div class="pitman-quote-note">
-            <span>100% locked (exact 1927 Wimbledon Championships week in London) + June 1924 U of U Baccalaureate &amp; Commencement entries</span>
-            <a href="pitman/assets/neon/talmage_1927_p090_mon4_l04_crypto_6x_banded.webp" target="_blank" rel="noopener">Open 6x Banded Strip &rarr;</a>
+            <span>Matches 1927 Wimbledon Championships week in London, alongside June 1924 U of U Commencement entries</span>
+            <a href="pitman/assets/neon/talmage_1927_p090_mon4_l04_crypto_6x_banded.webp">Open 6x Banded Strip &rarr;</a>
           </div>
         </div>
       </article>
@@ -2073,15 +2062,15 @@ table.mw-tbl {
           </div>
         </div>
         <p>
-          Every figure on this page rebuilds deterministically from committed run records in <code>results/</code> and <code>data/pitman/</code> under seed <code>19470417</code>: the standalone <strong>Deseret-1.7B</strong> mobile model (0.963 GB INT4, 90.28% unseen MC, 100.0% W5C &amp; stealth trap refusal, 3.57% hallucination, 0 runtime hooks), the 28-cell coverage matrix and 16-model v0.3 multilingual leaderboard (led by Qwen3 32B and Qwen2.5 14B at 98.67% EN MC and Gemma 3 27B at 95.24% 7-language parity), cross-lingual steering across 8 languages (0.7068&ndash;0.8053 8x8 epistemic cosine; -43.3% to -56.0% hallucination cut), and pioneer shorthand transcription (5.35% CER / 94.06% Pitman recall on 1858 Bullock and 9.36% CER on unseen 1857 Halliday across 22 manuscripts and 451 diplomatic lines).
+          Every chart and table on this page rebuilds deterministically from committed run records in <code>results/</code> and <code>data/pitman/</code> under fixed seed <code>19470417</code>.
         </p>
       </div>
 
       <div class="shelf-grid">
         <a class="shelf-card amber" href="pitman/index.html">
-          <div class="shelf-kicker">Pillar 1 &middot; Pioneer Tokens</div>
-          <div class="shelf-title">PitmanBench &amp; Historical HTR</div>
-          <div class="shelf-desc">PitmanNet-4Ch v2 offline CPU shorthand HTR, 1858 Bullock holdouts, and verified archival discoveries.</div>
+          <div class="shelf-kicker">Pillar 1 &middot; Primary Archives</div>
+          <div class="shelf-title">19th-Century Pitman Shorthand</div>
+          <div class="shelf-desc">Cropped ink proofs for 1853 Job Smith and 1924/1927 Talmage diaries, plus an interactive 1852 Pitman alphabet trainer.</div>
         </a>
         <a class="shelf-card" href="data.html">
           <div class="shelf-kicker">Pillar 2 &middot; Pure Data</div>
