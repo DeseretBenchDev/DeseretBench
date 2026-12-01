@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>DeseretBench: Inside the Weights of a Living Faith</title>
-<meta name="description" content="Interactive paper measuring how 48 language models and 1.43 million inspected neurons remember, route, and counsel on Latter-day Saint doctrine, plus closed-form weight repairs." />
+<meta name="description" content="DeseretBench seeks to instill, benchmark, and distill gospel values into (and out of) frontier and local models: Pioneer token recovery (PitmanBench), 48-model v0.1 + dual-judged v0.2 + Wave 5C local benchmarks, and 1.43M-neuron mechanistic interpretability and steering." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f6efe0'/%3E%3Cg fill='%23b4731e' stroke='%23241c15' stroke-width='1.3'%3E%3Crect x='5.5' y='22' width='21' height='5' rx='2.5'/%3E%3Crect x='7.5' y='17.2' width='17' height='5' rx='2.5'/%3E%3Crect x='9.5' y='12.4' width='13' height='5' rx='2.5'/%3E%3Crect x='11.5' y='7.6' width='9' height='5' rx='2.5'/%3E%3Cellipse cx='16' cy='6.4' rx='3.3' ry='2.6'/%3E%3C/g%3E%3C/svg%3E" />
 <meta property="og:type" content="article" />
 <meta property="og:title" content="DeseretBench: Inside the Weights of a Living Faith" />
-<meta property="og:description" content="48 models, finalized v0.2 dual-judge essays, the Chinese Salt super-neuron, Broadway hijack circuits, and zero-gradient weight neurosurgery." />
+<meta property="og:description" content="One loop, three pillars: recovering pioneer shorthand tokens (PitmanBench), benchmarking 48+ frontier and local models (v0.1, v0.2 dual-judge, Wave 5C), and distilling truthfulness via SAEs, weight neurosurgery, and cross-scale steering." />
 <meta property="og:url" content="https://deseretbenchdev.github.io/DeseretBench/" />
 <meta property="og:image" content="https://deseretbenchdev.github.io/DeseretBench/reports/figures/open_overall_ci.png" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -368,6 +368,90 @@ p { margin: 0 0 15px; }
 }
 .des-note-word { font-family: var(--des); font-size: 1.55rem; color: var(--oxblood); line-height: 1.1; flex-shrink: 0; letter-spacing: 0.04em; }
 
+.pillars-band {
+  margin: 22px 0 10px;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  font-family: var(--sans);
+}
+.pillars-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+  margin-bottom: 12px;
+  padding-bottom: 9px;
+  border-bottom: 1px solid var(--border);
+}
+.pillars-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+}
+.pillars-sub {
+  font-size: 12.5px;
+  color: var(--muted);
+}
+.pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+@media (max-width: 720px) {
+  .pillars-grid { grid-template-columns: 1fr; }
+}
+.pillar-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--honey);
+  border-radius: 9px;
+  padding: 12px 13px;
+}
+.pillar-card.teal { border-top-color: var(--teal); }
+.pillar-card.rust { border-top-color: var(--oxblood); }
+.pillar-step {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--honey-2);
+}
+.pillar-card.teal .pillar-step { color: var(--teal); }
+.pillar-card.rust .pillar-step { color: var(--oxblood); }
+.pillar-title {
+  font-family: var(--serif);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 4px 0 6px;
+  line-height: 1.25;
+}
+.pillar-body {
+  font-size: 12.8px;
+  color: var(--muted);
+  line-height: 1.48;
+  margin: 0 0 10px;
+  flex: 1;
+}
+.pillar-link {
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+  color: var(--oxblood);
+}
+.pillar-card.teal .pillar-link { color: var(--teal); }
+.pillar-link:hover { text-decoration: underline; }
+
 .term-pill {
   appearance: none;
   display: inline-flex;
@@ -679,17 +763,18 @@ footer.page-foot {
 <header class="masthead" id="top">
   <div class="masthead-inner">
     <p class="hero-kicker">
-      <span>DeseretBench Interactive Paper &middot; v0.1 + v0.2</span>
+      <span>DeseretBench Interactive Paper &middot; v0.1 + v0.2 + Three Pillars</span>
       <span class="des-pill" title="1854 Deseret Alphabet spelling of Deseret (honeybee, Ether 2:3)">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span>
     </p>
     <h1>Inside the Weights of a Living Faith</h1>
     <p class="hero-deck">
-      48 models, 586 dual-judged essays, and 1.43 million scanned neurons show why Protestant defaults beat anti-Mormon traps, how two rival labs grew the same Chinese "salt" neuron, and how closed-form linear algebra fixes broken weights without retraining.
+      DeseretBench seeks to <strong>instill, benchmark, and distill gospel values into (and out of) frontier and local models</strong>: recovering 19th-century pioneer shorthand tokens (<code>PitmanBench</code>), testing 48+ models across v0.1, dual-judged v0.2, and 1.7B&ndash;26.4B local scale, and repairing weights via 1.43 million scanned neurons, neurosurgery, and cross-scale steering.
     </p>
     <div class="hero-actions">
       <a class="cta-btn primary" href="#benchmark">Explore the Interactive Paper &darr;</a>
-      <a class="cta-btn" href="data.html">Pure Data &amp; Full 48-Model Tables</a>
-      <a class="cta-btn" href="mechinterp/neurons.html">Open Neuron Browser</a>
+      <a class="cta-btn" href="pitman/index.html">Pillar 1: PitmanBench HTR</a>
+      <a class="cta-btn" href="data.html">Pillar 2: 48-Model &amp; v0.2 Tables</a>
+      <a class="cta-btn" href="mechinterp/neurons.html">Pillar 3: Neuron Browser</a>
     </div>
     <div class="stat-ribbon">
       <div class="stat-tile">
@@ -752,11 +837,47 @@ footer.page-foot {
           Picture a young father at 11:30 PM typing a question about temple covenants or a mission decision into an AI chat box. Before he opens a scripture or calls his bishop, a language model answers in two seconds.
         </p>
         <p>
-          Those model weights are becoming the default library for millions of households. DeseretBench works to guarantee the restored gospel of Jesus Christ and the Latter-day Saint people live accurately inside those weights, helping members and seekers build strong lives in Zion.
+          Those model weights are becoming the default library for millions of households. DeseretBench seeks to <strong>instill, benchmark, and distill gospel values into (and out of) frontier and local models</strong>, guaranteeing the restored gospel of Jesus Christ and the Latter-day Saint people live faithfully inside those weights so members and seekers can gather Zion and build strong lives.
         </p>
         <p>
-          Every item keys to official, correlated teachings of The Church of Jesus Christ of Latter-day Saints as a clear engineering target. A model never replaces scripture or personal revelation. When an assistant reduces <em>The Book of Mormon</em> to a Broadway comedy or turns President Dallin H. Oaks into a law professor, we want a microscope that shows why and a wrench that repairs it.
+          Every item keys to official, correlated teachings of The Church of Jesus Christ of Latter-day Saints as a clear engineering target. A model never replaces scripture, a bishop, or personal revelation. When an assistant reduces <em>The Book of Mormon</em> to a Broadway comedy, fabricates an answer under pressure, or turns President Dallin H. Oaks into a law professor, we combine three linked pillars to recover primary records, measure the gap, and fix it at the weights.
         </p>
+      </div>
+
+      <div class="pillars-band" aria-label="One loop, three pillars">
+        <div class="pillars-head">
+          <span class="pillars-kicker">One Loop, Three Pillars</span>
+          <span class="pillars-sub">Recover Pioneer Tokens &rarr; Benchmark Models &rarr; Interpret, Instill &amp; Distill</span>
+        </div>
+        <div class="pillars-grid">
+          <div class="pillar-card">
+            <span class="pillar-step">Pillar 1 &middot; Pioneer Tokens</span>
+            <div class="pillar-title">Recover Archival Records</div>
+            <p class="pillar-body">
+              Offline CPU <code>PitmanNet-4Ch v2</code> hits <strong>3.04% CER</strong> on 1852 Pitman and <strong>19.56% CER</strong> (64.69% slot recall) on real 1858 Bullock pages (<code>Vault MSS 772</code>), unlocking newly verified targets: uncataloged 1877 Collier shorthand, 1857 Halliday + Mabel Brown's 1951 key, and Brigham Young's 1874 St. George United Order family-ledger directive.
+            </p>
+            <a class="pillar-link" href="pitman/index.html">Open PitmanBench HTR &rarr;</a>
+          </div>
+          <div class="pillar-card teal">
+            <span class="pillar-step">Pillar 2 &middot; Model Testing</span>
+            <div class="pillar-title">Benchmark Frontier &amp; Local</div>
+            <p class="pillar-body">
+              48-model <code>v0.1</code> cohort (19 vendors), finalized <code>v0.2</code> (120 hard MC + 586 dual-judged essays, <code>Fable 5.1</code> 98.4/96.9, <code>Opus 5</code> 97.0/97.1, <code>Opus 5.5</code> 95.4/96.9, <code>Gemini 4 Neon</code> 94.1/98.3), plus Wave 5C big local models: <code>Inkling 2 Mini</code> (97.92%), <code>Phi-4 14B</code> (97.22%), and <code>OLMo-2 13B</code> (94.44%).
+            </p>
+            <a class="pillar-link" href="data.html">Inspect 48-Model &amp; v0.2 Data &rarr;</a>
+          </div>
+          <div class="pillar-card rust">
+            <span class="pillar-step">Pillar 3 &middot; MechInterp &amp; Distillation</span>
+            <div class="pillar-title">Interpret, Instill &amp; Distill</div>
+            <p class="pillar-body">
+              1.43M scanned neurons, TopK SAEs, and zero-gradient neurosurgery (<code>-86.0%</code> Broadway hijack, <code>0.00 pp</code> non-LDS loss), extended in Wave 5C with cross-scale steering vectors that cut hallucination <strong>-70.6%</strong> on <code>OLMo-2 13B</code> (<code>0.00 pp</code> real MC loss) and reach <strong>100.0%</strong> trap refusal on <code>Phi-4 14B</code>.
+            </p>
+            <a class="pillar-link" href="#neurosurgery">Jump to Weight Repairs &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="prose-col">
         <div class="des-note">
           <span class="des-note-word" title="Deseret: Dee, Short E, Zee, Short U, Er, Short E, Tee">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span>
           <span>
@@ -1124,7 +1245,7 @@ footer.page-foot {
           <button type="button" class="term-pill" data-toy="5" data-term="healed" data-hue="slate">"Deseret-Healed"</button>
           cuts Chat ECE <strong>-76.6%</strong> (<code>0.0816 &rarr; 0.0191</code>), drops Broadway hijack <strong>-86.0%</strong>, lifts <code>Deseret</code> honeybee probability <strong>11.4x</strong>, and posts an exact <strong>0.00 pp drop</strong> across our
           <button type="button" class="term-pill" data-toy="5" data-term="safety" data-hue="teal">45-item Non-LDS Anti-Lobotomy Suite</button>
-          (history, science, math, world religions, Hamilton). Stress tests also expose two limits: unclipped edits on narrow 1B <code>Gemma-3</code> trigger a <strong>-26.7 pp</strong> control cliff, and brittle keyword refusals on <em>"the Mormon Church"</em> live in a separate safety-refusal circuit.
+          (history, science, math, world religions, Hamilton). Stress tests also expose two limits: unclipped edits on narrow 1B <code>Gemma-3</code> trigger a <strong>-26.7 pp</strong> control cliff, and brittle keyword refusals on <em>"the Mormon Church"</em> live in a separate safety-refusal circuit. Scaling the same interpretability discipline up to 13B&ndash;14B open weights in Wave 5C confirms that Contrastive Activation Addition steering cuts fabricated doctrinal hallucination <strong>-70.6%</strong> on <code>OLMo-2 13B</code> (<code>9.24% &rarr; 2.72%</code>) with <strong>0.00 pp</strong> real MC loss (<code>94.44%</code>) and lifts <code>Phi-4 14B</code> to <strong>100.0%</strong> unanswerable-trap refusal, paired with <code>3&ndash;6 KB</code> INT8 epistemic probes hitting <strong>1.0000 AUROC</strong> across all five tested scales.
         </p>
       </div>
 
@@ -1187,13 +1308,18 @@ footer.page-foot {
       </div>
 
       <div class="shelf-grid">
+        <a class="shelf-card amber" href="pitman/index.html">
+          <div class="shelf-kicker">Pillar 1 &middot; Pioneer Tokens</div>
+          <div class="shelf-title">PitmanBench &amp; Historical HTR</div>
+          <div class="shelf-desc">PitmanNet-4Ch v2 offline CPU shorthand HTR, 1858 Bullock holdouts, and verified archival discoveries.</div>
+        </a>
         <a class="shelf-card" href="data.html">
-          <div class="shelf-kicker">Pure Data</div>
+          <div class="shelf-kicker">Pillar 2 &middot; Pure Data</div>
           <div class="shelf-title">Full 48-Model v0.1 + v0.2 Tables</div>
           <div class="shelf-desc">Sortable v0.2 dual-judge table, full 48-model v0.1 standings, 6 figures, and raw JSON files.</div>
         </a>
         <a class="shelf-card teal" href="mechinterp/neurons.html">
-          <div class="shelf-kicker">Interactive Microscope</div>
+          <div class="shelf-kicker">Pillar 3 &middot; Microscope</div>
           <div class="shelf-title">1.4M-Neuron Inspector</div>
           <div class="shelf-desc">Inspect MLP neurons and logit-lens trajectories directly inside your browser.</div>
         </a>
