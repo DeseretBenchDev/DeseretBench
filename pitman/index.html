@@ -574,6 +574,8 @@ figure.toy {
   color: var(--teal);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+  padding: 2px 7px;
+  border-radius: 4px;
 }
 .ctrl-row {
   display: flex;
@@ -657,7 +659,7 @@ figure.toy {
 @media (max-width: 640px) {
   .stage-pitman { height: 265px; }
   .stage-lattice { height: 420px; }
-  .tab-btn, .filter-btn { min-height: 44px; }
+  .tab-btn { min-height: 44px; }
 }
 .readout-strip {
   display: grid;
@@ -724,43 +726,6 @@ figure.proof-fig figcaption {
   line-height: 1.45;
   color: var(--muted);
 }
-
-/* Archive Filter Toolbar */
-.toolbar { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin: 12px 0; font-family: var(--sans); }
-.filter-btn {
-  appearance: none;
-  border: 1px solid var(--border-strong);
-  background: transparent;
-  color: var(--ink);
-  font-size: 12.5px;
-  font-weight: 600;
-  padding: 7px 11px;
-  border-radius: 4px;
-  cursor: pointer;
-  min-height: 40px;
-}
-.filter-btn.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
-.search-in {
-  font-family: var(--sans);
-  font-size: 13px;
-  padding: 7px 11px;
-  border: 1px solid var(--border-strong);
-  border-radius: 4px;
-  background: var(--surface);
-  color: var(--ink);
-  min-width: 195px;
-  min-height: 40px;
-}
-.tier-pill {
-  display: inline-block;
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.tier-green { color: var(--teal); }
-.tier-yellow { color: var(--honey-2); }
-.tier-red { color: var(--oxblood); }
 
 /* Glyph Lightbox Modal */
 .glyph-lightbox { position: fixed; inset: 0; z-index: 999; background: rgba(22, 18, 14, 0.72); display: flex; align-items: center; justify-content: center; padding: 18px; }
@@ -845,7 +810,7 @@ footer.page-foot {
         <li><a href="#pitman-trainer">1852 Alphabet &amp; Drill</a></li>
         <li><a href="#accuracy">Blind Accuracy</a></li>
         <li><a href="#inspector">How It Works</a></li>
-        <li><a href="#archives">Archives &amp; Gaps</a></li>
+        <li><a href="#archives">Open Corpus</a></li>
         <li><a href="#reproduce">Data &amp; Reports</a></li>
       </ol>
       <div class="db-toc-links">
@@ -1280,31 +1245,31 @@ footer.page-foot {
 
       <figure class="toy" id="toy-lattice">
         <div class="try-bar">
-          <div>Pick an outline, change the historical corpus, and raise ink noise to test the review flag.</div>
-          <span class="toy-badge" id="p2-verdict-badge">AUTO-ACCEPT</span>
+          <div>Pick an outline, switch context, and drag ink blur to test word ranking.</div>
+          <span class="toy-badge" id="p2-verdict-badge">Auto-accept</span>
         </div>
 
         <div class="ctrl-row">
           <span class="ctrl-lbl">Outline</span>
-          <button type="button" class="tab-btn is-selected" data-outline="PT">P-T (unvocalized)</button>
-          <button type="button" class="tab-btn" data-outline="BR">B-R (voiced heavy)</button>
-          <button type="button" class="tab-btn" data-outline="GD">G-D (POS 1 vs 3)</button>
-          <button type="button" class="tab-btn" data-outline="KM">K-M (POS 2)</button>
-          <button type="button" class="tab-btn" data-outline="PL">P-L (POS 1)</button>
+          <button type="button" class="tab-btn is-selected" data-outline="PT">P-T (no vowels)</button>
+          <button type="button" class="tab-btn" data-outline="BR">B-R (heavy)</button>
+          <button type="button" class="tab-btn" data-outline="GD">G-D (height)</button>
+          <button type="button" class="tab-btn" data-outline="KM">K-M (on line)</button>
+          <button type="button" class="tab-btn" data-outline="PL">P-L (above)</button>
           <button type="button" class="tab-btn" data-outline="FTH">F-TH (curved)</button>
         </div>
 
         <div class="ctrl-row subtle">
-          <span class="ctrl-lbl">Corpus</span>
+          <span class="ctrl-lbl">Context</span>
           <button type="button" class="tab-btn amber is-selected" data-domain="sermon">Journal of Discourses</button>
           <button type="button" class="tab-btn amber" data-domain="trial">1845 Carthage Trial</button>
           <button type="button" class="tab-btn amber" data-domain="diary">Overland Trail Diary</button>
         </div>
 
         <div class="ctrl-row">
-          <span class="ctrl-lbl">Ink Noise</span>
+          <span class="ctrl-lbl">Ink Wear</span>
           <div class="slider-wrap">
-            <label for="p2-noise-slider">Shading Ambiguity:</label>
+            <label for="p2-noise-slider">Stroke Blur:</label>
             <input type="range" id="p2-noise-slider" min="0" max="100" step="1" value="18" />
             <span class="mono-val" id="p2-noise-val">18% (crisp)</span>
           </div>
@@ -1316,104 +1281,82 @@ footer.page-foot {
 
         <div class="readout-strip">
           <div class="readout-cell">
-            <div class="readout-k">Top Skeleton</div>
-            <div class="readout-v" id="p2-r-skel">&lt;POS_1&gt; P T</div>
+            <div class="readout-k">Strokes &amp; Height</div>
+            <div class="readout-v" id="p2-r-skel">Above line &middot; P-T</div>
           </div>
           <div class="readout-cell">
-            <div class="readout-k">Top Word</div>
-            <div class="readout-v teal" id="p2-r-top">part (0.71)</div>
+            <div class="readout-k">Best Match</div>
+            <div class="readout-v teal" id="p2-r-top">part (71%)</div>
           </div>
           <div class="readout-cell">
-            <div class="readout-k">Entropy</div>
+            <div class="readout-k">Uncertainty</div>
             <div class="readout-v amber" id="p2-r-ent">1.24 bits</div>
           </div>
           <div class="readout-cell">
-            <div class="readout-k">Review Gate</div>
-            <div class="readout-v rust" id="p2-r-gate">AUTO-ACCEPT</div>
+            <div class="readout-k">Status</div>
+            <div class="readout-v teal" id="p2-r-gate">Auto-accept</div>
           </div>
         </div>
 
         <figcaption class="toy-cap">
-          When top-word margin drops below 0.35 or entropy exceeds 1.45 bits, the pipeline flags the outline for historian review.
+          When the top word leads by less than 35% or uncertainty rises above 1.45 bits, the reader marks the word for human review instead of guessing.
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <!-- SECTION 5: ARCHIVES & ACCESS -->
+  <!-- SECTION 5: OPEN CORPUS & SOURCE COLLECTIONS -->
   <section class="chapter" id="archives">
-    <h2>Archives &amp; Open Research Gaps</h2>
+    <h2>Open Corpus &amp; Source Collections</h2>
     <div class="prose">
       <p>
-        Open training uses only public-domain and CC0 collections (BYU CONTENTdm, Library of Congress, Internet Archive). Restricted repositories such as the Church History Library and Joseph Smith Papers require formal permission and are never scraped.
+        Every benchmark line, training plate, and pioneer diary reading on this page comes from digitized historical collections open for research.
       </p>
-      <p class="muted-note">
-        Note: Published <em>Journal of Discourses</em> sermons reflect 19th-century editing (Dirkmaat &amp; Carruth, 2015), so printed sermons are used for vocabulary priors only.
-      </p>
-    </div>
-
-    <div class="toolbar">
-      <button type="button" class="filter-btn is-on" data-tier="all">All Archives (12)</button>
-      <button type="button" class="filter-btn" data-tier="green">Open IIIF / CC0</button>
-      <button type="button" class="filter-btn" data-tier="yellow">Permission / API</button>
-      <button type="button" class="filter-btn" data-tier="red">Partnership Only</button>
-      <button type="button" class="filter-btn" data-tier="shorthand">Shorthand Only</button>
-      <input type="search" class="search-in" id="arch-search" placeholder="Filter archive, call no., script..." aria-label="Filter archive table" />
     </div>
 
     <div class="tablewrap">
-      <table class="arch-tbl" id="arch-tbl">
+      <table class="tufte-tbl" aria-label="Open Shorthand Corpus and Source Collections">
         <thead>
           <tr>
-            <th>Access</th>
-            <th>Archive / Collection</th>
+            <th>Collection</th>
             <th>Script &amp; Era</th>
-            <th>Scale &amp; Paired Text</th>
-            <th>Rights &amp; API Posture</th>
-          </tr>
-        </thead>
-        <tbody id="arch-tbody"></tbody>
-      </table>
-    </div>
-
-    <h3>Open Family-History HTR Gaps</h3>
-    <div class="tablewrap">
-      <table class="tufte-tbl">
-        <thead>
-          <tr>
-            <th>Gap</th>
-            <th>Current Limit</th>
-            <th>Open Data Path</th>
+            <th>Active Role in DeseretBench</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>Handwritten ledgers &amp; tables</td>
-            <td>Line-based models collapse on multi-column tithing and ordinance rows.</td>
-            <td>BYU NAF + POPP/Lausanne 35k + synthetic ledger grids</td>
+            <td>BYU HBLL CONTENTdm Pioneer Journals<span class="row-sub">Job Smith (1853), George Halliday (1857), Thomas Bullock (1858)</span></td>
+            <td data-label="Script &amp; Era">1852 9th-Edition Pitman &amp; cursive (1853-1858)</td>
+            <td data-label="Active Role">65 locked Bullock holdout lines, Halliday p. 94 scored against Mabel Brown's 1951 key, and 9 newly read Job Smith British Mission lines (MSS 881).</td>
           </tr>
           <tr>
-            <td>Offline private journal tool</td>
-            <td>Cloud services disallow sensitive family or sacred record uploads.</td>
-            <td>Local open-weight recognizer with per-writer adaptation</td>
+            <td>Apostle James E. Talmage Pocket Diaries<span class="row-sub">BYU Special Collections</span></td>
+            <td data-label="Script &amp; Era">Centenary Pitman shorthand (1924, 1927)</td>
+            <td data-label="Active Role">Newly read diary entries covering University of Utah commencement notes (June 1924) and the Wimbledon tennis tournament in London (July 1927).</td>
           </tr>
           <tr>
-            <td>19th-century Pitman shorthand</td>
-            <td>No public Pitman dataset; manual reading takes 2-4 hours per page.</td>
-            <td>1840-1865 Archive.org manuals + BYU Bullock + partner scans</td>
+            <td>Internet Archive Early Pitman Manuals &amp; Books<span class="row-sub">Isaac &amp; Benn Pitman editions</span></td>
+            <td data-label="Script &amp; Era">Engraved Pitman plates (1840-1900)</td>
+            <td data-label="Active Role">25+ manuals (including the 1856 Great Salt Lake City edition) and 10 blind test lines from Acts (1867), Phonographic Reader (1877), and Psalms (1900).</td>
           </tr>
           <tr>
-            <td>19th-century US cursive benchmark</td>
-            <td>HTR-United lists 2.1M lines but 0% 19th-century American hands.</td>
-            <td>Forced alignment on BYU CONTENTdm and LoC CC0 pages</td>
+            <td>Newberry Library: Ferdinand Kilbourne Diaries<span class="row-sub">Midwest MS 265</span></td>
+            <td data-label="Script &amp; Era">Civil War Pitman pocket diaries (1861, 1864)</td>
+            <td data-label="Active Role">Digitized non-Utah Pitman handwriting with volunteer transcripts via Newberry Transcribe for cross-writer testing.</td>
           </tr>
           <tr>
-            <td>Cross-written &amp; faded letters</td>
-            <td>No public models for 90-degree crossed letters or heavy bleed-through.</td>
-            <td>Overlaid synthetic pretraining + open LoC/BYU test pages</td>
+            <td>Uppsala LION Shorthand Benchmark<span class="row-sub">Zenodo 8249845 (Astrid Lindgren notebooks)</span></td>
+            <td data-label="Script &amp; Era">Swedish Melin shorthand (20th century)</td>
+            <td data-label="Active Role">198 pages (~2,900 lines) used as our external stenographic handwriting reference (24.49% CER / 44.82% WER).</td>
           </tr>
         </tbody>
       </table>
+    </div>
+
+    <div class="prose">
+      <p class="muted-note">
+        If your archive, library, or family collection holds untranscribed Pitman shorthand scans, we welcome sample pages to test and expand this open benchmark. Scans at 400-600 DPI preserve thin-vs.-heavy stroke shading cleanly and help turn unread notebooks into searchable text.
+      </p>
     </div>
   </section>
 
@@ -1422,7 +1365,7 @@ footer.page-foot {
     <h2>Data &amp; Source Reports</h2>
     <div class="prose">
       <p>
-        Synthetic tests regenerate deterministically on CPU with NumPy and Pillow. All source reports and JSON files live in the repository below.
+        Synthetic evaluations regenerate deterministically on CPU with NumPy and Pillow. All reading packs, metrics, and technical reports live in the repository below.
       </p>
     </div>
 
@@ -1432,7 +1375,7 @@ footer.page-foot {
 .venv/bin/python -m pytest tests/test_pitman.py -v</code></pre>
 
     <div class="tablewrap">
-      <table class="tufte-tbl">
+      <table class="tufte-tbl" aria-label="Repository Data and Reports">
         <thead>
           <tr>
             <th>Resource</th>
@@ -1442,39 +1385,39 @@ footer.page-foot {
         <tbody>
           <tr>
             <td><a href="deseretbench_pioneer_reading_pack.json">Pioneer Reading Pack (JSON)</a></td>
-            <td>All 10 blind printed-book lines and 12 Job Smith &amp; Talmage readings with crop paths.</td>
+            <td data-label="Contents">All 10 blind printed-book lines and 12 Job Smith &amp; Talmage readings with crop paths.</td>
           </tr>
           <tr>
             <td><a href="DESERETBENCH_READING_PACK.md">Pioneer Reading Pack (Markdown)</a></td>
-            <td>Outline-by-outline notes for every 1853 and 1924/1927 passage.</td>
+            <td data-label="Contents">Outline-by-outline notes for every 1853 and 1924/1927 passage.</td>
           </tr>
           <tr>
             <td><a href="../data/pitman/track1_frontier_paleography_signoff.json">Paleography Sign-Off (JSON)</a></td>
-            <td>22 audited manuscripts (451 diplomatic lines) covering Bullock and Halliday.</td>
+            <td data-label="Contents">22 audited manuscripts (451 diplomatic lines) covering Bullock and Halliday.</td>
           </tr>
           <tr>
             <td><a href="../docs/pitman/PITMAN-CORPUS-AND-SHORTHAND.md">Pitman Corpus &amp; Shorthand Mechanics</a></td>
-            <td>1837-1867 edition changes and George D. Watt archive inventory.</td>
+            <td data-label="Contents">1837-1867 edition changes and primary Pitman manuscript inventory.</td>
           </tr>
           <tr>
-            <td><a href="../docs/pitman/ARCHIVES-AND-HTR-LANDSCAPE.md">Archives &amp; Open HTR Survey</a></td>
-            <td>IIIF/API access tiers with copyright notes and research gaps.</td>
+            <td><a href="../docs/pitman/ARCHIVES-AND-HTR-LANDSCAPE.md">Open Shorthand &amp; HTR Survey</a></td>
+            <td data-label="Contents">Catalog of digitized historical collections and published HTR benchmarks.</td>
           </tr>
           <tr>
             <td><a href="../docs/pitman/PITMANBENCH-ARCHITECTURE.md">System Architecture</a></td>
-            <td>Stroke-width feature tensor paired with constrained historical rescoring.</td>
+            <td data-label="Contents">Stroke-width feature tensor paired with constrained historical rescoring.</td>
           </tr>
           <tr>
             <td><a href="../data/pitman/synth_baseline_metrics.json">Synthetic Baseline Metrics (JSON)</a></td>
-            <td>Deterministic stroke-width separability and baseline detection metrics.</td>
+            <td data-label="Contents">Deterministic stroke-width separability and baseline detection metrics.</td>
           </tr>
           <tr>
             <td><a href="../data/pitman/pitman_corpus_inventory.json">Pitman Corpus Inventory (JSON)</a></td>
-            <td>Structured catalog of 25+ shorthand archives and historical script benchmarks.</td>
+            <td data-label="Contents">Structured catalog of 25+ shorthand collections and historical script benchmarks.</td>
           </tr>
           <tr>
-            <td><a href="../data/pitman/archives_landscape.json">Archive Access Catalog (JSON)</a></td>
-            <td>Machine-readable access tiers and open HTR gap rankings.</td>
+            <td><a href="../data/pitman/archives_landscape.json">Source Collection Catalog (JSON)</a></td>
+            <td data-label="Contents">Machine-readable metadata for open shorthand datasets and reference corpora.</td>
           </tr>
         </tbody>
       </table>

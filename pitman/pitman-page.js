@@ -840,7 +840,7 @@
   const LATTICE_DATA = {
     PT: {
       pos: 1, strokes: ["P", "T"], altStrokes: ["B", "D"],
-      label: "<POS_1> P T", altLabel: "<POS_1> B D (voicing smear)",
+      label: "Above line · P-T", altLabel: "Heavy pair · B-D",
       candidates: [
         { word: "part",   fromAlt: false, priors: { sermon: 0.44, trial: 0.36, diary: 0.40 } },
         { word: "pit",    fromAlt: false, priors: { sermon: 0.14, trial: 0.08, diary: 0.16 } },
@@ -851,7 +851,7 @@
     },
     BR: {
       pos: 2, strokes: ["B", "R_UP"], altStrokes: ["P", "R_UP"],
-      label: "<POS_2> B R_UP", altLabel: "<POS_2> P R_UP (light mate)",
+      label: "On line · B-R", altLabel: "Light pair · P-R",
       candidates: [
         { word: "bear",    fromAlt: false, priors: { sermon: 0.46, trial: 0.28, diary: 0.34 } },
         { word: "brother", fromAlt: false, priors: { sermon: 0.36, trial: 0.16, diary: 0.38 } },
@@ -862,7 +862,7 @@
     },
     GD: {
       pos: 1, strokes: ["G", "D"], altStrokes: ["K", "T"],
-      label: "<POS_1> G D", altLabel: "<POS_3> G D / K T",
+      label: "Above line · G-D", altLabel: "Below line · G-D",
       candidates: [
         { word: "God",   fromAlt: false, priors: { sermon: 0.78, trial: 0.26, diary: 0.52 } },
         { word: "guide", fromAlt: false, priors: { sermon: 0.11, trial: 0.12, diary: 0.24 } },
@@ -873,7 +873,7 @@
     },
     KM: {
       pos: 2, strokes: ["K", "M"], altStrokes: ["G", "M"],
-      label: "<POS_2> K M", altLabel: "<POS_1> K M (pos drift)",
+      label: "On line · K-M", altLabel: "Above line · K-M",
       candidates: [
         { word: "came", fromAlt: false, priors: { sermon: 0.38, trial: 0.54, diary: 0.56 } },
         { word: "come", fromAlt: false, priors: { sermon: 0.52, trial: 0.28, diary: 0.26 } },
@@ -884,7 +884,7 @@
     },
     PL: {
       pos: 1, strokes: ["P", "L"], altStrokes: ["B", "L"],
-      label: "<POS_1> P L", altLabel: "<POS_1> B L (heavy mate)",
+      label: "Above line · P-L", altLabel: "Heavy pair · B-L",
       candidates: [
         { word: "people", fromAlt: false, priors: { sermon: 0.68, trial: 0.48, diary: 0.44 } },
         { word: "apply",  fromAlt: false, priors: { sermon: 0.14, trial: 0.22, diary: 0.12 } },
@@ -895,7 +895,7 @@
     },
     FTH: {
       pos: 2, strokes: ["F", "TH"], altStrokes: ["V", "DH"],
-      label: "<POS_2> F TH", altLabel: "<POS_2> V DH (shaded)",
+      label: "On line · F-TH", altLabel: "Heavy pair · V-DH",
       candidates: [
         { word: "faith",  fromAlt: false, priors: { sermon: 0.74, trial: 0.22, diary: 0.54 } },
         { word: "fifth",  fromAlt: false, priors: { sermon: 0.06, trial: 0.34, diary: 0.18 } },
@@ -999,9 +999,9 @@
       // Column headers
       ctx.font = compact ? "700 9.5px ui-monospace, monospace" : "700 10.5px ui-monospace, monospace";
       ctx.fillStyle = "#7a6a56";
-      ctx.fillText(compact ? "1. OUTLINE" : "1. RAW OUTLINE", col1X, 24);
-      ctx.fillText(compact ? "2. STAGE 1" : "2. STAGE 1 CTC", col2X, 24);
-      ctx.fillText(compact ? "3. STAGE 2" : "3. STAGE 2 RESCORER", col3X, 24);
+      ctx.fillText(compact ? "1. OUTLINE" : "1. INK OUTLINE", col1X, 24);
+      ctx.fillText(compact ? "2. STROKES" : "2. STROKE READ", col2X, 24);
+      ctx.fillText(compact ? "3. WORDS" : "3. WORD RANKING", col3X, 24);
 
       // Left Card: Rendered Pitman Outline
       const cardY = 42, cardH = h - 66;
@@ -1072,7 +1072,7 @@
       }
 
       drawStage1Box(n1Y, compact ? entry.strokes.join("-") : entry.label, pPrimary, "#1b5e54");
-      drawStage1Box(n2Y, compact ? entry.altStrokes.join("-") : entry.altLabel.slice(0, 20), pAlt, "#b4731e");
+      drawStage1Box(n2Y, compact ? entry.altStrokes.join("-") : entry.altLabel, pAlt, "#b4731e");
 
       // Connect Col 1 -> Col 2
       function drawBezier(x0, y0, x1, y1, width, color, alpha) {
@@ -1136,11 +1136,11 @@
 
       // Update live readouts
       rSkel.textContent = entry.label;
-      rTop.textContent = `${top1.word} (${(top1.prob * 100).toFixed(1)}%)`;
-      rEnt.textContent = `${entropy.toFixed(2)} bits (margin ${(margin * 100).toFixed(0)}%)`;
-      rGate.textContent = flagged ? "FLAG FOR HISTORIAN" : "AUTO-ACCEPT";
+      rTop.textContent = `${top1.word} (${(top1.prob * 100).toFixed(0)}%)`;
+      rEnt.textContent = `${entropy.toFixed(2)} bits (lead ${(margin * 100).toFixed(0)}%)`;
+      rGate.textContent = flagged ? "Needs human review" : "Auto-accept";
       rGate.className = "readout-v " + (flagged ? "rust" : "teal");
-      verdictBadge.textContent = flagged ? "FLAG FOR HISTORIAN" : "AUTO-ACCEPT";
+      verdictBadge.textContent = flagged ? "Needs human review" : "Auto-accept";
       verdictBadge.style.color = flagged ? "#9b341d" : "#1b5e54";
       verdictBadge.style.background = flagged ? "rgba(155, 52, 29, 0.12)" : "rgba(27, 94, 84, 0.12)";
     }
@@ -1194,152 +1194,6 @@
     state.targetProbs = state.currProbs.slice();
     new ResizeObserver(resize).observe(canvas.parentElement);
     resize();
-  })();
-
-  /* =========================================================================
-     INTERACTIVE ARCHIVE EXPLORER TABLE (Verified Primary Inventory)
-     ========================================================================= */
-  const ARCHIVES = [
-    {
-      tier: "green", shorthand: true,
-      name: "BYU HBLL CONTENTdm (Vault MSS 772, MMD, Diaries)",
-      script: "Pitman + 19th-c Pioneer Cursive (1830s-1898)",
-      scale: "Bullock 1858 Pitman (89 pp. paired!); MMD 378 diaries (>63k target pp.); Overland Trails 9,350 pp.",
-      posture: "Open IIIF 2 + unauthenticated dmwebservices JSON API; filter strictly to copyri = Public Domain."
-    },
-    {
-      tier: "green", shorthand: false,
-      name: "Library of Congress By The People (Concordia)",
-      script: "18th-20th c. American Cursive",
-      scale: "38 datasets, 643,000+ completed page transcriptions (Blackwell 56k, Lincoln 28k, Douglass 9k).",
-      posture: "CC0 1.0 bulk CSV/JSON/Parquet + IIIF image pointers; page-level (needs forced line alignment)."
-    },
-    {
-      tier: "green", shorthand: true,
-      name: "Internet Archive 1840-1865 Pitman Manuals",
-      script: "Engraved Pre-1857 & Post-1857 Pitman Plates",
-      scale: "25+ verified Isaac & Benn Pitman manuals, including 1856 Deseret News Great Salt Lake City edition.",
-      posture: "Public Domain (pre-1931, PDM 1.0) + public Archive.org IIIF & metadata API."
-    },
-    {
-      tier: "green", shorthand: true,
-      name: "Newberry Library (Midwest MS 265: Ferdinand Kilbourne)",
-      script: "Pitman Shorthand Civil War Diaries (1861, 1864)",
-      scale: "2 pocket diaries digitized; partial volunteer paired transcription via Newberry Transcribe.",
-      posture: "No Copyright - United States; only verified open paired non-LDS historical Pitman manuscript."
-    },
-    {
-      tier: "green", shorthand: true,
-      name: "LION Dataset (Uppsala / Zenodo 8249845)",
-      script: "Swedish Melin Shorthand (Astrid Lindgren)",
-      scale: "198 pages, ~2,900 lines (best HTR: 24.49% CER / 44.82% WER with stenographic token encoding).",
-      posture: "CC BY-NC-ND 4.0 (research benchmark only; non-commercial, no derivative weights)."
-    },
-    {
-      tier: "yellow", shorthand: true,
-      name: "Wilford Woodruff Papers (FromThePage / CHD)",
-      script: "19th-c Pioneer Longhand + Skipped Pitman/Taylor Shorthand (1833-1898)",
-      scale: ">114,000 digitized pages in pipeline (14,511 docs / 56,912 published pp. gifted to CHD Nov 2026); FromThePage instructs volunteers to type \"{shorthand}\" and skip Pitman/Taylor passages.",
-      posture: "Read-only beta API by application; All Rights Reserved; robots.txt blocks AI crawlers. BYU RLL (Joseph Price) worked on longhand/symbol detection, not shorthand decoding."
-    },
-    {
-      tier: "yellow", shorthand: true,
-      name: "BYU L. Tom Perry Special Collections: MSS 6857 (David W. Evans)",
-      script: "David W. Evans Pitman Shorthand (1842-1876) + misc. BYU Pitman notebooks",
-      scale: "MSS 6857: 2 boxes / 1 linear ft. (1842-1876), explicitly \"Open for public research\"; plus Whitaker, Smith, Done, and Burton notebooks.",
-      posture: "Open for public research on-site (undigitized on CONTENTdm). Top-priority BYU digitization & partnership target (requires 400-600 ppi 16-bit grayscale/color masters)."
-    },
-    {
-      tier: "yellow", shorthand: false,
-      name: "Utah Digital Newspapers (Univ. of Utah Marriott)",
-      script: "Printed Newspaper OCR (1850-2025)",
-      scale: "8.7M-9M pages across ~400 titles (Deseret News has Watt's edited longhand, not shorthand).",
-      posture: "Marriott waives claims on PD scans; no public API or bulk dump; printed OCR (~80% char acc)."
-    },
-    {
-      tier: "red", shorthand: true,
-      name: "Joseph Smith Papers: 1845 Carthage Trial Shorthand (ms22726)",
-      script: "George D. Watt Pitman Shorthand (May 1845)",
-      scale: "4 notebooks, 232 physical pp. (311 web pp.) paired with Carruth transcription + outline footnotes.",
-      posture: "Intellectual Reserve copyright; Church ToU forbids scraping. Requires written research permission."
-    },
-    {
-      tier: "red", shorthand: true,
-      name: "Church History Library: MS 4534 (Watt) & MS 28233 (Long)",
-      script: "Pitman Shorthand Sermons (1845-1868)",
-      scale: ">=5 boxes / thousands of pages; internal digital scans exist; closed to public research.",
-      posture: "Closed to research. Pairing with CR 100 912 via formal CHD partnership covers over 1.2M words."
-    },
-    {
-      tier: "red", shorthand: true,
-      name: "Church History Library: CR 100 912 (Pitman Transcriptions)",
-      script: "Typed Transcripts of Pitman (2013-2025)",
-      scale: "Hundreds of sermons + 50+ parallel columns by LaJean Purcell Carruth (text-only PDFs, no scans).",
-      posture: "Intellectual Reserve copyright; Church ToU anti-robot clause. Formal partnership required."
-    },
-    {
-      tier: "red", shorthand: false,
-      name: "FamilySearch & Full-Text Search (FTS)",
-      script: "Global Vital, Land, Probate Longhand (Zero Shorthand)",
-      scale: "~2.0B-2.3B FTS images across 6,819 collections (out of 27,861); no user uploads or tables.",
-      posture: "Closed API; strict ToU ban on bulk download/scraping; custodian contracts govern images."
-    }
-  ];
-
-  (function initArchiveExplorer() {
-    const tbody = document.getElementById("arch-tbody");
-    const searchIn = document.getElementById("arch-search");
-    const btns = document.querySelectorAll("#archives .filter-btn");
-    let activeFilter = "all";
-
-    function render() {
-      const q = (searchIn.value || "").trim().toLowerCase();
-      const filtered = ARCHIVES.filter(a => {
-        if (activeFilter === "shorthand" && !a.shorthand) return false;
-        if ((activeFilter === "green" || activeFilter === "yellow" || activeFilter === "red") && a.tier !== activeFilter) return false;
-        if (q) {
-          const hay = `${a.name} ${a.script} ${a.scale} ${a.posture}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      tbody.innerHTML = "";
-      if (!filtered.length) {
-        const tr = document.createElement("tr");
-        const td = document.createElement("td");
-        td.colSpan = 5;
-        td.style.textAlign = "center";
-        td.style.color = "#7a6a56";
-        td.textContent = "No matching archives. Clear the search filter to view all 12 entries.";
-        tr.appendChild(td);
-        tbody.appendChild(tr);
-        return;
-      }
-
-      for (const a of filtered) {
-        const tr = document.createElement("tr");
-        const tierLabel = a.tier === "green" ? "GREEN" : a.tier === "yellow" ? "YELLOW" : "RED";
-        tr.innerHTML = `
-          <td><span class="tier-pill tier-${a.tier}">${tierLabel}</span></td>
-          <td><strong>${a.name}</strong></td>
-          <td>${a.script}</td>
-          <td>${a.scale}</td>
-          <td>${a.posture}</td>
-        `;
-        tbody.appendChild(tr);
-      }
-    }
-
-    btns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        activeFilter = btn.dataset.tier;
-        btns.forEach(b => b.classList.toggle("is-on", b === btn));
-        render();
-      });
-    });
-    searchIn.addEventListener("input", render);
-    render();
   })();
 
   // ========================================================================
