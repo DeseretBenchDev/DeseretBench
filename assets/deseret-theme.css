@@ -60,24 +60,24 @@
   font-weight: 400;
 }
 
-/* Shared Sticky Site Navigation Bar */
+/* Shared Sticky Site Navigation Bar (Unified 1080px Editorial Grid, Zero Pill Boxes) */
 .site-topbar {
   position: sticky;
   top: 0;
   z-index: 80;
-  background: rgba(246, 239, 224, 0.96);
+  background: rgba(246, 239, 224, 0.97);
   backdrop-filter: blur(8px);
-  border-bottom: 1.5px solid var(--border);
+  border-bottom: 1px solid var(--border);
   font-family: var(--sans);
 }
 .site-topbar-inner {
-  max-width: 1160px;
+  max-width: 1080px;
   margin: 0 auto;
-  padding: 9px 18px;
+  padding: 10px 28px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 10px 16px;
+  gap: 10px 20px;
   flex-wrap: wrap;
 }
 .site-brand {
@@ -93,81 +93,188 @@
 }
 .site-brand:hover { color: var(--oxblood); }
 .site-brand-hive {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   flex-shrink: 0;
 }
 .site-brand-des {
   font-family: var(--des);
-  font-size: 0.96rem;
+  font-size: 0.94rem;
   color: var(--oxblood);
   font-weight: 400;
   letter-spacing: 0.04em;
-  padding-left: 6px;
+  padding-left: 8px;
   border-left: 1px solid var(--border-strong);
 }
 .site-nav {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 18px;
   flex-wrap: wrap;
 }
 .site-nav-link {
   text-decoration: none;
-  font-size: 12.5px;
-  font-weight: 600;
+  font-size: 12.6px;
+  font-weight: 500;
   color: var(--muted);
-  padding: 5px 10px;
-  border-radius: 7px;
-  border: 1px solid transparent;
+  padding: 4px 0;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  border-radius: 0;
   white-space: nowrap;
-  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+  transition: color 140ms ease, border-color 140ms ease;
 }
 .site-nav-link:hover {
   color: var(--ink);
-  background: var(--surface-subtle);
-  border-color: var(--border);
+  background: transparent;
+  border-bottom-color: var(--border-strong);
 }
 .site-nav-link.is-current {
-  color: var(--oxblood);
-  background: var(--surface);
-  border-color: var(--border-strong);
+  color: var(--ink);
+  font-weight: 700;
+  background: transparent;
+  border-bottom-color: var(--oxblood);
 }
 .site-nav-link.is-accent {
   color: var(--teal);
-  background: var(--c-teal-soft);
-  border-color: rgba(27, 94, 84, 0.25);
+  font-weight: 600;
+  background: transparent;
+  border-color: transparent;
 }
 .site-nav-link.is-accent:hover {
-  background: var(--teal);
-  color: #fff;
+  color: var(--ink);
+  background: transparent;
+  border-bottom-color: var(--teal);
+}
+.site-nav-link.is-accent.is-current {
+  color: var(--teal);
+  font-weight: 700;
+  border-bottom-color: var(--teal);
 }
 
-/* Playful Deseret Alphabet Chapter Seal */
+/* Open Typographic Deseret Chapter Seal (Zero Boxed Shadow) */
 .des-seal {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.15rem;
-  height: 2.15rem;
-  border-radius: 8px;
-  background: var(--surface);
-  border: 1.5px solid var(--border-strong);
+  display: inline-block;
+  width: auto;
+  height: auto;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
   color: var(--oxblood);
   font-family: var(--des);
-  font-size: 1.32rem;
+  font-size: 1.55rem;
   line-height: 1;
-  box-shadow: 0 2px 0 rgba(155, 52, 29, 0.12);
+  padding-top: 2px;
   cursor: help;
   flex-shrink: 0;
 }
-.des-seal:hover {
-  border-color: var(--oxblood);
-  background: #fdf6ea;
+
+/* Shared 1080px Two-Column Editorial Shell & Scrollspy Sticky TOC */
+header.db-masthead {
+  padding: 40px 0 30px;
+  border-bottom: 1.5px solid var(--ink);
+  background: var(--paper);
 }
+.db-masthead-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+.db-masthead-margin { display: none; }
+.db-masthead-main { min-width: 0; }
+@media (min-width: 1040px) {
+  .db-masthead-inner {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+  }
+  .db-masthead-margin { display: block; }
+}
+
+.db-page-grid {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 36px 28px 88px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+@media (min-width: 1040px) {
+  .db-page-grid {
+    grid-template-columns: 210px minmax(0, 1fr);
+    gap: 56px;
+    align-items: start;
+  }
+}
+.db-main { min-width: 0; }
+
+details.db-toc {
+  font-family: var(--sans);
+  font-size: 13px;
+  background: transparent;
+  border: none;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 0 12px;
+}
+@media (min-width: 1040px) {
+  details.db-toc {
+    position: sticky;
+    top: 66px;
+    max-height: calc(100vh - 86px);
+    overflow-y: auto;
+    border-bottom: none;
+    padding: 10px 0 4px;
+  }
+}
+details.db-toc summary {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+  cursor: pointer;
+  padding-bottom: 8px;
+  margin-bottom: 6px;
+}
+@media (min-width: 1040px) {
+  details.db-toc summary { list-style: none; }
+  details.db-toc summary::-webkit-details-marker { display: none; }
+}
+details.db-toc ol { list-style: none; margin: 0; padding: 0; }
+details.db-toc li { margin: 1px 0; }
+details.db-toc a {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--muted);
+  padding: 4px 6px;
+  border-left: 2px solid transparent;
+  line-height: 1.38;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+details.db-toc a:hover { color: var(--ink); border-left-color: var(--border-strong); }
+details.db-toc a.is-active { color: var(--oxblood); font-weight: 700; border-left-color: var(--oxblood); }
+details.db-toc .db-toc-links {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+details.db-toc .db-toc-links a { font-size: 12px; color: var(--teal); font-weight: 600; }
 
 @media (max-width: 600px) {
   .site-topbar { position: static; }
-  .site-topbar-inner { padding: 8px 12px; }
+  .site-topbar-inner { padding: 8px 16px; }
   .site-brand-des { display: none; }
+  .db-masthead-inner, .db-page-grid { padding-left: 16px; padding-right: 16px; }
 }

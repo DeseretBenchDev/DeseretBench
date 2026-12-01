@@ -48,76 +48,32 @@ pre {
 }
 pre code { color: inherit; font-size: inherit; }
 
-/* Masthead: Vignelli hanging rule, open paper, zero clutter */
-header.masthead {
-  padding: 28px 18px 18px;
-  border-bottom: 2px solid var(--ink);
-  background: var(--paper);
-}
-.masthead-inner { max-width: 960px; margin: 0 auto; }
+/* Masthead & main use shared 1080px editorial grid from ../assets/deseret-theme.css */
 .hero-kicker {
   font-family: var(--mono);
   font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 0.1em;
+  font-weight: 600;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
-  color: var(--muted);
-  margin: 0 0 8px;
+  color: var(--oxblood);
+  margin: 0 0 12px;
 }
 h1 {
   font-family: var(--serif);
-  font-size: clamp(1.85rem, 4vw, 2.55rem);
-  line-height: 1.12;
+  font-size: clamp(2rem, 4.2vw, 2.85rem);
+  line-height: 1.1;
   letter-spacing: -0.02em;
-  margin: 0 0 10px;
+  margin: 0 0 14px;
   color: var(--ink);
 }
 .hero-deck {
-  max-width: 68ch;
-  font-size: clamp(0.98rem, 1.8vw, 1.08rem);
-  line-height: 1.52;
+  max-width: 100%;
+  font-size: clamp(1rem, 1.8vw, 1.1rem);
+  line-height: 1.56;
   color: var(--muted);
-  margin: 0 0 16px;
+  margin: 0;
 }
-
-/* Restrained horizontal hairline section bar (dark ink, muted underline on hover) */
-nav.sec-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 2px 10px;
-  padding-top: 10px;
-  border-top: 1px solid var(--border-strong);
-  font-family: var(--sans);
-  font-size: 13.5px;
-  font-weight: 500;
-}
-nav.sec-nav a {
-  color: var(--ink);
-  text-decoration: none;
-  border-bottom: 1.5px solid transparent;
-  padding: 6px 0;
-  min-height: 36px;
-  display: inline-flex;
-  align-items: center;
-  transition: border-color 120ms ease, color 120ms ease;
-}
-nav.sec-nav a:hover, nav.sec-nav a:focus-visible {
-  color: var(--ink);
-  border-bottom-color: var(--muted);
-  outline: none;
-}
-nav.sec-nav .nav-sep {
-  color: var(--border-strong);
-  user-select: none;
-}
-@media (max-width: 640px) {
-  nav.sec-nav { gap: 2px 16px; }
-  nav.sec-nav .nav-sep { display: none; }
-}
-
-/* Main Content Layout */
-.wrap { max-width: 960px; margin: 0 auto; padding: 24px 18px 64px; }
+.chapter { scroll-margin-top: 72px; }
 section.chapter {
   margin: 0 0 46px;
   padding-top: 16px;
@@ -398,7 +354,6 @@ details.sec-details summary:hover { color: var(--oxblood); }
 }
 .neon-proof-tbl {
   width: 100%;
-  min-width: 480px;
   border-collapse: collapse;
   font-size: 13px;
   margin-top: 4px;
@@ -860,7 +815,7 @@ footer.page-foot {
     <div class="site-nav">
       <a class="site-nav-link" href="../index.html">Master Essay</a>
       <a class="site-nav-link" href="../data.html">Pure Data &amp; Tables</a>
-      <a class="site-nav-link is-current" href="index.html">Pitman Shorthand</a>
+      <a class="site-nav-link is-current" aria-current="page" href="index.html">Pitman Shorthand</a>
       <a class="site-nav-link is-accent" href="../mechinterp/neurons.html">Neuron Browser</a>
       <a class="site-nav-link" href="../reports/explorer.html">Questions</a>
       <a class="site-nav-link" href="https://github.com/DeseretBenchDev/DeseretBench">GitHub</a>
@@ -868,30 +823,41 @@ footer.page-foot {
   </div>
 </nav>
 
-<header class="masthead" id="top">
-  <div class="masthead-inner">
-    <p class="hero-kicker">DeseretBench &middot; Pitman Shorthand</p>
-    <h1>Reading 19th-Century Pitman Shorthand</h1>
-    <p class="hero-deck">
-      Early Utah scribes like George D. Watt recorded sermons and journals in Pitman shorthand, where thin vs. heavy strokes distinguish consonants and vertical position marks vowels. Standard AI models blur both; separating stroke thickness first lets us read the original ink.
-    </p>
-    <nav class="sec-nav" aria-label="Page sections">
-      <a href="#neon-codebreaker">Manuscript Readings</a>
-      <span class="nav-sep" aria-hidden="true">&middot;</span>
-      <a href="#pitman-trainer">1852 Alphabet</a>
-      <span class="nav-sep" aria-hidden="true">&middot;</span>
-      <a href="#accuracy">Blind Accuracy</a>
-      <span class="nav-sep" aria-hidden="true">&middot;</span>
-      <a href="#inspector">How It Works</a>
-      <span class="nav-sep" aria-hidden="true">&middot;</span>
-      <a href="#archives">Archives</a>
-      <span class="nav-sep" aria-hidden="true">&middot;</span>
-      <a href="#reproduce">Data</a>
-    </nav>
+<header class="db-masthead" id="top">
+  <div class="db-masthead-inner">
+    <div class="db-masthead-margin" aria-hidden="true"></div>
+    <div class="db-masthead-main">
+      <p class="hero-kicker">DeseretBench &middot; Companion Archive Track</p>
+      <h1>Reading 19th-Century Pitman Shorthand</h1>
+      <p class="hero-deck">
+        Early Utah scribes like George D. Watt recorded sermons and journals in Pitman shorthand, where thin vs. heavy strokes distinguish consonants and vertical position marks vowels. Standard AI models blur both; separating stroke thickness first lets us read the original ink.
+      </p>
+    </div>
   </div>
 </header>
 
-<main class="wrap">
+<div class="db-page-grid">
+  <details class="db-toc" open>
+    <summary>On This Page</summary>
+    <nav aria-label="Pitman sections">
+      <ol>
+        <li><a href="#neon-codebreaker" class="is-active">Manuscript Readings</a></li>
+        <li><a href="#pitman-trainer">1852 Alphabet &amp; Drill</a></li>
+        <li><a href="#accuracy">Blind Accuracy</a></li>
+        <li><a href="#inspector">How It Works</a></li>
+        <li><a href="#archives">Archives &amp; Gaps</a></li>
+        <li><a href="#reproduce">Data &amp; Reports</a></li>
+      </ol>
+      <div class="db-toc-links">
+        <a href="../index.html">Master Essay &rarr;</a>
+        <a href="../data.html">Pure Data &amp; Tables &rarr;</a>
+        <a href="../mechinterp/neurons.html">Neuron Browser &rarr;</a>
+        <a href="../reports/explorer.html">Question Explorer &rarr;</a>
+      </div>
+    </nav>
+  </details>
+
+  <main class="db-main">
 
   <!-- SECTION 1: PREVIOUSLY UNREAD PIONEER DIARIES & BLIND BOOK READINGS -->
   <section class="chapter" id="neon-codebreaker">
@@ -904,9 +870,9 @@ footer.page-foot {
     </div>
 
     <div class="neon-tabs" role="tablist" aria-label="Shorthand manuscript collections">
-      <button type="button" class="neon-tab is-active" role="tab" aria-selected="true" data-neon-tab="job_smith_1853">Job Smith 1853 Journal (9 lines)</button>
-      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="talmage_1924_1927">James E. Talmage 1924 &amp; 1927 (3 entries)</button>
-      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="phase1_blind">Printed 19th-Century Books (10 blind lines)</button>
+      <button type="button" class="neon-tab is-active" role="tab" aria-selected="true" data-neon-tab="job_smith_1853">Job Smith 1853 (9 lines)</button>
+      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="talmage_1924_1927">Talmage 1924 &amp; 1927 (3 entries)</button>
+      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="phase1_blind">Printed Books (10 blind lines)</button>
     </div>
 
     <div class="neon-context" id="neon-context-box"></div>
@@ -1524,8 +1490,25 @@ footer.page-foot {
       <a href="../reports/explorer.html">Questions</a>
     </div>
   </footer>
-</main>
+  </main>
+</div>
 
+<script>
+(() => {
+  const tocLinks = Array.from(document.querySelectorAll('.db-toc ol a'));
+  const secs = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && secs.length) {
+    const obs = new IntersectionObserver(entries => {
+      const vis = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (vis.length) {
+        const id = '#' + vis[0].target.id;
+        tocLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === id));
+      }
+    }, { rootMargin: '-12% 0px -70% 0px', threshold: 0 });
+    secs.forEach(s => obs.observe(s));
+  }
+})();
+</script>
 <script src="pitman-page.js" defer></script>
 <script src="pitman-trainer.js" defer></script>
 </body>

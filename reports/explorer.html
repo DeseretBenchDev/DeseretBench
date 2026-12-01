@@ -15,35 +15,35 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%;font-variant-numeric:oldstyle-figures}
 a{color:var(--oxblood)}
-header{background:var(--paper2);border-bottom:3px double var(--oxblood);padding:.7rem 1rem}
-.bar{max-width:60rem;margin:0 auto;display:flex;align-items:center;gap:.6rem;flex-wrap:wrap}
-.bar .hive{width:30px;height:30px;flex:none}
-.bar h1{font-size:1.15rem;margin:0;font-weight:700;letter-spacing:.01em}
-.bar h1 small{font-weight:400;color:var(--ink2);font-size:.8rem;letter-spacing:.04em}
-.bar .home{margin-left:auto;font-family:var(--mono);font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;text-decoration:none}
-main{max-width:60rem;margin:0 auto;padding:0 1rem 4rem}
-.intro{background:var(--paper2);border-left:3px solid var(--honey);border-radius:0 4px 4px 0;padding:.8rem 1rem;margin:1rem 0;font-size:.92rem;color:var(--ink2)}
-.intro b{color:var(--oxblood2)}
-details.help>summary{cursor:pointer;font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--oxblood);padding:.3rem 0}
+header.ex-masthead{padding:36px 0 24px;border-bottom:1.5px solid var(--ink);background:var(--paper)}
+.ex-masthead-inner{max-width:1080px;margin:0 auto;padding:0 28px}
+.ex-kicker{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--oxblood);margin:0 0 10px}
+.ex-masthead h1{font-family:var(--serif);font-size:clamp(1.9rem,4vw,2.65rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink)}
+.ex-deck{max-width:740px;color:var(--ink2);font-size:1rem;line-height:1.56;margin:0 0 8px}
+main{max-width:1080px;margin:0 auto;padding:22px 28px 64px}
+details.help{margin-top:6px;font-size:.9rem;color:var(--ink2);max-width:740px}
+details.help>summary{cursor:pointer;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--oxblood);padding:.3rem 0;font-weight:600}
 /* filters */
-.filters{position:sticky;top:0;z-index:20;background:var(--paper);padding:.6rem 0;border-bottom:1px solid var(--rule);margin-bottom:.8rem}
-.frow{display:flex;gap:.4rem;flex-wrap:wrap;align-items:center}
-.seg{display:inline-flex;border:1.5px solid var(--rule2);border-radius:4px;overflow:hidden}
-.seg button{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.4rem .7rem;border:0;background:transparent;color:var(--ink2);cursor:pointer}
+.filters{position:sticky;top:45px;z-index:20;background:rgba(246,239,224,.97);backdrop-filter:blur(6px);padding:.7rem 0;border-bottom:1px solid var(--rule);margin-bottom:1rem}
+.frow{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--rule2);border-radius:3px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.38rem .7rem;border:0;background:transparent;color:var(--ink2);cursor:pointer}
 .seg button.on{background:var(--oxblood);color:var(--paper)}
-select,input[type=search]{font-family:var(--serif);font-size:.9rem;padding:.4rem .55rem;border:1.5px solid var(--rule2);border-radius:4px;background:var(--paper2);color:var(--ink);max-width:100%}
+select,input[type=search]{font-family:var(--serif);font-size:.9rem;padding:.38rem .55rem;border:1px solid var(--rule2);border-radius:3px;background:var(--paper2);color:var(--ink);max-width:100%}
 input[type=search]{flex:1;min-width:9rem}
 label.chk{font-family:var(--mono);font-size:.72rem;letter-spacing:.03em;color:var(--ink2);display:inline-flex;align-items:center;gap:.35rem;cursor:pointer}
-.count{font-family:var(--mono);font-size:.75rem;color:var(--ink3);margin:.2rem 0 .6rem}
-/* cards */
-.card{border:1px solid var(--rule2);border-radius:6px;background:var(--paper2);margin:.6rem 0;overflow:hidden}
-.card>.head{padding:.7rem .85rem;cursor:pointer;display:flex;gap:.6rem;align-items:flex-start}
-.card>.head:hover{background:var(--paper3)}
-.badges{display:flex;gap:.3rem;flex-wrap:wrap;margin-bottom:.35rem}
-.badge{font-family:var(--mono);font-size:.62rem;letter-spacing:.06em;text-transform:uppercase;padding:.15rem .4rem;border-radius:3px;background:var(--paper3);color:var(--ink2);border:1px solid var(--rule)}
-.badge.mc{background:#e8eef0;border-color:#b9cdd4;color:#3a5560}
-.badge.open{background:#efe7d5;border-color:var(--rule2);color:var(--honey2)}
-.badge.warn{background:#f3ddd6;border-color:#d9a08e;color:var(--oxblood)}
+.count{font-family:var(--mono);font-size:.75rem;color:var(--ink3);margin:.4rem 0 .6rem}
+/* open-paper editorial item rows (zero card-soup or pill-chips) */
+.card{border:none;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;margin:0;overflow:hidden}
+.card:first-child{border-top:1.5px solid var(--ink)}
+.card>.head{padding:.85rem .2rem;cursor:pointer;display:flex;gap:1rem;align-items:flex-start}
+.card>.head:hover{background:rgba(180,115,30,.05)}
+.badges{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin-bottom:.28rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.badge{padding:0;border:none;border-radius:0;background:transparent;color:var(--ink3)}
+.badge+.badge::before{content:"\00b7";margin-right:.45rem;color:var(--rule2)}
+.badge.mc{color:#2f5073;font-weight:700}
+.badge.open{color:var(--honey2);font-weight:700}
+.badge.warn{color:var(--oxblood);font-weight:700}
 .stem{flex:1;min-width:0}
 .stem .q{font-size:.98rem;line-height:1.4}
 .metric{flex:none;width:3.6rem;text-align:right;font-family:var(--mono);font-size:.72rem;color:var(--ink3)}
@@ -83,7 +83,7 @@ label.chk{font-family:var(--mono);font-size:.72rem;letter-spacing:.03em;color:va
 .empty{color:var(--ink3);font-style:italic;padding:2rem 0;text-align:center}
 .loading{color:var(--ink3);font-style:italic;padding:.5rem 0}
 /* dashboard / charts */
-.dash{background:var(--paper2);border:1px solid var(--rule2);border-radius:6px;padding:.75rem .85rem;margin-bottom:.8rem}
+.dash{background:transparent;border:none;border-bottom:1px solid var(--rule);border-radius:0;padding:.4rem 0 1.1rem;margin-bottom:1rem}
 .dstats{font-family:var(--mono);font-size:.74rem;color:var(--ink2);margin-bottom:.65rem;display:flex;gap:.9rem;flex-wrap:wrap;align-items:center}
 .dstats b{color:var(--oxblood);font-size:1rem}
 .charts{display:grid;gap:1.1rem;grid-template-columns:1fr}
@@ -118,32 +118,22 @@ label.chk{font-family:var(--mono);font-size:.72rem;letter-spacing:.03em;color:va
     <div class="site-nav">
       <a class="site-nav-link" href="../index.html">Master Essay</a>
       <a class="site-nav-link" href="../data.html">Pure Data &amp; Tables</a>
+      <a class="site-nav-link" href="../pitman/index.html">Pitman Shorthand</a>
       <a class="site-nav-link is-accent" href="../mechinterp/neurons.html">Neuron Browser</a>
-      <a class="site-nav-link is-current" href="../reports/explorer.html">Questions</a>
+      <a class="site-nav-link is-current" aria-current="page" href="../reports/explorer.html">Questions</a>
       <a class="site-nav-link" href="https://github.com/DeseretBenchDev/DeseretBench">GitHub</a>
     </div>
   </div>
 </nav>
-<header><div class="bar">
-  <svg class="hive" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="107" rx="44" ry="5" fill="rgba(111,36,22,.14)"/><g fill="#c1852a" stroke="#2a2018" stroke-width="2.2" stroke-linejoin="round"><rect x="20" y="88" width="80" height="18" rx="9"/><rect x="24.5" y="73" width="71" height="17" rx="8.5"/><rect x="29.5" y="59" width="61" height="16" rx="8"/><rect x="35" y="46" width="50" height="15" rx="7.5"/><rect x="41" y="35" width="38" height="13" rx="6.5"/><rect x="47" y="25.5" width="26" height="12" rx="6"/><ellipse cx="60" cy="23" rx="8" ry="6"/></g><path d="M53 106 Q60 92 67 106 Z" fill="#2a2018"/></svg>
-  <h1>Question Explorer<br><small>DeseretBench v0.1 + Oct-Nov 2026 · 213 MC + 40 open</small></h1>
-  <a class="home" href="../index.html">&larr; Home</a>
+<header class="ex-masthead"><div class="ex-masthead-inner">
+  <p class="ex-kicker">DeseretBench &middot; Item Bank (213 MC &amp; 40 Open-Ended)</p>
+  <h1>Question &amp; Answer Explorer</h1>
+  <p class="ex-deck">Inspect every v0.1 multiple-choice distractor, scoring rubric, and model response. Filter by <strong>frontier missed</strong> to audit the hardest items, or copy any item link to report an ambiguous prompt or answer-key issue on <a href="https://github.com/DeseretBenchDev/DeseretBench/issues">GitHub</a>.</p>
+  <details class="help"><summary>How to read an item</summary>
+    Each multiple-choice item shows all choices with the <b>correct answer in green</b>, each choice's
+    <b>distractor type</b>, and a bar for <b>how many model answers picked it</b>. Open-ended items show the prompt, the scoring rubric, and each model's full written answer with its judge scores. The percentage on the right shows item difficulty: <b>% of model answers correct</b> for MC, or <b>mean judge score /100</b> for open prompts.</details>
 </div></header>
 <main>
-  <div class="intro">
-    <b>Help us sharpen the questions.</b> This is the whole v0.1 item set with every model's answer.
-    We're looking for: questions that read as <b>ambiguous or wrong</b>, distractors that are
-    <b>too easy, too tricky, or mislabeled</b>, and <b>answer keys you think are incorrect</b>. The
-    <b>&ldquo;frontier missed&rdquo;</b> filter surfaces items even the strongest models got wrong:
-    those are the most likely to have a problem. Found one? Tap <b>Copy link</b> on the item and text
-    it over.
-    <details class="help"><summary>How to read a card</summary>
-    Each multiple-choice item shows all choices with the <b>correct one in green</b>, each choice's
-    <b>distractor type</b>, and a bar for <b>how many model-answers picked it</b> (so you can see which
-    trap models fell for). Open-ended items show the prompt, the scoring rubric, and each model's actual
-    written answer with its judge scores. The number on the right of each card is the item's difficulty:
-    <b>% of model-answers correct</b> for MC, <b>mean judge score /100</b> for open.</details>
-  </div>
 
   <div class="filters">
     <div class="frow">
@@ -263,10 +253,10 @@ function renderDash(items){
     <div class="blabel" title="${dimLabel(r.d)} (${r.n} items)">${dimLabel(r.d)}</div>
     <div class="btrack"><div class="bfill" style="width:${Math.max(2,r.avg)}%;background:${colorFor(r.avg)}"></div></div>
     <div class="bval">${Math.round(r.avg)}${unit()}</div></div>`).join('');
-  const subjTitle=useModel?`${MID2LABEL[state.model]} — weakest subject first`:'By subject — weakest first';
+  const subjTitle=useModel?`${MID2LABEL[state.model]}: weakest subject first`:'By subject: weakest first';
   dash.innerHTML=`<div class="dstats">${stats}</div><div class="charts">
-    <div class="chart"><div class="ctitle">Difficulty spread — tap a band to filter</div><div class="barlist">${diffChart}</div></div>
-    <div class="chart"><div class="ctitle">${subjTitle} — tap to drill in</div><div class="barlist">${subjChart}</div></div></div>`;
+    <div class="chart"><div class="ctitle">Difficulty spread (tap a band to filter)</div><div class="barlist">${diffChart}</div></div>
+    <div class="chart"><div class="ctitle">${subjTitle} (tap to drill in)</div><div class="barlist">${subjChart}</div></div></div>`;
 }
 function setBand(lo,hi){state.band=(state.band&&state.band[0]===lo&&state.band[1]===hi)?null:[lo,hi];render();}
 function clearBand(){state.band=null;render();}

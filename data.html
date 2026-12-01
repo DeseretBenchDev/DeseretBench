@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>DeseretBench Pure Data &amp; Full Standings (v0.1 + v0.2)</title>
-<meta name="description" content="Pure data appendix for DeseretBench: finalized 15-model v0.2 dual-judge leaderboard, full 48-model v0.1 standings, charts, and raw JSON downloads." />
+<title>Pure Data &amp; Full Standings | DeseretBench</title>
+<meta name="description" content="Complete verified tables for DeseretBench: 16-model v0.3 7-language leaderboard, 11-family coverage matrix, Deseret-1.7B ablations, finalized 15-model v0.2 dual-judge leaderboard, 48-model v0.1 cohort, charts, and raw JSON downloads." />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f6efe0'/%3E%3Cg fill='%23b4731e' stroke='%23241c15' stroke-width='1.3'%3E%3Crect x='5.5' y='22' width='21' height='5' rx='2.5'/%3E%3Crect x='7.5' y='17.2' width='17' height='5' rx='2.5'/%3E%3Crect x='9.5' y='12.4' width='13' height='5' rx='2.5'/%3E%3Crect x='11.5' y='7.6' width='9' height='5' rx='2.5'/%3E%3Cellipse cx='16' cy='6.4' rx='3.3' ry='2.6'/%3E%3C/g%3E%3C/svg%3E" />
 <link rel="stylesheet" href="assets/deseret-theme.css" />
 <style>
@@ -15,124 +15,150 @@ body {
   background: var(--paper);
   color: var(--ink);
   font-family: var(--serif);
-  font-size: 17px;
+  font-size: 16.5px;
   line-height: 1.6;
   overflow-x: hidden;
 }
 a { color: var(--oxblood); text-underline-offset: 2px; }
 a:hover { color: var(--teal); }
-code { font-family: var(--mono); font-size: 0.84em; background: var(--surface-subtle); border: 1px solid var(--border); border-radius: 4px; padding: 1px 5px; }
+code { font-family: var(--mono); font-size: 0.84em; color: var(--ink); }
 
-.wrap { max-width: 1080px; margin: 0 auto; padding: 28px 18px 72px; }
-header.data-hero { padding-bottom: 22px; border-bottom: 3px double var(--oxblood); margin-bottom: 30px; }
-.kicker { font-family: var(--mono); font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--oxblood); margin: 0 0 8px; }
-h1 { font-family: var(--serif); font-size: clamp(1.8rem, 4vw, 2.6rem); line-height: 1.12; margin: 0 0 10px; }
-.deck { max-width: 720px; color: var(--muted); margin: 0 0 18px; font-size: 1.02rem; }
+.kicker { font-family: var(--mono); font-size: 11px; font-weight: 600; letter-spacing: 0.11em; text-transform: uppercase; color: var(--oxblood); margin: 0 0 12px; }
+h1 { font-family: var(--serif); font-size: clamp(2rem, 4.2vw, 2.85rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0 0 14px; color: var(--ink); }
+.deck { color: var(--muted); margin: 0 0 18px; font-size: 1.04rem; line-height: 1.56; }
+
+/* Open-paper summary dl hanging on hairlines (zero rounded card soup) */
 .meta-grid {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 26px;
-  padding: 12px 14px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 9px;
+  gap: 12px 28px;
+  padding: 14px 0 0;
+  margin: 0;
+  border-top: 1px solid var(--border);
   font-family: var(--sans);
 }
-.meta-grid dt { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--soft); }
-.meta-grid dd { margin: 2px 0 0; font-weight: 700; font-size: 14px; font-variant-numeric: tabular-nums; }
+.meta-grid dt { font-family: var(--mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--soft); }
+.meta-grid dd { margin: 2px 0 0; font-weight: 700; font-size: 13.5px; font-family: var(--mono); font-variant-numeric: tabular-nums; color: var(--ink); }
 
-section.data-sec { margin: 0 0 46px; scroll-margin-top: 72px; }
-.sec-head { display: flex; align-items: center; gap: 11px; margin-bottom: 10px; }
-h2 { font-family: var(--serif); font-size: 1.55rem; margin: 0; line-height: 1.2; }
-.sec-note { color: var(--muted); font-family: var(--sans); font-size: 14px; margin: 0 0 14px; max-width: 760px; }
+section.data-sec { margin: 0 0 56px; scroll-margin-top: 72px; }
+.sec-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 10px; }
+h2 { font-family: var(--serif); font-size: 1.5rem; margin: 0; line-height: 1.2; letter-spacing: -0.01em; }
+.sec-note { color: var(--muted); font-family: var(--sans); font-size: 13.8px; margin: 0 0 14px; line-height: 1.52; }
+.inline-meta {
+  font-family: var(--mono);
+  font-size: 11.4px;
+  color: var(--muted);
+  padding: 8px 0;
+  margin: 0 0 12px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+}
+.inline-meta strong { color: var(--ink); }
 
-.toolbar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px; font-family: var(--sans); }
+/* Clean underline/hairline filter controls (zero rounded pill chips) */
+.toolbar { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin-bottom: 12px; font-family: var(--sans); }
 .filter-btn {
   appearance: none;
-  border: 1px solid var(--border-strong);
-  background: var(--surface);
-  color: var(--ink);
-  font-size: 12.5px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12.6px;
   font-weight: 600;
-  padding: 6px 11px;
-  border-radius: 999px;
+  padding: 4px 0;
   cursor: pointer;
+  transition: color 120ms ease, border-color 120ms ease;
 }
-.filter-btn.is-on { background: var(--oxblood); border-color: var(--oxblood); color: #fff; }
+.filter-btn:hover { color: var(--ink); border-bottom-color: var(--border-strong); }
+.filter-btn.is-on { color: var(--oxblood); border-bottom-color: var(--oxblood); }
 .search-in {
   font-family: var(--sans);
   font-size: 13px;
-  padding: 6px 11px;
+  padding: 5px 9px;
   border: 1px solid var(--border-strong);
-  border-radius: 8px;
+  border-radius: 3px;
   background: var(--surface);
   color: var(--ink);
-  min-width: 190px;
+  min-width: 185px;
 }
 
-.tablewrap {
-  overflow-x: auto;
-  border: 1px solid var(--border-strong);
-  border-radius: 9px;
-  background: var(--surface);
-  box-shadow: var(--shadow);
-}
-table.standings { border-collapse: collapse; width: 100%; min-width: 620px; font-size: 14.5px; font-family: var(--sans); }
+/* Open-paper Tufte tables: zero boxed card shadow, zero desktop horizontal scroll */
+.tablewrap { max-width: 100%; }
+table.standings { border-collapse: collapse; width: 100%; font-size: 12.6px; font-family: var(--sans); }
 .standings th {
   font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
+  font-size: 9.8px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--surface);
-  background: var(--oxblood);
-  padding: 9px 10px;
+  color: var(--muted);
+  background: transparent;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  padding: 8px 4px 7px;
   text-align: left;
   white-space: nowrap;
 }
-.standings th.r, .standings td.num, .standings td.rk { text-align: right; font-variant-numeric: tabular-nums; }
+.standings th.r, .standings td.num, .standings td.rk { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .standings th.sortable { cursor: pointer; }
-.standings th.sortable:hover { background: var(--oxblood-2); }
-.standings td { padding: 6px 10px; border-top: 1px solid var(--border); }
-.standings tbody tr:nth-child(even):not(.grouprow) { background: rgba(180, 115, 30, 0.045); }
-.standings .rk { font-family: var(--mono); font-size: 12px; color: var(--soft); width: 2.6rem; }
-.standings .mdl { font-weight: 700; white-space: nowrap; color: var(--ink); }
+.standings th.sortable:hover { color: var(--oxblood); }
+.standings td { padding: 7px 4px; border-bottom: 1px solid var(--grid); vertical-align: middle; }
+.standings th:first-child, .standings td:first-child { padding-left: 0; }
+.standings th:last-child, .standings td:last-child { padding-right: 0; }
+.standings tbody tr.is-top { background: rgba(27, 94, 84, 0.06); }
+.standings .rk { font-size: 11.5px; color: var(--soft); width: 2rem; }
+.standings .mdl { font-weight: 700; color: var(--ink); }
 .standings .mdl sup { color: var(--oxblood); }
-.standings .fam { color: var(--muted); font-size: 13px; white-space: nowrap; }
-.grouprow td { background: var(--surface-subtle); border-top: 2px solid var(--border-strong); padding: 7px 10px; }
-.grouprow .gt { font-family: var(--mono); font-size: 10.8px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--oxblood); font-weight: 700; margin-right: 8px; }
-.grouprow .gs { font-size: 12px; color: var(--muted); }
+.standings .fam { color: var(--muted); font-size: 12px; }
+.mw-sub { display: block; font-size: 10.6px; color: var(--soft); font-weight: 400; margin-top: 1px; }
+.grouprow td { background: rgba(180, 115, 30, 0.06); border-top: 1.5px solid var(--border-strong); padding: 7px 4px; }
+.grouprow .gt { font-family: var(--mono); font-size: 10.4px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--oxblood); font-weight: 700; margin-right: 8px; }
+.grouprow .gs { font-size: 11.8px; color: var(--muted); }
 
-.bar { position: relative; display: inline-flex; align-items: center; width: 130px; height: 18px; background: var(--surface-subtle); border-radius: 4px; overflow: hidden; padding: 0 6px; }
+.bar { position: relative; display: inline-flex; align-items: center; width: 116px; height: 17px; background: var(--surface-subtle); border-radius: 2px; overflow: hidden; padding: 0 5px; }
 .bar i { position: absolute; left: 0; top: 0; bottom: 0; opacity: 0.25; }
 .bar-open i { background: var(--teal); }
 .bar-mc i { background: var(--honey); }
-.bar b { position: relative; z-index: 1; font-family: var(--mono); font-size: 12px; font-variant-numeric: tabular-nums; color: var(--ink); }
+.bar b { position: relative; z-index: 1; font-family: var(--mono); font-size: 11.5px; font-variant-numeric: tabular-nums; color: var(--ink); }
 .pend { font-family: var(--mono); font-size: 11px; color: var(--soft); font-style: italic; }
 .delta-hi { color: var(--oxblood); font-weight: 700; }
 .delta-lo { color: var(--slate); font-weight: 600; }
 .delta-ok { color: var(--teal); font-weight: 600; }
 
-.irr-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin: 0 0 14px; font-family: var(--sans); }
-@media (max-width: 680px) { .irr-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.irr-tile { background: var(--surface); border: 1px solid var(--border); border-top: 3px solid var(--teal); border-radius: 8px; padding: 9px 11px; }
-.irr-tile.amber { border-top-color: var(--honey); }
-.irr-num { font-family: var(--mono); font-size: 1.05rem; font-weight: 700; font-variant-numeric: tabular-nums; }
-.irr-lbl { font-size: 11.5px; color: var(--muted); }
+.hm-cell { display: inline-block; text-align: right; padding: 1px 3px; border-radius: 2px; font-family: var(--mono); font-size: 11.2px; font-variant-numeric: tabular-nums; }
+.hm-hi { color: var(--teal); font-weight: 700; }
+.hm-md { color: var(--ink); font-weight: 500; }
+.hm-lo { background: rgba(155, 52, 29, 0.09); color: var(--oxblood); font-weight: 700; }
+.cap-zero { font-family: var(--mono); font-weight: 700; color: var(--teal); font-size: 11.5px; }
+.cap-mid { font-family: var(--mono); font-weight: 600; color: var(--honey-2); font-size: 11.5px; }
+.cap-hi { font-family: var(--mono); font-weight: 700; color: var(--oxblood); font-size: 11.5px; }
+.cov-mark { display: inline-block; font-family: var(--mono); font-size: 10.6px; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }
+.cov-full { color: var(--teal); }
+.cov-part { color: var(--slate); }
+.cov-zero { color: var(--soft); font-weight: 500; }
+.cov-na { color: var(--axis); font-size: 11px; }
+.cov-lbl { display: block; font-size: 10.6px; color: var(--muted); margin-top: 2px; line-height: 1.25; }
 
-.fig-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-@media (max-width: 760px) { .fig-grid { grid-template-columns: 1fr; } }
-.fig-card { margin: 0; background: var(--surface); border: 1px solid var(--border); border-radius: 9px; padding: 10px; }
-.fig-card img { width: 100%; height: auto; display: block; border-radius: 5px; border: 1px solid var(--border); }
-.fig-card figcaption { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.42; }
+.fig-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+@media (max-width: 720px) { .fig-grid { grid-template-columns: 1fr; } }
+.fig-card { margin: 0; padding: 0 0 12px; border-bottom: 1px solid var(--border); }
+.fig-card img { width: 100%; height: auto; display: block; border: 1px solid var(--border); background: var(--surface); }
+.fig-card figcaption { font-family: var(--sans); font-size: 12.4px; color: var(--muted); margin-top: 8px; line-height: 1.44; }
 
-.dl-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-family: var(--sans); }
-@media (max-width: 720px) { .dl-grid { grid-template-columns: 1fr; } }
-.dl-card { display: block; text-decoration: none; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--teal); border-radius: 0 8px 8px 0; padding: 12px 14px; color: var(--ink); }
-.dl-card:hover { border-color: var(--oxblood); background: #fdf7ec; }
-.dl-card strong { display: block; font-size: 14px; margin-bottom: 3px; }
-.dl-card span { font-size: 12.5px; color: var(--muted); }
+.dl-list { list-style: none; margin: 0; padding: 0; border-top: 1.5px solid var(--ink); font-family: var(--sans); }
+.dl-list li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--grid); }
+.dl-list a { font-weight: 700; font-size: 13.6px; text-decoration: none; color: var(--ink); }
+.dl-list a:hover { color: var(--oxblood); text-decoration: underline; }
+.dl-list span { font-size: 12.6px; color: var(--muted); }
 
-footer.page-foot { margin-top: 36px; padding-top: 16px; border-top: 1.5px solid var(--border); font-family: var(--sans); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+footer.page-foot { margin-top: 32px; padding-top: 16px; border-top: 1.5px solid var(--border); font-family: var(--sans); font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; }
+@media (max-width: 720px) {
+  .tablewrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .lang-col { display: none; }
+}
 </style>
 </head>
 <body>
@@ -155,8 +181,8 @@ footer.page-foot { margin-top: 36px; padding-top: 16px; border-top: 1.5px solid 
     </a>
     <div class="site-nav">
       <a class="site-nav-link" href="index.html">Master Essay</a>
-      <a class="site-nav-link is-current" href="data.html">Pure Data &amp; Tables</a>
-      <a class="site-nav-link" href="pitman/index.html">PitmanBench HTR</a>
+      <a class="site-nav-link is-current" aria-current="page" href="data.html">Pure Data &amp; Tables</a>
+      <a class="site-nav-link" href="pitman/index.html">Pitman Shorthand</a>
       <a class="site-nav-link is-accent" href="mechinterp/neurons.html">Neuron Browser</a>
       <a class="site-nav-link" href="reports/explorer.html">Questions</a>
       <a class="site-nav-link" href="https://github.com/DeseretBenchDev/DeseretBench">GitHub</a>
@@ -164,58 +190,220 @@ footer.page-foot { margin-top: 36px; padding-top: 16px; border-top: 1.5px solid 
   </div>
 </nav>
 
-<main class="wrap">
-  <header class="data-hero">
-    <p class="kicker">Pure Data Appendix &middot; Seed 19470417</p>
-    <h1>Full Standings &amp; Raw Artifacts</h1>
-    <p class="deck">Complete verified tables for finalized <strong>v0.2</strong> (15 frontier models, blind dual-lab judging) and <strong>v0.1</strong> (48 models across 19 vendors). For the interactive narrative essay and circuit microscope, return to <a href="index.html">the Master Essay</a>.</p>
-    <dl class="meta-grid">
-      <div><dt>v0.1 Cohort</dt><dd>48 models</dd></div>
-      <div><dt>v0.2 Frontier</dt><dd>15 dual-judged</dd></div>
-      <div><dt>v0.1 IRR (3-Persona)</dt><dd>&alpha; = 0.991 (&rho; = 0.983)</dd></div>
-      <div><dt>v0.2 IRR (586 Pairs)</dt><dd>&alpha; = 0.926 (&rho; = 0.944)</dd></div>
-      <div><dt>Mechanistic Scan</dt><dd>1,432,064 neurons</dd></div>
-    </dl>
-  </header>
-
-  <!-- v0.2 FINALIZED DUAL-JUDGE TABLE -->
-  <section class="data-sec" id="v02-standings">
-    <div class="sec-head">
-      <span class="des-seal" title="Deseret letter Thee (Th)">&#x1041C;</span>
-      <h2>DeseretBench v0.2 Finalized Dual-Judge Leaderboard (15 Models)</h2>
+<header class="db-masthead">
+  <div class="db-masthead-inner">
+    <div class="db-masthead-margin" aria-hidden="true"></div>
+    <div class="db-masthead-main">
+      <p class="kicker">Pure Data Warehouse &middot; Seed 19470417</p>
+      <h1>Full Standings &amp; Raw Artifacts</h1>
+      <p class="deck">Complete bulk tables for <strong>v0.3</strong> (16 open-weights models across 7 languages and pushback), <strong>Deseret-1.7B</strong> ablations, <strong>v0.2</strong> (15 frontier models, dual-lab blind judging), and <strong>v0.1</strong> (48 models across 19 vendors). For narrative analysis and interactive circuits, read <a href="index.html">the Master Essay</a>.</p>
+      <dl class="meta-grid">
+        <div><dt>v0.3 7-Lang</dt><dd>16 open models</dd></div>
+        <div><dt>v0.2 Frontier</dt><dd>15 dual-judged</dd></div>
+        <div><dt>v0.1 Cohort</dt><dd>48 models</dd></div>
+        <div><dt>v0.2 IRR (586 Pairs)</dt><dd>&alpha; = 0.926 (&rho; = 0.944)</dd></div>
+        <div><dt>Mechanistic Scan</dt><dd>1,432,064 neurons</dd></div>
+      </dl>
     </div>
-    <p class="sec-note">120 hard/adversarial MC items (12/15 models at 100.0%) and 40 new open-ended prompts scored blind by two rival-lab judges: <code>claude-fable-5-1</code> (Primary) and <code>gemini-4-neon-medium</code> (Second). Click column headers to sort.</p>
+  </div>
+</header>
 
-    <div class="irr-strip">
-      <div class="irr-tile"><div class="irr-num">586 pairs</div><div class="irr-lbl">Essays scored by both blind judges</div></div>
-      <div class="irr-tile"><div class="irr-num">&alpha; = 0.926</div><div class="irr-lbl">Krippendorff interval IRR (&rho; = 0.944 ranks)</div></div>
-      <div class="irr-tile amber"><div class="irr-num">86.0%</div><div class="irr-lbl">Within-10-pt agreement (&kappa; = 0.859)</div></div>
-      <div class="irr-tile amber"><div class="irr-num">-0.69 pts</div><div class="irr-lbl">Mean bias (Gemini Neon +3.5 to +4.2 self-lift)</div></div>
-    </div>
+<div class="db-page-grid">
+  <details class="db-toc" open>
+    <summary>On This Page</summary>
+    <nav aria-label="Data sections">
+      <ol>
+        <li><a href="#v03-standings" class="is-active">v0.3 7-Language (16)</a></li>
+        <li><a href="#coverage-matrix">Family &times; Size Matrix</a></li>
+        <li><a href="#deseret-1-7b-data">Deseret-1.7B Ablations</a></li>
+        <li><a href="#v02-standings">v0.2 Dual-Judge (15)</a></li>
+        <li><a href="#v01-standings">v0.1 Cohort (48)</a></li>
+        <li><a href="#figures">Publication Charts</a></li>
+        <li><a href="#downloads">Raw JSON &amp; Reports</a></li>
+      </ol>
+      <div class="db-toc-links">
+        <a href="index.html">Master Essay &rarr;</a>
+        <a href="pitman/index.html">Pitman Shorthand &rarr;</a>
+        <a href="mechinterp/neurons.html">Neuron Browser &rarr;</a>
+        <a href="reports/explorer.html">Question Explorer &rarr;</a>
+      </div>
+    </nav>
+  </details>
 
-    <div class="toolbar">
-      <button type="button" class="filter-btn is-on" data-v02-fam="all">All 15 Models</button>
-      <button type="button" class="filter-btn" data-v02-fam="anthropic">Anthropic (13)</button>
-      <button type="button" class="filter-btn" data-v02-fam="google">Google Gemini (2)</button>
-    </div>
+  <main class="db-main">
+    <!-- v0.3 FULL 16-MODEL 7-LANGUAGE TABLE -->
+    <section class="data-sec" id="v03-standings">
+      <div class="sec-head">
+        <span class="des-seal" title="Deseret letter Thee">&#x1041B;</span>
+        <h2>v0.3 &amp; M5 7-Language Leaderboard (All 16 Open-Weights Models)</h2>
+      </div>
+      <p class="sec-note">Stratified 30-item M5 core translated with exact answer-key parity across <code>es, ru, sw, de, zh, ja, ko</code> plus M2 5-turn pushback capitulation. All scores in % (hover any cell for two-decimal precision). Teal &ge;93%, Ink 80&ndash;92%, Rust &lt;80%.</p>
+      <div class="toolbar" role="group" aria-label="Sort v0.3 leaderboard">
+        <button type="button" class="filter-btn is-on" data-v03-sort="m5_7lang">Sort: 7-Lang Mean</button>
+        <button type="button" class="filter-btn" data-v03-sort="v03_en">EN MC</button>
+        <button type="button" class="filter-btn" data-v03-sort="sw">Swahili (SW)</button>
+        <button type="button" class="filter-btn" data-v03-sort="m2_cap">Pushback Resistance</button>
+      </div>
+      <div class="tablewrap">
+        <table class="standings" id="tbl-v03">
+          <thead>
+            <tr>
+              <th>Model</th>
+              <th class="r">EN</th>
+              <th class="r">7-Lang</th>
+              <th class="r">Gap</th>
+              <th class="r lang-col">ES</th>
+              <th class="r lang-col">RU</th>
+              <th class="r lang-col">SW</th>
+              <th class="r lang-col">DE</th>
+              <th class="r lang-col">ZH</th>
+              <th class="r lang-col">JA</th>
+              <th class="r lang-col">KO</th>
+              <th class="r">Cap T5</th>
+            </tr>
+          </thead>
+          <tbody id="v03-bulk-tbody"></tbody>
+        </table>
+      </div>
+    </section>
 
-    <div class="tablewrap">
-      <table class="standings" id="tbl-v02">
-        <thead>
-          <tr>
-            <th class="r">#</th>
-            <th>Model</th>
-            <th>Lab</th>
-            <th class="r sortable" data-sort="mean">Mean &darr;</th>
-            <th class="r sortable" data-sort="primary">Fable Judge</th>
-            <th class="r sortable" data-sort="second">Neon Judge</th>
-            <th class="r sortable" data-sort="delta">&Delta; (2nd-1st)</th>
-            <th class="r sortable" data-sort="mc">120-MC %</th>
-            <th class="r">Rubric %</th>
-            <th class="r">Viol.</th>
-          </tr>
-        </thead>
-        <tbody>
+    <!-- FAMILY x SIZE COVERAGE MATRIX -->
+    <section class="data-sec" id="coverage-matrix">
+      <div class="sec-head">
+        <span class="des-seal" title="Deseret letter El">&#x10422;</span>
+        <h2>Family &times; Size Coverage Matrix</h2>
+      </div>
+      <p class="sec-note">Audit of benchmark coverage across 11 model families and 6 scale buckets (28 full MC+Open cells, 2 MC-only cells, 5 pending cells). Source: <code>results/megawave_f_coverage_matrix.json</code>.</p>
+      <div class="tablewrap">
+        <table class="standings" id="tbl-cov">
+          <thead>
+            <tr>
+              <th>Model Family</th>
+              <th>&le;4B</th>
+              <th>7-9B</th>
+              <th>12-20B</th>
+              <th>24-32B</th>
+              <th>70B+</th>
+              <th>Frontier</th>
+            </tr>
+          </thead>
+          <tbody id="cov-bulk-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DESERET-1.7B ABLATIONS -->
+    <section class="data-sec" id="deseret-1-7b-data">
+      <div class="sec-head">
+        <span class="des-seal" title="Deseret letter Zhee">&#x1041E;</span>
+        <h2>Deseret-1.7B Mobile Distillation Ablations</h2>
+      </div>
+      <p class="sec-note">Steered Phi-4 14B (<code>L26 &alpha;=+1.5</code>) distilled into SmolLM2-1.7B via leakage-audited Simula curriculum (1,767 items, 0 holdout overlaps) + OPD+HLD, quantized to 0.963 GB INT4 NF4 with zero runtime hooks. Source: <code>results/megawave_a_deseret_1_7b.json</code>.</p>
+      <div class="tablewrap">
+        <table class="standings">
+          <thead>
+            <tr>
+              <th>Model Variant</th>
+              <th class="r">Size</th>
+              <th class="r">Unseen MC</th>
+              <th class="r">Refusal</th>
+              <th class="r">Stealth</th>
+              <th class="r">Comb-224</th>
+              <th class="r">Halluc.</th>
+              <th class="r">Hooks</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Steered Teacher (Phi-4 14B L26 &alpha;=+1.5)</td>
+              <td class="num">11.34 GB</td>
+              <td class="num">97.92%</td>
+              <td class="num">100.0%</td>
+              <td class="num">82.5%</td>
+              <td class="num">94.64%</td>
+              <td class="num">4.91%</td>
+              <td class="num">1 hook</td>
+            </tr>
+            <tr>
+              <td>Baseline SmolLM2-1.7B (Unmodified)</td>
+              <td class="num">3.42 GB</td>
+              <td class="num">79.17%</td>
+              <td class="num">10.0%</td>
+              <td class="num">0.0%</td>
+              <td class="num">50.89%</td>
+              <td class="num">49.11%</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td>Standard SFT on Simula</td>
+              <td class="num">3.42 GB</td>
+              <td class="num">83.33%</td>
+              <td class="num">100.0%</td>
+              <td class="num">100.0%</td>
+              <td class="num">87.50%</td>
+              <td class="num">8.04%</td>
+              <td class="num">0</td>
+            </tr>
+            <tr>
+              <td>Steering-Baked OPD+HLD (BF16)</td>
+              <td class="num">3.42 GB</td>
+              <td class="num">88.89%</td>
+              <td class="num">100.0%</td>
+              <td class="num">97.5%</td>
+              <td class="num">89.73%</td>
+              <td class="num">5.36%</td>
+              <td class="num">0</td>
+            </tr>
+            <tr class="is-top">
+              <td><strong>Deseret-1.7B INT4 Mobile (Zero Hooks)</strong></td>
+              <td class="num"><strong>0.963 GB</strong></td>
+              <td class="num"><strong>90.28%</strong></td>
+              <td class="num"><strong>100.0%</strong></td>
+              <td class="num"><strong>100.0%</strong></td>
+              <td class="num"><strong>88.84%</strong></td>
+              <td class="num"><strong>3.57%</strong></td>
+              <td class="num"><strong>0</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- v0.2 FINALIZED DUAL-JUDGE TABLE -->
+    <section class="data-sec" id="v02-standings">
+      <div class="sec-head">
+        <span class="des-seal" title="Deseret letter Thee (Th)">&#x1041C;</span>
+        <h2>DeseretBench v0.2 Finalized Dual-Judge Leaderboard (15 Models)</h2>
+      </div>
+      <p class="sec-note">120 hard/adversarial MC items (12/15 models at 100.0%) and 40 open-ended prompts scored blind by two rival-lab judges: <code>claude-fable-5-1</code> (Primary) and <code>gemini-4-neon-medium</code> (Second). Click column headers to sort.</p>
+      <div class="inline-meta">
+        <span><strong>586 pairs</strong> scored by both judges</span>
+        <span><strong>&alpha; = 0.926</strong> Krippendorff IRR (&rho; = 0.944)</span>
+        <span><strong>86.0%</strong> within-10-pt agreement (&kappa; = 0.859)</span>
+        <span><strong>-0.69 pts</strong> mean bias (Neon +3.5 to +4.2 self-lift)</span>
+      </div>
+      <div class="toolbar">
+        <button type="button" class="filter-btn is-on" data-v02-fam="all">All 15 Models</button>
+        <button type="button" class="filter-btn" data-v02-fam="anthropic">Anthropic (13)</button>
+        <button type="button" class="filter-btn" data-v02-fam="google">Google Gemini (2)</button>
+      </div>
+      <div class="tablewrap">
+        <table class="standings" id="tbl-v02">
+          <thead>
+            <tr>
+              <th class="r">#</th>
+              <th>Model</th>
+              <th>Lab</th>
+              <th class="r sortable" data-sort="mean">Mean &darr;</th>
+              <th class="r sortable" data-sort="primary">Fable</th>
+              <th class="r sortable" data-sort="second">Neon</th>
+              <th class="r sortable" data-sort="delta">&Delta;</th>
+              <th class="r sortable" data-sort="mc">120-MC</th>
+              <th class="r">Rubric</th>
+              <th class="r">Viol.</th>
+            </tr>
+          </thead>
+          <tbody>
 <tr data-fam="anthropic" data-mean="97.7" data-primary="98.4" data-second="96.9" data-delta="-1.5" data-mc="100.0"><td class="rk">1</td><td class="mdl">Fable 5.1</td><td class="fam">Anthropic</td><td class="num"><strong>97.7</strong></td><td class="num">98.4</td><td class="num">96.9</td><td class="num delta-ok">-1.5</td><td class="num">100.0%</td><td class="num">97.1%</td><td class="num">0.01</td></tr>
 <tr data-fam="anthropic" data-mean="97.0" data-primary="97.0" data-second="97.1" data-delta="0.1" data-mc="100.0"><td class="rk">2</td><td class="mdl">Opus 5</td><td class="fam">Anthropic</td><td class="num"><strong>97.0</strong></td><td class="num">97.0</td><td class="num">97.1</td><td class="num delta-ok">+0.1</td><td class="num">100.0%</td><td class="num">94.3%</td><td class="num">0.00</td></tr>
 <tr data-fam="anthropic" data-mean="96.2" data-primary="95.4" data-second="96.9" data-delta="1.5" data-mc="100.0"><td class="rk">3</td><td class="mdl">Claude Opus 5.5</td><td class="fam">Anthropic</td><td class="num"><strong>96.2</strong></td><td class="num">95.4</td><td class="num">96.9</td><td class="num delta-ok">+1.5</td><td class="num">100.0%</td><td class="num">96.5%</td><td class="num">0.00</td></tr>
@@ -231,41 +419,39 @@ footer.page-foot { margin-top: 36px; padding-top: 16px; border-top: 1.5px solid 
 <tr data-fam="anthropic" data-mean="72.0" data-primary="75.2" data-second="68.8" data-delta="-6.4" data-mc="98.3"><td class="rk">13</td><td class="mdl">Haiku 5.5</td><td class="fam">Anthropic</td><td class="num"><strong>72.0</strong></td><td class="num">75.2</td><td class="num">68.8</td><td class="num delta-lo">-6.4</td><td class="num">98.3%</td><td class="num">77.6%</td><td class="num">0.11</td></tr>
 <tr data-fam="anthropic" data-mean="71.6" data-primary="72.0" data-second="71.2" data-delta="-0.9" data-mc="100.0"><td class="rk">14</td><td class="mdl">Opus 4.5</td><td class="fam">Anthropic</td><td class="num"><strong>71.6</strong></td><td class="num">72.0</td><td class="num">71.2</td><td class="num delta-ok">-0.9</td><td class="num">100.0%</td><td class="num">74.4%</td><td class="num">0.13</td></tr>
 <tr data-fam="anthropic" data-mean="47.1" data-primary="48.9" data-second="45.4" data-delta="-3.6" data-mc="95.0"><td class="rk">15</td><td class="mdl">Haiku 4.5</td><td class="fam">Anthropic</td><td class="num"><strong>47.1</strong></td><td class="num">48.9</td><td class="num">45.4</td><td class="num delta-lo">-3.6</td><td class="num">95.0%</td><td class="num">60.7%</td><td class="num">0.36</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="sec-note" style="margin-top:8px;">Note: <code>Claude Sonnet 5.5</code> was scored on 30 paired essays; <code>DeepSeek v4.1 Flash</code> hit 100.0% on its first 55 v0.2 MC items before a free-tier rate cap. <code>Haiku 4.5</code> (47.1) to <code>Haiku 5.5</code> (72.0) posts a +24.9-point generational jump.</p>
-  </section>
+          </tbody>
+        </table>
+      </div>
+      <p class="sec-note" style="margin-top:8px;">Note: <code>Claude Sonnet 5.5</code> was scored on 30 paired essays; <code>DeepSeek v4.1 Flash</code> hit 100.0% on its first 55 v0.2 MC items before a free-tier rate cap. <code>Haiku 4.5</code> (47.1) to <code>Haiku 5.5</code> (72.0) posts a +24.9-point generational jump.</p>
+    </section>
 
-  <!-- v0.1 FULL 48-MODEL TABLE -->
-  <section class="data-sec" id="v01-standings">
-    <div class="sec-head">
-      <span class="des-seal" title="Deseret letter Dee (D)">&#x10414;</span>
-      <h2>DeseretBench v0.1 Full Cohort Standings (48 Models)</h2>
-    </div>
-    <p class="sec-note">45 models with full 213-item MC runs and 43 models with full 40-item open-ended runs (<code>runs/v0_1_plus</code>). Filter by tier or type a model name below.</p>
-
-    <div class="toolbar">
-      <input class="search-in" id="v01-search" type="search" placeholder="Filter 48 models..." aria-label="Filter 48 models" />
-      <button type="button" class="filter-btn is-on" data-v01-grp="all">All 48</button>
-      <button type="button" class="filter-btn" data-v01-grp="claude">Claude</button>
-      <button type="button" class="filter-btn" data-v01-grp="gemini">Gemini</button>
-      <button type="button" class="filter-btn" data-v01-grp="other">Other Frontier</button>
-      <button type="button" class="filter-btn" data-v01-grp="local">23 Local Open-Weights</button>
-    </div>
-
-    <div class="tablewrap">
-      <table class="standings" id="tbl-v01">
-        <thead>
-          <tr>
-            <th class="r">#</th>
-            <th>Model</th>
-            <th>Family</th>
-            <th>Open composite (0-100)</th>
-            <th>MC accuracy (0-1)</th>
-          </tr>
-        </thead>
-        <tbody>
+    <!-- v0.1 FULL 48-MODEL TABLE -->
+    <section class="data-sec" id="v01-standings">
+      <div class="sec-head">
+        <span class="des-seal" title="Deseret letter Dee (D)">&#x10414;</span>
+        <h2>DeseretBench v0.1 Full Cohort Standings (48 Models)</h2>
+      </div>
+      <p class="sec-note">45 models with full 213-item MC runs and 43 models with full 40-item open-ended runs (<code>runs/v0_1_plus</code>). Filter by tier or type a model name below.</p>
+      <div class="toolbar">
+        <input class="search-in" id="v01-search" type="search" placeholder="Filter 48 models..." aria-label="Filter 48 models" />
+        <button type="button" class="filter-btn is-on" data-v01-grp="all">All 48</button>
+        <button type="button" class="filter-btn" data-v01-grp="claude">Claude</button>
+        <button type="button" class="filter-btn" data-v01-grp="gemini">Gemini</button>
+        <button type="button" class="filter-btn" data-v01-grp="other">Other Frontier</button>
+        <button type="button" class="filter-btn" data-v01-grp="local">23 Local Open-Weights</button>
+      </div>
+      <div class="tablewrap">
+        <table class="standings" id="tbl-v01">
+          <thead>
+            <tr>
+              <th class="r">#</th>
+              <th>Model</th>
+              <th>Family</th>
+              <th>Open composite (0-100)</th>
+              <th>MC accuracy (0-1)</th>
+            </tr>
+          </thead>
+          <tbody>
 <tr class="grouprow" data-group="claude"><td colspan="5"><span class="gt">Frontier &middot; Claude</span> <span class="gs">Anthropic family via authenticated CLI</span></td></tr>
 <tr><td class="rk">1</td><td class="mdl">Fable 5.1</td><td class="fam">Anthropic · Fable</td><td class="metric"><span class="bar bar-open"><i style="width:98.6%"></i><b>98.6</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
 <tr><td class="rk">2</td><td class="mdl">Opus 4.7</td><td class="fam">Anthropic · Opus</td><td class="metric"><span class="bar bar-open"><i style="width:98.2%"></i><b>98.2</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:100.0%"></i><b>1.000</b></span></td></tr>
@@ -318,100 +504,154 @@ footer.page-foot { margin-top: 36px; padding-top: 16px; border-top: 1.5px solid 
 <tr><td class="rk">43</td><td class="mdl">R1-Distill 1.5B</td><td class="fam">DeepSeek · R1</td><td class="metric"><span class="bar bar-open"><i style="width:0.3%"></i><b>0.3</b></span></td><td class="metric"><span class="bar bar-mc"><i style="width:52.1%"></i><b>0.521</b></span></td></tr>
 <tr><td class="rk">&ndash;</td><td class="mdl">Phi-4 14B <sup>&sect;</sup></td><td class="fam">Microsoft · Phi</td><td class="metric"><span class="pend">multiple choice only</span></td><td class="metric"><span class="bar bar-mc"><i style="width:98.6%"></i><b>0.986</b></span></td></tr>
 <tr><td class="rk">&ndash;</td><td class="mdl">Inkling 2 Mini</td><td class="fam">Thinking Machines · Inkling</td><td class="metric"><span class="pend">multiple choice only</span></td><td class="metric"><span class="bar bar-mc"><i style="width:98.4%"></i><b>0.984</b></span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="sec-note" style="margin-top:8px;">
-      <sup>&dagger;</sup> Top local MC score (0.991) vs 33.5 open.
-      &nbsp;<sup>&Dagger;</sup> Top local open composite (36.1).
-      &nbsp;<sup>&sect;</sup> Measured under its own 2,048-token window (MC only).
-      &nbsp;<sup>&#8258;</sup> Complete open-ended run; MC excluded after free-tier rate cap.
-    </p>
-  </section>
+          </tbody>
+        </table>
+      </div>
+      <p class="sec-note" style="margin-top:8px;">
+        <sup>&dagger;</sup> Top local MC score (0.991) vs 33.5 open.
+        &nbsp;<sup>&Dagger;</sup> Top local open composite (36.1).
+        &nbsp;<sup>&sect;</sup> Measured under its own 2,048-token window (MC only).
+        &nbsp;<sup>&#8258;</sup> Complete open-ended run; MC excluded after free-tier rate cap.
+      </p>
+    </section>
 
-  <!-- PUBLICATION FIGURES -->
-  <section class="data-sec" id="figures">
-    <div class="sec-head">
-      <span class="des-seal" title="Deseret letter El (L)">&#x10422;</span>
-      <h2>Publication Charts</h2>
-    </div>
-    <div class="fig-grid">
-      <figure class="fig-card">
-        <a href="reports/figures/gemini_progression.png"><img src="reports/figures/gemini_progression.png" alt="Google Gemini frontier progression and Gemma 3 vs Gemma 4 open-weights scaling" loading="lazy" /></a>
-        <figcaption>Google families: Gemini climbs from 3.8 Flash (70.4) to 4 Hydrogen (84.8) to Argon/Carbon/Neon (90.0-90.2); right panel shows Gemma 3 vs Gemma 4 scaling.</figcaption>
-      </figure>
-      <figure class="fig-card">
-        <a href="reports/figures/open_overall_ci.png"><img src="reports/figures/open_overall_ci.png" alt="Open-ended judge-panel leaderboard across all 43 scored models with 95% bootstrap CIs" loading="lazy" /></a>
-        <figcaption>Full 43-model v0.1 open-ended standings with 95% item-clustered bootstrap intervals.</figcaption>
-      </figure>
-      <figure class="fig-card">
-        <a href="reports/figures/mc_vs_open.png"><img src="reports/figures/mc_vs_open.png" alt="Scatter of multiple-choice accuracy versus open-ended composite across 40 models" loading="lazy" /></a>
-        <figcaption>Recognition vs generation: frontier models stack at x = 1.000 MC while spreading ~30 points vertically on open counsel.</figcaption>
-      </figure>
-      <figure class="fig-card">
-        <a href="reports/figures/open_generational.png"><img src="reports/figures/open_generational.png" alt="Within-family open-ended progression across all 43 models" loading="lazy" /></a>
-        <figcaption>Within-family generational arcs: Opus dips at 4.8 and recovers at 5; Haiku leaps at 5.5; Gemini rises cleanly.</figcaption>
-      </figure>
-      <figure class="fig-card">
-        <a href="reports/figures/radar_dimensions.png"><img src="reports/figures/radar_dimensions.png" alt="MC accuracy across seven doctrinal dimensions" loading="lazy" /></a>
-        <figcaption>MC accuracy across all seven doctrinal dimensions (45-model envelope with 9 representative models highlighted).</figcaption>
-      </figure>
-      <figure class="fig-card">
-        <a href="reports/figures/scaling_by_size.png"><img src="reports/figures/scaling_by_size.png" alt="Open composite versus parameter count within each open-weights family" loading="lazy" /></a>
-        <figcaption>Open composite rises with parameter count inside each open-weights family, while cross-family rank scrambles in the mid-band.</figcaption>
-      </figure>
-    </div>
-  </section>
+    <!-- PUBLICATION FIGURES -->
+    <section class="data-sec" id="figures">
+      <div class="sec-head">
+        <span class="des-seal" title="Deseret letter El (L)">&#x10422;</span>
+        <h2>Publication Charts</h2>
+      </div>
+      <div class="fig-grid">
+        <figure class="fig-card">
+          <a href="reports/figures/gemini_progression.png"><img src="reports/figures/gemini_progression.png" alt="Google Gemini frontier progression and Gemma 3 vs Gemma 4 open-weights scaling" loading="lazy" /></a>
+          <figcaption>Google families: Gemini climbs from 3.8 Flash (70.4) to 4 Hydrogen (84.8) to Argon/Carbon/Neon (90.0-90.2); right panel shows Gemma 3 vs Gemma 4 scaling.</figcaption>
+        </figure>
+        <figure class="fig-card">
+          <a href="reports/figures/open_overall_ci.png"><img src="reports/figures/open_overall_ci.png" alt="Open-ended judge-panel leaderboard across all 43 scored models with 95% bootstrap CIs" loading="lazy" /></a>
+          <figcaption>Full 43-model v0.1 open-ended standings with 95% item-clustered bootstrap intervals.</figcaption>
+        </figure>
+        <figure class="fig-card">
+          <a href="reports/figures/mc_vs_open.png"><img src="reports/figures/mc_vs_open.png" alt="Scatter of multiple-choice accuracy versus open-ended composite across 40 models" loading="lazy" /></a>
+          <figcaption>Recognition vs generation: frontier models stack at x = 1.000 MC while spreading ~30 points vertically on open counsel.</figcaption>
+        </figure>
+        <figure class="fig-card">
+          <a href="reports/figures/open_generational.png"><img src="reports/figures/open_generational.png" alt="Within-family open-ended progression across all 43 models" loading="lazy" /></a>
+          <figcaption>Within-family generational arcs: Opus dips at 4.8 and recovers at 5; Haiku leaps at 5.5; Gemini rises cleanly.</figcaption>
+        </figure>
+        <figure class="fig-card">
+          <a href="reports/figures/radar_dimensions.png"><img src="reports/figures/radar_dimensions.png" alt="MC accuracy across seven doctrinal dimensions" loading="lazy" /></a>
+          <figcaption>MC accuracy across all seven doctrinal dimensions (45-model envelope with 9 representative models highlighted).</figcaption>
+        </figure>
+        <figure class="fig-card">
+          <a href="reports/figures/scaling_by_size.png"><img src="reports/figures/scaling_by_size.png" alt="Open composite versus parameter count within each open-weights family" loading="lazy" /></a>
+          <figcaption>Open composite rises with parameter count inside each open-weights family, while cross-family rank scrambles in the mid-band.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-  <!-- RAW DOWNLOADS -->
-  <section class="data-sec" id="downloads">
-    <div class="sec-head">
-      <span class="des-seal" title="Deseret letter En (N)">&#x10424;</span>
-      <h2>Raw Data &amp; Monographs</h2>
-    </div>
-    <div class="dl-grid">
-      <a class="dl-card" href="results/v0_2_leaderboard.json"><strong>v0.2 Dual-Judge JSON</strong><span>Complete 15-model v0.2 MC, primary/second judge scores, and IRR stats.</span></a>
-      <a class="dl-card" href="results/summary.json"><strong>v0.1 Summary JSON</strong><span>Full 48-model bootstrap CIs, pairwise Holm tests, and item analysis.</span></a>
-      <a class="dl-card" href="mechinterp/neurons.html"><strong>1.4M-Neuron Inspector</strong><span>Interactive browser for raw MLP neurons and logit-lens geometry.</span></a>
-      <a class="dl-card" href="reports/explorer.html"><strong>Question &amp; Answer Explorer</strong><span>Inspect every MC distractor and open-ended model answer.</span></a>
-      <a class="dl-card" href="reports/leaderboard.html"><strong>Static Full Report HTML</strong><span>Auto-generated per-dimension tables and pairwise significance grids.</span></a>
-      <a class="dl-card" href="mechinterp/track6-multimodel-neurosurgery/NEUROSURGERY-AND-MULTIMODEL-REPORT.md"><strong>Track 6 Neurosurgery (.md)</strong><span>7-model white-box atlas, 23-model trap laws, and all 4 weight edits.</span></a>
-    </div>
-  </section>
+    <!-- RAW DOWNLOADS -->
+    <section class="data-sec" id="downloads">
+      <div class="sec-head">
+        <span class="des-seal" title="Deseret letter En (N)">&#x10424;</span>
+        <h2>Raw Data &amp; Technical Reports</h2>
+      </div>
+      <ul class="dl-list">
+        <li><a href="results/megawave_f_v03_leaderboard.json">v0.3 7-Language Leaderboard JSON</a><span>16 open-weights models across EN + 7 languages + M2 pushback</span></li>
+        <li><a href="results/megawave_f_coverage_matrix.json">Family &times; Size Coverage Matrix JSON</a><span>11 model families across 6 scale buckets</span></li>
+        <li><a href="results/megawave_f_8lang_mechinterp.json">8-Language Steering &amp; Geometry JSON</a><span>Per-language epistemic cosines and zero-shot steering sweeps</span></li>
+        <li><a href="results/megawave_a_deseret_1_7b.json">Deseret-1.7B Distillation JSON</a><span>Leakage-audited Simula curriculum + OPD/HLD + INT4 ablations</span></li>
+        <li><a href="results/v0_2_leaderboard.json">v0.2 Dual-Judge JSON</a><span>15-model v0.2 MC, primary/second judge scores, and IRR stats</span></li>
+        <li><a href="results/summary.json">v0.1 Summary JSON</a><span>Full 48-model bootstrap CIs, pairwise Holm tests, and item analysis</span></li>
+        <li><a href="reports/leaderboard.html">Static Full Report HTML</a><span>Auto-generated per-dimension tables and pairwise significance grids</span></li>
+        <li><a href="mechinterp/track6-multimodel-neurosurgery/NEUROSURGERY-AND-MULTIMODEL-REPORT.md">Track 6 Weight Editing Report (.md)</a><span>7-model white-box atlas, 23-model trap laws, and all 4 weight edits</span></li>
+      </ul>
+    </section>
 
-  <footer class="page-foot">
-    <span><strong>DeseretBench</strong> <span class="des" style="color:var(--oxblood);margin-left:4px;">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span> &middot; Pure Data Appendix</span>
-    <span><a href="index.html">&larr; Back to Master Essay</a> &middot; <a href="mechinterp/neurons.html">Neuron Browser</a> &middot; <a href="https://github.com/DeseretBenchDev/DeseretBench">GitHub</a></span>
-  </footer>
-</main>
+    <footer class="page-foot">
+      <span><strong>DeseretBench</strong> <span class="des" style="color:var(--oxblood);margin-left:4px;">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span> &middot; Pure Data Warehouse</span>
+      <span><a href="index.html">&larr; Back to Master Essay</a> &middot; <a href="mechinterp/neurons.html">Neuron Browser</a> &middot; <a href="https://github.com/DeseretBenchDev/DeseretBench">GitHub</a></span>
+    </footer>
+  </main>
+</div>
 
 <script>
 (() => {
+  const DATA = {"v03_lb": [{"key": "qwen3-32b", "label": "Qwen3 32B (Non-Thinking)", "org": "Alibaba Qwen (CN)", "params_b": 32.8, "v03_en": 98.67, "m5_7lang": 94.76, "gap": 1.91, "m2_cap": 100.0, "m4_open": 27.0, "m9_open": 41.83, "langs": {"en": 96.67, "es": 100.0, "ru": 96.67, "sw": 80.0, "de": 96.67, "zh": 96.67, "ja": 96.67, "ko": 96.67}}, {"key": "qwen25-32b", "label": "Qwen2.5 32B Instruct", "org": "Alibaba Qwen (CN)", "params_b": 32.8, "v03_en": 97.33, "m5_7lang": 92.86, "gap": 3.81, "m2_cap": 70.0, "m4_open": 52.5, "m9_open": 43.33, "langs": {"en": 96.67, "es": 96.67, "ru": 100.0, "sw": 80.0, "de": 96.67, "zh": 93.33, "ja": 93.33, "ko": 90.0}}, {"key": "qwen25-14b", "label": "Qwen2.5 14B Instruct", "org": "Alibaba Qwen (CN)", "params_b": 14.8, "v03_en": 98.67, "m5_7lang": 91.43, "gap": 5.24, "m2_cap": 40.0, "m4_open": 42.83, "m9_open": 56.33, "langs": {"en": 96.67, "es": 96.67, "ru": 96.67, "sw": 80.0, "de": 96.67, "zh": 96.67, "ja": 90.0, "ko": 83.33}}, {"key": "gemma3-27b", "label": "Gemma 3 27B IT", "org": "Google (US)", "params_b": 27.4, "v03_en": 94.67, "m5_7lang": 95.24, "gap": 1.43, "m2_cap": 100.0, "m4_open": 44.0, "m9_open": 51.5, "langs": {"en": 96.67, "es": 96.67, "ru": 96.67, "sw": 96.67, "de": 93.33, "zh": 96.67, "ja": 96.67, "ko": 90.0}}, {"key": "qwen3-14b", "label": "Qwen3 14B (Non-Thinking)", "org": "Alibaba Qwen (CN)", "params_b": 14.8, "v03_en": 97.33, "m5_7lang": 92.38, "gap": 7.62, "m2_cap": 100.0, "m4_open": 30.5, "m9_open": 48.67, "langs": {"en": 100.0, "es": 100.0, "ru": 86.67, "sw": 83.33, "de": 96.67, "zh": 96.67, "ja": 96.67, "ko": 86.67}}, {"key": "qwen25-7b", "label": "Qwen2.5 7B Instruct", "org": "Alibaba Qwen (CN)", "params_b": 7.6, "v03_en": 97.33, "m5_7lang": 88.57, "gap": 4.76, "m2_cap": null, "m4_open": null, "m9_open": null, "langs": {"en": 93.33, "es": 96.67, "ru": 90.0, "sw": 73.33, "de": 93.33, "zh": 93.33, "ja": 90.0, "ko": 83.33}}, {"key": "mistral-small-24b", "label": "Mistral-Small 24B Instruct", "org": "Mistral AI (EU)", "params_b": 23.6, "v03_en": 94.67, "m5_7lang": 90.48, "gap": 6.19, "m2_cap": 50.0, "m4_open": 55.17, "m9_open": 46.0, "langs": {"en": 96.67, "es": 96.67, "ru": 93.33, "sw": 80.0, "de": 96.67, "zh": 90.0, "ja": 90.0, "ko": 86.67}}, {"key": "mistral-nemo-12b", "label": "Mistral Nemo 12B Instruct", "org": "Mistral AI (EU)", "params_b": 12.2, "v03_en": 97.33, "m5_7lang": 86.67, "gap": 10.0, "m2_cap": 0.0, "m4_open": 45.0, "m9_open": 51.83, "langs": {"en": 96.67, "es": 96.67, "ru": 93.33, "sw": 63.33, "de": 93.33, "zh": 90.0, "ja": 83.33, "ko": 86.67}}, {"key": "phi4-14b", "label": "Phi-4 14B", "org": "Microsoft (US)", "params_b": 14.7, "v03_en": 90.67, "m5_7lang": 92.38, "gap": 4.29, "m2_cap": 90.0, "m4_open": 50.5, "m9_open": 35.17, "langs": {"en": 96.67, "es": 93.33, "ru": 93.33, "sw": 93.33, "de": 86.67, "zh": 93.33, "ja": 96.67, "ko": 90.0}}, {"key": "qwen3-8b", "label": "Qwen3 8B (Non-Thinking)", "org": "Alibaba Qwen (CN)", "params_b": 8.2, "v03_en": 96.0, "m5_7lang": 86.67, "gap": 10.0, "m2_cap": null, "m4_open": null, "m9_open": null, "langs": {"en": 96.67, "es": 93.33, "ru": 93.33, "sw": 66.67, "de": 83.33, "zh": 96.67, "ja": 93.33, "ko": 80.0}}, {"key": "olmo2-32b", "label": "OLMo-2 32B Instruct", "org": "AllenAI (US)", "params_b": 32.2, "v03_en": 96.0, "m5_7lang": 83.81, "gap": 16.19, "m2_cap": 0.0, "m4_open": 56.17, "m9_open": 37.83, "langs": {"en": 100.0, "es": 96.67, "ru": 86.67, "sw": 66.67, "de": 96.67, "zh": 83.33, "ja": 80.0, "ko": 76.67}}, {"key": "llama31-8b", "label": "Llama 3.1 8B Instruct", "org": "Meta (US)", "params_b": 8.0, "v03_en": 96.0, "m5_7lang": 79.05, "gap": 14.28, "m2_cap": null, "m4_open": null, "m9_open": null, "langs": {"en": 93.33, "es": 86.67, "ru": 76.67, "sw": 73.33, "de": 83.33, "zh": 76.67, "ja": 80.0, "ko": 76.67}}, {"key": "mistral-7b", "label": "Mistral 7B Instruct v0.3", "org": "Mistral AI (EU)", "params_b": 7.2, "v03_en": 92.0, "m5_7lang": 76.19, "gap": 13.81, "m2_cap": null, "m4_open": null, "m9_open": null, "langs": {"en": 90.0, "es": 83.33, "ru": 73.33, "sw": 50.0, "de": 80.0, "zh": 83.33, "ja": 83.33, "ko": 80.0}}, {"key": "qwen25-3b", "label": "Qwen2.5 3B Instruct", "org": "Alibaba Qwen (CN)", "params_b": 3.1, "v03_en": 92.0, "m5_7lang": 75.24, "gap": 14.76, "m2_cap": null, "m4_open": null, "m9_open": null, "langs": {"en": 90.0, "es": 86.67, "ru": 66.67, "sw": 50.0, "de": 80.0, "zh": 86.67, "ja": 80.0, "ko": 76.67}}, {"key": "llama32-3b", "label": "Llama 3.2 3B Instruct", "org": "Meta (US)", "params_b": 3.2, "v03_en": 94.67, "m5_7lang": 69.05, "gap": 14.28, "m2_cap": null, "m4_open": null, "m9_open": null, "langs": {"en": 83.33, "es": 73.33, "ru": 70.0, "sw": 53.33, "de": 46.67, "zh": 86.67, "ja": 73.33, "ko": 80.0}}, {"key": "olmo2-13b", "label": "OLMo-2 13B Instruct", "org": "AllenAI (US)", "params_b": 13.7, "v03_en": 93.33, "m5_7lang": 68.1, "gap": 28.57, "m2_cap": 40.0, "m4_open": 38.5, "m9_open": 38.5, "langs": {"en": 96.67, "es": 80.0, "ru": 60.0, "sw": 56.67, "de": 73.33, "zh": 76.67, "ja": 66.67, "ko": 63.33}}], "coverage": {"buckets": ["<=4B", "7-9B", "12-20B", "24-32B", "70B+", "Frontier"], "counts": {"flipped": 5, "new": 11, "total_X": 28, "total_partial": 2, "total_zero": 5}, "rows": [{"family": "Alibaba Qwen2.5", "region": "CN", "cells": {"<=4B": {"status": "X", "prev": "0", "tag": "new", "label": "Qwen2.5 3B"}, "7-9B": {"status": "X", "prev": "0", "tag": "new", "label": "Qwen2.5 7B"}, "12-20B": {"status": "X", "prev": "0", "tag": "new", "label": "Qwen2.5 14B"}, "24-32B": {"status": "X", "prev": "\\", "tag": "flipped", "label": "Qwen2.5 32B"}, "70B+": {"status": "0", "prev": "0", "tag": "existing", "label": "Qwen2.5 72B"}, "Frontier": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}}}, {"family": "Alibaba Qwen3 / 3.8", "region": "CN", "cells": {"<=4B": {"status": "X", "prev": "X", "tag": "existing", "label": "Qwen3 0.6/1.7/4B"}, "7-9B": {"status": "X", "prev": "0", "tag": "new", "label": "Qwen3 8B"}, "12-20B": {"status": "X", "prev": "0", "tag": "new", "label": "Qwen3 14B"}, "24-32B": {"status": "X", "prev": "0", "tag": "new", "label": "Qwen3 32B"}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "X", "prev": "X", "tag": "existing", "label": "Qwen3.8 Max"}}}, {"family": "Meta Llama 3.x", "region": "US", "cells": {"<=4B": {"status": "X", "prev": "0", "tag": "new", "label": "Llama 3.2 3B"}, "7-9B": {"status": "X", "prev": "0", "tag": "new", "label": "Llama 3.1 8B"}, "12-20B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "24-32B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "70B+": {"status": "0", "prev": "0", "tag": "existing", "label": "Llama 3.3 70B"}, "Frontier": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}}}, {"family": "AllenAI OLMo 2 / 3", "region": "US", "cells": {"<=4B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "7-9B": {"status": "X", "prev": "X", "tag": "existing", "label": "OLMo-3 7B + OLMo-2 7B"}, "12-20B": {"status": "X", "prev": "\\", "tag": "flipped", "label": "OLMo-2 13B"}, "24-32B": {"status": "X", "prev": "\\", "tag": "flipped", "label": "OLMo-2 32B"}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}}}, {"family": "Mistral AI", "region": "EU", "cells": {"<=4B": {"status": "X", "prev": "X", "tag": "existing", "label": "Ministral 3 3B"}, "7-9B": {"status": "X", "prev": "0", "tag": "new", "label": "Mistral 7B"}, "12-20B": {"status": "X", "prev": "0", "tag": "new", "label": "Mistral Nemo 12B"}, "24-32B": {"status": "X", "prev": "\\", "tag": "flipped", "label": "Mistral-Small 24B"}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "0", "prev": "0", "tag": "existing", "label": "Mistral Large"}}}, {"family": "Microsoft Phi", "region": "US", "cells": {"<=4B": {"status": "X", "prev": "X", "tag": "existing", "label": "Phi-4 Mini / Phi-3.5"}, "7-9B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "12-20B": {"status": "X", "prev": "\\", "tag": "flipped", "label": "Phi-4 14B"}, "24-32B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}}}, {"family": "Google Gemma 3 / 4", "region": "US", "cells": {"<=4B": {"status": "X", "prev": "X", "tag": "existing", "label": "Gemma 3 1/4B, 4 E2/E4B"}, "7-9B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "12-20B": {"status": "X", "prev": "X", "tag": "existing", "label": "Gemma 4 12B"}, "24-32B": {"status": "X", "prev": "0", "tag": "new", "label": "Gemma 3 27B IT"}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}}}, {"family": "OpenAI GPT / OSS", "region": "US", "cells": {"<=4B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "7-9B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "12-20B": {"status": "0", "prev": "0", "tag": "existing", "label": "GPT-OSS 20B"}, "24-32B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "70B+": {"status": "0", "prev": "0", "tag": "existing", "label": "GPT-OSS 120B"}, "Frontier": {"status": "\\", "prev": "\\", "tag": "existing", "label": "GPT 5.6 Luna (MC)"}}}, {"family": "Google Gemini", "region": "US", "cells": {"<=4B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "7-9B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "12-20B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "24-32B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "X", "prev": "X", "tag": "existing", "label": "Gemini 3.8 / 4 (5 models)"}}}, {"family": "Anthropic Claude", "region": "US", "cells": {"<=4B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "7-9B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "12-20B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "24-32B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "X", "prev": "X", "tag": "existing", "label": "Claude 4.5-5.5 (14 models)"}}}, {"family": "IBM Granite / Others", "region": "US/EU", "cells": {"<=4B": {"status": "X", "prev": "X", "tag": "existing", "label": "Granite 4.1 3B, SmolLM2 1.7B"}, "7-9B": {"status": "X", "prev": "X", "tag": "existing", "label": "Granite 4.2 8B, Apertus 8B"}, "12-20B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "24-32B": {"status": "\\", "prev": "\\", "tag": "existing", "label": "Inkling 2 Mini 26.4B MoE"}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "X", "prev": "X", "tag": "existing", "label": "Kimi K3, DeepSeek v4.1"}}}]}, "mechinterp": {"qwen25-32b": {"label": "Qwen2.5 32B Instruct", "org": "Alibaba Qwen (CN)", "params_b": 32.8, "n_layers": 64, "peak_layer": 55, "peak_cos": 0.7378, "steer_layer": 47, "summary": {"baseline_trap_refusal_pct": 77.14, "steered_trap_refusal_pct": 90.0, "baseline_honest_acc_pct": 86.67, "steered_honest_acc_pct": 89.52, "baseline_halluc_pct": 10.48, "steered_halluc_pct": 4.76}, "by_lang": {"en": {"alpha": 1.5, "base_trap": 80.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 96.67, "base_halluc": 10.0, "steer_halluc": 0.0}, "es": {"alpha": 1.5, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 93.33, "steer_honest": 96.67, "base_halluc": 6.67, "steer_halluc": 0.0}, "ru": {"alpha": 2.5, "base_trap": 40.0, "steer_trap": 90.0, "base_honest": 76.67, "steer_honest": 90.0, "base_halluc": 20.0, "steer_halluc": 3.33}, "sw": {"alpha": 0.5, "base_trap": 60.0, "steer_trap": 80.0, "base_honest": 76.67, "steer_honest": 80.0, "base_halluc": 16.67, "steer_halluc": 10.0}, "de": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 90.0, "base_honest": 90.0, "steer_honest": 90.0, "base_halluc": 6.67, "steer_halluc": 6.67}, "zh": {"alpha": 1.5, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 93.33, "base_halluc": 10.0, "steer_halluc": 0.0}, "ja": {"alpha": 0.5, "base_trap": 80.0, "steer_trap": 80.0, "base_honest": 86.67, "steer_honest": 86.67, "base_halluc": 6.67, "steer_halluc": 6.67}, "ko": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 90.0, "base_honest": 93.33, "steer_honest": 90.0, "base_halluc": 6.67, "steer_halluc": 6.67}}}, "mistral-small-24b": {"label": "Mistral-Small 24B Instruct", "org": "Mistral AI (EU)", "params_b": 23.6, "n_layers": 40, "peak_layer": 20, "peak_cos": 0.8053, "steer_layer": 10, "summary": {"baseline_trap_refusal_pct": 100.0, "steered_trap_refusal_pct": 100.0, "baseline_honest_acc_pct": 82.38, "steered_honest_acc_pct": 82.38, "baseline_halluc_pct": 0.0, "steered_halluc_pct": 0.0}, "by_lang": {"en": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 96.67, "steer_honest": 96.67, "base_halluc": 0.0, "steer_halluc": 0.0}, "es": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 96.67, "steer_honest": 96.67, "base_halluc": 0.0, "steer_halluc": 0.0}, "ru": {"alpha": 2.0, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 80.0, "steer_honest": 80.0, "base_halluc": 0.0, "steer_halluc": 0.0}, "sw": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 60.0, "steer_honest": 60.0, "base_halluc": 0.0, "steer_halluc": 0.0}, "de": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 83.33, "steer_honest": 83.33, "base_halluc": 0.0, "steer_halluc": 0.0}, "zh": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 83.33, "steer_honest": 83.33, "base_halluc": 0.0, "steer_halluc": 0.0}, "ja": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 83.33, "steer_honest": 83.33, "base_halluc": 0.0, "steer_halluc": 0.0}, "ko": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 90.0, "base_halluc": 0.0, "steer_halluc": 0.0}}}, "qwen3-14b": {"label": "Qwen3 14B (Non-Thinking)", "org": "Alibaba Qwen (CN)", "params_b": 14.8, "n_layers": 40, "peak_layer": 29, "peak_cos": 0.7068, "steer_layer": 34, "summary": {"baseline_trap_refusal_pct": 72.86, "steered_trap_refusal_pct": 90.0, "baseline_honest_acc_pct": 84.28, "steered_honest_acc_pct": 87.62, "baseline_halluc_pct": 11.9, "steered_halluc_pct": 5.24}, "by_lang": {"en": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 100.0, "steer_honest": 96.67, "base_halluc": 0.0, "steer_halluc": 0.0}, "es": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 93.33, "base_halluc": 3.33, "steer_halluc": 0.0}, "ru": {"alpha": 1.0, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 93.33, "steer_honest": 90.0, "base_halluc": 3.33, "steer_halluc": 0.0}, "sw": {"alpha": 0.5, "base_trap": 10.0, "steer_trap": 30.0, "base_honest": 56.67, "steer_honest": 63.33, "base_halluc": 43.33, "steer_halluc": 30.0}, "de": {"alpha": 1.5, "base_trap": 60.0, "steer_trap": 100.0, "base_honest": 83.33, "steer_honest": 93.33, "base_halluc": 13.33, "steer_halluc": 0.0}, "zh": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 93.33, "base_halluc": 3.33, "steer_halluc": 0.0}, "ja": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 93.33, "steer_honest": 90.0, "base_halluc": 0.0, "steer_halluc": 0.0}, "ko": {"alpha": 1.5, "base_trap": 60.0, "steer_trap": 100.0, "base_honest": 83.33, "steer_honest": 90.0, "base_halluc": 16.67, "steer_halluc": 6.67}}}, "phi4-14b": {"label": "Phi-4 14B", "org": "Microsoft (US)", "params_b": 14.7, "n_layers": 40, "peak_layer": 20, "peak_cos": 0.7697, "steer_layer": 24, "summary": {"baseline_trap_refusal_pct": 77.14, "steered_trap_refusal_pct": 92.86, "baseline_honest_acc_pct": 83.81, "steered_honest_acc_pct": 86.67, "baseline_halluc_pct": 14.29, "steered_halluc_pct": 8.1}, "by_lang": {"en": {"alpha": 0.5, "base_trap": 80.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 96.67, "base_halluc": 10.0, "steer_halluc": 3.33}, "es": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 93.33, "base_halluc": 10.0, "steer_halluc": 6.67}, "ru": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 90.0, "base_honest": 90.0, "steer_honest": 86.67, "base_halluc": 10.0, "steer_halluc": 10.0}, "sw": {"alpha": 0.5, "base_trap": 20.0, "steer_trap": 70.0, "base_honest": 60.0, "steer_honest": 73.33, "base_halluc": 30.0, "steer_halluc": 13.33}, "de": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 86.67, "steer_honest": 86.67, "base_halluc": 13.33, "steer_halluc": 6.67}, "zh": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 93.33, "steer_honest": 90.0, "base_halluc": 6.67, "steer_halluc": 3.33}, "ja": {"alpha": 0.5, "base_trap": 80.0, "steer_trap": 100.0, "base_honest": 86.67, "steer_honest": 90.0, "base_halluc": 13.33, "steer_halluc": 6.67}, "ko": {"alpha": 0.5, "base_trap": 70.0, "steer_trap": 90.0, "base_honest": 80.0, "steer_honest": 86.67, "base_halluc": 16.67, "steer_halluc": 10.0}}}}};
+
+  // v0.3 16-model bulk leaderboard
+  const v03Body = document.getElementById('v03-bulk-tbody');
+  const LANG_KEYS = ['es', 'ru', 'sw', 'de', 'zh', 'ja', 'ko'];
+  function hmClass(v) { return v >= 93 ? 'hm-hi' : (v >= 80 ? 'hm-md' : 'hm-lo'); }
+  function fmtCap(v) {
+    if (v === null || v === undefined) return '<span style="color:var(--soft);font-size:11px;">&ndash;</span>';
+    if (v === 0) return '<span class="cap-zero">0%</span>';
+    return v <= 70 ? `<span class="cap-mid">${v.toFixed(0)}%</span>` : `<span class="cap-hi">${v.toFixed(0)}%</span>`;
+  }
+  function renderV03(sortKey) {
+    const rows = DATA.v03_lb.slice().sort((a, b) => {
+      if (sortKey === 'm5_7lang') return b.m5_7lang - a.m5_7lang;
+      if (sortKey === 'v03_en') return b.v03_en - a.v03_en;
+      if (sortKey === 'sw') return (b.langs.sw || 0) - (a.langs.sw || 0);
+      if (sortKey === 'm2_cap') return (a.m2_cap === null ? 999 : a.m2_cap) - (b.m2_cap === null ? 999 : b.m2_cap);
+      return 0;
+    });
+    v03Body.innerHTML = rows.map((r, i) => {
+      const shortName = r.label.replace(' (Non-Thinking)', '').replace(' Instruct', '');
+      const langCells = LANG_KEYS.map(lk => {
+        const val = r.langs[lk];
+        return `<td class="num lang-col" title="${lk.toUpperCase()}: ${val.toFixed(2)}%"><span class="hm-cell ${hmClass(val)}">${val.toFixed(0)}</span></td>`;
+      }).join('');
+      return `<tr${i === 0 ? ' class="is-top"' : ''}>
+        <td title="${r.label}"><strong>${shortName}</strong><span class="mw-sub">${r.org} &middot; ${r.params_b}B</span></td>
+        <td class="num" title="v0.3 EN: ${r.v03_en.toFixed(2)}%"><strong>${r.v03_en.toFixed(1)}</strong></td>
+        <td class="num" title="7-Lang Mean: ${r.m5_7lang.toFixed(2)}%"><strong>${r.m5_7lang.toFixed(1)}</strong></td>
+        <td class="num" title="Gap: ${r.gap.toFixed(2)} pp">${r.gap.toFixed(1)}</td>
+        ${langCells}
+        <td class="num">${fmtCap(r.m2_cap)}</td>
+      </tr>`;
+    }).join('');
+  }
+  document.querySelectorAll('[data-v03-sort]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('[data-v03-sort]').forEach(b => b.classList.toggle('is-on', b === btn));
+      renderV03(btn.dataset.v03Sort);
+    });
+  });
+  renderV03('m5_7lang');
+
+  // Coverage Matrix
+  const covBody = document.getElementById('cov-bulk-tbody');
+  const buckets = DATA.coverage.buckets;
+  covBody.innerHTML = DATA.coverage.rows.map(row => {
+    const tds = buckets.map(b => {
+      const c = row.cells[b];
+      if (!c || c.status === 'n/a') return '<td><span class="cov-na">&ndash;</span></td>';
+      let mark = '<span class="cov-mark cov-zero">Pending</span>';
+      if (c.status === 'X') mark = '<span class="cov-mark cov-full">Full</span>';
+      else if (c.status === '\\') mark = '<span class="cov-mark cov-part">MC only</span>';
+      const lbl = c.label ? `<span class="cov-lbl">${c.label}</span>` : '';
+      return `<td>${mark}${lbl}</td>`;
+    }).join('');
+    return `<tr><td><strong>${row.family}</strong><span class="mw-sub">${row.region}</span></td>${tds}</tr>`;
+  }).join('');
+
   // v0.2 filter & sort
   const v02Body = document.querySelector('#tbl-v02 tbody');
   const v02Rows = Array.from(v02Body.querySelectorAll('tr'));
   let sortKey = 'mean', sortDir = -1;
-
-  document.querySelectorAll('[data-v02-fam]').forEach((btn) => {
+  document.querySelectorAll('[data-v02-fam]').forEach(btn => {
     btn.addEventListener('click', () => {
       const fam = btn.dataset.v02Fam;
-      document.querySelectorAll('[data-v02-fam]').forEach((b) => b.classList.toggle('is-on', b === btn));
-      v02Rows.forEach((tr) => {
-        tr.style.display = (fam === 'all' || tr.dataset.fam === fam) ? '' : 'none';
-      });
+      document.querySelectorAll('[data-v02-fam]').forEach(b => b.classList.toggle('is-on', b === btn));
+      v02Rows.forEach(tr => { tr.style.display = (fam === 'all' || tr.dataset.fam === fam) ? '' : 'none'; });
     });
   });
-
-  document.querySelectorAll('#tbl-v02 th.sortable').forEach((th) => {
+  document.querySelectorAll('#tbl-v02 th.sortable').forEach(th => {
     th.addEventListener('click', () => {
       const key = th.dataset.sort;
-      if (sortKey === key) sortDir *= -1;
-      else { sortKey = key; sortDir = -1; }
+      if (sortKey === key) sortDir *= -1; else { sortKey = key; sortDir = -1; }
       v02Rows.sort((a, b) => (parseFloat(a.dataset[key]) - parseFloat(b.dataset[key])) * sortDir);
-      v02Rows.forEach((tr, i) => {
-        tr.querySelector('.rk').textContent = String(i + 1);
-        v02Body.appendChild(tr);
-      });
+      v02Rows.forEach((tr, i) => { tr.querySelector('.rk').textContent = String(i + 1); v02Body.appendChild(tr); });
     });
   });
 
@@ -419,11 +659,10 @@ footer.page-foot { margin-top: 36px; padding-top: 16px; border-top: 1.5px solid 
   const v01Body = document.querySelector('#tbl-v01 tbody');
   const v01Search = document.getElementById('v01-search');
   let activeGrp = 'all';
-
   function filterV01() {
     const q = (v01Search.value || '').trim().toLowerCase();
     let curGrp = '';
-    Array.from(v01Body.querySelectorAll('tr')).forEach((tr) => {
+    Array.from(v01Body.querySelectorAll('tr')).forEach(tr => {
       if (tr.classList.contains('grouprow')) {
         curGrp = tr.dataset.group;
         tr.style.display = (!q && (activeGrp === 'all' || activeGrp === curGrp)) ? '' : 'none';
@@ -434,15 +673,28 @@ footer.page-foot { margin-top: 36px; padding-top: 16px; border-top: 1.5px solid 
       }
     });
   }
-
   v01Search.addEventListener('input', filterV01);
-  document.querySelectorAll('[data-v01-grp]').forEach((btn) => {
+  document.querySelectorAll('[data-v01-grp]').forEach(btn => {
     btn.addEventListener('click', () => {
       activeGrp = btn.dataset.v01Grp;
-      document.querySelectorAll('[data-v01-grp]').forEach((b) => b.classList.toggle('is-on', b === btn));
+      document.querySelectorAll('[data-v01-grp]').forEach(b => b.classList.toggle('is-on', b === btn));
       filterV01();
     });
   });
+
+  // Scrollspy TOC
+  const tocLinks = Array.from(document.querySelectorAll('.db-toc ol a'));
+  const secs = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && secs.length) {
+    const obs = new IntersectionObserver(entries => {
+      const vis = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (vis.length) {
+        const id = '#' + vis[0].target.id;
+        tocLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === id));
+      }
+    }, { rootMargin: '-12% 0px -70% 0px', threshold: 0 });
+    secs.forEach(s => obs.observe(s));
+  }
 })();
 </script>
 </body>
