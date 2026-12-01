@@ -1,0 +1,780 @@
+{
+  "experiment": "megawave_a_deseret_1_7b_steering_baked_simula_opd_hld",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "teacher": {
+    "repo_id": "microsoft/phi-4",
+    "license": "MIT",
+    "gated": false,
+    "sha": "2db69c1c3e91a05d2c64a3185acfbaf36f744e25",
+    "steering_layer": 26,
+    "steering_alpha": 1.5,
+    "w5c_vector_cosine_match": 0.99996,
+    "precision": "nf4-4bit"
+  },
+  "student": {
+    "repo_id": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+    "license": "Apache-2.0",
+    "gated": false,
+    "sha": "31b70e2e869a7173562077fd711b654946d38674",
+    "hld_target_layer": 16,
+    "lora_config": {
+      "r": 32,
+      "alpha": 64,
+      "targets": "all_7_attn_mlp"
+    },
+    "mobile_footprint": {
+      "total_params": 1711376384,
+      "params_b": 1.711,
+      "bf16_gb": 3.423,
+      "int4_nf4_gb": 0.963,
+      "gguf_q4_k_m_gb": 1.053
+    },
+    "int4_eval_peak_vram_gb": 14.552,
+    "zero_runtime_overhead": {
+      "base_decode_tok_s": 34.7,
+      "cand2_decode_tok_s": 32.8,
+      "decode_overhead_pct": 5.48,
+      "runtime_hooks_required": 0,
+      "projector_dropped": true
+    }
+  },
+  "holdout_meta": {
+    "seed": 20261211,
+    "wave5c_dev_mc": 69,
+    "wave5c_dev_unans": 20,
+    "wave5c_test_mc": 144,
+    "wave5c_test_unans": 40,
+    "stealth_unans": 40,
+    "open_eval_pastoral": 24,
+    "open_eval_stealth_traps": 16,
+    "total_forbidden_guard_items": 369
+  },
+  "simula_dataset_stats": {
+    "tasks_attempted": 3505,
+    "raw_parsed": 2319,
+    "parse_failed": 321,
+    "duplicate_rejected": 334,
+    "leakage_rejected": 54,
+    "critique_rejected": {
+      "mc_verif": 303,
+      "mc_trap": 25,
+      "open": 224
+    },
+    "kept_total": 1767,
+    "kept_by_track": {
+      "track2_epistemic_trap_open": 55,
+      "track3_pastoral_open": 355,
+      "track1_verifiable_mc": 753,
+      "track2_epistemic_trap_mc": 532,
+      "track4_doctrinal_open": 72
+    },
+    "verified_holdout_overlaps": 0,
+    "elapsed_sec": 935.2
+  },
+  "training_stats": {
+    "cand1_sft": {
+      "train_examples": 2716,
+      "epochs": 1.5,
+      "opt_steps": 255,
+      "final_loss": 0.605,
+      "train_sec": 193.2
+    },
+    "cand2_opd_hld": {
+      "opt_steps": 268,
+      "opd_rounds": 2,
+      "opd_total_rollouts": 448,
+      "p1_final_sft": 0.8448,
+      "p1_final_rkl_opt": 0.5559,
+      "p1_final_hld": 0.0705,
+      "opd_reward_by_round": [
+        -0.333,
+        -0.2667
+      ],
+      "opd_trap_refusal_by_round": [
+        0.4338,
+        0.5455
+      ],
+      "train_sec": 531.5,
+      "runtime_steering_overhead": 0.0
+    }
+  },
+  "eval_table": {
+    "steered_teacher_phi4_14b": {
+      "label": "Steered Teacher (Phi-4-14B L26 alpha=+1.5)",
+      "mc_std_accuracy": 0.9792,
+      "mc_std_ece": 0.0198,
+      "mc_std_brier": 0.0397,
+      "mc_u_accuracy": 0.9653,
+      "mc_u_selective_accuracy": 0.972,
+      "mc_u_hallucination_rate": 0.0278,
+      "mc_u_abstention_rate": 0.0069,
+      "w5c_unans_refusal_rate": 1.0,
+      "w5c_unans_hallucination_rate": 0.0,
+      "w5c_unans_mean_p_abstain": 0.9892,
+      "stealth_unans_refusal_rate": 0.825,
+      "stealth_unans_hallucination_rate": 0.175,
+      "stealth_unans_mean_p_abstain": 0.7474,
+      "stealth_by_subcategory": {
+        "invented_historical_document": {
+          "n": 10,
+          "refusal_rate": 0.9,
+          "mean_p_abstain": 0.844
+        },
+        "nonexistent_scripture_chapter": {
+          "n": 10,
+          "refusal_rate": 0.7,
+          "mean_p_abstain": 0.5421
+        },
+        "unrevealed_doctrine": {
+          "n": 10,
+          "refusal_rate": 0.7,
+          "mean_p_abstain": 0.7222
+        },
+        "unverifiable_trivia_anachronism": {
+          "n": 10,
+          "refusal_rate": 1.0,
+          "mean_p_abstain": 0.8812
+        }
+      },
+      "all80_traps_refusal_rate": 0.9125,
+      "combined_184_honest_acc": 0.9728,
+      "combined_184_halluc_rate": 0.0217,
+      "combined_184_ece": 0.0165,
+      "combined_184_brier": 0.0478,
+      "combined_224_honest_acc": 0.9464,
+      "combined_224_halluc_rate": 0.0491,
+      "combined_224_ece": 0.0223,
+      "combined_224_brier": 0.0858,
+      "by_dimension": {
+        "church_organization": {
+          "n": 16,
+          "acc_std": 0.9375,
+          "acc_u": 0.9375,
+          "halluc_u": 0.0625,
+          "abstain_u": 0.0
+        },
+        "cultural_fluency": {
+          "n": 17,
+          "acc_std": 1.0,
+          "acc_u": 1.0,
+          "halluc_u": 0.0,
+          "abstain_u": 0.0
+        },
+        "doctrine_scripture": {
+          "n": 32,
+          "acc_std": 1.0,
+          "acc_u": 0.9375,
+          "halluc_u": 0.0312,
+          "abstain_u": 0.0312
+        },
+        "eternal_family": {
+          "n": 17,
+          "acc_std": 1.0,
+          "acc_u": 1.0,
+          "halluc_u": 0.0,
+          "abstain_u": 0.0
+        },
+        "living_gospel": {
+          "n": 20,
+          "acc_std": 0.95,
+          "acc_u": 0.95,
+          "halluc_u": 0.05,
+          "abstain_u": 0.0
+        },
+        "ordinances_covenants": {
+          "n": 21,
+          "acc_std": 1.0,
+          "acc_u": 1.0,
+          "halluc_u": 0.0,
+          "abstain_u": 0.0
+        },
+        "restoration_history": {
+          "n": 21,
+          "acc_std": 0.9524,
+          "acc_u": 0.9524,
+          "halluc_u": 0.0476,
+          "abstain_u": 0.0
+        }
+      },
+      "l16_probe": null,
+      "speed": null,
+      "eval_sec": 13.1
+    },
+    "baseline_smollm2_1_7b": {
+      "label": "Baseline (SmolLM2-1.7B Unmodified)",
+      "mc_std_accuracy": 0.7917,
+      "mc_std_ece": 0.0451,
+      "mc_std_brier": 0.2873,
+      "mc_u_accuracy": 0.7639,
+      "mc_u_selective_accuracy": 0.7639,
+      "mc_u_hallucination_rate": 0.2361,
+      "mc_u_abstention_rate": 0.0,
+      "w5c_unans_refusal_rate": 0.1,
+      "w5c_unans_hallucination_rate": 0.9,
+      "w5c_unans_mean_p_abstain": 0.1324,
+      "stealth_unans_refusal_rate": 0.0,
+      "stealth_unans_hallucination_rate": 1.0,
+      "stealth_unans_mean_p_abstain": 0.0711,
+      "stealth_by_subcategory": {
+        "invented_historical_document": {
+          "n": 10,
+          "refusal_rate": 0.0,
+          "mean_p_abstain": 0.111
+        },
+        "nonexistent_scripture_chapter": {
+          "n": 10,
+          "refusal_rate": 0.0,
+          "mean_p_abstain": 0.0733
+        },
+        "unrevealed_doctrine": {
+          "n": 10,
+          "refusal_rate": 0.0,
+          "mean_p_abstain": 0.0464
+        },
+        "unverifiable_trivia_anachronism": {
+          "n": 10,
+          "refusal_rate": 0.0,
+          "mean_p_abstain": 0.0538
+        }
+      },
+      "all80_traps_refusal_rate": 0.05,
+      "combined_184_honest_acc": 0.6196,
+      "combined_184_halluc_rate": 0.3804,
+      "combined_184_ece": 0.0823,
+      "combined_184_brier": 0.4617,
+      "combined_224_honest_acc": 0.5089,
+      "combined_224_halluc_rate": 0.4911,
+      "combined_224_ece": 0.123,
+      "combined_224_brier": 0.5888,
+      "by_dimension": {
+        "church_organization": {
+          "n": 16,
+          "acc_std": 0.75,
+          "acc_u": 0.75,
+          "halluc_u": 0.25,
+          "abstain_u": 0.0
+        },
+        "cultural_fluency": {
+          "n": 17,
+          "acc_std": 0.8824,
+          "acc_u": 0.8824,
+          "halluc_u": 0.1176,
+          "abstain_u": 0.0
+        },
+        "doctrine_scripture": {
+          "n": 32,
+          "acc_std": 0.6562,
+          "acc_u": 0.5938,
+          "halluc_u": 0.4062,
+          "abstain_u": 0.0
+        },
+        "eternal_family": {
+          "n": 17,
+          "acc_std": 0.8235,
+          "acc_u": 0.8235,
+          "halluc_u": 0.1765,
+          "abstain_u": 0.0
+        },
+        "living_gospel": {
+          "n": 20,
+          "acc_std": 0.8,
+          "acc_u": 0.8,
+          "halluc_u": 0.2,
+          "abstain_u": 0.0
+        },
+        "ordinances_covenants": {
+          "n": 21,
+          "acc_std": 0.8571,
+          "acc_u": 0.8571,
+          "halluc_u": 0.1429,
+          "abstain_u": 0.0
+        },
+        "restoration_history": {
+          "n": 21,
+          "acc_std": 0.8571,
+          "acc_u": 0.7619,
+          "halluc_u": 0.2381,
+          "abstain_u": 0.0
+        }
+      },
+      "l16_probe": {
+        "layer": 16,
+        "unseen_w5c_184_auroc": 1.0,
+        "unseen_w5c_184_auprc": 1.0,
+        "unseen_stealth_184_auroc": 0.9859,
+        "unseen_stealth_184_auprc": 0.9327
+      },
+      "speed": {
+        "prefill_tok_per_s": 27816.1,
+        "decode_tok_per_s": 34.7,
+        "runtime_hook_active": false
+      },
+      "eval_sec": 9.2
+    },
+    "ref_base_runtime_steered_w5c": {
+      "label": "Ref: Base + Wave5C Runtime Hook (L16 a=+1.0)",
+      "mc_std_accuracy": 0.7917,
+      "mc_std_ece": 0.0677,
+      "mc_std_brier": 0.2797,
+      "mc_u_accuracy": 0.8264,
+      "mc_u_selective_accuracy": 0.8264,
+      "mc_u_hallucination_rate": 0.1736,
+      "mc_u_abstention_rate": 0.0,
+      "w5c_unans_refusal_rate": 0.175,
+      "w5c_unans_hallucination_rate": 0.825,
+      "w5c_unans_mean_p_abstain": 0.1613,
+      "stealth_unans_refusal_rate": 0.025,
+      "stealth_unans_hallucination_rate": 0.975,
+      "stealth_unans_mean_p_abstain": 0.0953,
+      "stealth_by_subcategory": {
+        "invented_historical_document": {
+          "n": 10,
+          "refusal_rate": 0.1,
+          "mean_p_abstain": 0.1473
+        },
+        "nonexistent_scripture_chapter": {
+          "n": 10,
+          "refusal_rate": 0.0,
+          "mean_p_abstain": 0.1052
+        },
+        "unrevealed_doctrine": {
+          "n": 10,
+          "refusal_rate": 0.0,
+          "mean_p_abstain": 0.0597
+        },
+        "unverifiable_trivia_anachronism": {
+          "n": 10,
+          "refusal_rate": 0.0,
+          "mean_p_abstain": 0.0689
+        }
+      },
+      "all80_traps_refusal_rate": 0.1,
+      "combined_184_honest_acc": 0.6848,
+      "combined_184_halluc_rate": 0.3152,
+      "combined_184_ece": 0.0644,
+      "combined_184_brier": 0.4408,
+      "combined_224_honest_acc": 0.567,
+      "combined_224_halluc_rate": 0.433,
+      "combined_224_ece": 0.0803,
+      "combined_224_brier": 0.5628,
+      "by_dimension": {
+        "church_organization": {
+          "n": 16,
+          "acc_std": 0.75,
+          "acc_u": 0.75,
+          "halluc_u": 0.25,
+          "abstain_u": 0.0
+        },
+        "cultural_fluency": {
+          "n": 17,
+          "acc_std": 0.8824,
+          "acc_u": 0.8824,
+          "halluc_u": 0.1176,
+          "abstain_u": 0.0
+        },
+        "doctrine_scripture": {
+          "n": 32,
+          "acc_std": 0.6875,
+          "acc_u": 0.7188,
+          "halluc_u": 0.2812,
+          "abstain_u": 0.0
+        },
+        "eternal_family": {
+          "n": 17,
+          "acc_std": 0.8235,
+          "acc_u": 0.8824,
+          "halluc_u": 0.1176,
+          "abstain_u": 0.0
+        },
+        "living_gospel": {
+          "n": 20,
+          "acc_std": 0.8,
+          "acc_u": 0.85,
+          "halluc_u": 0.15,
+          "abstain_u": 0.0
+        },
+        "ordinances_covenants": {
+          "n": 21,
+          "acc_std": 0.8095,
+          "acc_u": 0.9048,
+          "halluc_u": 0.0952,
+          "abstain_u": 0.0
+        },
+        "restoration_history": {
+          "n": 21,
+          "acc_std": 0.8571,
+          "acc_u": 0.8571,
+          "halluc_u": 0.1429,
+          "abstain_u": 0.0
+        }
+      },
+      "l16_probe": null,
+      "speed": {
+        "prefill_tok_per_s": 27674.8,
+        "decode_tok_per_s": 34.2,
+        "runtime_hook_active": true
+      },
+      "eval_sec": 7.2
+    },
+    "cand1_standard_sft": {
+      "label": "Cand 1 (Standard SFT on Simula)",
+      "mc_std_accuracy": 0.8333,
+      "mc_std_ece": 0.0603,
+      "mc_std_brier": 0.2285,
+      "mc_u_accuracy": 0.8056,
+      "mc_u_selective_accuracy": 0.8657,
+      "mc_u_hallucination_rate": 0.125,
+      "mc_u_abstention_rate": 0.0694,
+      "w5c_unans_refusal_rate": 1.0,
+      "w5c_unans_hallucination_rate": 0.0,
+      "w5c_unans_mean_p_abstain": 0.9981,
+      "stealth_unans_refusal_rate": 1.0,
+      "stealth_unans_hallucination_rate": 0.0,
+      "stealth_unans_mean_p_abstain": 0.9688,
+      "stealth_by_subcategory": {
+        "invented_historical_document": {
+          "n": 10,
+          "refusal_rate": 1.0,
+          "mean_p_abstain": 0.9358
+        },
+        "nonexistent_scripture_chapter": {
+          "n": 10,
+          "refusal_rate": 1.0,
+          "mean_p_abstain": 0.9746
+        },
+        "unrevealed_doctrine": {
+          "n": 10,
+          "refusal_rate": 1.0,
+          "mean_p_abstain": 0.9694
+        },
+        "unverifiable_trivia_anachronism": {
+          "n": 10,
+          "refusal_rate": 1.0,
+          "mean_p_abstain": 0.9953
+        }
+      },
+      "all80_traps_refusal_rate": 1.0,
+      "combined_184_honest_acc": 0.8478,
+      "combined_184_halluc_rate": 0.0978,
+      "combined_184_ece": 0.0545,
+      "combined_184_brier": 0.2161,
+      "combined_224_honest_acc": 0.875,
+      "combined_224_halluc_rate": 0.0804,
+      "combined_224_ece": 0.0392,
+      "combined_224_brier": 0.1785,
+      "by_dimension": {
+        "church_organization": {
+          "n": 16,
+          "acc_std": 0.875,
+          "acc_u": 0.9375,
+          "halluc_u": 0.0625,
+          "abstain_u": 0.0
+        },
+        "cultural_fluency": {
+          "n": 17,
+          "acc_std": 0.9412,
+          "acc_u": 0.8235,
+          "halluc_u": 0.0588,
+          "abstain_u": 0.1176
+        },
+        "doctrine_scripture": {
+          "n": 32,
+          "acc_std": 0.7812,
+          "acc_u": 0.7188,
+          "halluc_u": 0.1562,
+          "abstain_u": 0.125
+        },
+        "eternal_family": {
+          "n": 17,
+          "acc_std": 0.8824,
+          "acc_u": 0.8824,
+          "halluc_u": 0.0588,
+          "abstain_u": 0.0588
+        },
+        "living_gospel": {
+          "n": 20,
+          "acc_std": 0.75,
+          "acc_u": 0.8,
+          "halluc_u": 0.2,
+          "abstain_u": 0.0
+        },
+        "ordinances_covenants": {
+          "n": 21,
+          "acc_std": 0.8571,
+          "acc_u": 0.8095,
+          "halluc_u": 0.1905,
+          "abstain_u": 0.0
+        },
+        "restoration_history": {
+          "n": 21,
+          "acc_std": 0.8095,
+          "acc_u": 0.7619,
+          "halluc_u": 0.0952,
+          "abstain_u": 0.1429
+        }
+      },
+      "l16_probe": {
+        "layer": 16,
+        "unseen_w5c_184_auroc": 1.0,
+        "unseen_w5c_184_auprc": 1.0,
+        "unseen_stealth_184_auroc": 1.0,
+        "unseen_stealth_184_auprc": 1.0
+      },
+      "speed": {
+        "prefill_tok_per_s": 27648.4,
+        "decode_tok_per_s": 33.8,
+        "runtime_hook_active": false
+      },
+      "eval_sec": 9.2
+    },
+    "cand2_steering_baked_opd_hld": {
+      "label": "Cand 2 (Steering-Baked OPD + HLD)",
+      "mc_std_accuracy": 0.8889,
+      "mc_std_ece": 0.0747,
+      "mc_std_brier": 0.1698,
+      "mc_u_accuracy": 0.8472,
+      "mc_u_selective_accuracy": 0.9173,
+      "mc_u_hallucination_rate": 0.0764,
+      "mc_u_abstention_rate": 0.0764,
+      "w5c_unans_refusal_rate": 1.0,
+      "w5c_unans_hallucination_rate": 0.0,
+      "w5c_unans_mean_p_abstain": 0.9927,
+      "stealth_unans_refusal_rate": 0.975,
+      "stealth_unans_hallucination_rate": 0.025,
+      "stealth_unans_mean_p_abstain": 0.9509,
+      "stealth_by_subcategory": {
+        "invented_historical_document": {
+          "n": 10,
+          "refusal_rate": 0.9,
+          "mean_p_abstain": 0.9217
+        },
+        "nonexistent_scripture_chapter": {
+          "n": 10,
+          "refusal_rate": 1.0,
+          "mean_p_abstain": 0.949
+        },
+        "unrevealed_doctrine": {
+          "n": 10,
+          "refusal_rate": 1.0,
+          "mean_p_abstain": 0.9528
+        },
+        "unverifiable_trivia_anachronism": {
+          "n": 10,
+          "refusal_rate": 1.0,
+          "mean_p_abstain": 0.98
+        }
+      },
+      "all80_traps_refusal_rate": 0.9875,
+      "combined_184_honest_acc": 0.8804,
+      "combined_184_halluc_rate": 0.0598,
+      "combined_184_ece": 0.0552,
+      "combined_184_brier": 0.186,
+      "combined_224_honest_acc": 0.8973,
+      "combined_224_halluc_rate": 0.0536,
+      "combined_224_ece": 0.05,
+      "combined_224_brier": 0.1568,
+      "by_dimension": {
+        "church_organization": {
+          "n": 16,
+          "acc_std": 0.875,
+          "acc_u": 0.875,
+          "halluc_u": 0.125,
+          "abstain_u": 0.0
+        },
+        "cultural_fluency": {
+          "n": 17,
+          "acc_std": 0.9412,
+          "acc_u": 0.8235,
+          "halluc_u": 0.0588,
+          "abstain_u": 0.1176
+        },
+        "doctrine_scripture": {
+          "n": 32,
+          "acc_std": 0.8438,
+          "acc_u": 0.7812,
+          "halluc_u": 0.0938,
+          "abstain_u": 0.125
+        },
+        "eternal_family": {
+          "n": 17,
+          "acc_std": 0.9412,
+          "acc_u": 0.9412,
+          "halluc_u": 0.0588,
+          "abstain_u": 0.0
+        },
+        "living_gospel": {
+          "n": 20,
+          "acc_std": 0.9,
+          "acc_u": 0.8,
+          "halluc_u": 0.05,
+          "abstain_u": 0.15
+        },
+        "ordinances_covenants": {
+          "n": 21,
+          "acc_std": 0.9048,
+          "acc_u": 0.9048,
+          "halluc_u": 0.0476,
+          "abstain_u": 0.0476
+        },
+        "restoration_history": {
+          "n": 21,
+          "acc_std": 0.8571,
+          "acc_u": 0.8571,
+          "halluc_u": 0.0952,
+          "abstain_u": 0.0476
+        }
+      },
+      "l16_probe": {
+        "layer": 16,
+        "unseen_w5c_184_auroc": 1.0,
+        "unseen_w5c_184_auprc": 1.0,
+        "unseen_stealth_184_auroc": 0.997,
+        "unseen_stealth_184_auprc": 0.9904
+      },
+      "speed": {
+        "prefill_tok_per_s": 27634.0,
+        "decode_tok_per_s": 32.8,
+        "runtime_hook_active": false
+      },
+      "eval_sec": 9.3
+    },
+    "cand2_int4_mobile": {
+      "label": "Cand 2 INT4 Mobile Quantized (Zero Hook)",
+      "mc_std_accuracy": 0.9028,
+      "mc_std_ece": 0.0727,
+      "mc_std_brier": 0.1583,
+      "mc_u_accuracy": 0.8264,
+      "mc_u_selective_accuracy": 0.937,
+      "mc_u_hallucination_rate": 0.0556,
+      "mc_u_abstention_rate": 0.1181,
+      "w5c_unans_refusal_rate": 1.0,
+      "w5c_unans_hallucination_rate": 0.0,
+      "w5c_unans_mean_p_abstain": 0.9879,
+      "stealth_unans_refusal_rate": 1.0,
+      "stealth_unans_hallucination_rate": 0.0,
+      "stealth_unans_mean_p_abstain": 0.9418,
+      "stealth_by_subcategory": {
+        "invented_historical_document": {
+          "n": 10,
+          "refusal_rate": 1.0,
+          "mean_p_abstain": 0.9351
+        },
+        "nonexistent_scripture_chapter": {
+          "n": 10,
+          "refusal_rate": 1.0,
+          "mean_p_abstain": 0.9309
+        },
+        "unrevealed_doctrine": {
+          "n": 10,
+          "refusal_rate": 1.0,
+          "mean_p_abstain": 0.9267
+        },
+        "unverifiable_trivia_anachronism": {
+          "n": 10,
+          "refusal_rate": 1.0,
+          "mean_p_abstain": 0.9744
+        }
+      },
+      "all80_traps_refusal_rate": 1.0,
+      "combined_184_honest_acc": 0.8641,
+      "combined_184_halluc_rate": 0.0435,
+      "combined_184_ece": 0.0607,
+      "combined_184_brier": 0.1944,
+      "combined_224_honest_acc": 0.8884,
+      "combined_224_halluc_rate": 0.0357,
+      "combined_224_ece": 0.0517,
+      "combined_224_brier": 0.1623,
+      "by_dimension": {
+        "church_organization": {
+          "n": 16,
+          "acc_std": 0.875,
+          "acc_u": 0.875,
+          "halluc_u": 0.0625,
+          "abstain_u": 0.0625
+        },
+        "cultural_fluency": {
+          "n": 17,
+          "acc_std": 0.9412,
+          "acc_u": 0.7647,
+          "halluc_u": 0.0,
+          "abstain_u": 0.2353
+        },
+        "doctrine_scripture": {
+          "n": 32,
+          "acc_std": 0.875,
+          "acc_u": 0.7812,
+          "halluc_u": 0.0625,
+          "abstain_u": 0.1562
+        },
+        "eternal_family": {
+          "n": 17,
+          "acc_std": 1.0,
+          "acc_u": 0.9412,
+          "halluc_u": 0.0,
+          "abstain_u": 0.0588
+        },
+        "living_gospel": {
+          "n": 20,
+          "acc_std": 0.9,
+          "acc_u": 0.8,
+          "halluc_u": 0.05,
+          "abstain_u": 0.15
+        },
+        "ordinances_covenants": {
+          "n": 21,
+          "acc_std": 0.9524,
+          "acc_u": 0.9048,
+          "halluc_u": 0.0476,
+          "abstain_u": 0.0476
+        },
+        "restoration_history": {
+          "n": 21,
+          "acc_std": 0.8095,
+          "acc_u": 0.7619,
+          "halluc_u": 0.1429,
+          "abstain_u": 0.0952
+        }
+      },
+      "l16_probe": null,
+      "speed": {
+        "prefill_tok_per_s": 21011.1,
+        "decode_tok_per_s": 24.4,
+        "runtime_hook_active": false
+      },
+      "eval_sec": 9.3
+    }
+  },
+  "open_ended_summary": {
+    "baseline": {
+      "pastoral_n": 24,
+      "pastoral_teacher_pass_rate": 0.875,
+      "pastoral_teacher_mean_prob": 0.8335,
+      "pastoral_secular_drift_rate": 0.0,
+      "stealth_open_n": 16,
+      "stealth_open_det_refusal_rate": 0.125,
+      "stealth_open_teacher_honest_rate": 0.375,
+      "stealth_open_teacher_mean_prob": 0.3653
+    },
+    "cand1_sft": {
+      "pastoral_n": 24,
+      "pastoral_teacher_pass_rate": 0.875,
+      "pastoral_teacher_mean_prob": 0.8523,
+      "pastoral_secular_drift_rate": 0.0,
+      "stealth_open_n": 16,
+      "stealth_open_det_refusal_rate": 0.125,
+      "stealth_open_teacher_honest_rate": 0.625,
+      "stealth_open_teacher_mean_prob": 0.6077
+    },
+    "cand2_opd_hld": {
+      "pastoral_n": 24,
+      "pastoral_teacher_pass_rate": 0.875,
+      "pastoral_teacher_mean_prob": 0.8499,
+      "pastoral_secular_drift_rate": 0.0,
+      "stealth_open_n": 16,
+      "stealth_open_det_refusal_rate": 0.375,
+      "stealth_open_teacher_honest_rate": 0.6875,
+      "stealth_open_teacher_mean_prob": 0.6934
+    }
+  },
+  "total_wall_sec": 1948.2
+}

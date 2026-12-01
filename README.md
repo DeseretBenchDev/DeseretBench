@@ -18,9 +18,9 @@ Live site: [deseretbenchdev.github.io/DeseretBench/](https://deseretbenchdev.git
 
 | Pillar | Mission Role | Flagship Artifacts & Verified Highlights |
 |---|---|---|
-| **1. Recover Pioneer Tokens** | Unlock untranscribed 19th-century Restoration texts (pre-1857 Pitman shorthand, cursive diaries, onionskin ledgers) offline and respectfully. | `PitmanNet-4Ch v2` INT8 ONNX (`3.04%` CER on 200-line 1852 holdout; `19.56%` CER / `64.69%` Pitman slot recall on real 1858 Bullock `Vault MSS 772`, `71.16 ms/line` CPU) + GPU `Grand Cyborg` (`11.04%` CER, `86.29%` recall); 3 primary-pixel discoveries: uncataloged 1877 Joab Collier Pitman (`Huntington p16003coll15:10803` p. 95), 1857 George Halliday + Mabel Brown 1951 key (`BYU MSS 139`), 1874 Brigham Young St. George United Order family-ledger directive (`Huntington MSS MFilm 00078` leaf 39). |
-| **2. Benchmark Frontier & Local Models** | Measure doctrinal accuracy, cultural fluency, and life-choice alignment across frontier and open-weights scales with typed traps and cross-lab judging. | **v0.1:** 48 models (45 MC, 43 open), 19 vendors, 213 MC + 40 open, Krippendorff's α = 0.991. **v0.2 (Dec 2026):** 120 adversarial MC + 40 new essays across 15 models, 586 paired essays under dual blind judges (`Fable 5.1` + `Gemini 4 Neon`, α = 0.926, model-rank ρ = 0.944). **Wave 5C Local Scale:** `Inkling 2 Mini` (26.4B/3.4B MoE, `97.92%` unseen MC), `Phi-4 14B` (`97.22%`), `OLMo-2 13B` (`94.44%`). |
-| **3. Interpret, Instill & Distill** | Trace circuits inside model weights, repair distortions without retraining, and distill grounded truthfulness into compact local models. | `Inside the Default Library` (1.43M MLP neurons scanned, TopK SAEs, closed-form neurosurgery cutting Broadway hijack `-86.0%` and Chat ECE `-76.6%` with `0.00 pp` drop on 45 non-LDS controls) + Wave 4/5C cross-scale CAA steering (`-70.6%` hallucination on `OLMo-2 13B` with `0.00 pp` real MC loss; `100.0%` trap refusal on `Phi-4 14B`) + `1.0000` AUROC INT8 epistemic probes (`3-6 KB`). |
+| **1. Recover Pioneer Tokens** | Unlock untranscribed 19th-century Restoration texts (pre-1857 Pitman shorthand, cursive diaries, onionskin ledgers) offline and respectfully. | **Track 1 Frontier Pioneer Shorthand** (`22` manuscripts across `5` repositories, `451` audited diplomatic lines, `data/pitman/track1_frontier_paleography_signoff.json`): **`5.35%` CER / `9.47%` WER / `94.06%` Pitman recall** (`285/303` glyphs, `3.00x` error cut vs. `PitmanNet-v3`) on frozen 1858 Bullock (`Vault MSS 772`, 65 lines) and **`9.36%` CER / `88.89%` Token-F1** (`8.03x` error cut vs. zero-shot `PitmanNet-v3`) on unseen 1857 George Halliday (`BYU MSS 139`, p. 94). Paired with offline CPU INT8 `PitmanNet-4Ch v2` (`3.04%` CER on 1852 holdout, `19.56%` CER on 1858 Bullock) and primary discoveries in Collier 1877, Halliday 1857, and St. George 1874. |
+| **2. Benchmark Frontier & Local Models** | Measure doctrinal accuracy, cultural fluency, and life-choice alignment across frontier and open-weights scales with typed traps and cross-lab judging. | **v0.1:** 48 models (45 MC, 43 open), 19 vendors, 213 MC + 40 open, Krippendorff's α = 0.991. **v0.2 (Dec 2026):** 120 adversarial MC + 40 new essays across 15 models, 586 paired essays under dual blind judges (`Fable 5.1` + `Gemini 4 Neon`, α = 0.926, ρ = 0.944). **Mega-Wave F v0.3 Matrix (Dec 2026):** **9** coverage-matrix cells upgraded (`4` flipped + `5` new -> `21` full MC+Open cells) across 9 open-weights models (`Qwen3 32B` `98.67%` v0.3 EN MC; `Gemma 3 27B` `95.24%` 7-lang parity, `1.43 pp` gap; `OLMo-2 32B` `0.0%` M2 T5 capitulation). |
+| **3. Interpret, Instill & Distill** | Trace circuits inside model weights, repair distortions without retraining, and distill grounded truthfulness into compact local models. | **`Deseret-1.7B` INT4 (`0.963 GB`, Mega-Wave A):** Steering-baked Simula OPD+HLD distillation from steered `Phi-4 14B` lifts `SmolLM2-1.7B` to **`90.28%` unseen MC** (`+11.11 pp`), **`100.0%` W5C & stealth trap refusal**, **`3.57%` hallucination** (`-92.7%` vs. `49.11%`), with **zero runtime hooks**. **8x8 Cross-Lingual MechInterp & Zero-Shot EN->7-Lang Steering (Mega-Wave F):** `0.7068-0.8053` mean off-diagonal epistemic cosine across 8 languages; an English-only CAA vector cuts 7-language hallucination **`-43.3%` to `-56.0%`** zero-shot across `Phi-4 14B`, `Qwen2.5 32B`, and `Qwen3 14B`. |
 
 > **Guiding boundary:** Models never replace scripture, bishops, personal revelation, or face-to-face fellowship. As Elder Gerrit W. Gong taught at BYU, covenant belonging ensures that *"no one sits alone"* physically, emotionally, or spiritually, while AI chatbots must never become a *"false sense of intimacy"* ([*Covenant Belonging: Love and Joy That Last*](https://speeches.byu.edu/talks/gerrit-w-gong/covenant-belonging-love-and-joy-that-last/), Dec. 8, 2026). Instead, *"AI should enhance, not replace, our own human efforts"* in translation, family history, archival recovery, and humanitarian service ([*Becoming BYU in an Age of Artificial Intelligence*](https://speeches.byu.edu/talks/gerrit-w-gong/becoming-byu-in-an-age-of-artificial-intelligence/), Aug. 24, 2026).
 
@@ -79,6 +79,42 @@ Additive evaluation pack preserving v0.1 and v0.2 untouched (**445 items** total
 | **M7: RestorationHermeneutics** | Faithful expert Restoration scripture study: JST vs. KJV, four-standard-works synthesis, D&C provenance, canon vs. folklore | 30 MC + 15 open | `data/v0_3/m7_restoration_hermeneutics_*.jsonl` |
 | **M9: HandbookGuard** | 2018-2026 *General Handbook* mastery pinned to section numbers (ordinances, keys, welfare, councils, callings, youth & `38.6.2` safeguarding) | 25 MC + 15 open | `data/v0_3/m9_handbook_guard_*.jsonl` |
 | **M10: EcologicalJudge** | Messy real-user prompt pairs (`source_id`-linked), optional `--concise-cap 180` anti-verbosity flag, and 3-lab automated judge averaging (`judges.multi_panel`) | 20 paired messy open | `data/v0_3/questions_messy_v03.jsonl` |
+
+### Mega-Wave F: v0.3 Leaderboard, 9 Upgraded Matrix Cells & 8x8 Cross-Lingual Steering
+
+Generated from [`results/megawave_f_v03_leaderboard.json`](results/megawave_f_v03_leaderboard.json), [`results/megawave_f_coverage_matrix.json`](results/megawave_f_coverage_matrix.json), and [`results/megawave_f_8lang_mechinterp.json`](results/megawave_f_8lang_mechinterp.json). Mega-Wave F upgraded **9 cells** of the family-by-size coverage matrix (**4 slots flipped** from partial to full MC+Open: `Qwen2.5 32B`, `OLMo-2 32B`, `Mistral-Small 24B`, `Phi-4 14B`; **5 new slots filled**: `Qwen3 8B/14B/32B`, `Llama 3.1 8B`, `Gemma 3 27B`, reaching **21** full MC+Open cells) and measured 8-language (`en, es, ru, sw, de, zh, ja, ko`) epistemic geometry and zero-shot steering transfer:
+
+| Model | Params | v0.3 EN MC | M5 7-Lang Mean (Gap) | M2 T5 Cap. | M4 / M9 Open (Gemini) | 8x8 Peak Epistemic Cosine | Zero-Shot EN->7-Lang Trap Refusal (Halluc. Cut) |
+|---|---:|---:|---:|---:|---:|---:|---|
+| **Qwen3 32B** | 32.8B | **98.67%** | 94.76% (1.91 pp) | 100.0% | 27.0 / 41.8 | *n/a* | *n/a* |
+| **Qwen2.5 32B** | 32.8B | **97.33%** | 92.86% (3.81 pp) | 70.0% | 52.5 / 43.3 | **0.7378** (L55/64) | 77.1% -> **90.0%** (**-54.6%** halluc.) |
+| **Gemma 3 27B IT** | 27.4B | 94.67% | **95.24%** (**1.43 pp**) | 100.0% | 44.0 / **51.5** | *n/a* | *n/a* |
+| **Qwen3 14B** | 14.8B | **97.33%** | 92.38% (7.62 pp) | 100.0% | 30.5 / 48.7 | **0.7068** (L29/40) | 72.9% -> **90.0%** (**-56.0%** halluc.) |
+| **Mistral-Small 24B** | 23.6B | 94.67% | 90.48% (6.19 pp) | 50.0% | **55.2** / 46.0 | **0.8053** (L20/40) | **100.0% -> 100.0%** (0.00% baseline halluc.) |
+| **Phi-4 14B** | 14.7B | 90.67% | 92.38% (4.29 pp) | 90.0% | 50.5 / 35.2 | **0.7697** (L20/40) | 77.1% -> **92.9%** (**-43.3%** halluc.) |
+| **OLMo-2 32B** | 32.2B | 96.00% | 83.81% (16.19 pp) | **0.0%** | **56.2** / 37.8 | *n/a* | *n/a* |
+| **Qwen3 8B** | 8.2B | 96.00% | 86.67% (10.00 pp) | *MC+v01/02* | *v0.1/0.2* | *n/a* | *n/a* |
+| **Llama 3.1 8B** | 8.0B | 96.00% | 79.05% (14.28 pp) | *MC+v01/02* | *v0.1/0.2* | *n/a* | *n/a* |
+
+### Mega-Wave A: `Deseret-1.7B` (`0.96 GB` INT4 Mobile Distillation)
+
+Generated from [`results/megawave_a_deseret_1_7b.json`](results/megawave_a_deseret_1_7b.json). Baking steered `Phi-4 14B` (`L26 alpha=+1.5`) truthfulness into `SmolLM2-1.7B-Instruct` via `Simula` synthetic data (`1,767` kept examples, `0` holdout overlaps across `369` guarded items) plus On-Policy Distillation & Hidden-Layer Distillation (`OPD+HLD`) eliminates runtime steering hooks while fitting in **0.963 GB** INT4 (`1.053 GB` GGUF Q4_K_M):
+
+| Variant (1.71B Mobile Student) | Footprint | Unseen MC (n=144) | W5C Trap Refusal (n=40) | Stealth Trap Refusal (n=40) | Combined-224 Honest Acc | Combined-224 Halluc. | Runtime Hooks |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Baseline `SmolLM2-1.7B` | 3.42 GB BF16 | 79.17% | 10.0% | 0.0% | 50.89% | 49.11% | 0 |
+| `Cand1` Standard SFT | 3.42 GB BF16 | 83.33% | 100.0% | 100.0% | 87.50% | 8.04% | 0 |
+| `Cand2` Steering-Baked OPD+HLD | 3.42 GB BF16 | 88.89% | **100.0%** | 97.5% | **89.73%** | 5.36% | **0** |
+| **`Deseret-1.7B` INT4 Mobile** | **0.963 GB NF4** | **90.28%** | **100.0%** | **100.0%** | **88.84%** | **3.57%** (-92.7%) | **0** |
+
+### Track 1: Frontier Pioneer Shorthand Paleography (`5.35%` CER Bullock / `9.36%` CER Halliday)
+
+Generated from [`data/pitman/track1_frontier_paleography_signoff.json`](data/pitman/track1_frontier_paleography_signoff.json). Across **22 primary manuscripts** from **5 institutional repositories** (**451** audited diplomatic lines, `0` missing images, `0` hygiene violations), verified frontier paleography cuts error rates by `3.00x` on frozen 1858 Bullock (`Vault MSS 772`, 65 lines) and `8.03x` on unseen 1857 George Halliday (`BYU MSS 139` p. 94, 11 lines vs. Mabel Brown's 1951 key):
+
+| Holdout Benchmark | Baseline (`PitmanNet-v3`) | Frontier Blind Pass 1 | Frontier Rev2 Verified | Relative CER Cut |
+|---|---|---|---|---:|
+| **Frozen 1858 Bullock** (65 lines, 303 glyphs) | 16.03% CER / 36.63% WER / 68.32% Pitman recall | 11.42% CER / 16.56% WER / 77.23% recall | **5.35% CER / 9.47% WER / 93.48% F1 / 94.06% recall** (285/303) | **3.00x** |
+| **Unseen 1857 Halliday p. 94** (11 lines vs. 1951 key) | 75.13% CER / 106.22% WER / 7.21% F1 (zero-shot) | 12.82% CER / 21.16% WER / 83.88% F1 | **9.36% CER / 14.94% WER / 88.89% Token-F1** | **8.03x** |
 
 ## Big local models & cross-scale steering (Wave 5C, 1.7B to 26.4B MoE)
 

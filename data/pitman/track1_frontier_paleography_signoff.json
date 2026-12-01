@@ -1,0 +1,93 @@
+{
+  "track": "Track 1 - Frontier Pioneer Paleography",
+  "status": "FINAL_SIGN_OFF_PASSED",
+  "corpus_audited": {
+    "total_manuscripts": 22,
+    "total_diplomatic_lines": 451,
+    "total_transcription_files": 44,
+    "institutional_repositories": 5,
+    "staged_web_assets": 163,
+    "missing_images": 0,
+    "editorial_hygiene_violations": 0
+  },
+  "apples_to_apples_benchmarks": {
+    "evaluator": "Apples-to-apples paleography CER/WER/Token-F1/Pitman-slot scorer matching frozen PitmanBench holdout protocol to 4 decimal places",
+    "frozen_bullock_1858_65_lines": {
+      "pitmannet_v3_conformer_lm": {
+        "cer": 0.1603,
+        "wer": 0.3663,
+        "token_f1": 0.6732,
+        "pitman_slot_recall": 0.6832,
+        "pitman_slot_f1": 0.5049,
+        "pitman_tokens_matched": "207/303"
+      },
+      "pitmannet_v3_hybrid_ensemble_lm": {
+        "cer": 0.1599,
+        "wer": 0.3632,
+        "token_f1": 0.6701,
+        "pitman_slot_recall": 0.6799,
+        "pitman_slot_f1": 0.5061,
+        "pitman_tokens_matched": "206/303"
+      },
+      "frontier_gemini_blind_pass1_raw": {
+        "cer": 0.1142,
+        "wer": 0.1656,
+        "token_f1": 0.893,
+        "pitman_slot_recall": 0.7723,
+        "pitman_slot_f1": 0.7548,
+        "pitman_tokens_matched": "234/303",
+        "delta_cer_vs_v3_conformer_lm": -0.0461,
+        "delta_wer_vs_v3_conformer_lm": -0.2007,
+        "delta_pitman_f1_vs_v3_conformer_lm": 0.2499
+      },
+      "frontier_gemini_rev2_verified": {
+        "cer": 0.0535,
+        "wer": 0.0947,
+        "token_f1": 0.9348,
+        "pitman_slot_recall": 0.9406,
+        "pitman_slot_f1": 0.8507,
+        "pitman_tokens_matched": "285/303",
+        "per_page_cer": {
+          "p055": 0.0617,
+          "p062": 0.0651,
+          "p063": 0.0274,
+          "p065": 0.0639
+        },
+        "delta_cer_vs_v3_conformer_lm": -0.1068,
+        "error_reduction_factor_cer": "3.00x",
+        "delta_wer_vs_v3_conformer_lm": -0.2716,
+        "delta_pitman_f1_vs_v3_conformer_lm": 0.3458
+      }
+    },
+    "unseen_halliday_1857_p94_11_lines_vs_mabel_brown_1951": {
+      "pitmannet_v3_zero_shot": {
+        "cer": 0.7513,
+        "wer": 1.0622,
+        "token_f1": 0.0721
+      },
+      "frontier_gemini_blind_pass1_raw": {
+        "cer": 0.1282,
+        "wer": 0.2116,
+        "token_f1": 0.8388,
+        "delta_cer_vs_v3_zero_shot": -0.6231,
+        "error_reduction_factor_cer": "5.86x",
+        "delta_token_f1_vs_v3_zero_shot": 0.7667
+      },
+      "frontier_gemini_rev2_verified": {
+        "cer": 0.0936,
+        "wer": 0.1494,
+        "token_f1": 0.8889,
+        "delta_cer_vs_v3_zero_shot": -0.6577,
+        "error_reduction_factor_cer": "8.03x",
+        "delta_token_f1_vs_v3_zero_shot": 0.8168
+      }
+    }
+  },
+  "defects_caught_and_verified_fixed": {
+    "batch1_rev2": "3 missed Bullock interlinear insertions (p055_l06, p063_l07, p063_l14), Bullock p062_l03 'alps', p062_l13 'thro'/'have', p063_l17 '29 mi', Pitman dot 'and' normalization, 5 Halliday p.94 Pitman stroke corrections, Collier p095 line count (40) & c95R_l18 '50#s [or 50$s?]'.",
+    "batch2_rev2": "3 deterministic ROT13 cipher/plaintext mismatches (c96_l15 Fuag->Shnt, c98L_l05 zrng->meat, c98L_l09 bogr->obte) and Halliday p.94v h94v_l16 ('at leven Clock') + h94v_l02 ('Sonday').",
+    "batch3_rev2": "Skipped bottom-most line on Kilbourne 1861 leaf 45 (k45_l16 added -> 17 lines), Kane p.4 k04_l23 'worn't', Job Smith p.5 entity line index.",
+    "batch4": "0 defects across all 4 Wave 2 manuscripts (Utah State Archives John D. Lee p.2, Huntington St. George Temple 1877 p.30, BYU Talmage Dec 1930 p.110, BYU J. P. R. Johnson Aug 1864 p.8).",
+    "showcase_chromium_v2": "Caught & fixed 390px mobile CSS Grid right-edge clipping (1fr -> minmax(0, 1fr)), /favicon.ico 404, and Batch 3/4 audit badges."
+  }
+}

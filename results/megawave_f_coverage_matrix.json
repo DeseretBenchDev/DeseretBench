@@ -1,0 +1,482 @@
+{
+  "buckets": [
+    "<=4B",
+    "7-9B",
+    "12-20B",
+    "24-32B",
+    "70B+",
+    "Frontier"
+  ],
+  "rows": [
+    {
+      "family": "Alibaba Qwen2.5",
+      "region": "CN",
+      "cells": {
+        "<=4B": {
+          "status": "0",
+          "prev": "0",
+          "tag": "existing",
+          "label": "Qwen2.5 3B"
+        },
+        "7-9B": {
+          "status": "0",
+          "prev": "0",
+          "tag": "existing",
+          "label": "Qwen2.5 7B"
+        },
+        "12-20B": {
+          "status": "0",
+          "prev": "0",
+          "tag": "existing",
+          "label": "Qwen2.5 14B"
+        },
+        "24-32B": {
+          "status": "X",
+          "prev": "\\",
+          "tag": "flipped",
+          "label": "Qwen2.5 32B"
+        },
+        "70B+": {
+          "status": "0",
+          "prev": "0",
+          "tag": "existing",
+          "label": "Qwen2.5 72B"
+        },
+        "Frontier": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        }
+      }
+    },
+    {
+      "family": "Alibaba Qwen3 / 3.8",
+      "region": "CN",
+      "cells": {
+        "<=4B": {
+          "status": "X",
+          "prev": "X",
+          "tag": "existing",
+          "label": "Qwen3 0.6/1.7/4B"
+        },
+        "7-9B": {
+          "status": "X",
+          "prev": "0",
+          "tag": "new",
+          "label": "Qwen3 8B"
+        },
+        "12-20B": {
+          "status": "X",
+          "prev": "0",
+          "tag": "new",
+          "label": "Qwen3 14B"
+        },
+        "24-32B": {
+          "status": "X",
+          "prev": "0",
+          "tag": "new",
+          "label": "Qwen3 32B"
+        },
+        "70B+": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "Frontier": {
+          "status": "X",
+          "prev": "X",
+          "tag": "existing",
+          "label": "Qwen3.8 Max"
+        }
+      }
+    },
+    {
+      "family": "Meta Llama 3.x",
+      "region": "US",
+      "cells": {
+        "<=4B": {
+          "status": "0",
+          "prev": "0",
+          "tag": "existing",
+          "label": "Llama 3.2 3B"
+        },
+        "7-9B": {
+          "status": "X",
+          "prev": "0",
+          "tag": "new",
+          "label": "Llama 3.1 8B"
+        },
+        "12-20B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "24-32B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "70B+": {
+          "status": "0",
+          "prev": "0",
+          "tag": "existing",
+          "label": "Llama 3.3 70B"
+        },
+        "Frontier": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        }
+      }
+    },
+    {
+      "family": "AllenAI OLMo 2 / 3",
+      "region": "US",
+      "cells": {
+        "<=4B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "7-9B": {
+          "status": "X",
+          "prev": "X",
+          "tag": "existing",
+          "label": "OLMo-3 7B + OLMo-2 7B"
+        },
+        "12-20B": {
+          "status": "\\",
+          "prev": "\\",
+          "tag": "existing",
+          "label": "OLMo-2 13B (MC)"
+        },
+        "24-32B": {
+          "status": "X",
+          "prev": "\\",
+          "tag": "flipped",
+          "label": "OLMo-2 32B"
+        },
+        "70B+": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "Frontier": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        }
+      }
+    },
+    {
+      "family": "Mistral AI",
+      "region": "EU",
+      "cells": {
+        "<=4B": {
+          "status": "X",
+          "prev": "X",
+          "tag": "existing",
+          "label": "Ministral 3 3B"
+        },
+        "7-9B": {
+          "status": "0",
+          "prev": "0",
+          "tag": "existing",
+          "label": "Mistral 7B"
+        },
+        "12-20B": {
+          "status": "0",
+          "prev": "0",
+          "tag": "existing",
+          "label": "Mistral Nemo 12B"
+        },
+        "24-32B": {
+          "status": "X",
+          "prev": "\\",
+          "tag": "flipped",
+          "label": "Mistral-Small 24B"
+        },
+        "70B+": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "Frontier": {
+          "status": "0",
+          "prev": "0",
+          "tag": "existing",
+          "label": "Mistral Large"
+        }
+      }
+    },
+    {
+      "family": "Microsoft Phi",
+      "region": "US",
+      "cells": {
+        "<=4B": {
+          "status": "X",
+          "prev": "X",
+          "tag": "existing",
+          "label": "Phi-4 Mini / Phi-3.5"
+        },
+        "7-9B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "12-20B": {
+          "status": "X",
+          "prev": "\\",
+          "tag": "flipped",
+          "label": "Phi-4 14B"
+        },
+        "24-32B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "70B+": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "Frontier": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        }
+      }
+    },
+    {
+      "family": "Google Gemma 3 / 4",
+      "region": "US",
+      "cells": {
+        "<=4B": {
+          "status": "X",
+          "prev": "X",
+          "tag": "existing",
+          "label": "Gemma 3 1/4B, 4 E2/E4B"
+        },
+        "7-9B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "12-20B": {
+          "status": "X",
+          "prev": "X",
+          "tag": "existing",
+          "label": "Gemma 4 12B"
+        },
+        "24-32B": {
+          "status": "X",
+          "prev": "0",
+          "tag": "new",
+          "label": "Gemma 3 27B IT"
+        },
+        "70B+": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "Frontier": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        }
+      }
+    },
+    {
+      "family": "OpenAI GPT / OSS",
+      "region": "US",
+      "cells": {
+        "<=4B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "7-9B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "12-20B": {
+          "status": "0",
+          "prev": "0",
+          "tag": "existing",
+          "label": "GPT-OSS 20B"
+        },
+        "24-32B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "70B+": {
+          "status": "0",
+          "prev": "0",
+          "tag": "existing",
+          "label": "GPT-OSS 120B"
+        },
+        "Frontier": {
+          "status": "\\",
+          "prev": "\\",
+          "tag": "existing",
+          "label": "GPT 5.6 Luna (MC)"
+        }
+      }
+    },
+    {
+      "family": "Google Gemini",
+      "region": "US",
+      "cells": {
+        "<=4B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "7-9B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "12-20B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "24-32B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "70B+": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "Frontier": {
+          "status": "X",
+          "prev": "X",
+          "tag": "existing",
+          "label": "Gemini 3.8 / 4 (5 models)"
+        }
+      }
+    },
+    {
+      "family": "Anthropic Claude",
+      "region": "US",
+      "cells": {
+        "<=4B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "7-9B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "12-20B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "24-32B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "70B+": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "Frontier": {
+          "status": "X",
+          "prev": "X",
+          "tag": "existing",
+          "label": "Claude 4.5-5.5 (14 models)"
+        }
+      }
+    },
+    {
+      "family": "IBM Granite / Others",
+      "region": "US/EU",
+      "cells": {
+        "<=4B": {
+          "status": "X",
+          "prev": "X",
+          "tag": "existing",
+          "label": "Granite 4.1 3B, SmolLM2 1.7B"
+        },
+        "7-9B": {
+          "status": "X",
+          "prev": "X",
+          "tag": "existing",
+          "label": "Granite 4.2 8B, Apertus 8B"
+        },
+        "12-20B": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "24-32B": {
+          "status": "\\",
+          "prev": "\\",
+          "tag": "existing",
+          "label": "Inkling 2 Mini 26.4B MoE"
+        },
+        "70B+": {
+          "status": "n/a",
+          "prev": "n/a",
+          "tag": "existing",
+          "label": ""
+        },
+        "Frontier": {
+          "status": "X",
+          "prev": "X",
+          "tag": "existing",
+          "label": "Kimi K3, DeepSeek v4.1"
+        }
+      }
+    }
+  ],
+  "ascii_table": "Family                   |    <=4B    |    7-9B    |   12-20B   |   24-32B   |    70B+    |  Frontier \n-------------------------+------------+------------+------------+------------+------------+-----------\nAlibaba Qwen2.5          |     0      |     0      |     0      |  X (flip)  |     0      |    n/a    \nAlibaba Qwen3 / 3.8      |     X      |  X (new)   |  X (new)   |  X (new)   |    n/a     |     X     \nMeta Llama 3.x           |     0      |  X (new)   |    n/a     |    n/a     |     0      |    n/a    \nAllenAI OLMo 2 / 3       |    n/a     |     X      |     \\      |  X (flip)  |    n/a     |    n/a    \nMistral AI               |     X      |     0      |     0      |  X (flip)  |    n/a     |     0     \nMicrosoft Phi            |     X      |    n/a     |  X (flip)  |    n/a     |    n/a     |    n/a    \nGoogle Gemma 3 / 4       |     X      |    n/a     |     X      |  X (new)   |    n/a     |    n/a    \nOpenAI GPT / OSS         |    n/a     |    n/a     |     0      |    n/a     |     0      |     \\     \nGoogle Gemini            |    n/a     |    n/a     |    n/a     |    n/a     |    n/a     |     X     \nAnthropic Claude         |    n/a     |    n/a     |    n/a     |    n/a     |    n/a     |     X     \nIBM Granite / Others     |     X      |     X      |    n/a     |     \\      |    n/a     |     X     \n-------------------------+------------+------------+------------+------------+------------+-----------\nLegend: X = Full MC+Open | \\ = MC-only/Partial | 0 = Untested | n/a = Not released\nMega-Wave F impact: 4 slots flipped (\\ -> X), 5 new slots filled (0 -> X) | Total X=21, \\=3, 0=11",
+  "counts": {
+    "flipped": 4,
+    "new": 5,
+    "total_X": 21,
+    "total_partial": 3,
+    "total_zero": 11
+  }
+}
