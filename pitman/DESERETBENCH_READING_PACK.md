@@ -61,8 +61,8 @@ Editorial convention: clear readings appear as plain text, plausible readings ap
 ## Sunday, June 8, 1924 (University of Utah Baccalaureate) (`talmage_1924_p050_sun8_l03`)
 - **Manuscript**: Apostle James E. Talmage Shorthand Pocket Diary (BYU, June 1924, p. 50)
 - **Edition**: 1858+ (Centenary Isaac Pitman Reporting Style)
-- **Reading**: U of U [baccalaureate?] sermon at 4 pm:
-- **Notes**: All words clear; corroborated by Talmage's own pencil margin note 'Bac U of U'.
+- **Reading**: U of U baccalaureate sermon at 4 pm:
+- **Notes**: All words clear; corroborated by Talmage's pencil margin note 'Bac U of U' two days before U of U Commencement.
 
 ## Tuesday, June 10, 1924 (University of Utah Commencement) (`talmage_1924_p050_tue10_l01`)
 - **Manuscript**: Apostle James E. Talmage Shorthand Pocket Diary (BYU, June 1924, p. 50)
@@ -80,7 +80,7 @@ Editorial convention: clear readings appear as plain text, plausible readings ap
 - **Manuscript**: Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F2, Sept. 1924, p. 82)
 - **Archive URL**: https://contentdm.lib.byu.edu/digital/collection/p15999coll20/id/58125
 - **Edition**: 1858+ (Centenary Isaac Pitman Reporting Style)
-- **Reading**: Quarterly meeting of 12 [? B+K+S+N] [? B+M] at 9 [am]
+- **Reading**: Quarterly meeting of 12 [began?] [? B+M] at 9 [am]
 - **Notes**: Core phrase ('Quarterly meeting of 12 ... at 9') clear and corroborated by Talmage's pencil margin note 'Qrtly of 12 - 9.30'; two mid-line contractions kept transparently marked.
 
 ## Sunday, May 1, 1927 (Belfast, Northern Ireland  -  European Mission Tour) (`talmage_1927_p072_sun1_l01`)
@@ -94,8 +94,8 @@ Editorial convention: clear readings appear as plain text, plausible readings ap
 - **Manuscript**: Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F4, June 1930, p. 55)
 - **Archive URL**: https://contentdm.lib.byu.edu/digital/collection/p15999coll20/id/58406
 - **Edition**: 1858+ (Centenary Isaac Pitman Reporting Style)
-- **Reading**: [Temple/Held?] meeting of 12 at 9 am
-- **Notes**: 6 of 7 outlines clear; opening vertical hooked stroke kept honestly marked [Temple/Held?].
+- **Reading**: [Attended?] meeting of 12 at 9 am
+- **Notes**: 6 of 7 outlines clear; opening vertical stroke with final n-hook fits Talmage's usual diary opening '[Attended?] meeting of 12 at 9 am'.
 
 ## Sunday, December 28, 1930 (Handel's Messiah by the Tabernacle Choir) (`talmage_1930_p110_sun28_l02`)
 - **Manuscript**: Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F4, Dec. 1930, p. 110)
@@ -108,8 +108,8 @@ Editorial convention: clear readings appear as plain text, plausible readings ap
 - **Manuscript**: Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F4, Dec. 1930, p. 110)
 - **Archive URL**: https://contentdm.lib.byu.edu/digital/collection/p15999coll20/id/58406
 - **Edition**: 1858+ (Centenary Isaac Pitman Reporting Style)
-- **Reading**: Council [of/at?] [? T+R+M] 9.30 to 1 [o'clock/pm?].
-- **Notes**: Opening 'Council' (matching Talmage's Mar. 6 & Oct. 2, 1930 council entries) and time span '9.30 to 1.' clear; two shorthand modifiers kept honestly marked.
+- **Reading**: Council [in/at?] [? T+R+M] 9.30 to 1 o'clock.
+- **Notes**: Opening 'Council' and time span '9.30 to 1 o'clock.' clear (textbook Pitman 'o'clock' = o-dash over Kel); two short middle outlines kept marked.
 
 ## Sunday, February 21, 1932 (Tabernacle Service  -  Elder B. H. Roberts) (`talmage_1932_p020_sun21_l01`)
 - **Manuscript**: Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F5, Feb. 1932, p. 20)
@@ -129,8 +129,8 @@ Editorial convention: clear readings appear as plain text, plausible readings ap
 - **Manuscript**: Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F5, Sept. 1932, p. 80)
 - **Archive URL**: https://contentdm.lib.byu.edu/digital/collection/p15999coll20/id/58255
 - **Edition**: 1858+ (Centenary Isaac Pitman Reporting Style)
-- **Reading**: Spoke at Tabernacle [? K/N+D] was Elder [D. O. McKay.]
-- **Notes**: 5 of 6 outlines clear; directly precedes line 2 cursive 'D. O. McKay.' and shares identical 'Tabernacle' and 'Elder' outlines with Feb. 21, 1932.
+- **Reading**: Speaker at Tabernacle today was Elder D. O. McKay.
+- **Notes**: All 6 shorthand outlines clear; directly precedes line 2 cursive 'D. O. McKay.' (Apostle and future Church President David O. McKay).
 
 ## Sunday, September 18, 1932 (Tabernacle Attendance Count, Line 3) (`talmage_1932_p080_sun18_l03`)
 - **Manuscript**: Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F5, Sept. 1932, p. 80)

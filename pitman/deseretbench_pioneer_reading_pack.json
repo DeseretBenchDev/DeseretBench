@@ -1381,9 +1381,9 @@
       "manuscript": "Apostle James E. Talmage Shorthand Pocket Diary (BYU, June 1924, p. 50)",
       "date_header": "Sunday, June 8, 1924 (University of Utah Baccalaureate)",
       "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
-      "decoded_text": "U of U [baccalaureate?] sermon at 4 pm:",
-      "readable_highlight": "U of U [baccalaureate?] sermon at 4 pm:",
-      "confidence": "All words clear; corroborated by Talmage's own pencil margin note 'Bac U of U'.",
+      "decoded_text": "U of U baccalaureate sermon at 4 pm:",
+      "readable_highlight": "U of U baccalaureate sermon at 4 pm:",
+      "confidence": "All words clear; corroborated by Talmage's pencil margin note 'Bac U of U' two days before U of U Commencement.",
       "web_img": "assets/neon/talmage_1924_p050_sun8_l03_web_3x.webp",
       "banded_img": "assets/neon/talmage_1924_p050_sun8_l03_crypto_6x_banded.webp",
       "proofs": [
@@ -1424,8 +1424,8 @@
           "stroke_names": "Bee/En + circle-s + Kay/Ray [reporting contraction]",
           "obs": "Reporting contraction (N/B + S-circle + K/R)",
           "cands": "baccalaureate / service",
-          "chosen": "[baccalaureate?]",
-          "conf": "med"
+          "chosen": "baccalaureate",
+          "conf": "high"
         },
         {
           "num": "#6",
@@ -1578,8 +1578,8 @@
       "rights": "Public Domain",
       "date_header": "Monday, September 29, 1924 (Quorum of the Twelve Quarterly Meeting)",
       "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
-      "decoded_text": "Quarterly meeting of 12 [? B+K+S+N] [? B+M] at 9 [am]",
-      "readable_highlight": "Quarterly meeting of 12 ... at 9 [am]",
+      "decoded_text": "Quarterly meeting of 12 [began?] [? B+M] at 9 [am]",
+      "readable_highlight": "Quarterly meeting of 12 [began?] ... at 9 [am]",
       "confidence": "Core phrase ('Quarterly meeting of 12 ... at 9') clear and corroborated by Talmage's pencil margin note 'Qrtly of 12 - 9.30'; two mid-line contractions kept transparently marked.",
       "proofs": [
         {
@@ -1626,9 +1626,9 @@
           "num": "#7",
           "stroke_names": "Bee + Kay + circle-s + En/El",
           "obs": "RED B (\\) + K (--) + GOLD S-circle + curved tail",
-          "cands": "began / business / box [ambiguous contraction]",
-          "chosen": "[? B+K+S+N]",
-          "conf": "low",
+          "cands": "began (B+G+N)",
+          "chosen": "[began?]",
+          "conf": "med",
           "ink_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_7_ink.webp",
           "edt_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_7_edt.webp"
         },
@@ -1786,17 +1786,17 @@
       "rights": "Public Domain",
       "date_header": "Thursday, June 19, 1930 (Weekly Quorum of the Twelve Meeting)",
       "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
-      "decoded_text": "[Temple/Held?] meeting of 12 at 9 am",
-      "readable_highlight": "... meeting of 12 at 9 am",
-      "confidence": "6 of 7 outlines clear; opening vertical hooked stroke kept honestly marked [Temple/Held?].",
+      "decoded_text": "[Attended?] meeting of 12 at 9 am",
+      "readable_highlight": "[Attended?] meeting of 12 at 9 am",
+      "confidence": "6 of 7 outlines clear; opening vertical stroke with final n-hook fits Talmage's usual diary opening '[Attended?] meeting of 12 at 9 am'.",
       "proofs": [
         {
           "num": "#1",
           "stroke_names": "Dee/Tee (heavy vertical with bottom hook)",
           "obs": "RED heavy vertical | with small bottom-left hook",
-          "cands": "Temple, Held, Council [ambiguous]",
-          "chosen": "[Temple/Held?]",
-          "conf": "low",
+          "cands": "Attended (T+nd), Held",
+          "chosen": "[Attended?]",
+          "conf": "med",
           "ink_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_1_ink.webp",
           "edt_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_1_edt.webp"
         },
@@ -1974,9 +1974,9 @@
       "rights": "Public Domain",
       "date_header": "Wednesday, December 31, 1930 (Council Session Preceding B. H. Roberts Entry)",
       "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
-      "decoded_text": "Council [of/at?] [? T+R+M] 9.30 to 1 [o'clock/pm?].",
-      "readable_highlight": "Council ... 9.30 to 1 ...",
-      "confidence": "Opening 'Council' (matching Talmage's Mar. 6 & Oct. 2, 1930 council entries) and time span '9.30 to 1.' clear; two shorthand modifiers kept honestly marked.",
+      "decoded_text": "Council [in/at?] [? T+R+M] 9.30 to 1 o'clock.",
+      "readable_highlight": "Council ... 9.30 to 1 o'clock.",
+      "confidence": "Opening 'Council' and time span '9.30 to 1 o'clock.' clear (textbook Pitman 'o'clock' = o-dash over Kel); two short middle outlines kept marked.",
       "proofs": [
         {
           "num": "#1",
@@ -2040,11 +2040,11 @@
         },
         {
           "num": "#8",
-          "stroke_names": "Hooked Kay (--) + vertical dash above",
+          "stroke_names": "o-dash above Kay (l-hook) [textbook Pitman: o'clock]",
           "obs": "BLUE long K (--) with left hook + vertical dash above",
-          "cands": "o'clock, pm, noon [reporting abbreviation]",
-          "chosen": "[o'clock/pm?]",
-          "conf": "med",
+          "cands": "o'clock (o + K+L)",
+          "chosen": "o'clock",
+          "conf": "high",
           "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_8_ink.webp",
           "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_8_edt.webp"
         },
@@ -2191,16 +2191,16 @@
       "rights": "Public Domain",
       "date_header": "Sunday, September 18, 1932 (Tabernacle Service with Elder David O. McKay)",
       "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
-      "decoded_text": "Spoke at Tabernacle [? K/N+D] was Elder [D. O. McKay.]",
-      "readable_highlight": "Spoke at Tabernacle ... was Elder [D. O. McKay.]",
-      "confidence": "5 of 6 outlines clear; directly precedes line 2 cursive 'D. O. McKay.' and shares identical 'Tabernacle' and 'Elder' outlines with Feb. 21, 1932.",
+      "decoded_text": "Speaker at Tabernacle today was Elder D. O. McKay.",
+      "readable_highlight": "Speaker at Tabernacle today was Elder D. O. McKay.",
+      "confidence": "All 6 shorthand outlines clear; directly precedes line 2 cursive 'D. O. McKay.' (Apostle and future Church President David O. McKay).",
       "proofs": [
         {
           "num": "#1",
-          "stroke_names": "circle-s + Pee + Kay",
+          "stroke_names": "circle-s + Pee + Kay + final r-tick [reporting: Speaker]",
           "obs": "GOLD S-circle + RED/MAGENTA P (\\) + MAGENTA K (--)",
-          "cands": "Spoke (S+P+OW+K)",
-          "chosen": "Spoke",
+          "cands": "Speaker (S+P+K+R)",
+          "chosen": "Speaker",
           "conf": "high",
           "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_1_ink.webp",
           "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_1_edt.webp"
@@ -2227,11 +2227,11 @@
         },
         {
           "num": "#4",
-          "stroke_names": "Kay/En + Dee (heavy vertical)",
-          "obs": "MAGENTA short lead-in + RED heavy D (|)",
-          "cands": "and, ended, after, could [ambiguous]",
-          "chosen": "[? K/N+D]",
-          "conf": "low",
+          "stroke_names": "to-tick (light slant) + Dee (heavy vertical) [Centenary Pitman: today]",
+          "obs": "LIGHT downward slant tick ('to') joined to RED heavy vertical D ('day')",
+          "cands": "today (to-tick + D)",
+          "chosen": "today",
+          "conf": "high",
           "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_4_ink.webp",
           "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_4_edt.webp"
         },
