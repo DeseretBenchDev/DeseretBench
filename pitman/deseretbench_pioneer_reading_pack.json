@@ -1,5 +1,5 @@
 {
-  "title": "DeseretBench Full-Neon Pure-Pitman Reading Pack",
+  "title": "DeseretBench Pioneer & Apostolic Pitman Shorthand Reading Pack (37 Strips)",
   "method": "6x Red/Blue/Gold EDT Stroke-Thickness Strips + Green Baseline Rule + Deterministic 1852/1858 Phonetic Dictionary Solver",
   "phase1_blind_benchmark": {
     "overall": {
@@ -177,7 +177,7 @@
       "edition": "1852 (9th Ed. Pitman: pos 1 = ee/ih/the, pos 2 = ay/eh/a)",
       "decoded_text": "[? M+T] by O. M. [Dorr/Duel?] [?] the [? P+J] [a] sustain Elder Job Smith as President",
       "readable_highlight": "... Elder Job Smith as President",
-      "confidence": "11 of 16 outlines locked on the named core; [?] kept where proper names or clipped strokes remain open.",
+      "confidence": "11 of 16 outlines clear on the named core; proper names and clipped strokes marked [?].",
       "web_img": "assets/neon/byu_job_smith_1853_p007_l01_web_3x.webp",
       "banded_img": "assets/neon/byu_job_smith_1853_p007_l01_crypto_6x_banded.webp",
       "proofs": [
@@ -311,7 +311,7 @@
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "of the Bedfordshire Conference. Carried unanimously.",
       "readable_highlight": "of the Bedfordshire Conference. Carried unanimously.",
-      "confidence": "All 7 ink outlines locked across the line.",
+      "confidence": "7 of 7 words clear.",
       "web_img": "assets/neon/byu_job_smith_1853_p007_l02_web_3x.webp",
       "banded_img": "assets/neon/byu_job_smith_1853_p007_l02_crypto_6x_banded.webp",
       "proofs": [
@@ -395,7 +395,7 @@
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "Commenced 1/2 past 2. Meeting opened by singing, prayer by President Smith.",
       "readable_highlight": "Commenced 1/2 past 2. Meeting opened by singing, prayer by President Smith.",
-      "confidence": "All 14 ink outlines locked across a complete historical sentence.",
+      "confidence": "14 of 14 words clear.",
       "web_img": "assets/neon/byu_job_smith_1853_p007_l14_web_3x.webp",
       "banded_img": "assets/neon/byu_job_smith_1853_p007_l14_crypto_6x_banded.webp",
       "proofs": [
@@ -529,7 +529,7 @@
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "Proposed by President Smith and seconded by Elder [B-R-S-N?] that we sustain Elder",
       "readable_highlight": "Proposed by President Smith and seconded by Elder [B-R-S-N?] that we sustain Elder",
-      "confidence": "13 of 14 outlines locked; surname #10 kept phonetically bounded [B-R-S-N?].",
+      "confidence": "13 of 14 outlines clear; surname #10 marked [B-R-S-N?].",
       "web_img": "assets/neon/byu_job_smith_1853_p007_l15_web_3x.webp",
       "banded_img": "assets/neon/byu_job_smith_1853_p007_l15_crypto_6x_banded.webp",
       "proofs": [
@@ -673,7 +673,7 @@
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "Samuel [Parks/Perks?] as President of the [? Branch name] Branch. Carried.",
       "readable_highlight": "Samuel [Parks/Perks?] as President of the [? Branch name] Branch. Carried.",
-      "confidence": "11 of 13 outlines locked; surname #3 and local branch name #8 kept transparently marked.",
+      "confidence": "11 of 13 outlines clear; surname #3 and branch name #8 marked [?].",
       "web_img": "assets/neon/byu_job_smith_1853_p007_l16_web_3x.webp",
       "banded_img": "assets/neon/byu_job_smith_1853_p007_l16_crypto_6x_banded.webp",
       "proofs": [
@@ -777,7 +777,7 @@
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "Also proposed and seconded that we sustain Elder Samuel [B-R-S-N?] as President of",
       "readable_highlight": "Also proposed and seconded that we sustain Elder Samuel [B-R-S-N?] as President of",
-      "confidence": "16 of 17 outlines locked (repeats verified sustaining template cleanly).",
+      "confidence": "16 of 17 outlines clear (matches standard sustaining wording).",
       "web_img": "assets/neon/byu_job_smith_1853_p007_l17_web_3x.webp",
       "banded_img": "assets/neon/byu_job_smith_1853_p007_l17_crypto_6x_banded.webp",
       "proofs": [
@@ -921,7 +921,7 @@
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "from Elder [Dorr/Duel?]. Monday 26th [in] to [? W-N-B-R] to from [a] [? K+S] of [? PR+AY+R] [? B+D+N]",
       "readable_highlight": "from Elder [Dorr/Duel?]. Monday 26th ...",
-      "confidence": "Calendar-verified: Sept. 26, 1853 fell on Monday. Opening 7 outlines locked; trailing outlines kept marked.",
+      "confidence": "Calendar-verified (Sept. 26, 1853 fell on Monday). Opening 7 outlines clear; trailing strokes marked [?].",
       "web_img": "assets/neon/byu_job_smith_1853_p005_l04_web_3x.webp",
       "banded_img": "assets/neon/byu_job_smith_1853_p005_l04_crypto_6x_banded.webp",
       "proofs": [
@@ -1055,7 +1055,7 @@
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "[? MP/M] of. I ask thee, O God, if it please thee to deliver me from them, and [? T+AE]",
       "readable_highlight": "I ask thee, O God, if it please thee to deliver me from them,",
-      "confidence": "15 of 16 core prayer words locked with exact 1852 shading and vowel dots.",
+      "confidence": "15 of 16 core prayer words clear with 1852 shading and vowel dots; 1 outline marked [?].",
       "web_img": "assets/neon/byu_job_smith_1853_p010_l02_web_3x.webp",
       "banded_img": "assets/neon/byu_job_smith_1853_p010_l02_crypto_6x_banded.webp",
       "proofs": [
@@ -1219,7 +1219,7 @@
       "edition": "1852 (9th Ed. Pitman)",
       "decoded_text": "[? N+K/M+S] my [spirit/servant?] that I may [? V+bar] thee. And that I may [? OW+V+bar] by [? D+K+S], I [? Z+M+AY] to [do?]",
       "readable_highlight": "... my [spirit?] that I may [?] thee. And that I may [?] by ...",
-      "confidence": "Parallel clause structure ('that I may [verb] thee. And that I may [verb] by ...') locked; underlined verb kept [?].",
+      "confidence": "Parallel clause structure clear; underlined verb marked [?].",
       "web_img": "assets/neon/byu_job_smith_1853_p010_l03_web_3x.webp",
       "banded_img": "assets/neon/byu_job_smith_1853_p010_l03_crypto_6x_banded.webp",
       "proofs": [
@@ -1377,13 +1377,13 @@
     },
     {
       "id": "talmage_1924_p050_sun8_l03",
-      "collection": "talmage_1924_1927",
+      "collection": "talmage_1924_1932",
       "manuscript": "Apostle James E. Talmage Shorthand Pocket Diary (BYU, June 1924, p. 50)",
       "date_header": "Sunday, June 8, 1924 (University of Utah Baccalaureate)",
       "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
       "decoded_text": "U of U [baccalaureate?] sermon at 4 pm:",
       "readable_highlight": "U of U [baccalaureate?] sermon at 4 pm:",
-      "confidence": "High; corroborated by Talmage's own pencil margin note 'Bac U of U'.",
+      "confidence": "All words clear; corroborated by Talmage's own pencil margin note 'Bac U of U'.",
       "web_img": "assets/neon/talmage_1924_p050_sun8_l03_web_3x.webp",
       "banded_img": "assets/neon/talmage_1924_p050_sun8_l03_crypto_6x_banded.webp",
       "proofs": [
@@ -1461,13 +1461,13 @@
     },
     {
       "id": "talmage_1924_p050_tue10_l01",
-      "collection": "talmage_1924_1927",
+      "collection": "talmage_1924_1932",
       "manuscript": "Apostle James E. Talmage Shorthand Pocket Diary (BYU, June 1924, p. 50)",
       "date_header": "Tuesday, June 10, 1924 (University of Utah Commencement)",
       "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
       "decoded_text": "Commencement exercises of U of U",
       "readable_highlight": "Commencement exercises of U of U",
-      "confidence": "All shorthand and longhand outlines locked; corroborated by margin note 'Com. U of U'.",
+      "confidence": "All words clear; corroborated by margin note 'Com. U of U'.",
       "web_img": "assets/neon/talmage_1924_p050_tue10_l01_web_3x.webp",
       "banded_img": "assets/neon/talmage_1924_p050_tue10_l01_crypto_6x_banded.webp",
       "proofs": [
@@ -1515,13 +1515,13 @@
     },
     {
       "id": "talmage_1927_p090_mon4_l04",
-      "collection": "talmage_1924_1927",
+      "collection": "talmage_1924_1932",
       "manuscript": "Apostle James E. Talmage European Mission Pocket Diary (BYU, July 1927, p. 90)",
       "date_header": "Monday, July 4, 1927 (London: John R., Ralph J. Pugh, Wimbledon)",
       "edition": "1858+ (Centenary Isaac Pitman)",
       "decoded_text": "Wimbledon tennis tournament.",
       "readable_highlight": "John R. [in?] London ... guest [of?] Ralph J. Pugh, [in?] attending Wimbledon tennis tournament.",
-      "confidence": "All outlines locked; matches the exact 1927 Wimbledon Championships week (July 4, 1927 in London).",
+      "confidence": "All words clear; matches Wimbledon Championships week (July 4, 1927 in London).",
       "web_img": "assets/neon/talmage_1927_p090_mon4_l04_web_3x.webp",
       "banded_img": "assets/neon/talmage_1927_p090_mon4_l04_crypto_6x_banded.webp",
       "proofs": [
@@ -1566,6 +1566,1691 @@
           "conf": "high"
         }
       ]
+    },
+    {
+      "id": "talmage_1924_p082_mon29_l01",
+      "collection": "talmage_1924_1932",
+      "manuscript": "Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F2, Sept. 1924, p. 82)",
+      "source_archive": "BYU Harold B. Lee Library (L. Tom Perry Special Collections)",
+      "byu_item_id": "p15999coll20:58125",
+      "byu_page_ptr": "58089",
+      "source_url": "https://contentdm.lib.byu.edu/digital/collection/p15999coll20/id/58125",
+      "rights": "Public Domain",
+      "date_header": "Monday, September 29, 1924 (Quorum of the Twelve Quarterly Meeting)",
+      "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
+      "decoded_text": "Quarterly meeting of 12 [? B+K+S+N] [? B+M] at 9 [am]",
+      "readable_highlight": "Quarterly meeting of 12 ... at 9 [am]",
+      "confidence": "Core phrase ('Quarterly meeting of 12 ... at 9') clear and corroborated by Talmage's pencil margin note 'Qrtly of 12 - 9.30'; two mid-line contractions kept transparently marked.",
+      "proofs": [
+        {
+          "num": "#1",
+          "stroke_names": "Way-hook + Kay + Ar + Tee (halved) + El",
+          "obs": "BLUE/MAGENTA KW+R+T+L compound outline",
+          "cands": "Quarterly (K+W+R+T+R+L)",
+          "chosen": "Quarterly",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_1_edt.webp"
+        },
+        {
+          "num": "#2-#3",
+          "stroke_names": "Em (halved: t) + final -ing dot",
+          "obs": "RED/MAGENTA halved M arch + GOLD -ing dot",
+          "cands": "meeting (M+T+ing)",
+          "chosen": "meeting",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_2_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_2_3_edt.webp"
+        },
+        {
+          "num": "#4",
+          "stroke_names": "1st-pos light oblique dash [grammalogue: of]",
+          "obs": "RED/GOLD light \\ dash, pos 1",
+          "cands": "of",
+          "chosen": "of",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_4_edt.webp"
+        },
+        {
+          "num": "#5-#6",
+          "stroke_names": "Longhand numeral (12)",
+          "obs": "Longhand '12' (Quorum of the Twelve)",
+          "cands": "12",
+          "chosen": "12",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_5_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_5_6_edt.webp"
+        },
+        {
+          "num": "#7",
+          "stroke_names": "Bee + Kay + circle-s + En/El",
+          "obs": "RED B (\\) + K (--) + GOLD S-circle + curved tail",
+          "cands": "began / business / box [ambiguous contraction]",
+          "chosen": "[? B+K+S+N]",
+          "conf": "low",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_7_edt.webp"
+        },
+        {
+          "num": "#8",
+          "stroke_names": "Bee/Pee + Em + upward tick",
+          "obs": "RED/MAGENTA B/P + M arch + tick",
+          "cands": "Temple / session / morning [ambiguous]",
+          "chosen": "[? B+M]",
+          "conf": "low",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_8_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_8_edt.webp"
+        },
+        {
+          "num": "#10",
+          "stroke_names": "Tee (1st-pos, 1858 scale) [grammalogue: at]",
+          "obs": "MAGENTA T (|) vertical",
+          "cands": "at",
+          "chosen": "at",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_10_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_10_edt.webp"
+        },
+        {
+          "num": "#11",
+          "stroke_names": "Longhand numeral (9)",
+          "obs": "Longhand '9' (followed by 'am' at right margin)",
+          "cands": "9 [am]",
+          "chosen": "9",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_11_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1924_p082_mon29_l01_11_edt.webp"
+        }
+      ],
+      "web_img": "assets/neon/talmage_1924_p082_mon29_l01_web_3x.webp",
+      "banded_img": "assets/neon/talmage_1924_p082_mon29_l01_crypto_6x_banded.webp"
+    },
+    {
+      "id": "talmage_1927_p072_sun1_l01",
+      "collection": "talmage_1924_1932",
+      "manuscript": "Apostle James E. Talmage European Mission Pocket Diary (BYU MSS 229 S1 B8 F3, May 1927, p. 72)",
+      "source_archive": "BYU Harold B. Lee Library (L. Tom Perry Special Collections)",
+      "byu_item_id": "p15999coll20:58602",
+      "byu_page_ptr": "58478",
+      "source_url": "https://contentdm.lib.byu.edu/digital/collection/p15999coll20/id/58602",
+      "rights": "Public Domain",
+      "date_header": "Sunday, May 1, 1927 (Belfast, Northern Ireland  -  European Mission Tour)",
+      "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
+      "decoded_text": "Arrived Belfast 8 am. [taken/stayed?] [to/in?] home of [Br. & Sis. McCaughrin.]",
+      "readable_highlight": "Arrived Belfast 8 am. ... home of [Br. & Sis. McCaughrin.]",
+      "confidence": "7 of 9 outlines clear; 'Arrived' shows vocalized a-dot + Ray + v-hook + ay-diphthong, and 'home' matches Talmage's Sept. 1932 diary outline.",
+      "proofs": [
+        {
+          "num": "#1",
+          "stroke_names": "1st-pos dot (a-) + Ray + v-hook (halved: d) + diphthong (ay)",
+          "obs": "GOLD 1st-pos dot + BLUE/MAGENTA R_UP (/30) + RED v-hook + V diphthong below",
+          "cands": "Arrived (A+R+AY+V+D)",
+          "chosen": "Arrived",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_1_edt.webp"
+        },
+        {
+          "num": "#2",
+          "stroke_names": "Longhand cursive (Belfast)",
+          "obs": "Longhand cursive 'Belfast'",
+          "cands": "Belfast",
+          "chosen": "Belfast",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_2_edt.webp"
+        },
+        {
+          "num": "#4",
+          "stroke_names": "Longhand numeral (8)",
+          "obs": "Longhand '8'",
+          "cands": "8",
+          "chosen": "8",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_4_edt.webp"
+        },
+        {
+          "num": "#5",
+          "stroke_names": "Longhand cursive (am)",
+          "obs": "Longhand 'am'",
+          "cands": "am",
+          "chosen": "am",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_5_edt.webp"
+        },
+        {
+          "num": "#6",
+          "stroke_names": "Pitman x-stop (baseline full stop)",
+          "obs": "RED/MAGENTA x cross on baseline",
+          "cands": "full stop (.)",
+          "chosen": ".",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_6_edt.webp"
+        },
+        {
+          "num": "#8",
+          "stroke_names": "Tee + Kay + n-hook + vowel dots",
+          "obs": "BLUE/RED T (|) + K (--) + final hook + GOLD dots",
+          "cands": "taken, stayed, breakfast (T+K+N)",
+          "chosen": "[taken/stayed?]",
+          "conf": "med",
+          "ink_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_8_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_8_edt.webp"
+        },
+        {
+          "num": "#9",
+          "stroke_names": "Small horizontal curve (1st/2nd-pos)",
+          "obs": "RED/MAGENTA short curved tick",
+          "cands": "to, in, at",
+          "chosen": "[to/in?]",
+          "conf": "med",
+          "ink_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_9_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_9_edt.webp"
+        },
+        {
+          "num": "#10",
+          "stroke_names": "H-tick + Em + 2nd-pos dash (ow)",
+          "obs": "RED/MAGENTA initial tick + M arch + vertical dash above",
+          "cands": "home (H+OW+M)",
+          "chosen": "home",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_10_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_10_edt.webp"
+        },
+        {
+          "num": "#11",
+          "stroke_names": "1st-pos light oblique dash [grammalogue: of]",
+          "obs": "GOLD light \\ dash, pos 1",
+          "cands": "of",
+          "chosen": "of",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_11_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1927_p072_sun1_l01_11_edt.webp"
+        }
+      ],
+      "web_img": "assets/neon/talmage_1927_p072_sun1_l01_web_3x.webp",
+      "banded_img": "assets/neon/talmage_1927_p072_sun1_l01_crypto_6x_banded.webp"
+    },
+    {
+      "id": "talmage_1930_p055_thu19_l01",
+      "collection": "talmage_1924_1932",
+      "manuscript": "Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F4, June 1930, p. 55)",
+      "source_archive": "BYU Harold B. Lee Library (L. Tom Perry Special Collections)",
+      "byu_item_id": "p15999coll20:58406",
+      "byu_page_ptr": "58318",
+      "source_url": "https://contentdm.lib.byu.edu/digital/collection/p15999coll20/id/58406",
+      "rights": "Public Domain",
+      "date_header": "Thursday, June 19, 1930 (Weekly Quorum of the Twelve Meeting)",
+      "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
+      "decoded_text": "[Temple/Held?] meeting of 12 at 9 am",
+      "readable_highlight": "... meeting of 12 at 9 am",
+      "confidence": "6 of 7 outlines clear; opening vertical hooked stroke kept honestly marked [Temple/Held?].",
+      "proofs": [
+        {
+          "num": "#1",
+          "stroke_names": "Dee/Tee (heavy vertical with bottom hook)",
+          "obs": "RED heavy vertical | with small bottom-left hook",
+          "cands": "Temple, Held, Council [ambiguous]",
+          "chosen": "[Temple/Held?]",
+          "conf": "low",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_1_edt.webp"
+        },
+        {
+          "num": "#2-#3",
+          "stroke_names": "Em (halved: t) + final -ing dash/dot",
+          "obs": "BLUE/MAGENTA halved M arch + BLUE -ing dash",
+          "cands": "meeting (M+T+ing)",
+          "chosen": "meeting",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_2_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_2_3_edt.webp"
+        },
+        {
+          "num": "#4",
+          "stroke_names": "1st-pos light oblique dash [grammalogue: of]",
+          "obs": "BLUE light oblique dash, pos 1",
+          "cands": "of",
+          "chosen": "of",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_4_edt.webp"
+        },
+        {
+          "num": "#5",
+          "stroke_names": "Longhand numeral (12)",
+          "obs": "Longhand '12' (Quorum of the Twelve)",
+          "cands": "12",
+          "chosen": "12",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_5_edt.webp"
+        },
+        {
+          "num": "#6",
+          "stroke_names": "Tee (1st-pos, 1858 scale) [grammalogue: at]",
+          "obs": "RED/MAGENTA vertical T (|)",
+          "cands": "at",
+          "chosen": "at",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_6_edt.webp"
+        },
+        {
+          "num": "#7",
+          "stroke_names": "Longhand numeral (9)",
+          "obs": "Longhand '9'",
+          "cands": "9",
+          "chosen": "9",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_7_edt.webp"
+        },
+        {
+          "num": "#8",
+          "stroke_names": "Longhand cursive (am)",
+          "obs": "Longhand 'am'",
+          "cands": "am",
+          "chosen": "am",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_8_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p055_thu19_l01_8_edt.webp"
+        }
+      ],
+      "web_img": "assets/neon/talmage_1930_p055_thu19_l01_web_3x.webp",
+      "banded_img": "assets/neon/talmage_1930_p055_thu19_l01_crypto_6x_banded.webp"
+    },
+    {
+      "id": "talmage_1930_p110_sun28_l02",
+      "collection": "talmage_1924_1932",
+      "manuscript": "Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F4, Dec. 1930, p. 110)",
+      "source_archive": "BYU Harold B. Lee Library (L. Tom Perry Special Collections)",
+      "byu_item_id": "p15999coll20:58406",
+      "byu_page_ptr": "58373",
+      "source_url": "https://contentdm.lib.byu.edu/digital/collection/p15999coll20/id/58406",
+      "rights": "Public Domain",
+      "date_header": "Sunday, December 28, 1930 (Handel's Messiah by the Tabernacle Choir)",
+      "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
+      "decoded_text": "was rendered [? S/Z] [? R/CH] by the Tabernacle Choir",
+      "readable_highlight": "[Handel's Messiah] was rendered ... by the Tabernacle Choir",
+      "confidence": "6 of 8 outlines clear (including 'Tabernacle', matching Talmage's Feb. & Sept. 1932 diaries identically, and 'Choir' with w-hook + diphthong); two short middle words kept marked.",
+      "proofs": [
+        {
+          "num": "#1",
+          "stroke_names": "Zee (2nd-pos heavy curve) [grammalogue: was]",
+          "obs": "RED heavy ) curve on baseline",
+          "cands": "was (Z pos 2)",
+          "chosen": "was",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_1_edt.webp"
+        },
+        {
+          "num": "#2",
+          "stroke_names": "Ray + En + Dee [reporting contraction: rendered]",
+          "obs": "BLUE R_UP (/30) + MAGENTA N dish + RED D (|)",
+          "cands": "rendered (R+N+D)",
+          "chosen": "rendered",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_2_edt.webp"
+        },
+        {
+          "num": "#3",
+          "stroke_names": "Small oval / large circle-s (pos 2-3)",
+          "obs": "RED/GOLD small closed oval loop",
+          "cands": "as, is, so, this [ambiguous]",
+          "chosen": "[? S/Z]",
+          "conf": "low",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_3_edt.webp"
+        },
+        {
+          "num": "#4",
+          "stroke_names": "Hooked steep downward stroke (Ray/Chay/Ar)",
+          "obs": "MAGENTA/BLUE hooked downward / stroke",
+          "cands": "at, in, radio, afternoon [ambiguous]",
+          "chosen": "[? R/CH]",
+          "conf": "low",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_4_edt.webp"
+        },
+        {
+          "num": "#5",
+          "stroke_names": "Bee (heavy \\60) + adjacent vowel/tick [grammalogue: by]",
+          "obs": "RED heavy B (\\60) + small light tick at upper right",
+          "cands": "by (B pos 1)",
+          "chosen": "by",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_5_edt.webp"
+        },
+        {
+          "num": "#6",
+          "stroke_names": "2nd-pos heavy dot [1858+ grammalogue: the]",
+          "obs": "GOLD heavy dot on baseline (1858+ scale)",
+          "cands": "the",
+          "chosen": "the",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_6_edt.webp"
+        },
+        {
+          "num": "#7",
+          "stroke_names": "Tee + Bee (r-hook) + En + Kay [pioneer contraction: Tabernacle]",
+          "obs": "MAGENTA T (|) + RED BR (\\) + RED/MAGENTA N dish + BLUE K",
+          "cands": "Tabernacle (T+B+R+N+K)",
+          "chosen": "Tabernacle",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_7_edt.webp"
+        },
+        {
+          "num": "#8",
+          "stroke_names": "Way-hook + Kay + diphthong (ay/oy) underneath",
+          "obs": "RED/BLUE W-hook + K (--) + RED diphthong V below",
+          "cands": "Choir (K+W+AY+R)",
+          "chosen": "Choir",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_8_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_sun28_l02_8_edt.webp"
+        }
+      ],
+      "web_img": "assets/neon/talmage_1930_p110_sun28_l02_web_3x.webp",
+      "banded_img": "assets/neon/talmage_1930_p110_sun28_l02_crypto_6x_banded.webp"
+    },
+    {
+      "id": "talmage_1930_p110_wed31_l01",
+      "collection": "talmage_1924_1932",
+      "manuscript": "Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F4, Dec. 1930, p. 110)",
+      "source_archive": "BYU Harold B. Lee Library (L. Tom Perry Special Collections)",
+      "byu_item_id": "p15999coll20:58406",
+      "byu_page_ptr": "58373",
+      "source_url": "https://contentdm.lib.byu.edu/digital/collection/p15999coll20/id/58406",
+      "rights": "Public Domain",
+      "date_header": "Wednesday, December 31, 1930 (Council Session Preceding B. H. Roberts Entry)",
+      "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
+      "decoded_text": "Council [of/at?] [? T+R+M] 9.30 to 1 [o'clock/pm?].",
+      "readable_highlight": "Council ... 9.30 to 1 ...",
+      "confidence": "Opening 'Council' (matching Talmage's Mar. 6 & Oct. 2, 1930 council entries) and time span '9.30 to 1.' clear; two shorthand modifiers kept honestly marked.",
+      "proofs": [
+        {
+          "num": "#1",
+          "stroke_names": "Kay + circle-s + El + diphthong (ow/aw ^) above",
+          "obs": "BLUE/MAGENTA K (--) + RED S-circle/L loop + RED ^ diphthong above",
+          "cands": "Council (K+AW+N+S+L)",
+          "chosen": "Council",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_1_edt.webp"
+        },
+        {
+          "num": "#2",
+          "stroke_names": "Small 1st-pos angled tick",
+          "obs": "RED/MAGENTA tiny angle, pos 1",
+          "cands": "of, at, in, from",
+          "chosen": "[of/at?]",
+          "conf": "med",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_2_edt.webp"
+        },
+        {
+          "num": "#3",
+          "stroke_names": "Tee/Dee + Ray + Em/En compound",
+          "obs": "RED/BLUE T/D + R_UP + M/N compound",
+          "cands": "Temple / from / morning [ambiguous]",
+          "chosen": "[? T+R+M]",
+          "conf": "low",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_3_edt.webp"
+        },
+        {
+          "num": "#4-#5",
+          "stroke_names": "Longhand time notation (9.30)",
+          "obs": "Longhand '9.30'",
+          "cands": "9.30",
+          "chosen": "9.30",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_4_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_4_5_edt.webp"
+        },
+        {
+          "num": "#6",
+          "stroke_names": "2nd-pos light oblique dash [grammalogue: to]",
+          "obs": "MAGENTA light \\ dash, pos 2-3",
+          "cands": "to",
+          "chosen": "to",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_6_edt.webp"
+        },
+        {
+          "num": "#7",
+          "stroke_names": "Longhand numeral (1)",
+          "obs": "Longhand '1'",
+          "cands": "1",
+          "chosen": "1",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_7_edt.webp"
+        },
+        {
+          "num": "#8",
+          "stroke_names": "Hooked Kay (--) + vertical dash above",
+          "obs": "BLUE long K (--) with left hook + vertical dash above",
+          "cands": "o'clock, pm, noon [reporting abbreviation]",
+          "chosen": "[o'clock/pm?]",
+          "conf": "med",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_8_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_8_edt.webp"
+        },
+        {
+          "num": "#9",
+          "stroke_names": "Pitman x-stop (baseline full stop)",
+          "obs": "RED x cross on baseline",
+          "cands": "full stop (.)",
+          "chosen": ".",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_9_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1930_p110_wed31_l01_9_edt.webp"
+        }
+      ],
+      "web_img": "assets/neon/talmage_1930_p110_wed31_l01_web_3x.webp",
+      "banded_img": "assets/neon/talmage_1930_p110_wed31_l01_crypto_6x_banded.webp"
+    },
+    {
+      "id": "talmage_1932_p020_sun21_l01",
+      "collection": "talmage_1924_1932",
+      "manuscript": "Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F5, Feb. 1932, p. 20)",
+      "source_archive": "BYU Harold B. Lee Library (L. Tom Perry Special Collections)",
+      "byu_item_id": "p15999coll20:58255",
+      "byu_page_ptr": "58145",
+      "source_url": "https://contentdm.lib.byu.edu/digital/collection/p15999coll20/id/58255",
+      "rights": "Public Domain",
+      "date_header": "Sunday, February 21, 1932 (Tabernacle Service  -  Elder B. H. Roberts)",
+      "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
+      "decoded_text": "At the Tabernacle; Elder B. H. Roberts",
+      "readable_highlight": "At the Tabernacle; Elder B. H. Roberts",
+      "confidence": "All 4 outlines clear; 'Tabernacle' and 'Elder' match Talmage's Sept. 18, 1932 David O. McKay entry stroke-for-stroke.",
+      "proofs": [
+        {
+          "num": "#1",
+          "stroke_names": "Tee (1st-pos) + upward tick-the [phraseogram: At the]",
+          "obs": "RED/BLUE vertical T (|) + BLUE upward / tick",
+          "cands": "At the (T + tick-the)",
+          "chosen": "At the",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p020_sun21_l01_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p020_sun21_l01_1_edt.webp"
+        },
+        {
+          "num": "#2",
+          "stroke_names": "Tee + Bee (r-hook) + En + Kay [pioneer contraction: Tabernacle]",
+          "obs": "RED/MAGENTA T (|) + BR (\\) + N dish + BLUE K",
+          "cands": "Tabernacle (T+B+R+N+K)",
+          "chosen": "Tabernacle;",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p020_sun21_l01_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p020_sun21_l01_2_edt.webp"
+        },
+        {
+          "num": "#3",
+          "stroke_names": "El + Dee (r-hook) [Centenary Pitman: Elder]",
+          "obs": "BLUE upward curved L + RED heavy vertical D with left r-hook",
+          "cands": "Elder (L+DR)",
+          "chosen": "Elder",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p020_sun21_l01_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p020_sun21_l01_3_edt.webp"
+        },
+        {
+          "num": "#4",
+          "stroke_names": "Longhand cursive (B H Roberts)",
+          "obs": "Longhand cursive 'B H Roberts'",
+          "cands": "B. H. Roberts",
+          "chosen": "B. H. Roberts",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p020_sun21_l01_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p020_sun21_l01_4_edt.webp"
+        }
+      ],
+      "web_img": "assets/neon/talmage_1932_p020_sun21_l01_web_3x.webp",
+      "banded_img": "assets/neon/talmage_1932_p020_sun21_l01_crypto_6x_banded.webp"
+    },
+    {
+      "id": "talmage_1932_p020_mon22_l02",
+      "collection": "talmage_1924_1932",
+      "manuscript": "Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F5, Feb. 1932, p. 20)",
+      "source_archive": "BYU Harold B. Lee Library (L. Tom Perry Special Collections)",
+      "byu_item_id": "p15999coll20:58255",
+      "byu_page_ptr": "58145",
+      "source_url": "https://contentdm.lib.byu.edu/digital/collection/p15999coll20/id/58255",
+      "rights": "Public Domain",
+      "date_header": "Monday, February 22, 1932 (George Washington Bicentennial)",
+      "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
+      "decoded_text": "birth of Geo. Washington",
+      "readable_highlight": "[Bicentennial of] birth of Geo. Washington",
+      "confidence": "All 4 outlines clear; directly follows line 1 'Bicentennial' on the exact 200th anniversary of George Washington's birth (Feb. 22, 1732).",
+      "proofs": [
+        {
+          "num": "#1",
+          "stroke_names": "Bee + Ray + Ith",
+          "obs": "RED heavy B (\\60) + BLUE R_UP (/30) + BLUE TH (() curve",
+          "cands": "birth (B+R+TH)",
+          "chosen": "birth",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p020_mon22_l02_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p020_mon22_l02_1_edt.webp"
+        },
+        {
+          "num": "#2",
+          "stroke_names": "1st-pos light oblique dash [grammalogue: of]",
+          "obs": "GOLD light \\ dash, pos 1",
+          "cands": "of",
+          "chosen": "of",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p020_mon22_l02_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p020_mon22_l02_2_edt.webp"
+        },
+        {
+          "num": "#3",
+          "stroke_names": "Longhand abbreviation (Geo.)",
+          "obs": "Longhand 'Geo.'",
+          "cands": "Geo.",
+          "chosen": "Geo.",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p020_mon22_l02_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p020_mon22_l02_3_edt.webp"
+        },
+        {
+          "num": "#4",
+          "stroke_names": "Longhand cursive (Washington)",
+          "obs": "Longhand cursive 'Washington'",
+          "cands": "Washington",
+          "chosen": "Washington",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p020_mon22_l02_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p020_mon22_l02_4_edt.webp"
+        }
+      ],
+      "web_img": "assets/neon/talmage_1932_p020_mon22_l02_web_3x.webp",
+      "banded_img": "assets/neon/talmage_1932_p020_mon22_l02_crypto_6x_banded.webp"
+    },
+    {
+      "id": "talmage_1932_p080_sun18_l01",
+      "collection": "talmage_1924_1932",
+      "manuscript": "Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F5, Sept. 1932, p. 80)",
+      "source_archive": "BYU Harold B. Lee Library (L. Tom Perry Special Collections)",
+      "byu_item_id": "p15999coll20:58255",
+      "byu_page_ptr": "58205",
+      "source_url": "https://contentdm.lib.byu.edu/digital/collection/p15999coll20/id/58255",
+      "rights": "Public Domain",
+      "date_header": "Sunday, September 18, 1932 (Tabernacle Service with Elder David O. McKay)",
+      "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
+      "decoded_text": "Spoke at Tabernacle [? K/N+D] was Elder [D. O. McKay.]",
+      "readable_highlight": "Spoke at Tabernacle ... was Elder [D. O. McKay.]",
+      "confidence": "5 of 6 outlines clear; directly precedes line 2 cursive 'D. O. McKay.' and shares identical 'Tabernacle' and 'Elder' outlines with Feb. 21, 1932.",
+      "proofs": [
+        {
+          "num": "#1",
+          "stroke_names": "circle-s + Pee + Kay",
+          "obs": "GOLD S-circle + RED/MAGENTA P (\\) + MAGENTA K (--)",
+          "cands": "Spoke (S+P+OW+K)",
+          "chosen": "Spoke",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_1_edt.webp"
+        },
+        {
+          "num": "#2",
+          "stroke_names": "Tee (1st-pos, 1858 scale) [grammalogue: at]",
+          "obs": "MAGENTA/RED vertical T (|)",
+          "cands": "at",
+          "chosen": "at",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_2_edt.webp"
+        },
+        {
+          "num": "#3",
+          "stroke_names": "Tee + Bee (r-hook) + En + Kay [pioneer contraction: Tabernacle]",
+          "obs": "MAGENTA T (|) + RED BR (\\) + N dish + BLUE K",
+          "cands": "Tabernacle (T+B+R+N+K)",
+          "chosen": "Tabernacle",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_3_edt.webp"
+        },
+        {
+          "num": "#4",
+          "stroke_names": "Kay/En + Dee (heavy vertical)",
+          "obs": "MAGENTA short lead-in + RED heavy D (|)",
+          "cands": "and, ended, after, could [ambiguous]",
+          "chosen": "[? K/N+D]",
+          "conf": "low",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_4_edt.webp"
+        },
+        {
+          "num": "#5",
+          "stroke_names": "Zee (2nd-pos heavy curve) [grammalogue: was]",
+          "obs": "RED heavy ) curve on baseline",
+          "cands": "was (Z pos 2)",
+          "chosen": "was",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_5_edt.webp"
+        },
+        {
+          "num": "#6",
+          "stroke_names": "El + Dee (r-hook) [Centenary Pitman: Elder]",
+          "obs": "BLUE upward curved L + RED heavy vertical D with left r-hook",
+          "cands": "Elder (L+DR)",
+          "chosen": "Elder",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l01_6_edt.webp"
+        }
+      ],
+      "web_img": "assets/neon/talmage_1932_p080_sun18_l01_web_3x.webp",
+      "banded_img": "assets/neon/talmage_1932_p080_sun18_l01_crypto_6x_banded.webp"
+    },
+    {
+      "id": "talmage_1932_p080_sun18_l03",
+      "collection": "talmage_1924_1932",
+      "manuscript": "Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F5, Sept. 1932, p. 80)",
+      "source_archive": "BYU Harold B. Lee Library (L. Tom Perry Special Collections)",
+      "byu_item_id": "p15999coll20:58255",
+      "byu_page_ptr": "58205",
+      "source_url": "https://contentdm.lib.byu.edu/digital/collection/p15999coll20/id/58255",
+      "rights": "Public Domain",
+      "date_header": "Sunday, September 18, 1932 (Tabernacle Attendance Count, Line 3)",
+      "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
+      "decoded_text": "[about?] 1100 present.",
+      "readable_highlight": "[about?] 1100 present.",
+      "confidence": "3 of 4 lexical tokens clear ('1100', 'present', '.'); opening quantifier stroke kept marked [about?]. (Outline #5 is the descender loop of 'y' from 'McKay.' on the line above.)",
+      "proofs": [
+        {
+          "num": "#1",
+          "stroke_names": "Bee/Pee + Tee/Em zigzag [reporting abbreviation]",
+          "obs": "RED heavy zigzag stroke on baseline",
+          "cands": "about, nearly, over",
+          "chosen": "[about?]",
+          "conf": "med",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l03_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l03_1_edt.webp"
+        },
+        {
+          "num": "#2-#4",
+          "stroke_names": "Longhand numeral (1100)",
+          "obs": "Longhand digits '1100'",
+          "cands": "1100",
+          "chosen": "1100",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l03_2_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l03_2_4_edt.webp"
+        },
+        {
+          "num": "#6",
+          "stroke_names": "Pee (r-hook) + circle-s + En (halved: t)",
+          "obs": "RED/MAGENTA PR (\\) + GOLD S-circle + halved N (__)",
+          "cands": "present (P+R+S+N+T)",
+          "chosen": "present",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l03_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l03_6_edt.webp"
+        },
+        {
+          "num": "#7",
+          "stroke_names": "Pitman x-stop (baseline full stop)",
+          "obs": "RED x cross on baseline",
+          "cands": "full stop (.)",
+          "chosen": ".",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l03_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_sun18_l03_7_edt.webp"
+        }
+      ],
+      "web_img": "assets/neon/talmage_1932_p080_sun18_l03_web_3x.webp",
+      "banded_img": "assets/neon/talmage_1932_p080_sun18_l03_crypto_6x_banded.webp"
+    },
+    {
+      "id": "talmage_1932_p080_wed21_l01",
+      "collection": "talmage_1924_1932",
+      "manuscript": "Apostle James E. Talmage Shorthand Pocket Diary (BYU MSS 229 S1 B8 F5, Sept. 1932, p. 80)",
+      "source_archive": "BYU Harold B. Lee Library (L. Tom Perry Special Collections)",
+      "byu_item_id": "p15999coll20:58255",
+      "byu_page_ptr": "58205",
+      "source_url": "https://contentdm.lib.byu.edu/digital/collection/p15999coll20/id/58255",
+      "rights": "Public Domain",
+      "date_header": "Wednesday, September 21, 1932 (Apostle Talmage's 70th Birthday  -  'J.E.T. 70')",
+      "edition": "1858+ (Centenary Isaac Pitman Reporting Style)",
+      "decoded_text": "Birthday. [? W/R+V+D] [came?] [by/be?] [made/met?]",
+      "readable_highlight": "Birthday. ... [J.E.T. 70  -  Talmage's final birthday before July 1933]",
+      "confidence": "Opening 'Birthday.' clear and corroborated by Talmage's red-ink margin note 'J.E.T. 70' (born Sept. 21, 1862); unvocalized reporting-style continuation kept transparently marked.",
+      "proofs": [
+        {
+          "num": "#1",
+          "stroke_names": "Bee + Ray + Ith + Dee",
+          "obs": "RED heavy B (\\60) + BLUE R_UP (/30) + RED/MAGENTA TH (() + RED heavy D (|)",
+          "cands": "Birthday (B+R+TH+D)",
+          "chosen": "Birthday",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_wed21_l01_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_wed21_l01_1_edt.webp"
+        },
+        {
+          "num": "#2",
+          "stroke_names": "Pitman x-stop (baseline full stop)",
+          "obs": "RED/MAGENTA x cross on baseline",
+          "cands": "full stop (.)",
+          "chosen": ".",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_wed21_l01_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_wed21_l01_2_edt.webp"
+        },
+        {
+          "num": "#3",
+          "stroke_names": "Way/En + Ray + Vee/Dee",
+          "obs": "RED/MAGENTA initial cup + BLUE R_UP (/30) + RED V/D downward curve",
+          "cands": "received, arrived, worked [unvocalized]",
+          "chosen": "[? W/R+V+D]",
+          "conf": "low",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_wed21_l01_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_wed21_l01_3_edt.webp"
+        },
+        {
+          "num": "#4",
+          "stroke_names": "Kay + Em + dot vowel",
+          "obs": "BLUE K (--) + MAGENTA M arch + GOLD dot below",
+          "cands": "came, company, morning (K+M)",
+          "chosen": "[came?]",
+          "conf": "med",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_wed21_l01_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_wed21_l01_4_edt.webp"
+        },
+        {
+          "num": "#5",
+          "stroke_names": "Bee (heavy \\60) [grammalogue: by/be]",
+          "obs": "RED heavy B (\\60)",
+          "cands": "by, be",
+          "chosen": "[by/be?]",
+          "conf": "med",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_wed21_l01_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_wed21_l01_5_edt.webp"
+        },
+        {
+          "num": "#6",
+          "stroke_names": "Em + Dee/Tee",
+          "obs": "MAGENTA M arch + RED/MAGENTA D/T (|)",
+          "cands": "made, met, mode (M+D/T)",
+          "chosen": "[made/met?]",
+          "conf": "low",
+          "ink_glyph": "assets/neon/glyphs/talmage_1932_p080_wed21_l01_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/talmage_1932_p080_wed21_l01_6_edt.webp"
+        }
+      ],
+      "web_img": "assets/neon/talmage_1932_p080_wed21_l01_web_3x.webp",
+      "banded_img": "assets/neon/talmage_1932_p080_wed21_l01_crypto_6x_banded.webp"
+    },
+    {
+      "id": "halliday_1850_p92_l05_fdrichards",
+      "collection": "bullock_halliday",
+      "manuscript": "George Halliday 1845-1854 British Mission Diary (BYU MSS 139 Folder 1, p. 92 / p190)",
+      "source_archive": "BYU Harold B. Lee Library (L. Tom Perry Special Collections)",
+      "byu_item_id": "p15999coll24:21698",
+      "byu_page_ptr": "21666",
+      "source_url": "https://contentdm.lib.byu.edu/digital/collection/p15999coll24/id/21698",
+      "rights": "Public Domain",
+      "date_header": "May 12, 1850 (Newport, Britain  -  Meeting Apostle Franklin D. Richards)",
+      "edition": "1852 (Pre-1858 8th/9th Ed. Pitman: pos 1 = ee/ih/the, pos 2 = ay/eh/a)",
+      "decoded_text": "the 12[th] of May I [sat/started?] [? F/W+N] at Newport [? CH/J] in [found?] with Brother F. D. Richards and",
+      "readable_highlight": "the 12[th] of May I ... at Newport ... with Brother F. D. Richards and",
+      "confidence": "11 of 16 tokens clear across 1850 vocalized Pitman and proper names ('12 of May', 'at Newport', 'with Brother F. D. Richards').",
+      "proofs": [
+        {
+          "num": "#1",
+          "stroke_names": "1st-pos heavy dot [1852 grammalogue: the]",
+          "obs": "GOLD heavy dot, pos 1 (1852 scale)",
+          "cands": "the",
+          "chosen": "the",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_1_edt.webp"
+        },
+        {
+          "num": "#2",
+          "stroke_names": "Longhand numeral (12)",
+          "obs": "Longhand '12'",
+          "cands": "12 [12th]",
+          "chosen": "12[th]",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_2_edt.webp"
+        },
+        {
+          "num": "#3",
+          "stroke_names": "1st-pos light oblique dash [grammalogue: of]",
+          "obs": "RED/BLUE light \\ dash, pos 1",
+          "cands": "of",
+          "chosen": "of",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_3_edt.webp"
+        },
+        {
+          "num": "#4-#5",
+          "stroke_names": "Em + 2nd-pos heavy dot (ay)",
+          "obs": "BLUE/MAGENTA M arch + GOLD 2nd-pos dot below",
+          "cands": "May (M+EY)",
+          "chosen": "May",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_4_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_4_5_edt.webp"
+        },
+        {
+          "num": "#6",
+          "stroke_names": "1st-pos diphthong (ay) [grammalogue: I]",
+          "obs": "BLUE/MAGENTA V diphthong, pos 1",
+          "cands": "I",
+          "chosen": "I",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_6_edt.webp"
+        },
+        {
+          "num": "#7",
+          "stroke_names": "Tee + circle-s + 3rd-pos light dot (1852: ae)",
+          "obs": "MAGENTA T (|) + RED final loop + GOLD 3rd-pos dot",
+          "cands": "sat, started, set (S/T+AE)",
+          "chosen": "[sat/started?]",
+          "conf": "med",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_7_edt.webp"
+        },
+        {
+          "num": "#8-#10",
+          "stroke_names": "Ef/Way + En compound (faint)",
+          "obs": "BLUE downward curve + GOLD vowel marks",
+          "cands": "for, went, down [faint/clipped]",
+          "chosen": "[? F/W+N]",
+          "conf": "low",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_8_10_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_8_10_edt.webp"
+        },
+        {
+          "num": "#11",
+          "stroke_names": "3rd-pos light dot (1852: ae) + Tee [grammalogue: at]",
+          "obs": "GOLD 3rd-pos dot at left + MAGENTA T (|)",
+          "cands": "at (AE+T)",
+          "chosen": "at",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_11_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_11_edt.webp"
+        },
+        {
+          "num": "#13-#18",
+          "stroke_names": "Longhand cursive (Newport)",
+          "obs": "Longhand cursive 'Newport'",
+          "cands": "Newport (Wales/Monmouthshire)",
+          "chosen": "Newport",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_13_18_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_13_18_edt.webp"
+        },
+        {
+          "num": "#19",
+          "stroke_names": "Chay/Jay (/60 downward stroke)",
+          "obs": "RED/MAGENTA /60 downward stroke",
+          "cands": "which, where, each [ambiguous]",
+          "chosen": "[? CH/J]",
+          "conf": "low",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_19_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_19_edt.webp"
+        },
+        {
+          "num": "#20",
+          "stroke_names": "En (1st-pos dish) [grammalogue: in]",
+          "obs": "BLUE N dish, pos 1",
+          "cands": "in",
+          "chosen": "in",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_20_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_20_edt.webp"
+        },
+        {
+          "num": "#21",
+          "stroke_names": "Ef + En + vowel dots",
+          "obs": "BLUE F (\\ curve) + N dish + GOLD dots",
+          "cands": "found, evening, fine (F+N)",
+          "chosen": "[found?]",
+          "conf": "med",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_21_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_21_edt.webp"
+        },
+        {
+          "num": "#22",
+          "stroke_names": "1st-pos Way semicircle [grammalogue: with/we]",
+          "obs": "BLUE/MAGENTA open-right semicircle, pos 1",
+          "cands": "with, we",
+          "chosen": "with",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_22_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_22_edt.webp"
+        },
+        {
+          "num": "#23",
+          "stroke_names": "Bee (r-hook) + Ar/Thee [pioneer contraction: Brother]",
+          "obs": "RED heavy BR (\\) with initial r-hook + final tick",
+          "cands": "Brother (BR pioneer contraction)",
+          "chosen": "Brother",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_23_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_23_edt.webp"
+        },
+        {
+          "num": "#24-#28",
+          "stroke_names": "Longhand cursive (F D Richards)",
+          "obs": "Longhand cursive 'F D Richards' (Apostle Franklin D. Richards)",
+          "cands": "F. D. Richards",
+          "chosen": "F. D. Richards",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_24_28_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_24_28_edt.webp"
+        },
+        {
+          "num": "#29",
+          "stroke_names": "2nd-pos light dot [1852 grammalogue: and]",
+          "obs": "GOLD light dot, pos 2 (1852 scale)",
+          "cands": "and",
+          "chosen": "and",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_29_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l05_fdrichards_29_edt.webp"
+        }
+      ],
+      "web_img": "assets/neon/halliday_1850_p92_l05_fdrichards_web_3x.webp",
+      "banded_img": "assets/neon/halliday_1850_p92_l05_fdrichards_crypto_6x_banded.webp"
+    },
+    {
+      "id": "halliday_1850_p92_l07_lsnow",
+      "collection": "bullock_halliday",
+      "manuscript": "George Halliday 1845-1854 British Mission Diary (BYU MSS 139 Folder 1, p. 92 / p190)",
+      "source_archive": "BYU Harold B. Lee Library (L. Tom Perry Special Collections)",
+      "byu_item_id": "p15999coll24:21698",
+      "byu_page_ptr": "21666",
+      "source_url": "https://contentdm.lib.byu.edu/digital/collection/p15999coll24/id/21698",
+      "rights": "Public Domain",
+      "date_header": "May 1850 (British Mission  -  Apostle Lorenzo Snow & Brother Richards)",
+      "edition": "1852 (Pre-1858 8th/9th Ed. Pitman)",
+      "decoded_text": "and Brother L. Snow [struck-through] Brother Richards [was?] [where/were?]",
+      "readable_highlight": "and Brother L. Snow ... Brother Richards ...",
+      "confidence": "Named Apostolic core ('and Brother L. Snow ... Brother Richards') clear; authorial strikeout in #8 and trailing curved strokes kept transparently marked.",
+      "proofs": [
+        {
+          "num": "#1",
+          "stroke_names": "2nd-pos light dot [1852 grammalogue: and]",
+          "obs": "GOLD light dot, pos 2 (1852 scale)",
+          "cands": "and",
+          "chosen": "and",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l07_lsnow_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l07_lsnow_1_edt.webp"
+        },
+        {
+          "num": "#2",
+          "stroke_names": "Bee (r-hook) + Ar/Thee [pioneer contraction: Brother]",
+          "obs": "RED heavy BR (\\) with initial r-hook + final tick",
+          "cands": "Brother (BR pioneer contraction)",
+          "chosen": "Brother",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l07_lsnow_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l07_lsnow_2_edt.webp"
+        },
+        {
+          "num": "#3-#7",
+          "stroke_names": "Longhand cursive (L Snow)",
+          "obs": "Longhand cursive 'L Snow' (Apostle & future Prophet Lorenzo Snow)",
+          "cands": "L. Snow",
+          "chosen": "L. Snow",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l07_lsnow_3_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l07_lsnow_3_7_edt.webp"
+        },
+        {
+          "num": "#8",
+          "stroke_names": "Struck-through shorthand + Bee (r-hook) [Brother]",
+          "obs": "Diagonal ink cancel across short outlines, followed by clear RED BR (\\) at right",
+          "cands": "[struck-through] Brother",
+          "chosen": "[struck-through] Brother",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l07_lsnow_8_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l07_lsnow_8_edt.webp"
+        },
+        {
+          "num": "#9-#13",
+          "stroke_names": "Longhand cursive (Richards)",
+          "obs": "Longhand cursive 'Richards'",
+          "cands": "Richards",
+          "chosen": "Richards",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l07_lsnow_9_13_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l07_lsnow_9_13_edt.webp"
+        },
+        {
+          "num": "#14",
+          "stroke_names": "Zee/Ess (2nd-pos curve) [grammalogue: was/so]",
+          "obs": "MAGENTA/BLUE ) curve, pos 2",
+          "cands": "was, so",
+          "chosen": "[was?]",
+          "conf": "med",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l07_lsnow_14_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l07_lsnow_14_edt.webp"
+        },
+        {
+          "num": "#15",
+          "stroke_names": "Way-hook + Ar (downward curve)",
+          "obs": "BLUE/MAGENTA hooked ) curve",
+          "cands": "where, were",
+          "chosen": "[where/were?]",
+          "conf": "med",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l07_lsnow_15_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l07_lsnow_15_edt.webp"
+        }
+      ],
+      "web_img": "assets/neon/halliday_1850_p92_l07_lsnow_web_3x.webp",
+      "banded_img": "assets/neon/halliday_1850_p92_l07_lsnow_crypto_6x_banded.webp"
+    },
+    {
+      "id": "halliday_1850_p92_l21_redditch",
+      "collection": "bullock_halliday",
+      "manuscript": "George Halliday 1845-1854 British Mission Diary (BYU MSS 139 Folder 1, p. 92 / p190)",
+      "source_archive": "BYU Harold B. Lee Library (L. Tom Perry Special Collections)",
+      "byu_item_id": "p15999coll24:21698",
+      "byu_page_ptr": "21666",
+      "source_url": "https://contentdm.lib.byu.edu/digital/collection/p15999coll24/id/21698",
+      "rights": "Public Domain",
+      "date_header": "May 1850 (Redditch, Worcestershire  -  Preaching & Baptisms)",
+      "edition": "1852 (Pre-1858 8th/9th Ed. Pitman: pos 1 = ee/ih/the, pos 2 = ay/eh/a)",
+      "decoded_text": "to Redditch and where I preached in [? S+K+D] and a good time we had for [on/in?] I [? D+L+K] where was 2 or 3 [? S+D/P] there [were/to be?] Baptis[e]d",
+      "readable_highlight": "to Redditch and where I preached ... and a good time we had ... where was 2 or 3 ... there [were?] Baptis[e]d",
+      "confidence": "19 of 24 tokens clear in crisp vocalized 1850 Pitman (including 'preached' with 1852 1st-place ee-dot, 'good time we had', and '2 or 3 ... Baptised').",
+      "proofs": [
+        {
+          "num": "#1",
+          "stroke_names": "Longhand cursive (to)",
+          "obs": "Longhand 'to'",
+          "cands": "to",
+          "chosen": "to",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_1_edt.webp"
+        },
+        {
+          "num": "#2-#3",
+          "stroke_names": "Longhand cursive (Redditch)",
+          "obs": "Longhand cursive 'Redditch' (Worcestershire, England)",
+          "cands": "Redditch",
+          "chosen": "Redditch",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_2_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_2_3_edt.webp"
+        },
+        {
+          "num": "#4",
+          "stroke_names": "2nd-pos light dot [1852 grammalogue: and]",
+          "obs": "GOLD light dot, pos 2 (1852 scale)",
+          "cands": "and",
+          "chosen": "and",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_4_edt.webp"
+        },
+        {
+          "num": "#5",
+          "stroke_names": "Way-hook + Ar [1852 grammalogue: where]",
+          "obs": "BLUE/MAGENTA initial w-hook + Ar ) curve",
+          "cands": "where (W+R)",
+          "chosen": "where",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_5_edt.webp"
+        },
+        {
+          "num": "#6",
+          "stroke_names": "1st-pos diphthong (ay) [grammalogue: I]",
+          "obs": "GOLD V diphthong, pos 1",
+          "cands": "I",
+          "chosen": "I",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_6_edt.webp"
+        },
+        {
+          "num": "#7",
+          "stroke_names": "Pee (r-hook) + 1st-pos heavy dot (1852: ee) + Chay",
+          "obs": "BLUE/MAGENTA PR + GOLD 1st-pos heavy dot (IY in 1852) + CH (/60)",
+          "cands": "preached, preach (P+R+IY+CH)",
+          "chosen": "preached",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_7_edt.webp"
+        },
+        {
+          "num": "#8",
+          "stroke_names": "En (1st-pos dish) [grammalogue: in]",
+          "obs": "RED/BLUE N dish, pos 1",
+          "cands": "in",
+          "chosen": "in",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_8_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_8_edt.webp"
+        },
+        {
+          "num": "#9",
+          "stroke_names": "circle-s + Kay + Dee/Tee + vowel marks",
+          "obs": "RED S-circle + BLUE K (--) + RED D/T (|) + GOLD dots",
+          "cands": "street / school / chapel [ambiguous S+K+D]",
+          "chosen": "[? S+K+D]",
+          "conf": "low",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_9_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_9_edt.webp"
+        },
+        {
+          "num": "#10",
+          "stroke_names": "2nd-pos light dot [1852 grammalogue: and]",
+          "obs": "GOLD light dot, pos 2 (1852 scale)",
+          "cands": "and",
+          "chosen": "and",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_10_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_10_edt.webp"
+        },
+        {
+          "num": "#11",
+          "stroke_names": "2nd-pos heavy dot [1852 grammalogue: a]",
+          "obs": "RED heavy dot, pos 2 (1852 scale)",
+          "cands": "a",
+          "chosen": "a",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_11_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_11_edt.webp"
+        },
+        {
+          "num": "#12",
+          "stroke_names": "Gay (2nd-pos heavy --) [1852 grammalogue: good]",
+          "obs": "RED heavy G (--) on baseline",
+          "cands": "good (G pos 2)",
+          "chosen": "good",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_12_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_12_edt.webp"
+        },
+        {
+          "num": "#13-#14",
+          "stroke_names": "Tee + Em + 1st-pos diphthong (ay)",
+          "obs": "MAGENTA T (|) + M arch + RED/BLUE V diphthong above",
+          "cands": "time (T+AY+M)",
+          "chosen": "time",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_13_14_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_13_14_edt.webp"
+        },
+        {
+          "num": "#15",
+          "stroke_names": "1st-pos Way semicircle [grammalogue: we]",
+          "obs": "GOLD open-right semicircle, pos 1",
+          "cands": "we, with",
+          "chosen": "we",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_15_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_15_edt.webp"
+        },
+        {
+          "num": "#16",
+          "stroke_names": "3rd-pos light dot (1852: ae) + Dee",
+          "obs": "GOLD 3rd-pos dot at left + RED heavy D (|)",
+          "cands": "had (AE+D)",
+          "chosen": "had",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_16_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_16_edt.webp"
+        },
+        {
+          "num": "#17",
+          "stroke_names": "Ef (2nd-pos light \\ curve) [grammalogue: for]",
+          "obs": "BLUE/MAGENTA F (\\ curve)",
+          "cands": "for",
+          "chosen": "for",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_17_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_17_edt.webp"
+        },
+        {
+          "num": "#18",
+          "stroke_names": "En (2nd-pos dish)",
+          "obs": "BLUE/MAGENTA N dish",
+          "cands": "on, in, no",
+          "chosen": "[on/in?]",
+          "conf": "med",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_18_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_18_edt.webp"
+        },
+        {
+          "num": "#19",
+          "stroke_names": "1st-pos diphthong (ay) [grammalogue: I]",
+          "obs": "RED/BLUE V diphthong, pos 1",
+          "cands": "I",
+          "chosen": "I",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_19_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_19_edt.webp"
+        },
+        {
+          "num": "#20",
+          "stroke_names": "Dee + bottom hook + Kay",
+          "obs": "RED heavy D (|) with bottom hook + BLUE K (--)",
+          "cands": "took, told, talk, left [ambiguous]",
+          "chosen": "[? D+L+K]",
+          "conf": "low",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_20_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_20_edt.webp"
+        },
+        {
+          "num": "#21",
+          "stroke_names": "Way-hook + Ar [1852 grammalogue: where]",
+          "obs": "BLUE/MAGENTA initial w-hook + Ar ) curve",
+          "cands": "where",
+          "chosen": "where",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_21_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_21_edt.webp"
+        },
+        {
+          "num": "#22",
+          "stroke_names": "Zee (2nd-pos heavy curve) [grammalogue: was]",
+          "obs": "RED heavy ) curve on baseline",
+          "cands": "was (Z pos 2)",
+          "chosen": "was",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_22_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_22_edt.webp"
+        },
+        {
+          "num": "#23-#25",
+          "stroke_names": "Longhand numerals & word (2 or 3)",
+          "obs": "Longhand '2 or 3'",
+          "cands": "2 or 3",
+          "chosen": "2 or 3",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_23_25_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_23_25_edt.webp"
+        },
+        {
+          "num": "#26",
+          "stroke_names": "circle-s + Dee/Pee (vertical)",
+          "obs": "GOLD/BLUE initial S-circle + RED heavy vertical D/P",
+          "cands": "souls, persons, days [ambiguous S+D/P]",
+          "chosen": "[? S+D/P]",
+          "conf": "low",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_26_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_26_edt.webp"
+        },
+        {
+          "num": "#27",
+          "stroke_names": "Thee (heavy vertical curve) + 2nd-pos dot (eh)",
+          "obs": "RED heavy DH (() curve + GOLD 2nd-pos dot inside",
+          "cands": "there (DH+EH+R)",
+          "chosen": "there",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_27_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_27_edt.webp"
+        },
+        {
+          "num": "#28",
+          "stroke_names": "Way-hook + Pee/Bee (\\60)",
+          "obs": "RED/MAGENTA hooked \\60 stroke",
+          "cands": "were, to be, will be",
+          "chosen": "[were/to be?]",
+          "conf": "med",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_28_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_28_edt.webp"
+        },
+        {
+          "num": "#29-#33",
+          "stroke_names": "Longhand cursive (Baptis[e]d)",
+          "obs": "Longhand cursive 'Baptis[e]d'",
+          "cands": "Baptis[e]d",
+          "chosen": "Baptis[e]d",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_29_33_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/halliday_1850_p92_l21_redditch_29_33_edt.webp"
+        }
+      ],
+      "web_img": "assets/neon/halliday_1850_p92_l21_redditch_web_3x.webp",
+      "banded_img": "assets/neon/halliday_1850_p92_l21_redditch_crypto_6x_banded.webp"
+    },
+    {
+      "id": "bullock_1858_p055_l11",
+      "collection": "bullock_halliday",
+      "manuscript": "Thomas Bullock Mormon Trail Journal (BYU Vault MSS 772 S2 F5 I4, May 27, 1858, p. 55)",
+      "source_archive": "BYU Harold B. Lee Library (L. Tom Perry Special Collections)",
+      "byu_item_id": "p15999coll31:20516",
+      "byu_page_ptr": "20480",
+      "source_url": "https://contentdm.lib.byu.edu/digital/collection/p15999coll31/id/20516",
+      "rights": "Public Domain",
+      "date_header": "Thursday, May 27, 1858 (Utah War  -  Letter from President Brigham Young)",
+      "edition": "1852 (9th Ed. Pitman Grammalogues Interleaved with Pioneer Longhand)",
+      "decoded_text": "bro't a letter from Pres't Young to the returng missionaries (see the copy I got",
+      "readable_highlight": "bro't a letter from Pres't Young to the returng missionaries (see the copy I got",
+      "confidence": "All 16 outlines clear (6 textbook 1852 Pitman grammalogues: 'a', 'from', 'to', 'the', 'the', 'I': interleaved with clerk Thomas Bullock's longhand).",
+      "proofs": [
+        {
+          "num": "#1",
+          "stroke_names": "Longhand abbreviation (bro't)",
+          "obs": "Longhand 'bro^t' (brought)",
+          "cands": "bro't",
+          "chosen": "bro't",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_1_edt.webp"
+        },
+        {
+          "num": "#2",
+          "stroke_names": "2nd-pos heavy dot [1852 grammalogue: a]",
+          "obs": "GOLD heavy dot, pos 2 (1852 scale)",
+          "cands": "a",
+          "chosen": "a",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_2_edt.webp"
+        },
+        {
+          "num": "#3",
+          "stroke_names": "Longhand cursive (letter)",
+          "obs": "Longhand 'letter'",
+          "cands": "letter",
+          "chosen": "letter",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_3_edt.webp"
+        },
+        {
+          "num": "#4",
+          "stroke_names": "Ef (r-hook, 2nd-pos) [1852 grammalogue: from]",
+          "obs": "RED/BLUE FR initial r-hook downward curve",
+          "cands": "from (FR pos 2)",
+          "chosen": "from",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_4_edt.webp"
+        },
+        {
+          "num": "#5",
+          "stroke_names": "Longhand abbreviation (Pres't)",
+          "obs": "Longhand 'Pres^t' (President)",
+          "cands": "Pres't",
+          "chosen": "Pres't",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_5_edt.webp"
+        },
+        {
+          "num": "#6",
+          "stroke_names": "Longhand cursive (Young)",
+          "obs": "Longhand 'Young' (President Brigham Young)",
+          "cands": "Young",
+          "chosen": "Young",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_6_edt.webp"
+        },
+        {
+          "num": "#7",
+          "stroke_names": "2nd-pos light oblique dash [grammalogue: to]",
+          "obs": "GOLD light \\ dash, pos 2",
+          "cands": "to",
+          "chosen": "to",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_7_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_7_edt.webp"
+        },
+        {
+          "num": "#8",
+          "stroke_names": "1st-pos heavy dot [1852 grammalogue: the]",
+          "obs": "GOLD heavy dot, pos 1 (1852 scale)",
+          "cands": "the",
+          "chosen": "the",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_8_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_8_edt.webp"
+        },
+        {
+          "num": "#9",
+          "stroke_names": "Longhand abbreviation (returng)",
+          "obs": "Longhand 'returng' (returning)",
+          "cands": "returng",
+          "chosen": "returng",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_9_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_9_edt.webp"
+        },
+        {
+          "num": "#10",
+          "stroke_names": "Longhand cursive (missionaries)",
+          "obs": "Longhand 'missionaries'",
+          "cands": "missionaries",
+          "chosen": "missionaries",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_10_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_10_edt.webp"
+        },
+        {
+          "num": "#11-#12",
+          "stroke_names": "Parenthesis + Longhand cursive ((see)",
+          "obs": "Longhand '(see'",
+          "cands": "(see",
+          "chosen": "(see",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_11_12_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_11_12_edt.webp"
+        },
+        {
+          "num": "#13",
+          "stroke_names": "1st-pos heavy dot [1852 grammalogue: the]",
+          "obs": "GOLD heavy dot, pos 1 (1852 scale)",
+          "cands": "the",
+          "chosen": "the",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_13_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_13_edt.webp"
+        },
+        {
+          "num": "#14-#15",
+          "stroke_names": "Longhand cursive (copy)",
+          "obs": "Longhand 'copy'",
+          "cands": "copy",
+          "chosen": "copy",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_14_15_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_14_15_edt.webp"
+        },
+        {
+          "num": "#16",
+          "stroke_names": "1st-pos diphthong (ay) [grammalogue: I]",
+          "obs": "GOLD V diphthong, pos 1",
+          "cands": "I",
+          "chosen": "I",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_16_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_16_edt.webp"
+        },
+        {
+          "num": "#17",
+          "stroke_names": "Longhand cursive (got)",
+          "obs": "Longhand 'got'",
+          "cands": "got",
+          "chosen": "got",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_17_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l11_17_edt.webp"
+        }
+      ],
+      "web_img": "assets/neon/bullock_1858_p055_l11_web_3x.webp",
+      "banded_img": "assets/neon/bullock_1858_p055_l11_crypto_6x_banded.webp"
+    },
+    {
+      "id": "bullock_1858_p055_l16",
+      "collection": "bullock_halliday",
+      "manuscript": "Thomas Bullock Mormon Trail Journal (BYU Vault MSS 772 S2 F5 I4, May 27, 1858, p. 55)",
+      "source_archive": "BYU Harold B. Lee Library (L. Tom Perry Special Collections)",
+      "byu_item_id": "p15999coll31:20516",
+      "byu_page_ptr": "20480",
+      "source_url": "https://contentdm.lib.byu.edu/digital/collection/p15999coll31/id/20516",
+      "rights": "Public Domain",
+      "date_header": "Thursday, May 27, 1858 (Utah War  -  Governor Alfred Cumming's Pledge)",
+      "edition": "1852 (9th Ed. Pitman Grammalogues Interleaved with Pioneer Longhand)",
+      "decoded_text": "Gov Cumming appears to be our warm friend and has pledged himself in",
+      "readable_highlight": "Gov Cumming appears to be our warm friend and has pledged himself in",
+      "confidence": "All 13 tokens clear (5 textbook 1852 Pitman grammalogues: 'to', 'be', 'and', 'has', 'in': interleaved with Bullock's account of Utah War diplomacy).",
+      "proofs": [
+        {
+          "num": "#1",
+          "stroke_names": "Longhand abbreviation (Gov)",
+          "obs": "Longhand 'Gov' (Governor Alfred Cumming)",
+          "cands": "Gov",
+          "chosen": "Gov",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_1_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_1_edt.webp"
+        },
+        {
+          "num": "#2",
+          "stroke_names": "Longhand cursive (Cumming)",
+          "obs": "Longhand 'Cumming'",
+          "cands": "Cumming",
+          "chosen": "Cumming",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_2_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_2_edt.webp"
+        },
+        {
+          "num": "#3",
+          "stroke_names": "Longhand cursive (appears)",
+          "obs": "Longhand 'appears'",
+          "cands": "appears",
+          "chosen": "appears",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_3_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_3_edt.webp"
+        },
+        {
+          "num": "#4",
+          "stroke_names": "2nd-pos light oblique dash [grammalogue: to]",
+          "obs": "GOLD light \\ dash, pos 2",
+          "cands": "to",
+          "chosen": "to",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_4_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_4_edt.webp"
+        },
+        {
+          "num": "#5",
+          "stroke_names": "Bee (2nd-pos \\60) [grammalogue: be]",
+          "obs": "MAGENTA B (\\60) on baseline",
+          "cands": "be (B pos 2)",
+          "chosen": "be",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_5_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_5_edt.webp"
+        },
+        {
+          "num": "#6",
+          "stroke_names": "Longhand cursive (our)",
+          "obs": "Longhand 'our'",
+          "cands": "our",
+          "chosen": "our",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_6_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_6_edt.webp"
+        },
+        {
+          "num": "#7-#8",
+          "stroke_names": "Longhand cursive (warm)",
+          "obs": "Longhand 'warm'",
+          "cands": "warm",
+          "chosen": "warm",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_7_8_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_7_8_edt.webp"
+        },
+        {
+          "num": "#9",
+          "stroke_names": "Longhand cursive (friend)",
+          "obs": "Longhand 'friend'",
+          "cands": "friend",
+          "chosen": "friend",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_9_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_9_edt.webp"
+        },
+        {
+          "num": "#10",
+          "stroke_names": "2nd-pos light dot [1852 grammalogue: and]",
+          "obs": "GOLD light dot, pos 2 (1852 scale)",
+          "cands": "and",
+          "chosen": "and",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_10_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_10_edt.webp"
+        },
+        {
+          "num": "#11",
+          "stroke_names": "2nd-pos small circle-s [grammalogue: has/as]",
+          "obs": "GOLD small circle-s on baseline",
+          "cands": "has, as",
+          "chosen": "has",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_11_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_11_edt.webp"
+        },
+        {
+          "num": "#12",
+          "stroke_names": "Longhand cursive (pledged)",
+          "obs": "Longhand 'pledged'",
+          "cands": "pledged",
+          "chosen": "pledged",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_12_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_12_edt.webp"
+        },
+        {
+          "num": "#13",
+          "stroke_names": "Longhand cursive (himself)",
+          "obs": "Longhand 'himself'",
+          "cands": "himself",
+          "chosen": "himself",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_13_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_13_edt.webp"
+        },
+        {
+          "num": "#14",
+          "stroke_names": "En (1st-pos dish) [grammalogue: in]",
+          "obs": "RED/MAGENTA N dish, pos 1",
+          "cands": "in",
+          "chosen": "in",
+          "conf": "high",
+          "ink_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_14_ink.webp",
+          "edt_glyph": "assets/neon/glyphs/bullock_1858_p055_l16_14_edt.webp"
+        }
+      ],
+      "web_img": "assets/neon/bullock_1858_p055_l16_web_3x.webp",
+      "banded_img": "assets/neon/bullock_1858_p055_l16_crypto_6x_banded.webp"
     }
   ]
 }

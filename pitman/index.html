@@ -835,9 +835,10 @@ footer.page-foot {
     </div>
 
     <div class="neon-tabs" role="tablist" aria-label="Shorthand manuscript collections">
-      <button type="button" class="neon-tab is-active" role="tab" aria-selected="true" data-neon-tab="job_smith_1853">Job Smith 1853 (9 lines)</button>
-      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="talmage_1924_1927">Talmage 1924 &amp; 1927 (3 entries)</button>
-      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="phase1_blind">Printed Books (10 blind lines)</button>
+      <button type="button" class="neon-tab is-active" role="tab" aria-selected="true" data-neon-tab="talmage_1924_1932">Talmage 1924&ndash;1932 (13)</button>
+      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="bullock_halliday">Bullock &amp; Halliday (5)</button>
+      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="job_smith_1853">Job Smith 1853 (9)</button>
+      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="phase1_blind">Printed Books (10 blind)</button>
     </div>
 
     <div class="neon-context" id="neon-context-box"></div>
@@ -869,7 +870,7 @@ footer.page-foot {
     <h2>Blind Accuracy</h2>
     <div class="prose">
       <p>
-        Every test set stayed locked before scoring. Measuring stroke width before reading cuts errors on both printed books and pioneer manuscripts.
+        Every test set was frozen before scoring. Measuring stroke width before reading cuts errors on both printed books and pioneer manuscripts.
       </p>
     </div>
 
@@ -894,7 +895,7 @@ footer.page-foot {
             <td>1858 Thomas Bullock journal<span class="row-sub">BYU Vault MSS 772, mixed shorthand and cursive</span></td>
             <td data-label="Accuracy">5.35% CER; 94.1% shorthand recall</td>
             <td data-label="Baseline">24.6% CER; 44.7% recall</td>
-            <td class="num" data-label="Sample">65 locked lines</td>
+            <td class="num" data-label="Sample">65 held-out lines</td>
           </tr>
           <tr>
             <td>1857 George Halliday journal<span class="row-sub">Page 94 scored against Mabel Brown's 1951 key</span></td>
@@ -917,7 +918,7 @@ footer.page-foot {
         </tbody>
       </table>
     </div>
-    <p class="sha-note">Locked holdout SHA-256: <code>e8986230158d93b5b78e80e9fa48b4dc52f30950f671d0ed56cf6e934811f384</code></p>
+    <p class="sha-note">Holdout SHA-256: <code>e8986230158d93b5b78e80e9fa48b4dc52f30950f671d0ed56cf6e934811f384</code></p>
 
     <details class="sec-details">
       <summary>Full model comparisons &amp; diagnostic figures</summary>
@@ -1143,7 +1144,7 @@ footer.page-foot {
 
       <figure class="proof-fig">
         <img src="assets/leaderboard_ablation.webp" width="1800" height="1020" loading="lazy" alt="Frozen-holdout accuracy progression across 1858 Bullock and pure 1852 Pitman splits" />
-        <figcaption>Accuracy progression across the locked 1858 Bullock and pure 1852 shorthand splits.</figcaption>
+        <figcaption>Accuracy progression across the held-out 1858 Bullock and pure 1852 shorthand splits.</figcaption>
       </figure>
 
       <figure class="proof-fig">
@@ -1327,12 +1328,12 @@ footer.page-foot {
           <tr>
             <td>BYU HBLL CONTENTdm Pioneer Journals<span class="row-sub">Job Smith (1853), George Halliday (1857), Thomas Bullock (1858)</span></td>
             <td data-label="Script &amp; Era">1852 9th-Edition Pitman &amp; cursive (1853-1858)</td>
-            <td data-label="Active Role">65 locked Bullock holdout lines, Halliday p. 94 scored against Mabel Brown's 1951 key, and 9 newly read Job Smith British Mission lines (MSS 881).</td>
+            <td data-label="Active Role">65 held-out Bullock lines, 5 newly read Bullock (1858) and Halliday (1850) passages naming Brigham Young, Lorenzo Snow, and Franklin D. Richards, plus 9 Job Smith British Mission lines (MSS 881).</td>
           </tr>
           <tr>
             <td>Apostle James E. Talmage Pocket Diaries<span class="row-sub">BYU Special Collections</span></td>
-            <td data-label="Script &amp; Era">Centenary Pitman shorthand (1924, 1927)</td>
-            <td data-label="Active Role">Newly read diary entries covering University of Utah commencement notes (June 1924) and the Wimbledon tennis tournament in London (July 1927).</td>
+            <td data-label="Script &amp; Era">Centenary Pitman shorthand (1924-1932)</td>
+            <td data-label="Active Role">13 newly read entries across all four BYU volumes (1924, 1927, 1930, 1932), covering Quorum of the Twelve meetings, Tabernacle sermons with David O. McKay and B. H. Roberts, Handel's Messiah, London and Belfast travel, and his 70th birthday.</td>
           </tr>
           <tr>
             <td>Internet Archive Early Pitman Manuals &amp; Books<span class="row-sub">Isaac &amp; Benn Pitman editions</span></td>
@@ -1385,11 +1386,11 @@ footer.page-foot {
         <tbody>
           <tr>
             <td><a href="deseretbench_pioneer_reading_pack.json">Pioneer Reading Pack (JSON)</a></td>
-            <td data-label="Contents">All 10 blind printed-book lines and 12 Job Smith &amp; Talmage readings with crop paths.</td>
+            <td data-label="Contents">All 27 pioneer and apostolic diary readings (Talmage 1924-1932, Bullock 1858, Halliday 1850, Job Smith 1853) plus 10 blind printed-book lines with cropped ink glyphs.</td>
           </tr>
           <tr>
             <td><a href="DESERETBENCH_READING_PACK.md">Pioneer Reading Pack (Markdown)</a></td>
-            <td data-label="Contents">Outline-by-outline notes for every 1853 and 1924/1927 passage.</td>
+            <td data-label="Contents">Outline-by-outline documentary notes for all 27 pioneer and apostolic passages (1850-1932).</td>
           </tr>
           <tr>
             <td><a href="../data/pitman/track1_frontier_paleography_signoff.json">Paleography Sign-Off (JSON)</a></td>
