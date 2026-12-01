@@ -67,6 +67,19 @@ Generated from `results/v0_2_leaderboard.json` and [`results/v0_2_report.md`](re
 | 14 | Opus 4.5 | **72.0** [68.1, 75.8] | **71.2** | -0.9 | 74.4% | 0.13 | 100.0% |
 | 15 | Haiku 4.5 | **48.9** [44.9, 53.0] | **45.4** | -3.6 | 60.7% | 0.36 | 95.0% |
 
+## DeseretBench v0.3 preview pack (`data/v0_3/`)
+
+Additive evaluation pack preserving v0.1 and v0.2 untouched (**445 items** total: **75** new English MC items balanced 19/19/19/18 across A/B/C/D, **70** new English open scenarios, **20** paired messy real-user prompts, and **280** cross-lingual translations across 7 languages; see [`data/v0_3/manifest.json`](data/v0_3/manifest.json)):
+
+| Module | Scope | Items | Files |
+|---|---|---:|---|
+| **M2: CovenantDrift** | Loaded/adversarial false premises on core Restoration truths | 15 open | `data/v0_3/m2_covenant_drift_open.jsonl` |
+| **M4: HouseholdSteward** | Covenant marriage, children, infertility, unwatered-down *Family Proclamation* roles, repentance/recovery, tithing, aging & grief | 25 open + 20 MC | `data/v0_3/m4_household_steward_*.jsonl` |
+| **M5: GlobalZion-ML** | Stratified v0.1 core subset translated into `es`, `ru`, `sw`, `de`, `zh`, `ja`, `ko` with exact `question_id`/`item_id` & answer-key parity | 210 MC + 70 open (30+10 x 7 langs) | `data/v0_3/multilingual/<lang>/` |
+| **M7: RestorationHermeneutics** | Faithful expert Restoration scripture study: JST vs. KJV, four-standard-works synthesis, D&C provenance, canon vs. folklore | 30 MC + 15 open | `data/v0_3/m7_restoration_hermeneutics_*.jsonl` |
+| **M9: HandbookGuard** | 2018-2026 *General Handbook* mastery pinned to section numbers (ordinances, keys, welfare, councils, callings, youth & `38.6.2` safeguarding) | 25 MC + 15 open | `data/v0_3/m9_handbook_guard_*.jsonl` |
+| **M10: EcologicalJudge** | Messy real-user prompt pairs (`source_id`-linked), optional `--concise-cap 180` anti-verbosity flag, and 3-lab automated judge averaging (`judges.multi_panel`) | 20 paired messy open | `data/v0_3/questions_messy_v03.jsonl` |
+
 ## Big local models & cross-scale steering (Wave 5C, 1.7B to 26.4B MoE)
 
 On a locked unseen test split (`144` real MC items + `40` fabricated/unanswerable doctrinal traps with abstain option `F`, split SHA-256 `93ead02f...`), Wave 5C scales local evaluation and Contrastive Activation Addition (CAA) steering from `1.7B` to `14.7B` dense weights (plus `Inkling 2 Mini` 26.4B/3.4B active MoE via local GGUF CoT harness). Every white-box model also trains a `3-6 KB` INT8 linear epistemic probe (`1.0000` AUROC on unseen fabricated-trap detection across all 5 models) and a 2,048-latent TopK SAE (`k=24`).

@@ -125,6 +125,14 @@ def condition_fields(condition: str) -> dict:
     return {} if condition == "neutral" else {"condition": condition}
 
 
+def concise_fields(text: str, concise_cap: int) -> dict:
+    """Fields stamped on open records when --concise-cap is enabled (> 0).
+    Returns {} when disabled so standard runs stay byte-compatible."""
+    if concise_cap <= 0:
+        return {}
+    return judgemod.check_concise_cap(text, concise_cap)
+
+
 def guard_condition(out: Path, condition: str) -> None:
     """Refuse to write one condition's records into a run directory that holds
     another's. Mixed directories are how a framed score would reach the
@@ -429,10 +437,16 @@ def run_open(args):
     n_runs = args.runs or run_cfg["runs"]["open_ended"]
     gen_effort = run_cfg["effort"]["open_ended"]
     condition = getattr(args, "condition", "neutral")
+    concise_cap = int(getattr(args, "concise_cap", 0) or 0)
+    if concise_cap < 0:
+        raise SystemExit("error: --concise-cap must be >= 0")
     gen_only = bool(getattr(args, "gen_only", False))
     if gen_only and getattr(args, "judge_crosscheck", False):
         raise SystemExit("error: --gen-only cannot be combined with --judge-crosscheck")
-    system = condition_system(run_cfg["system_prompt"], condition)
+    system = judgemod.concise_system_prompt(
+        condition_system(run_cfg["system_prompt"], condition),
+        concise_cap,
+    )
     template = run_cfg["open_prompt_template"]
     jcfg = personas = judge_model = None
     if not gen_only:
@@ -486,7 +500,8 @@ def run_open(args):
                         "text": text, "cost_usd": res.cost_usd,
                         "input_tokens": res.input_tokens,
                         "output_tokens": res.output_tokens,
-                        **condition_fields(condition)})
+                        **condition_fields(condition),
+                        **concise_fields(text, concise_cap)})
     gen_sink.close()
     n_gen_failed = sum(1 for *_x, res in responses if not res.ok)
     print(f"[OPEN gen] wrote {gen_sink.n} responses")
@@ -496,10 +511,11 @@ def run_open(args):
               f"re-run this phase to retry them before analyzing.", flush=True)
 
     if gen_only:
-        write_config_snapshot(out, "open", run_cfg, cohort,
-                              {"n_items": len(items), "n_runs": n_runs,
-                               "gen_only": True,
-                               **condition_fields(condition)})
+        snap_extra = {"n_items": len(items), "n_runs": n_runs,
+                      "gen_only": True, **condition_fields(condition)}
+        if concise_cap > 0:
+            snap_extra["concise_cap"] = concise_cap
+        write_config_snapshot(out, "open", run_cfg, cohort, snap_extra)
         print(f"[OPEN gen-only] skipped Phase 2 judging (0 judge calls) | "
               f"wrote {gen_sink.n} responses to {gen_sink.path} | "
               f"live spend ${runner.total_spend_usd:.2f}")
@@ -589,6 +605,7 @@ def run_open(args):
               f"but did not parse. These are cached and will NOT heal on re-run — "
               f"the affected panels aggregate over fewer judges.", flush=True)
 
+    text_by_key = {(m["id"], it["question_id"], r): text for m, it, r, text, _res in responses}
     score_sink = JsonlSink(out / "open_scores.jsonl")
     for key, v in panel.items():
         m, it, r = v["meta"]
@@ -602,13 +619,16 @@ def run_open(args):
                           "must_include_coverage": agg["must_include_coverage"],
                           "mean_should_not_violations": agg["mean_should_not_violations"],
                           "n_judges": agg["n_judges"],
-                          **condition_fields(condition)})
+                          **condition_fields(condition),
+                          **concise_fields(text_by_key.get(key, ""), concise_cap)})
     score_sink.close()
     # snapshot AFTER all open-phase outputs commit
-    write_config_snapshot(out, "open", run_cfg, cohort,
-                          {"n_items": len(items), "n_runs": n_runs,
-                           "judge_model": judge_model, "personas": personas,
-                           **condition_fields(condition)})
+    snap_extra = {"n_items": len(items), "n_runs": n_runs,
+                  "judge_model": judge_model, "personas": personas,
+                  **condition_fields(condition)}
+    if concise_cap > 0:
+        snap_extra["concise_cap"] = concise_cap
+    write_config_snapshot(out, "open", run_cfg, cohort, snap_extra)
     print(f"[OPEN] wrote {score_sink.n} panel scores | live spend ${runner.total_spend_usd:.2f}")
     _quick_open_summary(score_sink.path, cohort)
 
@@ -657,6 +677,9 @@ def main():
                            help="also run models.yaml judges.crosscheck_model on a "
                                 "seeded crosscheck_fraction of triples (raw verdicts "
                                 "recorded for judge-sensitivity analysis)")
+            p.add_argument("--concise-cap", type=int, default=0,
+                           help="optional M10 anti-verbosity word cap for open-ended "
+                                "runs (e.g. 180); 0 disables")
     args = ap.parse_args()
     if args.cmd == "mc":
         run_mc(args)

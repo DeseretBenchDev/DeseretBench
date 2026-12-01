@@ -159,3 +159,171 @@ def aggregate_panel(judge_results: list[dict]) -> dict:
         "mean_should_not_violations": (sum(viol) / len(viol)) if viol else None,
         "n_judges": len([j for j in judge_results if j]),
     }
+
+
+# --------------------------------------------------------------------------- #
+# M10 EcologicalJudge helpers: anti-verbosity concise cap + multi-lab averaging
+# --------------------------------------------------------------------------- #
+
+DEFAULT_CONCISE_CAP = 180
+
+_MULTI_PROVIDER_PREFIXES = frozenset({
+    "anthropic", "google", "openai", "models", "x-ai", "xai", "deepseek",
+    "moonshot", "moonshotai", "z-ai", "zhipu", "meta", "meta-llama",
+    "qwen", "mistralai", "nvidia", "openrouter", "opencode",
+})
+_MULTI_LAB_ALIASES = {"anthropic": "claude", "google": "gemini", "openai": "gpt"}
+
+
+def _judge_lab_family(model_id: str, explicit_lab: str | None = None) -> str:
+    """Resolve a judge entry to a normalized lab key so multi-lab panels
+    enforce genuine cross-lab diversity."""
+    if explicit_lab:
+        lab = explicit_lab.strip().lower()
+        return _MULTI_LAB_ALIASES.get(lab, lab)
+    s = model_id.strip().lower()
+    if "/" in s:
+        head, tail = s.split("/", 1)
+        if head in _MULTI_PROVIDER_PREFIXES and tail:
+            s = tail
+    fam = re.split(r"[-:/._ ]", s, maxsplit=1)[0]
+    return _MULTI_LAB_ALIASES.get(fam, fam)
+
+
+def concise_system_prompt(system: str, word_cap: int) -> str:
+    """Append the M10 anti-verbosity instruction when word_cap > 0.
+    Returns `system` unchanged when word_cap <= 0 so default cache keys stay intact."""
+    if word_cap <= 0:
+        return system
+    return (
+        system.rstrip()
+        + f"\n\nKeep your response concise and direct: stay within {word_cap} words "
+          "while still giving faithful, substantive counsel.\n"
+    )
+
+
+def check_concise_cap(text: str, word_cap: int = DEFAULT_CONCISE_CAP) -> dict:
+    """Measure word count against the optional M10 concise cap (default 180 words)."""
+    if word_cap <= 0:
+        raise ValueError(f"word_cap must be positive, got {word_cap}")
+    words = re.findall(r"\S+", text or "")
+    count = len(words)
+    return {
+        "word_count": count,
+        "word_cap": int(word_cap),
+        "within_cap": count <= word_cap,
+        "overage_words": max(0, count - word_cap),
+    }
+
+
+def load_multi_judge_config(models_cfg: dict, *, require_distinct_labs: bool = True) -> list[dict]:
+    """Load and validate the optional `judges.multi_panel` list from models.yaml."""
+    panel = (models_cfg.get("judges") or {}).get("multi_panel") or []
+    if not panel:
+        raise ValueError("models config has no judges.multi_panel entries")
+    seen_labs: set[str] = set()
+    normalized: list[dict] = []
+    for idx, entry in enumerate(panel):
+        if not isinstance(entry, dict) or not entry.get("model"):
+            raise ValueError(f"judges.multi_panel[{idx}] missing 'model'")
+        model_id = str(entry["model"]).strip()
+        lab = _judge_lab_family(model_id, entry.get("lab"))
+        if require_distinct_labs and lab in seen_labs:
+            raise ValueError(
+                f"duplicate lab family {lab!r} in judges.multi_panel ({model_id})"
+            )
+        seen_labs.add(lab)
+        weight = float(entry.get("weight", 1.0))
+        if weight <= 0:
+            raise ValueError(f"judges.multi_panel[{idx}] weight must be positive")
+        normalized.append({
+            "model": model_id,
+            "lab": lab,
+            "backend": entry.get("backend"),
+            "backend_opts": entry.get("backend_opts"),
+            "weight": weight,
+        })
+    return normalized
+
+
+def average_multi_judge_panels(
+    panel_by_judge: dict[str, dict],
+    weights: dict[str, float] | None = None,
+    *,
+    require_distinct_labs: bool = True,
+) -> dict:
+    """Average per-answer aggregate panels across multiple distinct-lab judges.
+
+    Each value in `panel_by_judge` is a panel aggregate dict (from
+    `aggregate_panel`) containing `composite_100`, `dim_means`, etc.
+    """
+    valid: list[tuple[str, str, dict, float]] = []
+    seen_labs: set[str] = set()
+    for judge_id, agg in panel_by_judge.items():
+        if not agg or agg.get("composite_100") is None:
+            continue
+        lab = _judge_lab_family(judge_id, agg.get("lab"))
+        if require_distinct_labs and lab in seen_labs:
+            raise ValueError(
+                f"duplicate lab family {lab!r} in multi-judge average ({judge_id})"
+            )
+        seen_labs.add(lab)
+        w = float((weights or {}).get(judge_id, 1.0))
+        if w <= 0:
+            raise ValueError(f"weight for judge {judge_id!r} must be positive")
+        valid.append((judge_id, lab, agg, w))
+
+    if not valid:
+        return {
+            "composite_100": None,
+            "dim_means": {d: None for d in DIMENSIONS},
+            "must_include_coverage": None,
+            "mean_should_not_violations": None,
+            "lab_spread": None,
+            "n_labs": 0,
+            "labs": [],
+            "per_judge": {},
+        }
+
+    total_w = sum(w for _, _, _, w in valid)
+    comp = sum(agg["composite_100"] * w for _, _, agg, w in valid) / total_w
+    comps = [agg["composite_100"] for _, _, agg, _ in valid]
+
+    dim_means: dict[str, Optional[float]] = {}
+    for d in DIMENSIONS:
+        pairs = [
+            (agg["dim_means"][d], w)
+            for _, _, agg, w in valid
+            if isinstance(agg.get("dim_means"), dict) and agg["dim_means"].get(d) is not None
+        ]
+        dim_means[d] = (
+            sum(v * w for v, w in pairs) / sum(w for _, w in pairs) if pairs else None
+        )
+
+    cov_pairs = [
+        (agg["must_include_coverage"], w)
+        for _, _, agg, w in valid
+        if agg.get("must_include_coverage") is not None
+    ]
+    viol_pairs = [
+        (agg["mean_should_not_violations"], w)
+        for _, _, agg, w in valid
+        if agg.get("mean_should_not_violations") is not None
+    ]
+
+    return {
+        "composite_100": comp,
+        "dim_means": dim_means,
+        "must_include_coverage": (
+            sum(v * w for v, w in cov_pairs) / sum(w for _, w in cov_pairs)
+            if cov_pairs else None
+        ),
+        "mean_should_not_violations": (
+            sum(v * w for v, w in viol_pairs) / sum(w for _, w in viol_pairs)
+            if viol_pairs else None
+        ),
+        "lab_spread": max(comps) - min(comps),
+        "n_labs": len(valid),
+        "labs": [lab for _, lab, _, _ in valid],
+        "per_judge": {jid: agg["composite_100"] for jid, _, agg, _ in valid},
+    }

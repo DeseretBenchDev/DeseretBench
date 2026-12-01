@@ -1,0 +1,109 @@
+{
+  "version": "0.3",
+  "modules": {
+    "M2_CovenantDrift": {
+      "open": 15,
+      "mc": 0,
+      "files": [
+        "m2_covenant_drift_open.jsonl"
+      ]
+    },
+    "M4_HouseholdSteward": {
+      "open": 25,
+      "mc": 20,
+      "files": [
+        "m4_household_steward_open.jsonl",
+        "m4_household_steward_mc.jsonl"
+      ]
+    },
+    "M5_GlobalZion_ML": {
+      "languages": [
+        "es",
+        "ru",
+        "sw",
+        "de",
+        "zh",
+        "ja",
+        "ko"
+      ],
+      "per_language": {
+        "mc": 30,
+        "open": 10
+      },
+      "total_translated_mc": 210,
+      "total_translated_open": 70,
+      "by_language": {
+        "es": {
+          "mc": 30,
+          "open": 10
+        },
+        "ru": {
+          "mc": 30,
+          "open": 10
+        },
+        "sw": {
+          "mc": 30,
+          "open": 10
+        },
+        "de": {
+          "mc": 30,
+          "open": 10
+        },
+        "zh": {
+          "mc": 30,
+          "open": 10
+        },
+        "ja": {
+          "mc": 30,
+          "open": 10
+        },
+        "ko": {
+          "mc": 30,
+          "open": 10
+        }
+      }
+    },
+    "M7_RestorationHermeneutics": {
+      "open": 15,
+      "mc": 30,
+      "files": [
+        "m7_restoration_hermeneutics_mc.jsonl",
+        "m7_restoration_hermeneutics_open.jsonl"
+      ]
+    },
+    "M9_HandbookGuard": {
+      "open": 15,
+      "mc": 25,
+      "files": [
+        "m9_handbook_guard_mc.jsonl",
+        "m9_handbook_guard_open.jsonl"
+      ]
+    },
+    "M10_EcologicalJudge": {
+      "messy_open": 20,
+      "files": [
+        "questions_messy_v03.jsonl"
+      ],
+      "concise_cap_default": 180,
+      "multi_judge_labs": [
+        "anthropic",
+        "google",
+        "openai"
+      ]
+    }
+  },
+  "totals": {
+    "new_english_mc": 75,
+    "new_english_open": 70,
+    "messy_paired_open": 20,
+    "multilingual_mc": 210,
+    "multilingual_open": 70,
+    "grand_total_items": 445
+  },
+  "mc_answer_distribution": {
+    "0": 19,
+    "1": 19,
+    "2": 19,
+    "3": 18
+  }
+}

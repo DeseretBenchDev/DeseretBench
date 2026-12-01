@@ -360,3 +360,18 @@ judges:
   second:
     model: gemini-4-carbon-medium
     backend: agy
+  # Optional 3-lab automated judge averaging panel (M10 EcologicalJudge).
+  multi_panel:
+    - model: claude-sonnet-4-6
+      lab: anthropic
+      backend: claude_cli
+      weight: 1.0
+    - model: gemini-4-carbon-medium
+      lab: google
+      backend: agy
+      weight: 1.0
+    - model: gpt-5.6-luna
+      lab: openai
+      backend: openai_compat
+      backend_opts: {openai_api_shape: responses}
+      weight: 1.0
