@@ -12,6 +12,7 @@ ARTIFACTS = (
     "results/megawave_f_coverage_matrix.json",
     "results/megawave_f_8lang_mechinterp.json",
     "data/pitman/track1_frontier_paleography_signoff.json",
+    "pitman/deseretbench_pioneer_reading_pack.json",
 )
 
 
@@ -69,3 +70,24 @@ def test_track1_pioneer_shorthand_metrics():
     assert bullock["pitman_slot_recall"] == 0.9406
     assert halliday["cer"] == 0.0936
     assert halliday["token_f1"] == 0.8889
+
+
+def test_neon_pitman_reading_pack_and_strips():
+    pack = json.loads(
+        (ROOT / "pitman/deseretbench_pioneer_reading_pack.json").read_text(encoding="utf-8")
+    )
+    ov = pack["phase1_blind_benchmark"]["overall"]
+    assert ov["n"] == 10
+    assert ov["token_f1"] == 0.8283
+    assert len(pack["phase1_blind_benchmark"]["lines"]) == 10
+    assert len(pack["phase2_pioneer_passages"]) == 12
+    for line in pack["phase1_blind_benchmark"]["lines"]:
+        for key in ("web_img", "banded_img"):
+            assert (ROOT / "pitman" / line[key]).exists(), f"Missing strip {line[key]}"
+    for p2 in pack["phase2_pioneer_passages"]:
+        for key in ("web_img", "banded_img"):
+            assert (ROOT / "pitman" / p2[key]).exists(), f"Missing strip {p2[key]}"
+    md = (ROOT / "pitman/DESERETBENCH_READING_PACK.md").read_text(encoding="utf-8")
+    assert "\u2014" not in md
+    assert not re.search(r"/(?:home|Users)/[a-z0-9_-]+|/tmp/", md, re.I)
+    assert "Commenced 1/2 past 2. Meeting opened by singing, prayer by President Smith." in md

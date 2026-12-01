@@ -80,6 +80,13 @@ def test_master_essay_hygiene_and_links():
         assert target in essay, f"Missing link to {target} in index.html"
         assert (ROOT / target).exists(), f"Linked target missing on disk: {target}"
     assert (ROOT / "mechinterp/index.html").exists(), "Zero-404 /mechinterp/ landing missing"
+    assert not re.search(r"\bquiet(?:ly)?\b|\bseam\w*\b|smoke test", essay, re.I), "Found banned style word in index.html"
+    for section_id in ('id="multilingual"', 'id="crosslingual-steering"', 'id="shorthand-codebreaker"'):
+        assert section_id in essay, f"Missing Dec 2026 section {section_id} in index.html"
+    for img_src in re.findall(r'<img\s+[^>]*src="([^"]+)"', essay):
+        if img_src.startswith(("http://", "https://", "data:")):
+            continue
+        assert (ROOT / img_src).exists(), f"Broken image src in index.html: {img_src}"
 
 
 def test_pitman_research_page_hygiene_and_artifacts():
@@ -88,7 +95,8 @@ def test_pitman_research_page_hygiene_and_artifacts():
     assert ("&" + "mdash;") not in page.lower(), "Found forbidden HTML em-dash in pitman/index.html"
     assert not re.search(r"https?://(cdn|unpkg|jsdelivr|fonts\.googleapis|cdnjs)", page, re.I)
     assert not re.search(r"/(?:home|Users)/[a-z0-9_-]+", page, re.I), "Found local home path in pitman/index.html"
-    assert not re.search(r"\bquiet(?:ly)?\b|\bseam\w*\b", page, re.I), "Found banned style word in pitman/index.html"
+    assert not re.search(r"\bquiet(?:ly)?\b|\bseam\w*\b|smoke test", page, re.I), "Found banned style word in pitman/index.html"
+    assert 'id="neon-codebreaker"' in page, "Missing Full-Neon Codebreaker section in pitman/index.html"
     for rel in (
         "docs/pitman/PITMAN-CORPUS-AND-SHORTHAND.md",
         "docs/pitman/ARCHIVES-AND-HTR-LANDSCAPE.md",
@@ -96,6 +104,14 @@ def test_pitman_research_page_hygiene_and_artifacts():
         "data/pitman/synth_baseline_metrics.json",
         "data/pitman/pitman_corpus_inventory.json",
         "data/pitman/archives_landscape.json",
+        "data/pitman/track1_frontier_paleography_signoff.json",
     ):
         assert rel in page, f"Missing artifact link {rel} in pitman/index.html"
         assert (ROOT / rel).exists(), f"Linked Pitman artifact missing on disk: {rel}"
+    for local_rel in ("deseretbench_pioneer_reading_pack.json", "DESERETBENCH_READING_PACK.md"):
+        assert local_rel in page, f"Missing local Pitman link {local_rel} in pitman/index.html"
+        assert (ROOT / "pitman" / local_rel).exists(), f"Missing pitman/{local_rel}"
+    for img_src in re.findall(r'<img\s+[^>]*src="([^"]+)"', page):
+        if img_src.startswith(("http://", "https://", "data:")) or "${" in img_src:
+            continue
+        assert (ROOT / "pitman" / img_src).exists(), f"Broken image src in pitman/index.html: {img_src}"

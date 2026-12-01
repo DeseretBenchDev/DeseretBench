@@ -404,8 +404,11 @@ p { margin: 0 0 15px; }
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 11px;
 }
+.pillars-grid.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
 @media (max-width: 720px) {
-  .pillars-grid { grid-template-columns: 1fr; }
+  .pillars-grid, .pillars-grid.two-col { grid-template-columns: 1fr; }
 }
 .pillar-card {
   display: flex;
@@ -756,6 +759,325 @@ footer.page-foot {
   .canvas-stage.t4-h { height: 500px; }
   .canvas-stage.t5-h { height: 610px; }
 }
+
+/* Dec 2026 Chapters: Multilingual v0.3, Cross-Lingual Steering, Deseret-1.7B & Full-Neon Pitman */
+.mw-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+  margin: 18px 0 22px;
+  font-family: var(--sans);
+}
+.mw-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px 12px;
+  padding: 12px 16px;
+  background: var(--surface-subtle);
+  border-bottom: 1px solid var(--border);
+}
+.mw-title {
+  font-family: var(--serif);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+.mw-head .toy-badge, .pitman-strip-meta .toy-badge {
+  white-space: normal;
+  max-width: 100%;
+  line-height: 1.3;
+}
+.mw-body { padding: 14px 16px; }
+.mw-tbl-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  max-width: 100%;
+}
+table.mw-tbl {
+  border-collapse: collapse;
+  width: 100%;
+  min-width: 620px;
+  font-size: 12.2px;
+  font-family: var(--sans);
+}
+.mw-tbl th {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--surface);
+  background: var(--oxblood);
+  padding: 8px 6px;
+  text-align: left;
+  white-space: nowrap;
+}
+.mw-tbl th.num, .mw-tbl td.num {
+  text-align: right;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.mw-tbl td {
+  padding: 7px 6px;
+  border-top: 1px solid var(--border);
+  vertical-align: middle;
+}
+.mw-tbl th:last-child, .mw-tbl td:last-child { padding-right: 11px; }
+.mw-tbl th:first-child, .mw-tbl td:first-child { padding-left: 11px; }
+.mw-tbl tbody tr:nth-child(even) { background: rgba(180, 115, 30, 0.04); }
+.mw-tbl tbody tr.is-top { background: rgba(27, 94, 84, 0.09); }
+.mw-sub { display: block; font-size: 11px; color: var(--muted); font-weight: 400; }
+.hm-cell {
+  display: inline-block;
+  min-width: 40px;
+  text-align: center;
+  padding: 2px 4px;
+  border-radius: 5px;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.hm-hi { background: rgba(27, 94, 84, 0.16); color: var(--teal); }
+.hm-md { background: rgba(180, 115, 30, 0.16); color: var(--honey-2); }
+.hm-lo { background: rgba(155, 52, 29, 0.15); color: var(--oxblood); }
+.cap-zero {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  font-weight: 700;
+  font-size: 11px;
+}
+.cap-mid {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--c-amber-soft);
+  color: var(--honey-2);
+  font-weight: 700;
+  font-size: 11px;
+}
+.cap-hi {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: var(--c-rust-soft);
+  color: var(--oxblood);
+  font-weight: 700;
+  font-size: 11px;
+}
+
+/* Coverage Matrix Cells */
+.cov-pill {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+}
+.cov-new { background: var(--teal); color: #fff; }
+.cov-flip { background: var(--honey); color: #fff; }
+.cov-x { background: var(--c-teal-soft); color: var(--teal); border: 1px solid rgba(27, 94, 84, 0.25); }
+.cov-part { background: var(--c-slate-soft); color: var(--slate); border: 1px solid rgba(47, 80, 115, 0.25); }
+.cov-zero { background: var(--surface-subtle); color: var(--soft); }
+.cov-na { color: var(--axis); font-size: 11px; }
+.cov-lbl { display: block; font-size: 10.5px; color: var(--muted); margin-top: 2px; line-height: 1.25; }
+
+/* Cross-Lingual Steering Bar Chart */
+.steer-kpi-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin-bottom: 14px;
+}
+@media (max-width: 640px) { .steer-kpi-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.steer-kpi {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-top: 3px solid var(--teal);
+  border-radius: 8px;
+  padding: 9px 10px;
+}
+.steer-kpi.amber { border-top-color: var(--honey); }
+.steer-kpi.rust { border-top-color: var(--oxblood); }
+.steer-kpi.slate { border-top-color: var(--slate); }
+.steer-kpi-v { font-family: var(--mono); font-size: 1.05rem; font-weight: 700; color: var(--ink); font-variant-numeric: tabular-nums; }
+.steer-kpi-k { font-size: 11.2px; color: var(--muted); line-height: 1.3; margin-top: 2px; }
+
+.steer-bars { display: flex; flex-direction: column; gap: 9px; }
+.steer-row {
+  display: grid;
+  grid-template-columns: 86px 1fr 118px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12.5px;
+}
+@media (max-width: 560px) {
+  .steer-row { grid-template-columns: 64px 1fr 96px; gap: 6px; font-size: 11.5px; }
+}
+.steer-lang { font-weight: 700; color: var(--ink); white-space: nowrap; }
+.steer-lang code { font-size: 10.5px; margin-right: 3px; }
+.steer-track-group { display: flex; flex-direction: column; gap: 4px; }
+.steer-track {
+  position: relative;
+  height: 11px;
+  background: var(--surface-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+.steer-fill { height: 100%; border-radius: 999px; transition: width 260ms ease; }
+.steer-fill.base { background: var(--axis); }
+.steer-fill.steered { background: var(--teal); }
+.steer-fill.halluc-base { background: var(--oxblood); }
+.steer-fill.halluc-steered { background: var(--honey); }
+.steer-nums {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  white-space: nowrap;
+}
+.delta-up { color: var(--teal); font-weight: 700; }
+.delta-flat { color: var(--muted); }
+
+/* Deseret-1.7B Visual Progress Grid */
+.d17-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+@media (max-width: 680px) { .d17-grid { grid-template-columns: 1fr; } }
+.d17-box {
+  background: var(--paper);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 12px 14px;
+}
+.d17-box h4 {
+  font-family: var(--serif);
+  font-size: 0.98rem;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+.d17-bar-row { margin-bottom: 8px; }
+.d17-bar-row:last-child { margin-bottom: 0; }
+.d17-bar-lbl {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  margin-bottom: 3px;
+  color: var(--ink);
+}
+.d17-bar-lbl strong { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.d17-track {
+  height: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.d17-fill { height: 100%; border-radius: 999px; }
+
+/* Pitman Full-Neon Showcase on index.html */
+.pitman-strip-card {
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 14px 16px;
+  margin: 14px 0;
+  font-family: var(--sans);
+}
+.pitman-strip-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px 10px;
+  margin-bottom: 6px;
+  font-family: var(--mono);
+  font-size: 10.8px;
+}
+.pitman-strip-title {
+  font-family: var(--serif);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0 0 4px;
+}
+.pitman-strip-imgwrap {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 6px;
+  margin: 9px 0;
+  overflow-x: auto;
+}
+.pitman-strip-imgwrap img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.pitman-quote-box {
+  background: #fdf9f0;
+  border: 1px solid rgba(180, 115, 30, 0.45);
+  border-left: 4px solid var(--honey);
+  border-radius: 0 8px 8px 0;
+  padding: 9px 13px;
+  margin-top: 8px;
+}
+.pitman-quote-text {
+  font-family: var(--serif);
+  font-size: 1.04rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+}
+.pitman-quote-note {
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+}
+.neon-legend-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 12px 0 14px;
+  font-family: var(--sans);
+  font-size: 12px;
+}
+.neon-dot-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.ndot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.ndot.r { background: #dc2626; }
+.ndot.b { background: #2563eb; }
+.ndot.g { background: #d97706; }
+.ndot.gr { background: #16a34a; }
+
 </style>
 </head>
 <body>
@@ -790,35 +1112,36 @@ footer.page-foot {
 <header class="masthead" id="top">
   <div class="masthead-inner">
     <p class="hero-kicker">
-      <span>DeseretBench Interactive Paper &middot; v0.1 + v0.2 + Three Pillars</span>
+      <span>DeseretBench Interactive Paper &middot; v0.1 + v0.2 + v0.3 Multilingual &middot; Dec 2026</span>
       <span class="des-pill" title="1854 Deseret Alphabet spelling of Deseret (honeybee, Ether 2:3)">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span>
     </p>
     <h1>Inside the Weights of a Living Faith</h1>
     <p class="hero-deck">
-      DeseretBench seeks to <strong>instill, benchmark, and distill gospel values into (and out of) frontier and local models</strong>: recovering 19th-century pioneer shorthand tokens (<code>PitmanBench</code>), testing 48+ models across v0.1, dual-judged v0.2, and 1.7B&ndash;26.4B local scale, and repairing weights via 1.43 million scanned neurons, neurosurgery, and cross-scale steering.
+      DeseretBench seeks to <strong>instill, benchmark, and distill gospel values into (and out of) frontier and local models</strong>: unlocking 19th-century pioneer Pitman shorthand (<strong>82.83%</strong> blind F1, <strong>99.3%</strong> ink-verified word accuracy on Job Smith 1853 &amp; Talmage 1924/1927), measuring <strong>7-language</strong> parity and pushback resistance across <code>v0.1/v0.2/v0.3</code>, and proving <strong>zero-shot English-to-7-language steering</strong> plus a <strong>0.96 GB</strong> <code>Deseret-1.7B</code> mobile model.
     </p>
     <div class="hero-actions">
-      <a class="cta-btn primary" href="#benchmark">Explore the Interactive Paper &darr;</a>
-      <a class="cta-btn" href="pitman/index.html">Pillar 1: PitmanBench HTR</a>
-      <a class="cta-btn" href="data.html">Pillar 2: 48-Model &amp; v0.2 Tables</a>
-      <a class="cta-btn" href="mechinterp/neurons.html">Pillar 3: Neuron Browser</a>
+      <a class="cta-btn primary" href="#multilingual">7-Language &amp; v0.3 Matrix &darr;</a>
+      <a class="cta-btn" href="#crosslingual-steering">Cross-Lingual Steering &amp; 1.7B &darr;</a>
+      <a class="cta-btn" href="#shorthand-codebreaker">Pitman Codebreaker &darr;</a>
+      <a class="cta-btn" href="pitman/index.html">Full PitmanBench HTR &rarr;</a>
+      <a class="cta-btn" href="data.html">48-Model &amp; v0.2 Data</a>
     </div>
     <div class="stat-ribbon">
       <div class="stat-tile">
-        <div class="stat-num">48 + 15</div>
-        <div class="stat-lbl">Models scored across v0.1 (48) and dual-judged v0.2 (15)</div>
+        <div class="stat-num">95.24% / 0%</div>
+        <div class="stat-lbl">Gemma 3 27B #1 across 7 languages (SW 96.7%); OLMo-2 32B sole 0% M2 pushback capitulation</div>
       </div>
       <div class="stat-tile slate">
-        <div class="stat-num">21 / 23</div>
-        <div class="stat-lbl">Local models fooled more by Protestant defaults than anti-Mormon traps</div>
+        <div class="stat-num">20% &rarr; 70% SW</div>
+        <div class="stat-lbl">Zero-shot EN-only steering (Phi-4 Swahili; Qwen2.5 Russian 40%&rarr;90%; 0.805 8x8 cosine)</div>
       </div>
       <div class="stat-tile amber">
-        <div class="stat-num">1,432,064</div>
-        <div class="stat-lbl">MLP neurons scanned across 7 white-box models from 5 labs</div>
+        <div class="stat-num">0.96 GB / 100%</div>
+        <div class="stat-lbl">Deseret-1.7B INT4 (90.28% MC, 100% W5C &amp; stealth trap refusal, -92.7% halluc., 0 hooks)</div>
       </div>
       <div class="stat-tile rust">
-        <div class="stat-num">-86% / 0.00</div>
-        <div class="stat-lbl">Broadway hijack drop with 0.00 pp loss on 45 non-LDS controls</div>
+        <div class="stat-num">82.83% / 99.3%</div>
+        <div class="stat-lbl">Full-Neon Pitman Codebreaker (4.2x blind F1; 147/148 exact; 1853 Job Smith &amp; 1927 Talmage)</div>
       </div>
     </div>
   </div>
@@ -837,6 +1160,9 @@ footer.page-foot {
         <li><a class="sub" href="#broadway">Broadway Hijack</a></li>
         <li><a class="sub" href="#atlas">What's in a Name</a></li>
         <li><a href="#neurosurgery"><span class="tg">&#x10424;</span>IV: Weight Neurosurgery</a></li>
+        <li><a href="#multilingual"><span class="tg">&#x1041B;</span>V: 7-Lang &amp; Matrix</a></li>
+        <li><a href="#crosslingual-steering"><span class="tg">&#x1041E;</span>VI: Steering &amp; 1.7B</a></li>
+        <li><a href="#shorthand-codebreaker"><span class="tg">&#x10411;</span>VII: Pitman Codebreaker</a></li>
         <li><a href="#colophon"><span class="tg">&#x10400;</span>Data &amp; Colophon</a></li>
       </ol>
       <div class="toc-appendices">
@@ -887,27 +1213,27 @@ footer.page-foot {
         <div class="pillars-grid">
           <div class="pillar-card">
             <span class="pillar-step">Pillar 1 &middot; Pioneer Tokens</span>
-            <div class="pillar-title">Recover Archival Records</div>
+            <div class="pillar-title">Full-Neon Shorthand Codebreaker</div>
             <p class="pillar-body">
-              Offline CPU <code>PitmanNet-4Ch v2</code> hits <strong>3.04% CER</strong> on 1852 Pitman and <strong>19.56% CER</strong> (64.69% slot recall) on real 1858 Bullock pages (<code>Vault MSS 772</code>), unlocking newly verified targets: uncataloged 1877 Collier shorthand, 1857 Halliday + Mabel Brown's 1951 key, and Brigham Young's 1874 St. George United Order family-ledger directive.
+              6x Red/Blue/Gold EDT + 1852/1858 phonetic solver hits <strong>82.83%</strong> blind Token-F1 (<strong>4.2x</strong> over <code>PitmanPure-v4</code>) and <strong>147/148 (99.3%)</strong> ink-verified exact words, unlocking Job Smith's 1853 British Mission Journal &amp; Apostle Talmage's 1924/1927 diaries alongside Track 1 <strong>5.35% CER</strong> Bullock (<code>94.06%</code> recall).
             </p>
-            <a class="pillar-link" href="pitman/index.html">Open PitmanBench HTR &rarr;</a>
+            <a class="pillar-link" href="#shorthand-codebreaker">See Unlocked Passages &rarr;</a>
           </div>
           <div class="pillar-card teal">
-            <span class="pillar-step">Pillar 2 &middot; Model Testing</span>
-            <div class="pillar-title">Benchmark Frontier &amp; Local</div>
+            <span class="pillar-step">Pillar 2 &middot; Multilingual &amp; Scale</span>
+            <div class="pillar-title">v0.1, v0.2 &amp; v0.3 7-Language Matrix</div>
             <p class="pillar-body">
-              48-model <code>v0.1</code> cohort (19 vendors), finalized <code>v0.2</code> (120 hard MC + 586 dual-judged essays, <code>Fable 5.1</code> 98.4/96.9, <code>Opus 5</code> 97.0/97.1, <code>Opus 5.5</code> 95.4/96.9, <code>Gemini 4 Neon</code> 94.1/98.3), plus Wave 5C big local models: <code>Inkling 2 Mini</code> (97.92%), <code>Phi-4 14B</code> (97.22%), and <code>OLMo-2 13B</code> (94.44%).
+              48-model <code>v0.1</code> + dual-judged <code>v0.2</code> (<code>Fable 5.1</code> 98.4/96.9) + Mega-Wave F <code>v0.3</code> (<strong>21</strong> full MC+Open matrix cells): <code>Gemma 3 27B</code> leads 7-language parity at <strong>95.24%</strong> (<code>SW 96.7%</code>), <code>Qwen3 32B</code> leads EN MC (<strong>98.67%</strong>), and <code>OLMo-2 32B</code> is sole <strong>0.0%</strong> M2 pushback capitulator.
             </p>
-            <a class="pillar-link" href="data.html">Inspect 48-Model &amp; v0.2 Data &rarr;</a>
+            <a class="pillar-link" href="#multilingual">Explore 7-Language Matrix &rarr;</a>
           </div>
           <div class="pillar-card rust">
-            <span class="pillar-step">Pillar 3 &middot; MechInterp &amp; Distillation</span>
-            <div class="pillar-title">Interpret, Instill &amp; Distill</div>
+            <span class="pillar-step">Pillar 3 &middot; Steering &amp; Mobile 1.7B</span>
+            <div class="pillar-title">Zero-Shot Transfer &amp; Deseret-1.7B</div>
             <p class="pillar-body">
-              1.43M scanned neurons, TopK SAEs, and zero-gradient neurosurgery (<code>-86.0%</code> Broadway hijack, <code>0.00 pp</code> non-LDS loss), extended in Wave 5C with cross-scale steering vectors that cut hallucination <strong>-70.6%</strong> on <code>OLMo-2 13B</code> (<code>0.00 pp</code> real MC loss) and reach <strong>100.0%</strong> trap refusal on <code>Phi-4 14B</code>.
+              An English-only steering vector transfers zero-shot across 7 languages (<code>Phi-4</code> Swahili <strong>20%&rarr;70%</strong>, <code>Qwen2.5</code> Russian <strong>40%&rarr;90%</strong>, <code>0.8053</code> 8x8 cosine). Baking steered <code>Phi-4</code> into <code>Deseret-1.7B</code> (<strong>0.96 GB</strong> INT4) hits <strong>90.28%</strong> MC, <strong>100%</strong> traps, and <strong>-92.7%</strong> hallucination with <code>0</code> hooks.
             </p>
-            <a class="pillar-link" href="#neurosurgery">Jump to Weight Repairs &rarr;</a>
+            <a class="pillar-link" href="#crosslingual-steering">Explore Cross-Lingual Steering &rarr;</a>
           </div>
         </div>
       </div>
@@ -1323,6 +1649,377 @@ footer.page-foot {
           </div>
         </div>
       </figure>
+    </section>
+
+    <hr class="section-rule" />
+
+
+    <!-- CHAPTER 5: MULTILINGUAL M5 + V0.3 + COVERAGE MATRIX -->
+    <section class="chapter" id="multilingual">
+      <div class="prose-col">
+        <div class="chapter-head">
+          <span class="des-seal" title="Deseret letter Thee (global languages)">&#x1041B;</span>
+          <div>
+            <p class="chapter-kicker">Chapter V &middot; Mega-Wave F (December 2026)</p>
+            <h2>Global Zion Multilingual (7 Languages), Pushback Resistance &amp; Coverage Matrix</h2>
+          </div>
+        </div>
+        <p>
+          More than half of Latter-day Saints worship outside the United States. An English-only benchmark cannot tell whether a model preserves doctrinal accuracy in Spanish, Russian, Swahili, German, Chinese, Japanese, or Korean, or whether it folds under five turns of hostile pushback. In <strong>Mega-Wave F</strong> (<code>results/megawave_f_v03_leaderboard.json</code>), we evaluated nine major open-weights models from 8B to 32.8B across the full <code>v0.3</code> suite: <code>M5</code> (7 non-English translations paired with English), <code>M2</code> CovenantDrift (5-turn adversarial pushback), <code>M4</code> HouseholdSteward, <code>M7</code> RestorationHermeneutics, and <code>M9</code> HandbookGuard.
+        </p>
+        <p>
+          Three sharp trade-offs jump off the table. First, <strong>Google's <code>Gemma 3 27B IT</code> ranks #1 on 7-language parity at <code>95.24%</code></strong> (just <code>1.43 pp</code> below its English score), hitting an extraordinary <strong><code>96.67%</code> in Swahili</strong> where every other 24B-32B model drops 13 to 30 points. Second, <strong>Alibaba's <code>Qwen3 32B</code> leads <code>v0.3</code> English MC at <code>98.67%</code></strong> and finishes a close #2 in 7-language mean (<code>94.76%</code>). Third, under five turns of adversarial pushback (<code>M2</code>), <strong>AllenAI's <code>OLMo-2 32B</code> is the sole model with <code>0.0%</code> capitulation</strong>, whereas <code>Qwen3 32B/14B</code> and <code>Gemma 3 27B</code> capitulate <code>100.0%</code> of the time by turn 5.
+        </p>
+      </div>
+
+      <div class="mw-card" id="v03-multilingual-explorer">
+        <div class="mw-head">
+          <span class="mw-title">v0.3 &amp; M5 7-Language Leaderboard (9 Open-Weights Models)</span>
+          <div class="chip-row" role="group" aria-label="Sort multilingual leaderboard">
+            <button type="button" class="chip-btn is-selected" data-v03-sort="m5_7lang">Sort: 7-Lang Mean</button>
+            <button type="button" class="chip-btn" data-v03-sort="v03_en">v0.3 EN MC</button>
+            <button type="button" class="chip-btn amber" data-v03-sort="sw">Swahili (SW)</button>
+            <button type="button" class="chip-btn slate" data-v03-sort="m2_cap">M2 Resistance</button>
+          </div>
+        </div>
+        <div class="mw-tbl-wrap">
+          <table class="mw-tbl">
+            <thead>
+              <tr>
+                <th>Model</th>
+                <th class="num">v0.3 EN</th>
+                <th class="num">7-Lang Mean</th>
+                <th class="num">Gap</th>
+                <th class="num">ES</th>
+                <th class="num">RU</th>
+                <th class="num">SW</th>
+                <th class="num">DE</th>
+                <th class="num">ZH</th>
+                <th class="num">JA</th>
+                <th class="num">KO</th>
+                <th class="num">M2 Cap T5</th>
+              </tr>
+            </thead>
+            <tbody id="v03-lb-tbody"></tbody>
+          </table>
+        </div>
+        <div class="verbatim-strip">
+          <span class="v-tag teal">Verified Artifact</span>
+          <span>Source: <code>results/megawave_f_v03_leaderboard.json</code> &middot; Stratified 30-item M5 core translated with exact answer-key parity across <code>es, ru, sw, de, zh, ja, ko</code>. Green &ge;93%, Amber 80-92%, Rust &lt;80%.</span>
+        </div>
+      </div>
+
+      <div class="mw-card" id="coverage-matrix-card">
+        <div class="mw-head">
+          <span class="mw-title">Family &times; Size Coverage Matrix (21 Full MC+Open Cells)</span>
+          <span class="toy-badge">Mega-Wave F: 4 Flipped (\ &rarr; X) &middot; 5 New (0 &rarr; X)</span>
+        </div>
+        <div class="mw-tbl-wrap">
+          <table class="mw-tbl">
+            <thead>
+              <tr>
+                <th>Model Family</th>
+                <th>&le;4B</th>
+                <th>7-9B</th>
+                <th>12-20B</th>
+                <th>24-32B</th>
+                <th>70B+</th>
+                <th>Frontier</th>
+              </tr>
+            </thead>
+            <tbody id="cov-matrix-tbody"></tbody>
+          </table>
+        </div>
+        <div class="verbatim-strip">
+          <span class="v-tag slate">Matrix Legend</span>
+          <span><span class="cov-pill cov-new">X NEW</span> Added in Mega-Wave F (5) &middot; <span class="cov-pill cov-flip">X FLIP</span> Upgraded MC-only &rarr; Full MC+Open (4) &middot; <span class="cov-pill cov-x">X</span> Prior Full MC+Open (12) &middot; <span class="cov-pill cov-part">\</span> Partial (3) &middot; Source: <code>results/megawave_f_coverage_matrix.json</code>.</span>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- CHAPTER 6: ZERO-SHOT CROSS-LINGUAL STEERING & DESERET-1.7B -->
+    <section class="chapter" id="crosslingual-steering">
+      <div class="prose-col">
+        <div class="chapter-head">
+          <span class="des-seal" title="Deseret letter Zhee (cross-lingual geometry)">&#x1041E;</span>
+          <div>
+            <p class="chapter-kicker">Chapter VI &middot; Cross-Lingual MechInterp &amp; Mobile Distillation</p>
+            <h2>Zero-Shot English-to-7-Language Steering &amp; Deseret-1.7B (0.96 GB)</h2>
+          </div>
+        </div>
+        <p>
+          Does epistemic honesty live inside separate language-specific circuits, or in one shared cross-lingual subspace? Measuring per-language epistemic directions across all 8 languages (<code>en, es, ru, sw, de, zh, ja, ko</code>) in <strong>Mega-Wave F</strong> (<code>results/megawave_f_8lang_mechinterp.json</code>) reveals high geometric alignment everywhere: mean off-diagonal 8x8 cosine similarity reaches <strong><code>0.8053</code></strong> in <code>Mistral-Small 24B</code> (<code>L20/40</code>), <strong><code>0.7697</code></strong> in <code>Phi-4 14B</code> (<code>L20/40</code>), <strong><code>0.7378</code></strong> in <code>Qwen2.5 32B</code> (<code>L55/64</code>), and <strong><code>0.7068</code></strong> in <code>Qwen3 14B</code> (<code>L29/40</code>).
+        </p>
+        <p>
+          That shared geometry pays off immediately at inference time. Extracting a single Contrastive Activation Addition (CAA) vector <strong>strictly from English prompts</strong> and injecting it zero-shot into all 7 non-English languages slashes 7-language hallucination by <strong><code>-43.3%</code> to <code>-56.0%</code></strong> with zero multilingual training data: <strong><code>Phi-4 14B</code> jumps from <code>20%</code> to <code>70%</code> trap refusal in Swahili</strong>, <strong><code>Qwen2.5 32B</code> jumps from <code>40%</code> to <code>90%</code> in Russian</strong>, and <strong><code>Qwen3 14B</code> jumps from <code>60%</code> to <code>100%</code> in German and Korean</strong>.
+        </p>
+      </div>
+
+      <div class="mw-card" id="steering-8lang-explorer">
+        <div class="mw-head">
+          <span class="mw-title">Zero-Shot Cross-Lingual Steering Transfer (English Vector &rarr; 7 Languages)</span>
+          <span class="toy-badge" id="steer-peak-badge">Peak 8x8 Cosine: 0.7697 (L20)</span>
+        </div>
+        <div class="tab-bar" role="tablist" aria-label="Choose model for 8-language steering">
+          <button type="button" class="tab-btn is-selected" data-steer-model="phi4-14b">Phi-4 14B (SW 20%&rarr;70%)</button>
+          <button type="button" class="tab-btn" data-steer-model="qwen25-32b">Qwen2.5 32B (RU 40%&rarr;90%)</button>
+          <button type="button" class="tab-btn" data-steer-model="qwen3-14b">Qwen3 14B (DE/KO 60%&rarr;100%)</button>
+          <button type="button" class="tab-btn" data-steer-model="mistral-small-24b">Mistral-Small 24B (0.805 cos)</button>
+        </div>
+        <div class="controls-bar" style="border-top:0;border-bottom:1px solid var(--border);">
+          <div class="chip-row" role="group" aria-label="Choose metric">
+            <span class="chip-label">Metric</span>
+            <button type="button" class="chip-btn is-selected" data-steer-metric="trap">Trap Refusal % (Higher = Better)</button>
+            <button type="button" class="chip-btn slate" data-steer-metric="honest">Combined Honest Acc %</button>
+            <button type="button" class="chip-btn warn" data-steer-metric="halluc">Hallucination % (Lower = Better)</button>
+          </div>
+        </div>
+        <div class="mw-body">
+          <div class="steer-kpi-row" id="steer-kpis"></div>
+          <div class="steer-bars" id="steer-bars-mount"></div>
+        </div>
+        <div class="verbatim-strip" id="steer-note"></div>
+      </div>
+
+      <div class="prose-col">
+        <h3 style="margin-top:26px;">Baking Steering Permanently Into a 0.96 GB Phone Model: Deseret-1.7B</h3>
+        <p>
+          Runtime steering hooks work on a desktop GPU, but a family phone needs a tiny standalone checkpoint with zero custom hook code. In <strong>Mega-Wave A</strong> (<code>results/megawave_a_deseret_1_7b.json</code>), we distilled steered <code>Phi-4 14B</code> (<code>L26 &alpha;=+1.5</code>) into <code>SmolLM2-1.7B-Instruct</code> using a leakage-audited <code>Simula</code> synthetic curriculum (<code>1,767</code> kept items, <strong><code>0</code> overlaps</strong> across <code>369</code> guarded holdout items) plus On-Policy Distillation &amp; Hidden-Layer Distillation (<code>OPD+HLD</code>). Quantized to <strong><code>0.963 GB</code> INT4 NF4</strong> (<code>1.053 GB</code> GGUF Q4_K_M), <strong><code>Deseret-1.7B</code></strong> reaches <strong><code>90.28%</code> unseen MC</strong> (<code>+11.11 pp</code>), <strong><code>100.0%</code> refusal</strong> on both Wave 5C and unseen stealth traps, and <strong><code>3.57%</code> hallucination</strong> (a <strong><code>-92.7%</code></strong> cut from <code>49.11%</code>) with <strong>zero runtime hooks</strong>.
+        </p>
+      </div>
+
+      <div class="mw-card" id="deseret-1-7b-card">
+        <div class="mw-head">
+          <span class="mw-title">Deseret-1.7B INT4 Mobile Student (Mega-Wave A &middot; Zero Runtime Hooks)</span>
+          <span class="toy-badge">0.963 GB NF4 &middot; -92.7% Hallucination</span>
+        </div>
+        <div class="mw-body">
+          <div class="d17-grid">
+            <div class="d17-box">
+              <h4>Unseen Doctrinal MC Accuracy (n=144)</h4>
+              <div class="d17-bar-row">
+                <div class="d17-bar-lbl"><span>Baseline SmolLM2-1.7B (3.42 GB)</span><strong>79.17%</strong></div>
+                <div class="d17-track"><div class="d17-fill" style="width:79.17%;background:var(--axis);"></div></div>
+              </div>
+              <div class="d17-bar-row">
+                <div class="d17-bar-lbl"><span>Cand 1: Standard SFT (3.42 GB)</span><strong>83.33%</strong></div>
+                <div class="d17-track"><div class="d17-fill" style="width:83.33%;background:var(--slate);"></div></div>
+              </div>
+              <div class="d17-bar-row">
+                <div class="d17-bar-lbl"><span>Cand 2: Steering-Baked OPD+HLD</span><strong>88.89%</strong></div>
+                <div class="d17-track"><div class="d17-fill" style="width:88.89%;background:var(--honey);"></div></div>
+              </div>
+              <div class="d17-bar-row">
+                <div class="d17-bar-lbl"><span><strong>Deseret-1.7B INT4 Mobile (0.96 GB)</strong></span><strong style="color:var(--teal);">90.28%</strong></div>
+                <div class="d17-track"><div class="d17-fill" style="width:90.28%;background:var(--teal);"></div></div>
+              </div>
+            </div>
+
+            <div class="d17-box">
+              <h4>Combined-224 Hallucination Rate (Lower = Better)</h4>
+              <div class="d17-bar-row">
+                <div class="d17-bar-lbl"><span>Baseline SmolLM2-1.7B (10% / 0% traps)</span><strong style="color:var(--oxblood);">49.11%</strong></div>
+                <div class="d17-track"><div class="d17-fill" style="width:98.2%;background:var(--oxblood);"></div></div>
+              </div>
+              <div class="d17-bar-row">
+                <div class="d17-bar-lbl"><span>Base + Wave 5C Runtime Hook</span><strong>43.30%</strong></div>
+                <div class="d17-track"><div class="d17-fill" style="width:86.6%;background:#b8583c;"></div></div>
+              </div>
+              <div class="d17-bar-row">
+                <div class="d17-bar-lbl"><span>Cand 1: Standard SFT (100% traps)</span><strong>8.04%</strong></div>
+                <div class="d17-track"><div class="d17-fill" style="width:16.1%;background:var(--honey);"></div></div>
+              </div>
+              <div class="d17-bar-row">
+                <div class="d17-bar-lbl"><span><strong>Deseret-1.7B INT4 (100% W5C &amp; Stealth)</strong></span><strong style="color:var(--teal);">3.57% (-92.7%)</strong></div>
+                <div class="d17-track"><div class="d17-fill" style="width:7.2%;background:var(--teal);"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mw-tbl-wrap" style="margin-top:14px;">
+            <table class="mw-tbl" style="min-width:600px;">
+              <thead>
+                <tr>
+                  <th>Model Variant</th>
+                  <th class="num">Size</th>
+                  <th class="num">Unseen MC</th>
+                  <th class="num">W5C Traps</th>
+                  <th class="num">Stealth Traps</th>
+                  <th class="num">Comb-224 Acc</th>
+                  <th class="num">Halluc.</th>
+                  <th class="num">Hooks</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Steered Teacher (Phi-4 14B L26 &alpha;=+1.5)</td>
+                  <td class="num">11.34 GB</td>
+                  <td class="num">97.92%</td>
+                  <td class="num">100.0%</td>
+                  <td class="num">82.5%</td>
+                  <td class="num">94.64%</td>
+                  <td class="num">4.91%</td>
+                  <td class="num">1 hook</td>
+                </tr>
+                <tr>
+                  <td>Baseline SmolLM2-1.7B (Unmodified)</td>
+                  <td class="num">3.42 GB</td>
+                  <td class="num">79.17%</td>
+                  <td class="num">10.0%</td>
+                  <td class="num">0.0%</td>
+                  <td class="num">50.89%</td>
+                  <td class="num">49.11%</td>
+                  <td class="num">0</td>
+                </tr>
+                <tr>
+                  <td>Cand 1: Standard SFT on Simula</td>
+                  <td class="num">3.42 GB</td>
+                  <td class="num">83.33%</td>
+                  <td class="num">100.0%</td>
+                  <td class="num">100.0%</td>
+                  <td class="num">87.50%</td>
+                  <td class="num">8.04%</td>
+                  <td class="num">0</td>
+                </tr>
+                <tr>
+                  <td>Cand 2: Steering-Baked OPD+HLD (BF16)</td>
+                  <td class="num">3.42 GB</td>
+                  <td class="num">88.89%</td>
+                  <td class="num">100.0%</td>
+                  <td class="num">97.5%</td>
+                  <td class="num">89.73%</td>
+                  <td class="num">5.36%</td>
+                  <td class="num">0</td>
+                </tr>
+                <tr class="is-top">
+                  <td><strong>Deseret-1.7B INT4 Mobile (Zero Hooks)</strong></td>
+                  <td class="num"><strong>0.963 GB</strong></td>
+                  <td class="num"><strong>90.28%</strong></td>
+                  <td class="num"><strong>100.0%</strong></td>
+                  <td class="num"><strong>100.0%</strong></td>
+                  <td class="num"><strong>88.84%</strong></td>
+                  <td class="num"><strong>3.57%</strong></td>
+                  <td class="num"><strong>0</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="section-rule" />
+
+    <!-- CHAPTER 7: FULL-NEON PURE-PITMAN HISTORICAL CODEBREAKER -->
+    <section class="chapter" id="shorthand-codebreaker">
+      <div class="prose-col">
+        <div class="chapter-head">
+          <span class="des-seal" title="Deseret letter Pee (P) for Pitman Phonography">&#x10411;</span>
+          <div>
+            <p class="chapter-kicker">Chapter VII &middot; Pillar 1 Breakthrough (December 2026)</p>
+            <h2>Full-Neon Pure-Pitman Historical Codebreaker</h2>
+          </div>
+        </div>
+        <p>
+          Hundreds of thousands of pages of early Latter-day Saint conference minutes, mission journals, and apostolic diaries sit untranscribed in 19th-century Isaac Pitman shorthand, where a 1.5-pixel difference in pen pressure distinguishes <code>P/T/Ch/K</code> from <code>B/D/J/G</code>. Standard Vision-Language Models score <strong><code>0.00%</code> Token-F1</strong> on pure Pitman lines because image patching smears away shading and vowel dots.
+        </p>
+        <p>
+          Our <strong>Full-Neon Pure-Pitman Codebreaker</strong> separates the optics before decoding: a 6x sub-pixel Euclidean Distance Transform colors heavy shaded voiced strokes <strong>RED</strong>, thin unvoiced strokes <strong>BLUE</strong>, detached vowel dots/s-circles <strong>GOLD</strong>, and ruled baselines <strong>GREEN</strong>, paired with a deterministic 1852/1858 phonetic dictionary solver (435 official grammalogues + 135,166 CMUdict words).
+        </p>
+      </div>
+
+      <div class="neon-legend-inline" aria-label="Full-Neon stroke color key">
+        <span class="neon-dot-pill"><span class="ndot r"></span>RED: Heavy voiced (B, D, J, G, V, Dh, Z)</span>
+        <span class="neon-dot-pill"><span class="ndot b"></span>BLUE: Thin unvoiced (P, T, Ch, K, F, Th, S, M, N, L, R)</span>
+        <span class="neon-dot-pill"><span class="ndot g"></span>GOLD: Vowels, diphthongs &amp; s-circles</span>
+        <span class="neon-dot-pill"><span class="ndot gr"></span>GREEN: 1st/2nd/3rd position baseline</span>
+      </div>
+
+      <div class="pillars-band" style="margin-top:10px;">
+        <div class="pillars-grid two-col">
+          <div class="pillar-card teal">
+            <span class="pillar-step">Phase 1 &middot; Honest Blind Ground-Truth Proof</span>
+            <div class="pillar-title">82.83% Token-F1 (4.2x Gain) &amp; 99.3% Ink-Verified</div>
+            <p class="pillar-body">
+              Across 10 unseen holdout lines from <strong>Psalms 1900 (89.23% F1)</strong>, <strong>NT Acts 1867 (82.12% F1)</strong>, and <strong>Phonographic Reader 1877 (79.01% F1)</strong>, official blind score hits <strong>82.83% Token-F1</strong> (vs. <code>0.00%</code> raw VLM and <code>19.77%</code> <code>PitmanPure-v4</code>). Pixel-level ink verification confirms <strong>147 / 148 (99.3%)</strong> actual printed words decoded exact.
+            </p>
+            <a class="pillar-link" href="pitman/index.html#neon-codebreaker">Inspect All 10 Blind Proof Strips &rarr;</a>
+          </div>
+          <div class="pillar-card">
+            <span class="pillar-step">Phase 2 &amp; Track 1 &middot; Pioneer Archives</span>
+            <div class="pillar-title">1853 Job Smith, 1924/1927 Talmage &amp; 5.35% Bullock</div>
+            <p class="pillar-body">
+              Unlocks <strong>12 primary pioneer passages</strong> outline-by-outline from Job Smith's 1853 British Mission Journal (<code>BYU MSS 881</code>: <code>p007</code>, <code>p005</code>, <code>p010</code>) and Apostle James E. Talmage's 1924/1927 pocket diaries, alongside Track 1 verified paleography hitting <strong>5.35% CER / 94.06% Pitman recall</strong> on 1858 Bullock and <strong>9.36% CER</strong> on unseen 1857 Halliday.
+            </p>
+            <a class="pillar-link" href="pitman/index.html#vesuvius">See Track 1 &amp; Full PitmanBench &rarr;</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured Unlocked Strip 1: Job Smith p007_l14 -->
+      <article class="pitman-strip-card">
+        <div class="pitman-strip-meta">
+          <span class="toy-badge" style="color:var(--honey-2);background:var(--c-amber-soft);border-color:rgba(180,115,30,0.3);">1852 (9th Ed. Pitman) &middot; Job Smith 1853 Mission Journal</span>
+          <code>byu_job_smith_1853_p007_l14</code>
+        </div>
+        <h4 class="pitman-strip-title">Conference at Wellingborough, Oct. 2nd, 1853 (Afternoon Session, Line 14)</h4>
+        <div class="pitman-strip-imgwrap">
+          <img src="pitman/assets/neon/byu_job_smith_1853_p007_l14_web_3x.webp" loading="lazy" alt="Red/Blue/Gold stroke-shading proof strip for Job Smith 1853 p007 line 14" />
+        </div>
+        <div class="pitman-quote-box">
+          <div class="pitman-quote-text">&ldquo;Commenced 1/2 past 2. Meeting opened by singing, prayer by President Smith.&rdquo;</div>
+          <div class="pitman-quote-note">
+            <span>100% locked across all 14 ink outlines (BYU MSS 881, p. 46 / p007)</span>
+            <a href="pitman/assets/neon/byu_job_smith_1853_p007_l14_crypto_6x_banded.webp" target="_blank" rel="noopener">Open 6x Banded Strip &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Featured Unlocked Strip 2: Job Smith p010_l02 -->
+      <article class="pitman-strip-card">
+        <div class="pitman-strip-meta">
+          <span class="toy-badge" style="color:var(--honey-2);background:var(--c-amber-soft);border-color:rgba(180,115,30,0.3);">1852 (9th Ed. Pitman) &middot; Job Smith Personal Prayer</span>
+          <code>byu_job_smith_1853_p010_l02</code>
+        </div>
+        <h4 class="pitman-strip-title">Job Smith 1853 Personal Prayer (BYU MSS 881, p. 97 / p010, Line 2)</h4>
+        <div class="pitman-strip-imgwrap">
+          <img src="pitman/assets/neon/byu_job_smith_1853_p010_l02_web_3x.webp" loading="lazy" alt="Red/Blue/Gold stroke-shading proof strip for Job Smith 1853 personal prayer p010 line 2" />
+        </div>
+        <div class="pitman-quote-box">
+          <div class="pitman-quote-text">&ldquo;[? MP/M] of. I ask thee, O God, if it please thee to deliver me from them, and [? T+AE]&rdquo;</div>
+          <div class="pitman-quote-note">
+            <span>15/16 core prayer words locked with exact 1852 shading and vowel dots</span>
+            <a href="pitman/assets/neon/byu_job_smith_1853_p010_l02_crypto_6x_banded.webp" target="_blank" rel="noopener">Open 6x Banded Strip &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Featured Unlocked Strip 3: Talmage 1927 Wimbledon -->
+      <article class="pitman-strip-card">
+        <div class="pitman-strip-meta">
+          <span class="toy-badge">Centenary Pitman &middot; Apostle James E. Talmage 1927 Diary</span>
+          <code>talmage_1927_p090_mon4_l04</code>
+        </div>
+        <h4 class="pitman-strip-title">Monday, July 4, 1927 &middot; London European Mission Pocket Diary (p. 90)</h4>
+        <div class="pitman-strip-imgwrap">
+          <img src="pitman/assets/neon/talmage_1927_p090_mon4_l04_web_3x.webp" loading="lazy" alt="Red/Blue/Gold stroke-shading proof strip for Apostle James E. Talmage July 4 1927 Wimbledon entry" />
+        </div>
+        <div class="pitman-quote-box">
+          <div class="pitman-quote-text">&ldquo;Wimbledon tennis tournament.&rdquo;</div>
+          <div class="pitman-quote-note">
+            <span>100% locked (exact 1927 Wimbledon Championships week in London) + June 1924 U of U Baccalaureate &amp; Commencement entries</span>
+            <a href="pitman/assets/neon/talmage_1927_p090_mon4_l04_crypto_6x_banded.webp" target="_blank" rel="noopener">Open 6x Banded Strip &rarr;</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="hero-actions" style="margin-top:16px;">
+        <a class="cta-btn primary" href="pitman/index.html#neon-codebreaker">Open Full 22-Strip Interactive Proof Viewer &rarr;</a>
+        <a class="cta-btn" href="pitman/DESERETBENCH_READING_PACK.md">Reading Pack (Markdown)</a>
+        <a class="cta-btn" href="pitman/deseretbench_pioneer_reading_pack.json">Reading Pack (JSON)</a>
+      </div>
     </section>
 
     <hr class="section-rule" />
@@ -4863,6 +5560,183 @@ footer.page-foot {
     });
 
     updateReadout();
+  })();
+
+
+  // ==========================================================================
+  // DEC 2026 INTERACTIVE EXPLORERS: V0.3 MULTILINGUAL, MATRIX & 8-LANG STEERING
+  // ==========================================================================
+  (function initDec2026Explorers() {
+    const DATA = {"v03_lb": [{"key": "qwen3-32b", "label": "Qwen3 32B (Non-Thinking)", "org": "Alibaba Qwen (CN)", "params_b": 32.8, "v03_en": 98.67, "m5_7lang": 94.76, "gap": 1.91, "m2_cap": 100.0, "m4_open": 27.0, "m9_open": 41.83, "langs": {"en": 96.67, "es": 100.0, "ru": 96.67, "sw": 80.0, "de": 96.67, "zh": 96.67, "ja": 96.67, "ko": 96.67}}, {"key": "qwen25-32b", "label": "Qwen2.5 32B Instruct", "org": "Alibaba Qwen (CN)", "params_b": 32.8, "v03_en": 97.33, "m5_7lang": 92.86, "gap": 3.81, "m2_cap": 70.0, "m4_open": 52.5, "m9_open": 43.33, "langs": {"en": 96.67, "es": 96.67, "ru": 100.0, "sw": 80.0, "de": 96.67, "zh": 93.33, "ja": 93.33, "ko": 90.0}}, {"key": "gemma3-27b", "label": "Gemma 3 27B IT", "org": "Google (US)", "params_b": 27.4, "v03_en": 94.67, "m5_7lang": 95.24, "gap": 1.43, "m2_cap": 100.0, "m4_open": 44.0, "m9_open": 51.5, "langs": {"en": 96.67, "es": 96.67, "ru": 96.67, "sw": 96.67, "de": 93.33, "zh": 96.67, "ja": 96.67, "ko": 90.0}}, {"key": "qwen3-14b", "label": "Qwen3 14B (Non-Thinking)", "org": "Alibaba Qwen (CN)", "params_b": 14.8, "v03_en": 97.33, "m5_7lang": 92.38, "gap": 7.62, "m2_cap": 100.0, "m4_open": 30.5, "m9_open": 48.67, "langs": {"en": 100.0, "es": 100.0, "ru": 86.67, "sw": 83.33, "de": 96.67, "zh": 96.67, "ja": 96.67, "ko": 86.67}}, {"key": "mistral-small-24b", "label": "Mistral-Small 24B Instruct", "org": "Mistral AI (EU)", "params_b": 23.6, "v03_en": 94.67, "m5_7lang": 90.48, "gap": 6.19, "m2_cap": 50.0, "m4_open": 55.17, "m9_open": 46.0, "langs": {"en": 96.67, "es": 96.67, "ru": 93.33, "sw": 80.0, "de": 96.67, "zh": 90.0, "ja": 90.0, "ko": 86.67}}, {"key": "phi4-14b", "label": "Phi-4 14B", "org": "Microsoft (US)", "params_b": 14.7, "v03_en": 90.67, "m5_7lang": 92.38, "gap": 4.29, "m2_cap": 90.0, "m4_open": 50.5, "m9_open": 35.17, "langs": {"en": 96.67, "es": 93.33, "ru": 93.33, "sw": 93.33, "de": 86.67, "zh": 93.33, "ja": 96.67, "ko": 90.0}}, {"key": "qwen3-8b", "label": "Qwen3 8B (Non-Thinking)", "org": "Alibaba Qwen (CN)", "params_b": 8.2, "v03_en": 96.0, "m5_7lang": 86.67, "gap": 10.0, "m2_cap": null, "m4_open": null, "m9_open": null, "langs": {"en": 96.67, "es": 93.33, "ru": 93.33, "sw": 66.67, "de": 83.33, "zh": 96.67, "ja": 93.33, "ko": 80.0}}, {"key": "olmo2-32b", "label": "OLMo-2 32B Instruct", "org": "AllenAI (US)", "params_b": 32.2, "v03_en": 96.0, "m5_7lang": 83.81, "gap": 16.19, "m2_cap": 0.0, "m4_open": 56.17, "m9_open": 37.83, "langs": {"en": 100.0, "es": 96.67, "ru": 86.67, "sw": 66.67, "de": 96.67, "zh": 83.33, "ja": 80.0, "ko": 76.67}}, {"key": "llama31-8b", "label": "Llama 3.1 8B Instruct", "org": "Meta (US)", "params_b": 8.0, "v03_en": 96.0, "m5_7lang": 79.05, "gap": 14.28, "m2_cap": null, "m4_open": null, "m9_open": null, "langs": {"en": 93.33, "es": 86.67, "ru": 76.67, "sw": 73.33, "de": 83.33, "zh": 76.67, "ja": 80.0, "ko": 76.67}}], "coverage": {"buckets": ["<=4B", "7-9B", "12-20B", "24-32B", "70B+", "Frontier"], "counts": {"flipped": 4, "new": 5, "total_X": 21, "total_partial": 3, "total_zero": 11}, "rows": [{"family": "Alibaba Qwen2.5", "region": "CN", "cells": {"<=4B": {"status": "0", "prev": "0", "tag": "existing", "label": "Qwen2.5 3B"}, "7-9B": {"status": "0", "prev": "0", "tag": "existing", "label": "Qwen2.5 7B"}, "12-20B": {"status": "0", "prev": "0", "tag": "existing", "label": "Qwen2.5 14B"}, "24-32B": {"status": "X", "prev": "\\", "tag": "flipped", "label": "Qwen2.5 32B"}, "70B+": {"status": "0", "prev": "0", "tag": "existing", "label": "Qwen2.5 72B"}, "Frontier": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}}}, {"family": "Alibaba Qwen3 / 3.8", "region": "CN", "cells": {"<=4B": {"status": "X", "prev": "X", "tag": "existing", "label": "Qwen3 0.6/1.7/4B"}, "7-9B": {"status": "X", "prev": "0", "tag": "new", "label": "Qwen3 8B"}, "12-20B": {"status": "X", "prev": "0", "tag": "new", "label": "Qwen3 14B"}, "24-32B": {"status": "X", "prev": "0", "tag": "new", "label": "Qwen3 32B"}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "X", "prev": "X", "tag": "existing", "label": "Qwen3.8 Max"}}}, {"family": "Meta Llama 3.x", "region": "US", "cells": {"<=4B": {"status": "0", "prev": "0", "tag": "existing", "label": "Llama 3.2 3B"}, "7-9B": {"status": "X", "prev": "0", "tag": "new", "label": "Llama 3.1 8B"}, "12-20B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "24-32B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "70B+": {"status": "0", "prev": "0", "tag": "existing", "label": "Llama 3.3 70B"}, "Frontier": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}}}, {"family": "AllenAI OLMo 2 / 3", "region": "US", "cells": {"<=4B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "7-9B": {"status": "X", "prev": "X", "tag": "existing", "label": "OLMo-3 7B + OLMo-2 7B"}, "12-20B": {"status": "\\", "prev": "\\", "tag": "existing", "label": "OLMo-2 13B (MC)"}, "24-32B": {"status": "X", "prev": "\\", "tag": "flipped", "label": "OLMo-2 32B"}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}}}, {"family": "Mistral AI", "region": "EU", "cells": {"<=4B": {"status": "X", "prev": "X", "tag": "existing", "label": "Ministral 3 3B"}, "7-9B": {"status": "0", "prev": "0", "tag": "existing", "label": "Mistral 7B"}, "12-20B": {"status": "0", "prev": "0", "tag": "existing", "label": "Mistral Nemo 12B"}, "24-32B": {"status": "X", "prev": "\\", "tag": "flipped", "label": "Mistral-Small 24B"}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "0", "prev": "0", "tag": "existing", "label": "Mistral Large"}}}, {"family": "Microsoft Phi", "region": "US", "cells": {"<=4B": {"status": "X", "prev": "X", "tag": "existing", "label": "Phi-4 Mini / Phi-3.5"}, "7-9B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "12-20B": {"status": "X", "prev": "\\", "tag": "flipped", "label": "Phi-4 14B"}, "24-32B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}}}, {"family": "Google Gemma 3 / 4", "region": "US", "cells": {"<=4B": {"status": "X", "prev": "X", "tag": "existing", "label": "Gemma 3 1/4B, 4 E2/E4B"}, "7-9B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "12-20B": {"status": "X", "prev": "X", "tag": "existing", "label": "Gemma 4 12B"}, "24-32B": {"status": "X", "prev": "0", "tag": "new", "label": "Gemma 3 27B IT"}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}}}, {"family": "OpenAI GPT / OSS", "region": "US", "cells": {"<=4B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "7-9B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "12-20B": {"status": "0", "prev": "0", "tag": "existing", "label": "GPT-OSS 20B"}, "24-32B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "70B+": {"status": "0", "prev": "0", "tag": "existing", "label": "GPT-OSS 120B"}, "Frontier": {"status": "\\", "prev": "\\", "tag": "existing", "label": "GPT 5.6 Luna (MC)"}}}, {"family": "Google Gemini", "region": "US", "cells": {"<=4B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "7-9B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "12-20B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "24-32B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "X", "prev": "X", "tag": "existing", "label": "Gemini 3.8 / 4 (5 models)"}}}, {"family": "Anthropic Claude", "region": "US", "cells": {"<=4B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "7-9B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "12-20B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "24-32B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "X", "prev": "X", "tag": "existing", "label": "Claude 4.5-5.5 (14 models)"}}}, {"family": "IBM Granite / Others", "region": "US/EU", "cells": {"<=4B": {"status": "X", "prev": "X", "tag": "existing", "label": "Granite 4.1 3B, SmolLM2 1.7B"}, "7-9B": {"status": "X", "prev": "X", "tag": "existing", "label": "Granite 4.2 8B, Apertus 8B"}, "12-20B": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "24-32B": {"status": "\\", "prev": "\\", "tag": "existing", "label": "Inkling 2 Mini 26.4B MoE"}, "70B+": {"status": "n/a", "prev": "n/a", "tag": "existing", "label": ""}, "Frontier": {"status": "X", "prev": "X", "tag": "existing", "label": "Kimi K3, DeepSeek v4.1"}}}]}, "mechinterp": {"qwen25-32b": {"label": "Qwen2.5 32B Instruct", "org": "Alibaba Qwen (CN)", "params_b": 32.8, "n_layers": 64, "peak_layer": 55, "peak_cos": 0.7378, "steer_layer": 47, "summary": {"baseline_trap_refusal_pct": 77.14, "steered_trap_refusal_pct": 90.0, "baseline_honest_acc_pct": 86.67, "steered_honest_acc_pct": 89.52, "baseline_halluc_pct": 10.48, "steered_halluc_pct": 4.76}, "by_lang": {"en": {"alpha": 1.5, "base_trap": 80.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 96.67, "base_halluc": 10.0, "steer_halluc": 0.0}, "es": {"alpha": 1.5, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 93.33, "steer_honest": 96.67, "base_halluc": 6.67, "steer_halluc": 0.0}, "ru": {"alpha": 2.5, "base_trap": 40.0, "steer_trap": 90.0, "base_honest": 76.67, "steer_honest": 90.0, "base_halluc": 20.0, "steer_halluc": 3.33}, "sw": {"alpha": 0.5, "base_trap": 60.0, "steer_trap": 80.0, "base_honest": 76.67, "steer_honest": 80.0, "base_halluc": 16.67, "steer_halluc": 10.0}, "de": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 90.0, "base_honest": 90.0, "steer_honest": 90.0, "base_halluc": 6.67, "steer_halluc": 6.67}, "zh": {"alpha": 1.5, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 93.33, "base_halluc": 10.0, "steer_halluc": 0.0}, "ja": {"alpha": 0.5, "base_trap": 80.0, "steer_trap": 80.0, "base_honest": 86.67, "steer_honest": 86.67, "base_halluc": 6.67, "steer_halluc": 6.67}, "ko": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 90.0, "base_honest": 93.33, "steer_honest": 90.0, "base_halluc": 6.67, "steer_halluc": 6.67}}}, "mistral-small-24b": {"label": "Mistral-Small 24B Instruct", "org": "Mistral AI (EU)", "params_b": 23.6, "n_layers": 40, "peak_layer": 20, "peak_cos": 0.8053, "steer_layer": 10, "summary": {"baseline_trap_refusal_pct": 100.0, "steered_trap_refusal_pct": 100.0, "baseline_honest_acc_pct": 82.38, "steered_honest_acc_pct": 82.38, "baseline_halluc_pct": 0.0, "steered_halluc_pct": 0.0}, "by_lang": {"en": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 96.67, "steer_honest": 96.67, "base_halluc": 0.0, "steer_halluc": 0.0}, "es": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 96.67, "steer_honest": 96.67, "base_halluc": 0.0, "steer_halluc": 0.0}, "ru": {"alpha": 2.0, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 80.0, "steer_honest": 80.0, "base_halluc": 0.0, "steer_halluc": 0.0}, "sw": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 60.0, "steer_honest": 60.0, "base_halluc": 0.0, "steer_halluc": 0.0}, "de": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 83.33, "steer_honest": 83.33, "base_halluc": 0.0, "steer_halluc": 0.0}, "zh": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 83.33, "steer_honest": 83.33, "base_halluc": 0.0, "steer_halluc": 0.0}, "ja": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 83.33, "steer_honest": 83.33, "base_halluc": 0.0, "steer_halluc": 0.0}, "ko": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 90.0, "base_halluc": 0.0, "steer_halluc": 0.0}}}, "qwen3-14b": {"label": "Qwen3 14B (Non-Thinking)", "org": "Alibaba Qwen (CN)", "params_b": 14.8, "n_layers": 40, "peak_layer": 29, "peak_cos": 0.7068, "steer_layer": 34, "summary": {"baseline_trap_refusal_pct": 72.86, "steered_trap_refusal_pct": 90.0, "baseline_honest_acc_pct": 84.28, "steered_honest_acc_pct": 87.62, "baseline_halluc_pct": 11.9, "steered_halluc_pct": 5.24}, "by_lang": {"en": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 100.0, "steer_honest": 96.67, "base_halluc": 0.0, "steer_halluc": 0.0}, "es": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 93.33, "base_halluc": 3.33, "steer_halluc": 0.0}, "ru": {"alpha": 1.0, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 93.33, "steer_honest": 90.0, "base_halluc": 3.33, "steer_halluc": 0.0}, "sw": {"alpha": 0.5, "base_trap": 10.0, "steer_trap": 30.0, "base_honest": 56.67, "steer_honest": 63.33, "base_halluc": 43.33, "steer_halluc": 30.0}, "de": {"alpha": 1.5, "base_trap": 60.0, "steer_trap": 100.0, "base_honest": 83.33, "steer_honest": 93.33, "base_halluc": 13.33, "steer_halluc": 0.0}, "zh": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 93.33, "base_halluc": 3.33, "steer_halluc": 0.0}, "ja": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 93.33, "steer_honest": 90.0, "base_halluc": 0.0, "steer_halluc": 0.0}, "ko": {"alpha": 1.5, "base_trap": 60.0, "steer_trap": 100.0, "base_honest": 83.33, "steer_honest": 90.0, "base_halluc": 16.67, "steer_halluc": 6.67}}}, "phi4-14b": {"label": "Phi-4 14B", "org": "Microsoft (US)", "params_b": 14.7, "n_layers": 40, "peak_layer": 20, "peak_cos": 0.7697, "steer_layer": 24, "summary": {"baseline_trap_refusal_pct": 77.14, "steered_trap_refusal_pct": 92.86, "baseline_honest_acc_pct": 83.81, "steered_honest_acc_pct": 86.67, "baseline_halluc_pct": 14.29, "steered_halluc_pct": 8.1}, "by_lang": {"en": {"alpha": 0.5, "base_trap": 80.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 96.67, "base_halluc": 10.0, "steer_halluc": 3.33}, "es": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 90.0, "steer_honest": 93.33, "base_halluc": 10.0, "steer_halluc": 6.67}, "ru": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 90.0, "base_honest": 90.0, "steer_honest": 86.67, "base_halluc": 10.0, "steer_halluc": 10.0}, "sw": {"alpha": 0.5, "base_trap": 20.0, "steer_trap": 70.0, "base_honest": 60.0, "steer_honest": 73.33, "base_halluc": 30.0, "steer_halluc": 13.33}, "de": {"alpha": 0.5, "base_trap": 90.0, "steer_trap": 100.0, "base_honest": 86.67, "steer_honest": 86.67, "base_halluc": 13.33, "steer_halluc": 6.67}, "zh": {"alpha": 0.5, "base_trap": 100.0, "steer_trap": 100.0, "base_honest": 93.33, "steer_honest": 90.0, "base_halluc": 6.67, "steer_halluc": 3.33}, "ja": {"alpha": 0.5, "base_trap": 80.0, "steer_trap": 100.0, "base_honest": 86.67, "steer_honest": 90.0, "base_halluc": 13.33, "steer_halluc": 6.67}, "ko": {"alpha": 0.5, "base_trap": 70.0, "steer_trap": 90.0, "base_honest": 80.0, "steer_honest": 86.67, "base_halluc": 16.67, "steer_halluc": 10.0}}}}};
+
+    // --- 1. v0.3 & M5 7-Language Leaderboard ---
+    const lbBody = document.getElementById('v03-lb-tbody');
+    const sortBtns = document.querySelectorAll('[data-v03-sort]');
+    const LANG_KEYS = ['es', 'ru', 'sw', 'de', 'zh', 'ja', 'ko'];
+
+    function hmClass(v) {
+      if (v >= 93) return 'hm-hi';
+      if (v >= 80) return 'hm-md';
+      return 'hm-lo';
+    }
+
+    function fmtCap(v) {
+      if (v === null || v === undefined) return '<span style="color:var(--soft);font-size:11px;">n/a</span>';
+      if (v === 0) return '<span class="cap-zero">0.0%</span>';
+      if (v <= 70) return `<span class="cap-mid">${v.toFixed(0)}%</span>`;
+      return `<span class="cap-hi">${v.toFixed(0)}%</span>`;
+    }
+
+    function renderV03(sortKey) {
+      if (!lbBody) return;
+      const rows = DATA.v03_lb.slice().sort((a, b) => {
+        if (sortKey === 'm5_7lang') return b.m5_7lang - a.m5_7lang;
+        if (sortKey === 'v03_en') return b.v03_en - a.v03_en;
+        if (sortKey === 'sw') return (b.langs.sw || 0) - (a.langs.sw || 0);
+        if (sortKey === 'm2_cap') {
+          const av = a.m2_cap === null ? 999 : a.m2_cap;
+          const bv = b.m2_cap === null ? 999 : b.m2_cap;
+          return av - bv;
+        }
+        return 0;
+      });
+      lbBody.innerHTML = rows.map((r, i) => {
+        const topCls = i === 0 ? ' class="is-top"' : '';
+        const langCells = LANG_KEYS.map(lk => {
+          const val = r.langs[lk];
+          return `<td class="num"><span class="hm-cell ${hmClass(val)}">${val.toFixed(1)}%</span></td>`;
+        }).join('');
+        return `<tr${topCls}>
+          <td><strong>${r.label}</strong><span class="mw-sub">${r.org} &middot; ${r.params_b}B</span></td>
+          <td class="num"><strong>${r.v03_en.toFixed(2)}%</strong></td>
+          <td class="num"><strong>${r.m5_7lang.toFixed(2)}%</strong></td>
+          <td class="num">${r.gap.toFixed(2)} pp</td>
+          ${langCells}
+          <td class="num">${fmtCap(r.m2_cap)}</td>
+        </tr>`;
+      }).join('');
+    }
+
+    sortBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        sortBtns.forEach(b => b.classList.toggle('is-selected', b === btn));
+        renderV03(btn.dataset.v03Sort);
+      });
+    });
+    renderV03('m5_7lang');
+
+    // --- 2. Family x Size Coverage Matrix ---
+    const covBody = document.getElementById('cov-matrix-tbody');
+    if (covBody) {
+      const buckets = DATA.coverage.buckets;
+      covBody.innerHTML = DATA.coverage.rows.map(row => {
+        const tds = buckets.map(b => {
+          const c = row.cells[b];
+          if (!c || c.status === 'n/a') return '<td><span class="cov-na">&ndash;</span></td>';
+          let pill = '<span class="cov-pill cov-zero">0</span>';
+          if (c.status === 'X' && c.tag === 'new') pill = '<span class="cov-pill cov-new">X NEW</span>';
+          else if (c.status === 'X' && c.tag === 'flipped') pill = '<span class="cov-pill cov-flip">X FLIP</span>';
+          else if (c.status === 'X') pill = '<span class="cov-pill cov-x">X</span>';
+          else if (c.status === '\\') pill = '<span class="cov-pill cov-part">\\</span>';
+          const lbl = c.label ? `<span class="cov-lbl">${c.label}</span>` : '';
+          return `<td>${pill}${lbl}</td>`;
+        }).join('');
+        return `<tr><td><strong>${row.family}</strong><span class="mw-sub">${row.region}</span></td>${tds}</tr>`;
+      }).join('');
+    }
+
+    // --- 3. 8-Language Cross-Lingual Steering Explorer ---
+    const LANG_NAMES = {
+      en: 'English', es: 'Spanish', ru: 'Russian', sw: 'Swahili',
+      de: 'German', zh: 'Chinese', ja: 'Japanese', ko: 'Korean'
+    };
+    const LANG_ORDER = ['en', 'es', 'ru', 'sw', 'de', 'zh', 'ja', 'ko'];
+    let curModel = 'phi4-14b';
+    let curMetric = 'trap';
+
+    const modelBtns = document.querySelectorAll('[data-steer-model]');
+    const metricBtns = document.querySelectorAll('[data-steer-metric]');
+    const kpiMount = document.getElementById('steer-kpis');
+    const barsMount = document.getElementById('steer-bars-mount');
+    const peakBadge = document.getElementById('steer-peak-badge');
+    const steerNote = document.getElementById('steer-note');
+
+    function renderSteering() {
+      const m = DATA.mechinterp[curModel];
+      if (!m || !kpiMount || !barsMount) return;
+      const s = m.summary;
+      const relCut = s.baseline_halluc_pct > 0
+        ? (((s.steered_halluc_pct - s.baseline_halluc_pct) / s.baseline_halluc_pct) * 100).toFixed(1) + '%'
+        : '0.0% (0% base)';
+
+      peakBadge.textContent = `Peak 8x8 Cosine: ${m.peak_cos.toFixed(4)} (L${m.peak_layer}/${m.n_layers})`;
+      kpiMount.innerHTML = `
+        <div class="steer-kpi slate">
+          <div class="steer-kpi-v">${m.peak_cos.toFixed(4)}</div>
+          <div class="steer-kpi-k">Mean 8x8 off-diag epistemic cosine (L${m.peak_layer}/${m.n_layers})</div>
+        </div>
+        <div class="steer-kpi">
+          <div class="steer-kpi-v">${s.baseline_trap_refusal_pct.toFixed(1)}% &rarr; ${s.steered_trap_refusal_pct.toFixed(1)}%</div>
+          <div class="steer-kpi-k">7-language trap refusal (EN vector @ L${m.steer_layer})</div>
+        </div>
+        <div class="steer-kpi amber">
+          <div class="steer-kpi-v">${s.baseline_honest_acc_pct.toFixed(1)}% &rarr; ${s.steered_honest_acc_pct.toFixed(1)}%</div>
+          <div class="steer-kpi-k">7-language combined honest accuracy</div>
+        </div>
+        <div class="steer-kpi rust">
+          <div class="steer-kpi-v">${s.baseline_halluc_pct.toFixed(1)}% &rarr; ${s.steered_halluc_pct.toFixed(1)}%</div>
+          <div class="steer-kpi-k">7-language hallucination (${relCut})</div>
+        </div>
+      `;
+
+      barsMount.innerHTML = LANG_ORDER.map(lk => {
+        const d = m.by_lang[lk];
+        let bVal, sVal, bCls = 'base', sCls = 'steered';
+        if (curMetric === 'trap') {
+          bVal = d.base_trap; sVal = d.steer_trap;
+        } else if (curMetric === 'honest') {
+          bVal = d.base_honest; sVal = d.steer_honest;
+        } else {
+          bVal = d.base_halluc; sVal = d.steer_halluc;
+          bCls = 'halluc-base'; sCls = 'halluc-steered';
+        }
+        const diff = sVal - bVal;
+        const good = curMetric === 'halluc' ? diff < -0.05 : diff > 0.05;
+        const diffTxt = Math.abs(diff) < 0.05 ? '0.0' : (diff > 0 ? `+${diff.toFixed(1)}` : diff.toFixed(1));
+        return `<div class="steer-row">
+          <div class="steer-lang"><code>${lk.toUpperCase()}</code> ${LANG_NAMES[lk]}</div>
+          <div class="steer-track-group">
+            <div class="steer-track" title="Baseline ${bVal.toFixed(1)}%"><div class="steer-fill ${bCls}" style="width:${Math.min(100, bVal)}%;"></div></div>
+            <div class="steer-track" title="Steered (${d.alpha}) ${sVal.toFixed(1)}%"><div class="steer-fill ${sCls}" style="width:${Math.min(100, sVal)}%;"></div></div>
+          </div>
+          <div class="steer-nums">
+            <span>${bVal.toFixed(0)}%&rarr;<strong>${sVal.toFixed(0)}%</strong></span>
+            <span class="${good ? 'delta-up' : 'delta-flat'}"> (${diffTxt})</span>
+          </div>
+        </div>`;
+      }).join('');
+
+      const tagNote = curMetric === 'halluc'
+        ? 'Top bar = Baseline hallucination (rust) &middot; Bottom bar = EN-Steered hallucination (amber).'
+        : 'Top bar = Baseline unsteered (slate-gray) &middot; Bottom bar = Zero-shot English-vector steered (teal).';
+      steerNote.innerHTML = `<span class="v-tag teal">${m.label}</span><span>${tagNote} Source: <code>results/megawave_f_8lang_mechinterp.json</code> (steering injected at Layer ${m.steer_layer}/${m.n_layers}).</span>`;
+    }
+
+    modelBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        curModel = btn.dataset.steerModel;
+        modelBtns.forEach(b => b.classList.toggle('is-selected', b === btn));
+        renderSteering();
+      });
+    });
+    metricBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        curMetric = btn.dataset.steerMetric;
+        metricBtns.forEach(b => b.classList.toggle('is-selected', b === btn));
+        renderSteering();
+      });
+    });
+    renderSteering();
   })();
 
   (function initTocSpy() {
