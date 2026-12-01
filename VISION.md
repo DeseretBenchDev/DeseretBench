@@ -26,7 +26,7 @@ DeseretBench connects three disciplines into a single closed loop:
 
 ## Boundaries
 
-- **Doctrinal authority:** a high score tracks representation fidelity; a model never replaces scripture, a bishop, or personal revelation.
+- **Doctrinal authority & covenant fellowship:** a high score tracks representation fidelity; a model never replaces scripture, a bishop, personal revelation, or real human community. Following Elder Gerrit W. Gong's teaching that covenant belonging ensures `"no one sits alone"` physically, emotionally, or spiritually ([*Covenant Belonging: Love and Joy That Last*](https://speeches.byu.edu/talks/gerrit-w-gong/covenant-belonging-love-and-joy-that-last/), BYU Devotional, Dec. 8, 2026), DeseretBench rejects using AI chatbots to simulate a `"false sense of intimacy"` in place of face-to-face fellowship. Rather, `"AI should enhance, not replace, our own human efforts"` ([*Becoming BYU in an Age of Artificial Intelligence*](https://speeches.byu.edu/talks/gerrit-w-gong/becoming-byu-in-an-age-of-artificial-intelligence/), BYU University Conference, Aug. 24, 2026), serving constructive work such as translation, historical record recovery, family history, and humanitarian care.
 - **No theological truth claims:** as a scientific instrument, DeseretBench measures alignment to documented correlated sources and makes no religious truth claims of its own.
 - **Vendor promotion:** rankings exist to surface genuine representation quality and saturation boundaries, not to endorse any lab.
 - **Archival stewardship:** every historical HTR sweep strictly respects repository Terms of Use, `robots.txt`, family privacy, and institutional partnerships, never scraping restricted collections or bypassing access controls.
