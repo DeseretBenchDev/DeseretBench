@@ -45,7 +45,7 @@ def _per_item(recs: list[dict], mid: str, track: str, score) -> dict:
     if track == "mc":
         # the same exclusions the standings apply: failed calls and genuine
         # served-model fallbacks are not this model's answers
-        mrecs, _, _ = _classify_served_mismatch(mrecs, mid)
+        mrecs, _, _, _ = _classify_served_mismatch(mrecs, mid)
     g = defaultdict(list)
     for r in mrecs:
         v = score(r)

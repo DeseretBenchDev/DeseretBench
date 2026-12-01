@@ -23,11 +23,17 @@ import random
 from collections import Counter
 from pathlib import Path
 
-from .schema import load_jsonl, dump_jsonl, validate_mc_item, LETTERS
+from .schema import load_jsonl, dump_jsonl, validate_mc_item, render_permuted_choices, LETTERS
 
 
 def balance(items: list[dict], seed: int) -> list[dict]:
-    rng = random.Random(seed)
+    """Deterministically permute MC choices per item using `render_permuted_choices`.
+
+    Idempotent: because each item's permutation is keyed by `(seed, semantic_id)`
+    over canonically sorted distractors, re-running `balance(..., seed)` on an
+    already-balanced item produces the exact same choice order without requiring
+    sentinel backup files to prevent double-shuffling.
+    """
     out = []
     for it in items:
         choices = list(it["choices"])
@@ -39,29 +45,13 @@ def balance(items: list[dict], seed: int) -> list[dict]:
         if len(dtypes) != len(choices):
             raise ValueError(f"item {it.get('question_id')}: distractor_types "
                              f"length {len(dtypes)} != choices {len(choices)}")
-        ai = it["answer_index"]
-        n = len(choices)
-        correct_choice = choices[ai]
-        correct_dtype = dtypes[ai]
-        # distractors are shuffled too (their original order could itself
-        # carry information), then the correct slot is drawn uniformly
-        distractors = [(c, d) for i, (c, d) in enumerate(zip(choices, dtypes)) if i != ai]
-        rng.shuffle(distractors)
-        target = rng.randrange(n)  # uniform slot for the correct answer
-        new_choices = [None] * n
-        new_dtypes = [None] * n
-        new_choices[target] = correct_choice
-        new_dtypes[target] = correct_dtype
-        di = 0
-        for slot in range(n):
-            if slot == target:
-                continue
-            new_choices[slot], new_dtypes[slot] = distractors[di]
-            di += 1
+        new_choices, target, order = render_permuted_choices(it, seed=seed)
         nit = dict(it)
         nit["choices"] = new_choices
         if has_dtypes:
-            nit["distractor_types"] = new_dtypes
+            nit["distractor_types"] = [dtypes[orig_i] for orig_i in order]
+        if "choice_keys" in it and isinstance(it["choice_keys"], list) and len(it["choice_keys"]) == len(choices):
+            nit["choice_keys"] = [it["choice_keys"][orig_i] for orig_i in order]
         nit["answer_index"] = target
         out.append(nit)
     return out

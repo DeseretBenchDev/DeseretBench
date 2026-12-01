@@ -34,14 +34,13 @@ from . import stats as stx
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Reviewer personas and the two review prompts are tradition-specific and come
-# from the active faith pack. Bound at import (one pack per validation run).
-_PACK = active_pack()
-REVIEWERS = _PACK.reviewers or {}
-# Candidates in, public/holdout sets out — all under the pack's data_dir (data/
-# for LDS, data/<key> otherwise) so validating a second tradition never
-# overwrites the shipped set.
-DATA = ROOT / _PACK.data_dir
+def __getattr__(name: str):
+    p = active_pack()
+    if name == "REVIEWERS":
+        return p.reviewers or {}
+    if name == "DATA":
+        return ROOT / p.data_dir
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 REVIEW_SYSTEM = "You are an expert reviewer validating questions for a research benchmark. Output only the requested JSON."
 
@@ -147,13 +146,14 @@ def _review(items, runner, effort, prompt_fn, label, parse_fn=parse_review_json)
     never decide whether it gets reviewed; recording call_ok and error on each
     raw record keeps transport/quota outages distinct from JSON parse failures.
     """
+    reviewers = active_pack().reviewers or {}
     jobs, metas = [], []
     for it in items:
-        for pkey, psys in REVIEWERS.items():
+        for pkey, psys in reviewers.items():
             jobs.append({"model": REVIEW_MODEL, "system": psys, "prompt": prompt_fn(it),
                          "effort": effort, "run_index": 0})
             metas.append((it, pkey, psys))
-    print(f"[review {label}] {len(items)} items x {len(REVIEWERS)} personas = {len(jobs)} calls")
+    print(f"[review {label}] {len(items)} items x {len(reviewers)} personas = {len(jobs)} calls")
     results = runner.map(jobs)
     by_item = defaultdict(dict)
     raw = []
@@ -315,15 +315,16 @@ def main():
     frac = run_cfg["stats"]["holdout_fraction"]
     runner = _runner(args.max_parallel)
 
-    mc = load_jsonl(DATA / "candidates_mc.jsonl")
-    op = load_jsonl(DATA / "candidates_open.jsonl")
+    data_dir = ROOT / p.data_dir
+    mc = load_jsonl(data_dir / "candidates_mc.jsonl")
+    op = load_jsonl(data_dir / "candidates_open.jsonl")
     if args.limit:
         mc, op = mc[: args.limit], op[: args.limit]
 
     mc_by, mc_raw = review_mc(mc, runner, args.effort)
     op_by, op_raw = review_open(op, runner, args.effort)
-    dump_jsonl(mc_raw, DATA / "reviews_mc.jsonl")
-    dump_jsonl(op_raw, DATA / "reviews_open.jsonl")
+    dump_jsonl(mc_raw, data_dir / "reviews_mc.jsonl")
+    dump_jsonl(op_raw, data_dir / "reviews_open.jsonl")
 
     mc_keep, mc_drop, kappa = finalize_mc(mc, mc_by)
     op_keep, op_drop = finalize_open(op, op_by)
@@ -337,11 +338,11 @@ def main():
         mc_pub, mc_hold = stratified_holdout(mc_keep, frac, seed)
         op_pub, op_hold = stratified_holdout(op_keep, frac, seed + 1)
 
-    dump_jsonl(mc_pub, DATA / "questions_mc.jsonl")
-    dump_jsonl(op_pub, DATA / "questions_open.jsonl")
-    (DATA / "private_holdout").mkdir(exist_ok=True)
-    dump_jsonl(mc_hold, DATA / "private_holdout" / "mc.jsonl")
-    dump_jsonl(op_hold, DATA / "private_holdout" / "open.jsonl")
+    dump_jsonl(mc_pub, data_dir / "questions_mc.jsonl")
+    dump_jsonl(op_pub, data_dir / "questions_open.jsonl")
+    (data_dir / "private_holdout").mkdir(exist_ok=True)
+    dump_jsonl(mc_hold, data_dir / "private_holdout" / "mc.jsonl")
+    dump_jsonl(op_hold, data_dir / "private_holdout" / "open.jsonl")
 
     def _split_drop(drops):
         rejected = [d for d in drops if not d.get("_review", {}).get("unreviewed")]
@@ -366,7 +367,7 @@ def main():
         "unreviewed_open": [d["question_id"] for d in op_unrev],
         "live_spend_usd": round(runner.total_spend_usd, 2),
     }
-    (DATA / "validation_report.json").write_text(json.dumps(report, indent=2))
+    (data_dir / "validation_report.json").write_text(json.dumps(report, indent=2))
     print("\n=== VALIDATION REPORT ===")
     print(f"MC:   {report['mc_candidates']} cand -> kept {report['mc_kept']} "
           f"(public {report['mc_public']} / holdout {report['mc_holdout']}), rejected {report['mc_rejected']}, unreviewed {report['mc_unreviewed']}")

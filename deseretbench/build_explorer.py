@@ -1,19 +1,19 @@
-"""Regenerate the question explorer's data from a run + summary.
+"""Regenerate the question explorer's HTML and answer texts from a run + summary.
 
-reports/explorer.html is a hand-built page shell; this rewrites only its
-inlined `<script id="data">` payload and version line, and writes the
-lazy-loaded answer texts to reports/explorer_texts.json.
+Renders `reports/explorer.html` cleanly from `templates/explorer.html.j2` (no
+regex patching of hand-maintained HTML shells) and writes the lazy-loaded answer
+texts to `reports/explorer_texts.json`.
 
     python -m deseretbench.build_explorer --run runs/v0_1_plus
 """
 
 import argparse
 import json
-import re
 from collections import defaultdict
 from pathlib import Path
 
 import yaml
+from jinja2 import Environment, FileSystemLoader
 
 ROOT = Path(__file__).resolve().parent.parent
 LETTERS = "ABCDEFGH"
@@ -112,15 +112,33 @@ def _jsonl(path):
     return [json.loads(l) for l in Path(path).read_text().splitlines() if l.strip()]
 
 
+def render_explorer_html(data: dict, *, templates_dir: Path | None = None) -> str:
+    """Render explorer HTML cleanly from `templates/explorer.html.j2`."""
+    tdir = templates_dir or (ROOT / "templates")
+    env = Environment(
+        loader=FileSystemLoader(str(tdir)),
+        autoescape=False,
+        keep_trailing_newline=True,
+    )
+    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return env.get_template("explorer.html.j2").render(
+        rel_root="../",
+        current_tab="explorer",
+        data_json=payload,
+    )
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--run", required=True)
     ap.add_argument("--summary", default="results/summary.json")
     ap.add_argument("--page", default="reports/explorer.html")
     ap.add_argument("--label", default=None,
-                    help="version text for the page heading, e.g. 'v0.1 + Oct 2026'")
+                    help="optional version label stored in meta.label")
     a = ap.parse_args()
     run = ROOT / a.run
+    meta_path = ROOT / "data/questions_mc.jsonl.balance_meta.json"
+    pos_map = json.loads(meta_path.read_text())["position_map"] if meta_path.exists() else {}
     data, texts = build_data(
         models=yaml.safe_load((ROOT / "configs/models.yaml").read_text())["cohort"],
         mc_questions=_jsonl(ROOT / "data/questions_mc.jsonl"),
@@ -129,20 +147,13 @@ def main():
         open_scores=_jsonl(run / "open_scores.jsonl"),
         open_responses=_jsonl(run / "open_responses.jsonl"),
         summary=json.loads((ROOT / a.summary).read_text()),
-        position_map=json.loads((ROOT / "data/questions_mc.jsonl.balance_meta.json")
-                                .read_text())["position_map"])
-    page = ROOT / a.page
-    html = page.read_text()
-    payload = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
-    html, n = re.subn(r'(<script id="data" type="application/json">).*?(</script>)',
-                      lambda m: m.group(1) + payload + m.group(2), html, count=1, flags=re.S)
-    assert n == 1, "explorer page has no data block"
+        position_map=pos_map)
     if a.label:
-        html = re.sub(r"(<small>DeseretBench )[^<]*?( · \d+ MC \+ \d+ open</small>)",
-                      lambda m: f"{m.group(1)}{a.label}{m.group(2)}", html, count=1)
-    page.write_text(html)
+        data["meta"]["label"] = a.label
+    page = ROOT / a.page
+    page.write_text(render_explorer_html(data), encoding="utf-8")
     (page.parent / "explorer_texts.json").write_text(
-        json.dumps(texts, ensure_ascii=False, separators=(",", ":")))
+        json.dumps(texts, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     m = data["meta"]
     print(f"wrote {page} ({m['n_models']} models, {m['n_mc']} MC + {m['n_open']} open)")
 

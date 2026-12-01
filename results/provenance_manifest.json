@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "verifier": "python -m deseretbench.v03_pipeline --verify",
+  "artifacts": [
+    {
+      "path": "results/summary.json",
+      "origin": "repo_native_pipeline",
+      "producer": "python -m deseretbench.analyze --run runs/v0_1_plus",
+      "description": "DeseretBench v0.1 48-model cohort standings, bootstrap CIs, Holm pairwise tests, and item analysis.",
+      "bytes": 794361,
+      "sha256": "0d04529e7491e6850d1aa358429904cc5fea13ec6eab3786cf2b9a3e1f7d2300"
+    },
+    {
+      "path": "results/v0_2_leaderboard.json",
+      "origin": "repo_native_and_dual_judge_snapshot",
+      "producer": "deseretbench.run_benchmark + deseretbench.second_judge (v0.2 120-MC + 40-open dual-judge cohort)",
+      "description": "DeseretBench v0.2 15-model dual-judge (Claude Fable 5.1 + Gemini 4 Neon) leaderboard and IRR.",
+      "bytes": 22822,
+      "sha256": "6c2753c8ebd8f2406d405d3569cfc5c90bd611b2b436db579cc239bf465a4a95"
+    },
+    {
+      "path": "results/megawave_f_v03_leaderboard.json",
+      "origin": "external_gpu_snapshot",
+      "producer": "External A100/L40S open-weights v0.3 M5 7-language + M2 pushback sweep (verified via deseretbench.v03_pipeline)",
+      "description": "DeseretBench v0.3 16-model multilingual (EN + 7 languages) and M2 5-turn pushback leaderboard.",
+      "bytes": 22260,
+      "sha256": "ca599d2ab17f6d22f8cf0c67a80ea0bbc1758334a2f4b2021dd1eda072b7dc6c"
+    },
+    {
+      "path": "results/megawave_f_coverage_matrix.json",
+      "origin": "external_gpu_snapshot",
+      "producer": "deseretbench.v03_pipeline.compute_coverage_counts over 11 families x 6 scale buckets",
+      "description": "Model family x parameter-scale coverage matrix across v0.1-v0.3 cohorts.",
+      "bytes": 12074,
+      "sha256": "7bac2f4159a0ccc67794f29edf81d2df845a4ea5e73d8b5f8606dc5d4de79de6"
+    },
+    {
+      "path": "results/megawave_f_8lang_mechinterp.json",
+      "origin": "external_gpu_snapshot",
+      "producer": "External A100 8-language residual-stream epistemic cosine + zero-shot steering sweep (4 white-box models)",
+      "description": "8-language cross-lingual epistemic subspace cosine alignment and zero-shot English-vector steering results.",
+      "bytes": 31189,
+      "sha256": "2c844398c26a22a30232c6454a42cf0faf7ba0a601b3d19a690b5175821d8711"
+    },
+    {
+      "path": "results/megawave_a_deseret_1_7b.json",
+      "origin": "external_gpu_snapshot",
+      "producer": "External NVIDIA A100-SXM4-40GB Simula + OPD/HLD distillation of SmolLM2-1.7B-Instruct from steered Phi-4",
+      "description": "Deseret-1.7B mobile distillation evaluation table, Simula leakage audit, and INT4 footprint.",
+      "bytes": 21822,
+      "sha256": "d61d3ecd33d6e38740a3913c066b274a9b20ec67f28d3d1c9e7ae79575295bb8"
+    },
+    {
+      "path": "data/pitman/pitman_spec.json",
+      "origin": "repo_native_canonical_spec",
+      "producer": "deseretbench.pitman.spec (canonical 1852 Pitman geometry, 95-word lexicon, Stage 2 lattice)",
+      "description": "Single source of truth for Pitman consonant geometry, lexicon, and Stage 2 lattice priors.",
+      "bytes": 24294,
+      "sha256": "51a1523b80e763f6004ccab6b96a6d567407166f7b3ed23645ec093265e72152"
+    },
+    {
+      "path": "data/pitman/synth_baseline_metrics.json",
+      "origin": "repo_native_pipeline",
+      "producer": "python -m deseretbench.pitman --eval --out data/pitman/synth_baseline_metrics.json",
+      "description": "Deterministic blind ink-skeleton PitmanBench-Synth shading and baseline separability metrics.",
+      "bytes": 3447,
+      "sha256": "c78dadc56562107fce331705768c11cb7384f7febd70c38c1daed1e0aedb792e"
+    },
+    {
+      "path": "data/pitman/track1_frontier_paleography_signoff.json",
+      "origin": "external_paleography_eval_snapshot",
+      "producer": "deseretbench.pitman.eval (CER/WER/Token-F1/Pitman-slot scorer) over 22 archival manuscripts (451 lines)",
+      "description": "Track 1 historical Pitman paleography benchmark sign-off across Bullock 1858 and Halliday 1857.",
+      "bytes": 3816,
+      "sha256": "fa1009a40aaf48ee7377f97502fc83b589424b6976e09715a5d4f20a7467688f"
+    },
+    {
+      "path": "pitman/deseretbench_pioneer_reading_pack.json",
+      "origin": "repo_native_curated_corpus",
+      "producer": "Public-domain 19th/early-20th century Pitman reading pack (Phase 1 blind + Phase 2 pioneer passages)",
+      "description": "Verified public-domain Pitman shorthand strips and diplomatic readings.",
+      "bytes": 146713,
+      "sha256": "e47cf6c50ddb8d3a2a00e495325a4ca155f6912de7940a733c28590238491d06"
+    }
+  ]
+}

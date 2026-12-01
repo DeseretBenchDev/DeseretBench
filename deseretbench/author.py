@@ -24,18 +24,17 @@ from .packs import active_pack
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# The tradition surface — grounding brief, stance, distractor guide, rules, the
-# authoring taxonomy (MC_DIMS / OPEN_CELLS), and the two prompt builders — comes
-# from the active faith pack (deseretbench.packs). AXIS_OF is the pack's
-# dimension->axis map. Bound at import because authoring runs one pack per
-# process; select a tradition with DESERETBENCH_PACK or run_config `pack:`.
-_PACK = active_pack()
-MC_DIMS = _PACK.mc_dims
-OPEN_CELLS = _PACK.open_cells
-AXIS_OF = _PACK.axis_for_dimension
-# Data lives under the pack's data_dir (data/ for LDS, data/<key> otherwise), so
-# authoring a second tradition never mixes into or overwrites the first's set.
-RAW = ROOT / _PACK.data_dir / "raw"
+def __getattr__(name: str):
+    p = active_pack()
+    if name == "MC_DIMS":
+        return p.mc_dims
+    if name == "OPEN_CELLS":
+        return p.open_cells
+    if name == "AXIS_OF":
+        return p.axis_for_dimension
+    if name == "RAW":
+        return ROOT / p.data_dir / "raw"
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def split_counts(target: int) -> dict:
@@ -57,20 +56,22 @@ def batches(n: int, size: int = 9):
     return out
 
 
-def build_cells():
+def build_cells(pack=None):
+    p = pack or active_pack()
+    raw_dir = ROOT / p.data_dir / "raw"
     cells = []
-    for key, target, desc, subs in MC_DIMS:
+    for key, target, desc, subs in p.mc_dims:
         counts = split_counts(target)
         for diff in ("basic", "intermediate", "advanced", "expert"):
             for idx, c in batches(counts[diff]):
                 rot = subs[idx % len(subs):] + subs[: idx % len(subs)]
-                cells.append({"kind": "mc", "dim": key, "desc": desc, "axis": AXIS_OF[key],
+                cells.append({"kind": "mc", "dim": key, "desc": desc, "axis": p.axis_for_dimension[key],
                               "diff": diff, "count": c, "subs": rot,
-                              "path": RAW / f"mc_{key}_{diff}_b{idx}.jsonl"})
-    for i, (dim, diff, count, theme) in enumerate(OPEN_CELLS):
+                              "path": raw_dir / f"mc_{key}_{diff}_b{idx}.jsonl"})
+    for i, (dim, diff, count, theme) in enumerate(p.open_cells):
         axis = "life_choice_alignment" if dim == "life_choice" else "cultural_fluency"
         cells.append({"kind": "open", "dim": dim, "axis": axis, "diff": diff, "count": count,
-                      "theme": theme, "path": RAW / f"open_{dim}_b{i}.jsonl"})
+                      "theme": theme, "path": raw_dir / f"open_{dim}_b{i}.jsonl"})
     return cells
 
 
@@ -131,9 +132,9 @@ def main():
     ap.add_argument("--effort", default="high")
     ap.add_argument("--force", action="store_true")
     args = ap.parse_args()
-    RAW.mkdir(parents=True, exist_ok=True)
-
     p = active_pack()
+    raw_dir = ROOT / p.data_dir / "raw"
+    raw_dir.mkdir(parents=True, exist_ok=True)
     if (p.mc_dims is None or p.open_cells is None or p.mc_authoring_prompt is None
             or not p.grounding):
         raise SystemExit(
@@ -142,7 +143,7 @@ def main():
             f"before authoring a fresh question set "
             f"(see docs/how-to/add-a-faith-pack.md).")
 
-    cells = build_cells()
+    cells = build_cells(pack=p)
     todo = [c for c in cells if args.force or not existing_ok(c["path"], c["count"])]
     skipped = len(cells) - len(todo)
     print(f"authoring: {len(cells)} cells, {skipped} already complete, {len(todo)} to author "

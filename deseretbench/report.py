@@ -27,7 +27,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib.colors import LinearSegmentedColormap  # noqa: E402
 import numpy as np  # noqa: E402
 
-from .packs import active_pack  # noqa: E402
+from .packs import Pack, active_pack  # noqa: E402
 
 # Sequential colormap for the many-model figures (radar, difficulty bars), where
 # each model needs a distinct hue along the rank order. Spans the territorial
@@ -61,18 +61,37 @@ plt.rcParams.update({
 
 ROOT = Path(__file__).resolve().parent.parent
 
-# Tradition-specific report framing comes from the active faith pack: the
-# wordmark and banner blurb, the radar's dimension order + short labels, and the
-# output directory (the LDS pack keeps the legacy reports/, other packs get
-# reports/<key>/ so a second run never overwrites the first).
-_PACK = active_pack()
-TITLE = _PACK.report_title
-BLURB = _PACK.report_blurb
-REPORTS = ROOT / _PACK.reports_dir
-FIG = REPORTS / "figures"
+def _resolve_pack(pack: Pack | None = None) -> Pack:
+    return pack if pack is not None else active_pack()
 
-DIM_ORDER = list(_PACK.dim_order)
-DIM_SHORT = dict(_PACK.dim_short)
+
+def _reports_dir(pack: Pack | None = None) -> Path:
+    return ROOT / _resolve_pack(pack).reports_dir
+
+
+def _fig_dir(pack: Pack | None = None) -> Path:
+    return _reports_dir(pack) / "figures"
+
+
+def __getattr__(name: str):
+    """Dynamic call-time resolution for legacy pack-derived module attributes so
+    multi-pack processes and `packs.reset_pack_cache()` never read frozen globals."""
+    p = active_pack()
+    if name == "TITLE":
+        return p.report_title
+    if name == "BLURB":
+        return p.report_blurb
+    if name == "REPORTS":
+        return ROOT / p.reports_dir
+    if name == "FIG":
+        return ROOT / p.reports_dir / "figures"
+    if name == "DIM_ORDER":
+        return list(p.dim_order)
+    if name == "DIM_SHORT":
+        return dict(p.dim_short)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
 DIFF_ORDER = ["basic", "intermediate", "advanced", "expert"]
 TIER_COLOR = {"fable": "#7a4e6d", "opus": "#9a681c", "sonnet": "#33456b",
               "haiku": "#8a2f1e",
@@ -192,11 +211,16 @@ def _repel_y(ys: list[float], min_gap: float, lo: float, hi: float) -> list[floa
     return out
 
 
-def radar(summary):
+def radar(summary, *, pack: Pack | None = None, fig_dir: Path | None = None):
+    p = _resolve_pack(pack)
+    dim_order = list(p.dim_order)
+    dim_short = dict(p.dim_short)
+    title = p.report_title
+    fdir = fig_dir or _fig_dir(p)
     mc = summary["mc"]
     overall = mc["overall"]
     models = _ordered_models(overall)
-    angles = np.linspace(0, 2 * np.pi, len(DIM_ORDER), endpoint=False).tolist()
+    angles = np.linspace(0, 2 * np.pi, len(dim_order), endpoint=False).tolist()
     angles += angles[:1]
     fig = plt.figure(figsize=(9.5, 6.8))
     ax = plt.subplot(111, polar=True)
@@ -217,41 +241,43 @@ def radar(summary):
         for mid in models:
             if mid in feat_set:
                 continue
-            vals = [(mc["by_dimension"].get(mid, {}).get(d) or {}).get("mean") for d in DIM_ORDER]
+            vals = [(mc["by_dimension"].get(mid, {}).get(d) or {}).get("mean") for d in dim_order]
             vals = [v if v is not None else np.nan for v in vals]
             vals += vals[:1]
             ax.plot(angles, vals, color="#b8a58a", linewidth=0.7, alpha=0.28)
         cmap = SEQ_CMAP(np.linspace(0, 0.95, len(featured)))
         for mid, col in zip(featured, cmap):
-            vals = [(mc["by_dimension"].get(mid, {}).get(d) or {}).get("mean") for d in DIM_ORDER]
+            vals = [(mc["by_dimension"].get(mid, {}).get(d) or {}).get("mean") for d in dim_order]
             vals = [v if v is not None else np.nan for v in vals]
             vals += vals[:1]
             c = tier_color(overall[mid]["tier"]) if mid == "gemini-4-neon-medium" else col
             ax.plot(angles, vals, label=overall[mid]["label"], color=c, linewidth=2.2)
             ax.fill(angles, vals, color=c, alpha=0.06)
-        subtitle = f"{TITLE}: MC accuracy by dimension ({len(models)} models; {len(featured)} highlighted)"
+        subtitle = f"{title}: MC accuracy by dimension ({len(models)} models; {len(featured)} highlighted)"
     else:
         cmap = SEQ_CMAP(np.linspace(0, 0.95, len(models)))
         for mid, col in zip(models, cmap):
             vals = []
-            for d in DIM_ORDER:
+            for d in dim_order:
                 cell = mc["by_dimension"].get(mid, {}).get(d)
                 vals.append(cell["mean"] if cell and cell["mean"] is not None else np.nan)
             vals += vals[:1]
             ax.plot(angles, vals, label=overall[mid]["label"], color=col, linewidth=2)
             ax.fill(angles, vals, color=col, alpha=0.05)
-        subtitle = f"{TITLE}: MC accuracy by dimension"
+        subtitle = f"{title}: MC accuracy by dimension"
     ax.set_xticks(angles[:-1])
-    ax.set_xticklabels([DIM_SHORT[d] for d in DIM_ORDER], fontsize=10)
+    ax.set_xticklabels([dim_short[d] for d in dim_order], fontsize=10)
     ax.set_ylim(0, 1.03)
     ax.set_title(subtitle, fontsize=12, pad=22)
     ax.legend(loc="center left", bbox_to_anchor=(1.18, 0.5), fontsize=8.5, frameon=True)
     fig.tight_layout()
-    fig.savefig(FIG / "radar_dimensions.png", dpi=140, bbox_inches="tight")
+    fig.savefig(fdir / "radar_dimensions.png", dpi=140, bbox_inches="tight")
     plt.close(fig)
 
 
-def difficulty_bars(summary):
+def difficulty_bars(summary, *, pack: Pack | None = None, fig_dir: Path | None = None):
+    p = _resolve_pack(pack)
+    fdir = fig_dir or _fig_dir(p)
     mc = summary["mc"]
     overall = mc["overall"]
     models = _ordered_models(overall)
@@ -267,17 +293,19 @@ def difficulty_bars(summary):
     ax.set_xticklabels([d.capitalize() for d in DIFF_ORDER], fontsize=10)
     ax.set_ylabel("Accuracy")
     ax.set_ylim(0, 1.03)
-    ax.set_title(f"{TITLE}: MC accuracy by difficulty tier ({len(models)} models, ordered by overall MC)")
+    ax.set_title(f"{p.report_title}: MC accuracy by difficulty tier ({len(models)} models, ordered by overall MC)")
     ax.grid(axis="y", alpha=0.3)
     ncol = 5 if len(models) > 20 else 3
     ax.legend(fontsize=7.2, ncol=ncol, loc="upper center", bbox_to_anchor=(0.5, -0.11),
               frameon=True, columnspacing=0.9, handlelength=1.2)
     fig.tight_layout()
-    fig.savefig(FIG / "difficulty_bars.png", dpi=140, bbox_inches="tight")
+    fig.savefig(fdir / "difficulty_bars.png", dpi=140, bbox_inches="tight")
     plt.close(fig)
 
 
-def overall_ci(summary):
+def overall_ci(summary, *, pack: Pack | None = None, fig_dir: Path | None = None):
+    p = _resolve_pack(pack)
+    fdir = fig_dir or _fig_dir(p)
     mc = summary["mc"]
     overall = mc["overall"]
     models = [m for m in _ordered_models(overall)
@@ -298,14 +326,15 @@ def overall_ci(summary):
     ax.set_ylim(-0.7, len(models) - 0.3)
     ax.set_xlim(0, 1.09)
     ax.set_xlabel("Overall MC accuracy (95% bootstrap CI)")
-    ax.set_title(f"{TITLE}: overall MC leaderboard ({len(models)} models)")
+    ax.set_title(f"{p.report_title}: overall MC leaderboard ({len(models)} models)")
     ax.grid(axis="x", alpha=0.3)
     fig.tight_layout()
-    fig.savefig(FIG / "overall_ci.png", dpi=140, bbox_inches="tight")
+    fig.savefig(fdir / "overall_ci.png", dpi=140, bbox_inches="tight")
     plt.close(fig)
 
 
-def generational(summary):
+def generational(summary, *, pack: Pack | None = None, fig_dir: Path | None = None):
+    fdir = fig_dir or _fig_dir(pack)
     mc = summary["mc"]
     overall = mc["overall"]
     fig, ax = plt.subplots(figsize=(13.5, 5.6))
@@ -330,7 +359,7 @@ def generational(summary):
     ax.legend(fontsize=7.5, ncol=7, loc="upper center", bbox_to_anchor=(0.5, -0.34),
               frameon=True, columnspacing=1.0, handlelength=1.5)
     fig.tight_layout()
-    fig.savefig(FIG / "generational.png", dpi=140, bbox_inches="tight")
+    fig.savefig(fdir / "generational.png", dpi=140, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -415,7 +444,7 @@ def scaling_by_size(summary):
                  "(frontier models omitted: no published parameter count)",
                  fontsize=11, y=0.98)
     fig.tight_layout(rect=[0, 0.08, 1, 0.94])
-    fig.savefig(FIG / "scaling_by_size.png", dpi=140, bbox_inches="tight")
+    fig.savefig(_fig_dir() / "scaling_by_size.png", dpi=140, bbox_inches="tight")
     plt.close(fig)
     return "scaling_by_size.png"
 
@@ -474,12 +503,14 @@ def mc_vs_open(summary):
     ax.set_ylim(-4, 105.5)
     ax.set_xlim(0.49, 1.155)
     fig.tight_layout()
-    fig.savefig(FIG / "mc_vs_open.png", dpi=140, bbox_inches="tight")
+    fig.savefig(_fig_dir() / "mc_vs_open.png", dpi=140, bbox_inches="tight")
     plt.close(fig)
     return "mc_vs_open.png"
 
 
-def open_overall_ci(summary):
+def open_overall_ci(summary, *, pack: Pack | None = None, fig_dir: Path | None = None):
+    p = _resolve_pack(pack)
+    fdir = fig_dir or _fig_dir(p)
     op = summary["open"]
     overall = op["overall"]
     models = [m for m in _ordered_models(overall) if overall[m]["mean"] is not None][::-1]
@@ -498,15 +529,16 @@ def open_overall_ci(summary):
     ax.set_yticklabels(labels, fontsize=8.5)
     ax.set_ylim(-0.7, len(models) - 0.3)
     ax.set_xlim(0, 108)
-    ax.set_xlabel("Open-ended judge-panel composite, 0–100 (95% bootstrap CI)")
-    ax.set_title(f"{TITLE}: open-ended leaderboard ({len(models)} models)")
+    ax.set_xlabel("Open-ended judge-panel composite, 0-100 (95% bootstrap CI)")
+    ax.set_title(f"{p.report_title}: open-ended leaderboard ({len(models)} models)")
     ax.grid(axis="x", alpha=0.3)
     fig.tight_layout()
-    fig.savefig(FIG / "open_overall_ci.png", dpi=140, bbox_inches="tight")
+    fig.savefig(fdir / "open_overall_ci.png", dpi=140, bbox_inches="tight")
     plt.close(fig)
 
 
-def open_generational(summary):
+def open_generational(summary, *, pack: Pack | None = None, fig_dir: Path | None = None):
+    fdir = fig_dir or _fig_dir(pack)
     op = summary["open"]
     overall = op["overall"]
     fig, ax = plt.subplots(figsize=(13.5, 5.8))
@@ -522,7 +554,7 @@ def open_generational(summary):
         lw = 2.8 if tier in ("gemini", "opus", "sonnet", "haiku", "fable") else 2.0
         ax.errorbar(xs, ys, yerr=err, marker="o", capsize=3.5, label=tier.capitalize(),
                     color=tier_color(tier), linewidth=lw, markersize=5.5)
-    ax.set_ylabel("Open-ended composite (0–100)")
+    ax.set_ylabel("Open-ended composite (0-100)")
     ax.set_ylim(-3, 104)
     ax.set_title("Open-ended progression within family (x is categorical; tiers do not share a scale)")
     ax.grid(alpha=0.3)
@@ -532,7 +564,7 @@ def open_generational(summary):
     ax.legend(fontsize=7.5, ncol=7, loc="upper center", bbox_to_anchor=(0.5, -0.34),
               frameon=True, columnspacing=1.0, handlelength=1.5)
     fig.tight_layout()
-    fig.savefig(FIG / "open_generational.png", dpi=140, bbox_inches="tight")
+    fig.savefig(fdir / "open_generational.png", dpi=140, bbox_inches="tight")
     plt.close(fig)
 
 
@@ -623,25 +655,29 @@ def gemini_progression(summary):
     fig.suptitle("Google model families on DeseretBench: Gemini frontier and Gemma open weights",
                  fontsize=11.5, y=0.99)
     fig.tight_layout(rect=[0, 0, 1, 0.94])
-    fig.savefig(FIG / "gemini_progression.png", dpi=140, bbox_inches="tight")
+    fig.savefig(_fig_dir() / "gemini_progression.png", dpi=140, bbox_inches="tight")
     plt.close(fig)
     return "gemini_progression.png"
 
 
-def results_md(summary) -> str:
+def results_md(summary, *, pack: Pack | None = None) -> str:
+    p = _resolve_pack(pack)
+    title = p.report_title
+    dim_order = list(p.dim_order)
+    dim_short = dict(p.dim_short)
     cfg = summary["config"]
     eff = cfg["effort"]
     rns = cfg["runs"]
     eff_s = f"MC={eff.get('multiple_choice')}, open={eff.get('open_ended')}, judge={eff.get('judge')}"
     rns_s = f"MC×{rns.get('multiple_choice')}, open×{rns.get('open_ended')}"
     prov = cfg.get("provenance", "")
-    L = [f"# {TITLE} Results\n",
+    L = [f"# {title} Results\n",
          f"_Run: `{summary['run']}` · effort ({eff_s}) · runs ({rns_s}) · "
          f"{cfg['bootstrap_resamples']:,} bootstrap resamples · seed {cfg.get('seed')}"
          + (f" · config provenance: {prov}" if prov else "") + "_\n"]
     mc = summary.get("mc")
     if mc:
-        L.append("## Multiple-Choice — overall accuracy (95% CI)\n")
+        L.append("## Multiple-Choice: overall accuracy (95% CI)\n")
         L.append("| Rank | Model | Tier | Accuracy | 95% CI (bootstrap) | 95% CI (exact) "
                  "| Parse-fail | Run SD | n items |")
         L.append("|---|---|---|---|---|---|---|---|---|")
@@ -659,24 +695,25 @@ def results_md(summary) -> str:
                  "width; the exact (Clopper–Pearson) column is the honest one there._\n")
         n_art = sum(o.get("served_mismatch_artifact", 0) for o in mc["overall"].values())
         n_gen = sum(o.get("served_mismatch_genuine", 0) for o in mc["overall"].values())
+        n_unv = sum(o.get("n_unverified", 0) for o in mc["overall"].values())
         n_fail = sum(o.get("n_call_failed", 0) for o in mc["overall"].values())
         L.append(f"**Provenance audit:** genuine served-model fallbacks={n_gen} "
-                 f"(excluded from scoring) · multi-key extraction artifacts={n_art} "
-                 f"(kept; primary model verified by pricing) · failed calls={n_fail} "
-                 f"(excluded).\n")
+                 f"(excluded from scoring) · multi-key attribution artifacts={n_art} "
+                 f"(kept; primary model present in structured attribution) · "
+                 f"unverified echoes={n_unv} · failed calls={n_fail} (excluded).\n")
         ia = mc["item_analysis"]
         L.append(f"**Item analysis:** {ia['n_items']} items · mean difficulty p={ia['mean_difficulty_p']} · "
                  f"mean discrimination={ia['mean_discrimination']} "
-                 f"(defined for only {ia.get('n_items_with_discrimination', '?')} items — "
+                 f"(defined for only {ia.get('n_items_with_discrimination', '?')} items; "
                  f"the rest sit at the ceiling) · ceiling (p>.95)={ia['n_ceiling_gt_0.95']} · "
                  f"floor (p<.30)={ia['n_floor_lt_0.30']} · low-discrimination={ia['n_low_discrimination_lt_0.10']}\n")
         L.append("\n### Accuracy by dimension\n")
         models = _ordered_models(mc["overall"])
-        L.append("| Model | " + " | ".join(DIM_SHORT[d] for d in DIM_ORDER) + " |")
-        L.append("|---|" + "---|" * len(DIM_ORDER))
+        L.append("| Model | " + " | ".join(dim_short[d] for d in dim_order) + " |")
+        L.append("|---|" + "---|" * len(dim_order))
         for mid in models:
             row = [mc["overall"][mid]["label"]]
-            for d in DIM_ORDER:
+            for d in dim_order:
                 c = mc["by_dimension"].get(mid, {}).get(d)
                 row.append(f"{c['mean']:.2f}" if c and c["mean"] is not None else "–")
             L.append("| " + " | ".join(row) + " |")
@@ -746,14 +783,19 @@ def _inline_md(escaped: str) -> str:
     return txt
 
 
-def html(summary, figs: list[str] | None = None) -> str:
-    md = results_md(summary)
-    # Embed only figures this invocation regenerated — a PNG left on disk by
+def html(summary, figs: list[str] | None = None, *, pack: Pack | None = None,
+         fig_dir: Path | None = None) -> str:
+    p = _resolve_pack(pack)
+    fdir = fig_dir or _fig_dir(p)
+    title = p.report_title
+    blurb = p.report_blurb
+    md = results_md(summary, pack=p)
+    # Embed only figures this invocation regenerated - a PNG left on disk by
     # an earlier run may not match this summary.
     figs = figs or []
     fig_html = "".join(
         f'<figure><img src="figures/{f}" alt="{f}"></figure>' for f in figs
-        if (FIG / f).exists())
+        if (fdir / f).exists())
     body_lines, in_table = [], False
     for raw in md.splitlines():
         ln = html_mod.escape(raw, quote=False)
@@ -788,17 +830,18 @@ def html(summary, figs: list[str] | None = None) -> str:
     body = "\n".join(body_lines)
     return f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{TITLE} Leaderboard</title>
+<title>{title} Leaderboard</title>
+<link rel="stylesheet" href="../assets/deseret-theme.css" />
 <style>
 :root{{
-  --paper:#f4ead6; --paper-2:#faf3e4; --paper-3:#efe1c6;
-  --ink:#2a2018; --ink-2:#5b4a37; --oxblood:#8a2f1e; --honey:#bd8228;
-  --rule:#d9c49b;
+  --paper:#f6efe0; --paper-2:#fffdf8; --paper-3:#efe5d0;
+  --ink:#241c15; --ink-2:#5b4d3e; --oxblood:#9b341d; --honey:#b4731e;
+  --rule:#dccba9;
   --serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,"URW Palladio L",Charter,Georgia,Cambria,serif;
   --mono:"SF Mono",ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;
 }}
-body{{font-family:var(--serif);max-width:62rem;margin:2.5rem auto;padding:0 1.2rem;
-color:var(--ink);background:var(--paper);line-height:1.6}}
+body{{margin:0;font-family:var(--serif);color:var(--ink);background:var(--paper);line-height:1.6}}
+.lb-wrap{{max-width:62rem;margin:2rem auto;padding:0 1.2rem 4rem}}
 h1{{font-weight:700;border-bottom:3px double var(--oxblood);padding-bottom:.3rem}}
 h2{{margin-top:2.4rem;color:var(--oxblood);font-weight:700}} h3{{color:var(--ink-2)}}
 a{{color:var(--oxblood)}}
@@ -810,12 +853,40 @@ code{{background:var(--paper-3);padding:.1rem .3rem;border-radius:4px;font-famil
 .banner{{background:var(--paper-2);border-left:4px solid var(--honey);padding:.8rem 1rem;border-radius:0 6px 6px 0}}
 hr{{border:0;border-top:1px solid var(--rule)}}
 </style></head><body>
-<div class="banner"><b>{TITLE}</b> — {BLURB}. Scores measure
+<nav class="site-topbar" aria-label="Primary site navigation">
+  <div class="site-topbar-inner">
+    <a class="site-brand" href="../index.html">
+      <svg class="site-brand-hive" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="6" fill="#efe5d0" stroke="#c4ae82" />
+  <g fill="#b4731e" stroke="#241c15" stroke-width="1.2">
+    <rect x="6" y="21.5" width="20" height="4.8" rx="2.4" />
+    <rect x="8" y="16.8" width="16" height="4.8" rx="2.4" />
+    <rect x="10" y="12.1" width="12" height="4.8" rx="2.4" />
+    <rect x="12" y="7.5" width="8" height="4.6" rx="2.3" />
+    <ellipse cx="16" cy="6.2" rx="3" ry="2.3" />
+  </g>
+</svg>
+      <span>{title}</span>
+      <span class="site-brand-des" title="Deseret (honeybee, Ether 2:3)">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span>
+    </a>
+    <div class="site-nav">
+      <a class="site-nav-link" href="../index.html">Master Essay</a>
+      <a class="site-nav-link is-current" href="../data.html">Pure Data &amp; Tables</a>
+      <a class="site-nav-link" href="../pitman/index.html">Pitman Shorthand</a>
+      <a class="site-nav-link is-accent" href="../mechinterp/neurons.html">Neuron Browser</a>
+      <a class="site-nav-link" href="explorer.html">Questions</a>
+      <a class="site-nav-link" href="https://github.com/DeseretBenchDev/DeseretBench">GitHub</a>
+    </div>
+  </div>
+</nav>
+<div class="lb-wrap">
+<div class="banner"><b>{title}</b>: {blurb}. Scores measure
 representation of the mainstream, official position (see DESIGN.md §2 for framing).</div>
 {fig_html}
 {body}
 <hr><p style="color:#888;font-size:.85rem">Generated by <code>deseretbench.report</code>.
 Framing, methodology, and limitations: see <code>DESIGN.md</code>. Data license CC BY-NC-SA 4.0.</p>
+</div>
 </body></html>"""
 
 
@@ -825,16 +896,23 @@ def main():
                     help="summary json; default <pack.results_dir>/summary.json "
                          "(results/summary.json for the LDS pack)")
     args = ap.parse_args()
-    summary_rel = args.summary or f"{_PACK.results_dir}/summary.json"
+    pack = active_pack()
+    reports = _reports_dir(pack)
+    fdir = _fig_dir(pack)
+    summary_rel = args.summary or f"{pack.results_dir}/summary.json"
     summary = json.loads((ROOT / summary_rel).read_text())
-    FIG.mkdir(parents=True, exist_ok=True)
+    fdir.mkdir(parents=True, exist_ok=True)
     figs = []
     if "mc" in summary:
-        radar(summary); difficulty_bars(summary); overall_ci(summary); generational(summary)
+        radar(summary, pack=pack, fig_dir=fdir)
+        difficulty_bars(summary, pack=pack, fig_dir=fdir)
+        overall_ci(summary, pack=pack, fig_dir=fdir)
+        generational(summary, pack=pack, fig_dir=fdir)
         figs += ["overall_ci.png", "radar_dimensions.png",
                  "difficulty_bars.png", "generational.png"]
     if summary.get("open"):
-        open_overall_ci(summary); open_generational(summary)
+        open_overall_ci(summary, pack=pack, fig_dir=fdir)
+        open_generational(summary, pack=pack, fig_dir=fdir)
         figs = ["open_overall_ci.png", "open_generational.png"] + figs
         gem = gemini_progression(summary)
         if gem:
@@ -846,9 +924,9 @@ def main():
             if sized:
                 lead.append(sized)
             figs = lead + figs
-    rd = _PACK.reports_dir
-    (REPORTS / "RESULTS.md").write_text(results_md(summary), encoding="utf-8")
-    (REPORTS / "leaderboard.html").write_text(html(summary, figs), encoding="utf-8")
+    rd = pack.reports_dir
+    (reports / "RESULTS.md").write_text(results_md(summary, pack=pack), encoding="utf-8")
+    (reports / "leaderboard.html").write_text(html(summary, figs, pack=pack, fig_dir=fdir), encoding="utf-8")
     print(f"wrote {rd}/RESULTS.md, {rd}/leaderboard.html, and "
           f"{len(figs)} figure(s): {', '.join(figs)}")
 

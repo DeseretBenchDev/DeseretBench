@@ -7,189 +7,18 @@
   }
 
   /* =========================================================================
-     CORE 1840s-1850s PITMAN PHONOGRAPHIC INVENTORY (Mirror of synth.py)
+     SINGLE CANONICAL PITMAN ENGINE (from generated pitman-spec.js)
      ========================================================================= */
-  const C60 = Math.cos(Math.PI / 3), S60 = Math.sin(Math.PI / 3);
-  const C30 = Math.cos(Math.PI / 6), S30 = Math.sin(Math.PI / 6);
-  const D45 = Math.SQRT1_2, SAG = 0.27;
-
-  const STROKE_INVENTORY = {
-    P:        { sym: "P",        kind: "straight",        weight: "light", dx:  C60, dy:  S60, bulge:  0.0,  dir: "down",   mate: "B" },
-    B:        { sym: "B",        kind: "straight",        weight: "heavy", dx:  C60, dy:  S60, bulge:  0.0,  dir: "down",   mate: "P" },
-    T:        { sym: "T",        kind: "straight",        weight: "light", dx:  0.0, dy:  1.0, bulge:  0.0,  dir: "down",   mate: "D" },
-    D:        { sym: "D",        kind: "straight",        weight: "heavy", dx:  0.0, dy:  1.0, bulge:  0.0,  dir: "down",   mate: "T" },
-    CH:       { sym: "CH",       kind: "straight",        weight: "light", dx: -C60, dy:  S60, bulge:  0.0,  dir: "down",   mate: "J" },
-    J:        { sym: "J",        kind: "straight",        weight: "heavy", dx: -C60, dy:  S60, bulge:  0.0,  dir: "down",   mate: "CH" },
-    K:        { sym: "K",        kind: "straight",        weight: "light", dx:  1.0, dy:  0.0, bulge:  0.0,  dir: "horiz",  mate: "G" },
-    G:        { sym: "G",        kind: "straight",        weight: "heavy", dx:  1.0, dy:  0.0, bulge:  0.0,  dir: "horiz",  mate: "K" },
-    F:        { sym: "F",        kind: "arc",             weight: "light", dx:  D45, dy:  D45, bulge:  SAG,  dir: "down",   mate: "V" },
-    V:        { sym: "V",        kind: "arc",             weight: "heavy", dx:  D45, dy:  D45, bulge:  SAG,  dir: "down",   mate: "F" },
-    TH:       { sym: "TH",       kind: "arc",             weight: "light", dx:  0.0, dy:  1.0, bulge:  SAG,  dir: "down",   mate: "DH" },
-    DH:       { sym: "DH",       kind: "arc",             weight: "heavy", dx:  0.0, dy:  1.0, bulge:  SAG,  dir: "down",   mate: "TH" },
-    S:        { sym: "S",        kind: "arc",             weight: "light", dx:  0.0, dy:  1.0, bulge: -SAG,  dir: "down",   mate: "Z" },
-    Z:        { sym: "Z",        kind: "arc",             weight: "heavy", dx:  0.0, dy:  1.0, bulge: -SAG,  dir: "down",   mate: "S" },
-    SH:       { sym: "SH",       kind: "arc",             weight: "light", dx: -D45, dy:  D45, bulge:  SAG,  dir: "down",   mate: "ZH" },
-    ZH:       { sym: "ZH",       kind: "arc",             weight: "heavy", dx: -D45, dy:  D45, bulge:  SAG,  dir: "down",   mate: "SH" },
-    M:        { sym: "M",        kind: "arc",             weight: "light", dx:  1.0, dy:  0.0, bulge: -SAG,  dir: "horiz",  mate: null },
-    N:        { sym: "N",        kind: "arc",             weight: "light", dx:  1.0, dy:  0.0, bulge:  SAG,  dir: "horiz",  mate: "NG" },
-    NG:       { sym: "NG",       kind: "arc",             weight: "heavy", dx:  1.0, dy:  0.0, bulge:  SAG,  dir: "horiz",  mate: "N" },
-    L:        { sym: "L",        kind: "arc",             weight: "light", dx:  D45, dy: -D45, bulge:  SAG,  dir: "up",     mate: null },
-    R_DOWN:   { sym: "R_DOWN",   kind: "arc",             weight: "light", dx:  D45, dy:  D45, bulge: -SAG,  dir: "down",   mate: null },
-    R_UP:     { sym: "R_UP",     kind: "straight",        weight: "light", dx:  C30, dy: -S30, bulge:  0.0,  dir: "up",     mate: null },
-    W:        { sym: "W",        kind: "hook_straight",   weight: "light", dx:  C30, dy: -S30, bulge: -0.14, dir: "up",     mate: null },
-    Y:        { sym: "Y",        kind: "hook_straight",   weight: "light", dx:  C30, dy: -S30, bulge:  0.14, dir: "up",     mate: null },
-    H:        { sym: "H",        kind: "circle_straight", weight: "light", dx:  C30, dy: -S30, bulge:  0.0,  dir: "up",     mate: null },
-    S_CIRCLE: { sym: "S_CIRCLE", kind: "circle",          weight: "light", dx:  0.0, dy:  0.0, bulge:  0.0,  dir: "attach", mate: null }
-  };
-
-  const LEXICON = {
-    the: [2, ["DH"]], of: [1, ["V"]], to: [3, ["T"]], in: [1, ["N"]], and: [1, ["N", "D"]],
-    a: [2, ["K"]], we: [1, ["W"]], they: [2, ["DH"]], them: [2, ["DH", "M"]],
-    this: [2, ["DH", "S_CIRCLE"]], that: [1, ["DH", "T"]], with: [1, ["W", "TH"]],
-    at: [1, ["T"]], on: [1, ["N"]], for: [2, ["F", "R_DOWN"]], by: [1, ["B"]],
-    from: [2, ["F", "R_DOWN", "M"]], is: [1, ["S_CIRCLE", "Z"]], was: [2, ["W", "Z"]],
-    shall: [2, ["SH"]], will: [1, ["L"]], have: [2, ["V"]], had: [3, ["D"]],
-    came: [2, ["K", "M"]], come: [2, ["K", "M"]], gave: [2, ["G", "V"]], give: [1, ["G", "V"]],
-    spoke: [2, ["S_CIRCLE", "P", "K"]], speak: [1, ["S_CIRCLE", "P", "K"]],
-    bring: [1, ["B", "R_UP", "NG"]], build: [3, ["B", "L", "D"]], walk: [1, ["W", "K"]],
-    stand: [1, ["S_CIRCLE", "T", "N", "D"]], judge: [2, ["J", "J"]], teach: [1, ["T", "CH"]],
-    vision: [1, ["V", "ZH", "N"]], measure: [2, ["M", "ZH", "R_DOWN"]],
-    people: [1, ["P", "P", "L"]], valley: [1, ["V", "L"]], faith: [2, ["F", "TH"]],
-    bread: [2, ["B", "R_UP", "D"]], water: [1, ["W", "T", "R_DOWN"]], camp: [1, ["K", "M", "P"]],
-    god: [1, ["G", "D"]], lord: [1, ["L", "R_DOWN", "D"]], peace: [1, ["P", "S_CIRCLE"]],
-    strength: [2, ["S_CIRCLE", "T", "R_UP", "NG", "TH"]], day: [2, ["D"]],
-    house: [3, ["H", "S_CIRCLE"]], mountains: [3, ["M", "N", "T", "N", "S_CIRCLE"]],
-    brother: [2, ["B", "R_UP", "DH", "R_DOWN"]], young: [2, ["Y", "NG"]],
-    saints: [2, ["S_CIRCLE", "N", "T", "S_CIRCLE"]], noon: [3, ["N", "N"]],
-    church: [2, ["CH", "R_DOWN", "CH"]], truth: [3, ["T", "R_UP", "TH"]],
-    zion: [1, ["Z", "N"]], earth: [2, ["R_DOWN", "TH"]], heaven: [2, ["H", "V", "N"]],
-    spirit: [1, ["S_CIRCLE", "P", "R_UP", "T"]], heart: [1, ["H", "R_DOWN", "T"]],
-    hand: [1, ["H", "N", "D"]], land: [1, ["L", "N", "D"]], song: [1, ["S_CIRCLE", "NG"]],
-    path: [1, ["P", "TH"]], voice: [1, ["V", "S_CIRCLE"]], joy: [1, ["J"]],
-    gold: [2, ["G", "L", "D"]], good: [3, ["G", "D"]], bad: [1, ["B", "D"]],
-    book: [3, ["B", "K"]], page: [2, ["P", "J"]], chief: [1, ["CH", "F"]],
-    bishop: [1, ["B", "SH", "P"]], zeal: [1, ["Z", "L"]],
-    deep: [3, ["D", "P"]], keep: [1, ["K", "P"]], food: [3, ["F", "D"]],
-    wood: [3, ["W", "D"]], youth: [3, ["Y", "TH"]], see: [1, ["S"]], say: [2, ["S"]]
-  };
-
-  function encodePhraseJS(phrase, posMode) {
-    const words = (phrase || "").trim().split(/\s+/).slice(0, 10);
-    const out = [];
-    for (const raw of words) {
-      const clean = raw.toLowerCase().replace(/[^a-z]/g, "");
-      if (!clean) continue;
-      let pos = 2, strokes = [];
-      if (LEXICON[clean]) {
-        pos = LEXICON[clean][0];
-        strokes = LEXICON[clean][1].slice();
-      } else {
-        for (const ch of clean) {
-          if ("ai".includes(ch)) { pos = 1; break; }
-          if ("eo".includes(ch)) { pos = 2; break; }
-          if ("u".includes(ch))  { pos = 3; break; }
-        }
-        const map = {
-          p: "P", b: "B", t: "T", d: "D", k: "K", c: "K", g: "G", f: "F", v: "V",
-          s: "S_CIRCLE", z: "Z", j: "J", m: "M", n: "N", l: "L", r: "R_UP",
-          w: "W", y: "Y", h: "H", q: "K", x: "K"
-        };
-        let i = 0;
-        while (i < clean.length) {
-          const dg = clean.slice(i, i + 2);
-          if (dg === "ch") { strokes.push("CH"); i += 2; }
-          else if (dg === "sh") { strokes.push("SH"); i += 2; }
-          else if (dg === "th") { strokes.push("TH"); i += 2; }
-          else if (dg === "ng") { strokes.push("NG"); i += 2; }
-          else if (dg === "zh") { strokes.push("ZH"); i += 2; }
-          else if (dg === "ph") { strokes.push("F"); i += 2; }
-          else {
-            const tok = map[clean[i]];
-            if (tok && strokes[strokes.length - 1] !== tok) strokes.push(tok);
-            i += 1;
-          }
-        }
-        if (!strokes.length) strokes = ["T"];
-      }
-      if (posMode === "2pos" && pos === 3) pos = 2;
-      out.push({ word: clean, pos, strokes });
-    }
-    if (!out.length) out.push({ word: "peace", pos: 1, strokes: ["P", "S_CIRCLE"] });
-    return out;
+  const ENGINE = window.PITMAN_ENGINE;
+  if (!ENGINE) {
+    throw new Error("pitman-spec.js must load before pitman-page.js");
   }
-
-  function sampleStrokePts(spec, sx, sy, scale, numPts) {
-    const n = numPts || 28;
-    if (spec.kind === "circle") {
-      const r = 0.145 * scale;
-      const cx = sx + r * 0.75, cy = sy - r * 0.75;
-      const pts = [];
-      for (let k = 0; k <= n; k++) {
-        const th = 2 * Math.PI * k / n;
-        pts.push([cx + r * Math.cos(th), cy + r * Math.sin(th)]);
-      }
-      return { pts, end: [sx + 0.18 * scale, sy] };
-    }
-    const dx = spec.dx * scale, dy = spec.dy * scale;
-    const ex = sx + dx, ey = sy + dy;
-    const len = Math.hypot(dx, dy) + 1e-9;
-    const nx = -dy / len, ny = dx / len;
-    const pts = [];
-    if (spec.kind === "hook_straight") {
-      const hr = 0.13 * scale, sign = spec.bulge >= 0 ? 1 : -1;
-      const hx = sx + sign * nx * hr, hy = sy + sign * ny * hr;
-      for (let k = 0; k < 9; k++) {
-        const ang = Math.PI * (1 - k / 8);
-        pts.push([
-          hx - sign * nx * hr * Math.cos(ang) - (dx / len) * hr * Math.sin(ang),
-          hy - sign * ny * hr * Math.cos(ang) - (dy / len) * hr * Math.sin(ang)
-        ]);
-      }
-      for (let k = 1; k <= n; k++) pts.push([sx + dx * (k / n), sy + dy * (k / n)]);
-      return { pts, end: [ex, ey] };
-    }
-    if (spec.kind === "circle_straight") {
-      const r = 0.135 * scale, cx = sx - nx * r, cy = sy - ny * r;
-      for (let k = 0; k < 15; k++) {
-        const th = 2 * Math.PI * k / 14;
-        pts.push([cx + r * Math.cos(th), cy + r * Math.sin(th)]);
-      }
-      for (let k = 1; k <= n; k++) pts.push([sx + dx * (k / n), sy + dy * (k / n)]);
-      return { pts, end: [ex, ey] };
-    }
-    const mx = 0.5 * (sx + ex) + spec.bulge * scale * nx * 2.0;
-    const my = 0.5 * (sy + ey) + spec.bulge * scale * ny * 2.0;
-    for (let k = 0; k <= n; k++) {
-      const t = k / n, omt = 1 - t;
-      pts.push([
-        omt * omt * sx + 2 * omt * t * mx + t * t * ex,
-        omt * omt * sy + 2 * omt * t * my + t * t * ey
-      ]);
-    }
-    return { pts, end: [ex, ey] };
-  }
-
-  function initialAnchorY(strokes, pos, baseY, scale) {
-    let first = STROKE_INVENTORY[strokes[0]];
-    for (const sym of strokes) {
-      if (sym !== "S_CIRCLE") { first = STROKE_INVENTORY[sym]; break; }
-    }
-    if (first.dir === "horiz") {
-      if (pos === 1) return baseY - 0.72 * scale;
-      if (pos === 2) return baseY - 0.04 * scale;
-      return baseY + 0.52 * scale;
-    }
-    if (first.dir === "down") {
-      const dy = first.dy * scale;
-      if (pos === 1) return baseY - dy - 0.40 * scale;
-      if (pos === 2) return baseY - dy;
-      return baseY - 0.45 * dy;
-    }
-    const dy = first.dy * scale;
-    if (pos === 1) return baseY - 0.42 * scale;
-    if (pos === 2) return baseY;
-    return baseY - 0.52 * dy;
-  }
+  const STROKE_INVENTORY = ENGINE.STROKE_INVENTORY;
+  const LEXICON = ENGINE.LEXICON;
+  const LATTICE_DATA = ENGINE.LATTICE_DATA;
+  const encodePhraseJS = ENGINE.encodePhrase;
+  const sampleStrokePts = ENGINE.sampleStrokePts;
+  const initialAnchorY = ENGINE.initialAnchorY;
 
   /* Exact O(HW) Felzenszwalb-Huttenlocher 2D EDT in JS */
   function edt1d(f, n, v, z, out) {
@@ -835,76 +664,8 @@
   })();
 
   /* =========================================================================
-     CANVAS 2: 2-STAGE PIPELINE FLOW & AMBIGUITY LATTICE
+     CANVAS 2: 2-STAGE PIPELINE FLOW & AMBIGUITY LATTICE (backed by pitman-spec.js)
      ========================================================================= */
-  const LATTICE_DATA = {
-    PT: {
-      pos: 1, strokes: ["P", "T"], altStrokes: ["B", "D"],
-      label: "Above line · P-T", altLabel: "Heavy pair · B-D",
-      candidates: [
-        { word: "part",   fromAlt: false, priors: { sermon: 0.44, trial: 0.36, diary: 0.40 } },
-        { word: "pit",    fromAlt: false, priors: { sermon: 0.14, trial: 0.08, diary: 0.16 } },
-        { word: "pat",    fromAlt: false, priors: { sermon: 0.06, trial: 0.09, diary: 0.12 } },
-        { word: "put",    fromAlt: false, priors: { sermon: 0.28, trial: 0.35, diary: 0.25 } },
-        { word: "body",   fromAlt: true,  priors: { sermon: 0.22, trial: 0.46, diary: 0.18 } }
-      ]
-    },
-    BR: {
-      pos: 2, strokes: ["B", "R_UP"], altStrokes: ["P", "R_UP"],
-      label: "On line · B-R", altLabel: "Light pair · P-R",
-      candidates: [
-        { word: "bear",    fromAlt: false, priors: { sermon: 0.46, trial: 0.28, diary: 0.34 } },
-        { word: "brother", fromAlt: false, priors: { sermon: 0.36, trial: 0.16, diary: 0.38 } },
-        { word: "bar",     fromAlt: false, priors: { sermon: 0.05, trial: 0.42, diary: 0.07 } },
-        { word: "bore",    fromAlt: false, priors: { sermon: 0.10, trial: 0.12, diary: 0.18 } },
-        { word: "prayer",  fromAlt: true,  priors: { sermon: 0.52, trial: 0.10, diary: 0.44 } }
-      ]
-    },
-    GD: {
-      pos: 1, strokes: ["G", "D"], altStrokes: ["K", "T"],
-      label: "Above line · G-D", altLabel: "Below line · G-D",
-      candidates: [
-        { word: "God",   fromAlt: false, priors: { sermon: 0.78, trial: 0.26, diary: 0.52 } },
-        { word: "guide", fromAlt: false, priors: { sermon: 0.11, trial: 0.12, diary: 0.24 } },
-        { word: "guard", fromAlt: false, priors: { sermon: 0.06, trial: 0.54, diary: 0.14 } },
-        { word: "good",  fromAlt: true,  priors: { sermon: 0.38, trial: 0.24, diary: 0.42 } },
-        { word: "court", fromAlt: true,  priors: { sermon: 0.06, trial: 0.56, diary: 0.05 } }
-      ]
-    },
-    KM: {
-      pos: 2, strokes: ["K", "M"], altStrokes: ["G", "M"],
-      label: "On line · K-M", altLabel: "Above line · K-M",
-      candidates: [
-        { word: "came", fromAlt: false, priors: { sermon: 0.38, trial: 0.54, diary: 0.56 } },
-        { word: "come", fromAlt: false, priors: { sermon: 0.52, trial: 0.28, diary: 0.26 } },
-        { word: "comb", fromAlt: false, priors: { sermon: 0.02, trial: 0.02, diary: 0.05 } },
-        { word: "camp", fromAlt: true,  priors: { sermon: 0.14, trial: 0.16, diary: 0.58 } },
-        { word: "game", fromAlt: true,  priors: { sermon: 0.04, trial: 0.08, diary: 0.14 } }
-      ]
-    },
-    PL: {
-      pos: 1, strokes: ["P", "L"], altStrokes: ["B", "L"],
-      label: "Above line · P-L", altLabel: "Heavy pair · B-L",
-      candidates: [
-        { word: "people", fromAlt: false, priors: { sermon: 0.68, trial: 0.48, diary: 0.44 } },
-        { word: "apply",  fromAlt: false, priors: { sermon: 0.14, trial: 0.22, diary: 0.12 } },
-        { word: "pillar", fromAlt: false, priors: { sermon: 0.12, trial: 0.05, diary: 0.10 } },
-        { word: "pile",   fromAlt: false, priors: { sermon: 0.04, trial: 0.09, diary: 0.22 } },
-        { word: "ball",   fromAlt: true,  priors: { sermon: 0.06, trial: 0.62, diary: 0.18 } }
-      ]
-    },
-    FTH: {
-      pos: 2, strokes: ["F", "TH"], altStrokes: ["V", "DH"],
-      label: "On line · F-TH", altLabel: "Heavy pair · V-DH",
-      candidates: [
-        { word: "faith",  fromAlt: false, priors: { sermon: 0.74, trial: 0.22, diary: 0.54 } },
-        { word: "fifth",  fromAlt: false, priors: { sermon: 0.06, trial: 0.34, diary: 0.18 } },
-        { word: "father", fromAlt: false, priors: { sermon: 0.16, trial: 0.38, diary: 0.24 } },
-        { word: "forth",  fromAlt: false, priors: { sermon: 0.08, trial: 0.12, diary: 0.10 } },
-        { word: "vow",    fromAlt: true,  priors: { sermon: 0.24, trial: 0.14, diary: 0.12 } }
-      ]
-    }
-  };
 
   (function initLatticeToy() {
     const root = document.getElementById("toy-lattice");

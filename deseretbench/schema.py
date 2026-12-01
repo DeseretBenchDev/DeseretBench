@@ -27,17 +27,61 @@ def slugify(s: str) -> str:
 def content_hash_id(item: dict) -> str:
     """Deterministic short id from semantic content.
 
-    Stable across authoring reruns of the SAME content. Note: position
-    balancing reorders `choices` while keeping the original question_id (the
-    item is the same question), so ids on the shipped balanced set do NOT
-    recompute from current content — they are provenance ids, not checksums.
+    For MC items, choices are sorted before hashing so the item's semantic ID
+    stays strictly invariant under choice permutation / position balancing.
     """
     if item.get("format") == "mc":
-        basis = item["question"] + "||" + "|".join(item["choices"])
+        basis = item["question"] + "||" + "|".join(sorted(item["choices"]))
     else:
         basis = item["prompt"]
     h = hashlib.sha256(basis.encode("utf-8")).hexdigest()[:10]
     return f"{item['dimension']}_{item['difficulty']}_{h}"
+
+
+def render_permuted_choices(
+    item: dict, seed: int | None = None
+) -> tuple[list[str], int, list[int]]:
+    """Return `(choices, answer_index, order)` for MC presentation.
+
+    When `seed` is None, returns the item's stored order unchanged. When `seed`
+    is an int, deterministically permutes options at prompt-render time using a
+    per-item RNG seeded from `(seed, question_id_or_hash)` without mutating the
+    canonical question file on disk. `order[new_slot]` is the original index of
+    the option placed at `new_slot`.
+    """
+    choices = list(item["choices"])
+    n = len(choices)
+    ai = int(item["answer_index"])
+    if seed is None:
+        return choices, ai, list(range(n))
+
+    import random
+    key = item.get("question_id") or content_hash_id(item)
+    digest = hashlib.sha256(f"{seed}:{key}".encode("utf-8")).digest()
+    rng = random.Random(int.from_bytes(digest[:8], "big"))
+
+    # Canonicalize distractor ordering by text before shuffling so the result
+    # is invariant to the input file's option order.
+    indexed_distractors = sorted(
+        [(i, c) for i, c in enumerate(choices) if i != ai],
+        key=lambda pair: pair[1],
+    )
+    rng.shuffle(indexed_distractors)
+    target = rng.randrange(n)
+
+    order = [0] * n
+    new_choices = [""] * n
+    order[target] = ai
+    new_choices[target] = choices[ai]
+    di = 0
+    for slot in range(n):
+        if slot == target:
+            continue
+        orig_i, text = indexed_distractors[di]
+        order[slot] = orig_i
+        new_choices[slot] = text
+        di += 1
+    return new_choices, target, order
 
 
 def validate_mc_item(d: dict, *, pack=None) -> list[str]:

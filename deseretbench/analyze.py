@@ -20,10 +20,9 @@ from pathlib import Path
 import yaml
 
 from .schema import load_jsonl
-from .runner import _served_matches
+from .runner import verify_served
 from . import stats as stx
-from .judge import DIMENSIONS as JUDGE_DIMS
-from .packs import active_pack
+from .packs import Pack, active_pack
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -37,48 +36,51 @@ def _attach_holm(pairwise: list[dict], alpha: float = 0.05):
         pw["significant_holm"] = ph < alpha
 
 
-def _classify_served_mismatch(mrecs: list[dict], mid: str) -> tuple[list[dict], int, int]:
-    """Split a model's records into (scoreable, n_artifact, n_genuine).
+def _classify_served_mismatch(
+    mrecs: list[dict], mid: str, backend: str = "claude_cli"
+) -> tuple[list[dict], int, int, int]:
+    """Split a model's records into (scoreable, n_artifact, n_genuine, n_unverified).
 
-    A served_mismatch record is either a multi-key modelUsage extraction
-    artifact (the primary call WAS the requested model — evidenced by
-    requested-model pricing and/or a recorded served_all) or a genuine silent
-    fallback (served AND priced as a different model). Artifacts stay in
-    scoring under the requested model; genuine fallbacks are excluded — their
-    text is another model's output.
+    Uses per-backend structured provenance verification (`runner.verify_served`)
+    instead of USD cost-ratio heuristics:
+      - ``verified``: kept as clean verified record.
+      - ``unverified``: kept as scoreable, counted in ``n_unverified`` so
+        missing provider echoes never masquerade as verified.
+      - ``mismatched``: kept ONLY if structured ``served_all`` explicitly
+        includes the requested model (multi-key CLI helper telemetry artifact);
+        otherwise excluded as a genuine silent fallback.
     """
     ok = [r for r in mrecs if r.get("call_ok", True)]
-    clean, mism = [], []
+    keep: list[dict] = []
+    n_art = 0
+    n_gen = 0
+    n_unv = 0
     for r in ok:
-        # same alias<->dated-snapshot tolerance as the runner's live guard
-        if _served_matches(mid, r.get("model_served")):
-            clean.append(r)
-        else:
-            mism.append(r)
-    if not mism:
-        return ok, 0, 0
-    clean_costs = sorted(r.get("cost_usd", 0.0) or 0.0 for r in clean)
-    median = clean_costs[len(clean_costs) // 2] if clean_costs else 0.0
-    if median <= 0:
-        # no cost evidence to distinguish artifact from fallback: classify all
-        # mismatches as genuine (excluded) and say so loudly, rather than
-        # silently guessing either way
-        print(f"WARNING: {mid}: {len(mism)} served-mismatch record(s) and no "
-              f"clean-cost baseline — excluding all of them from scoring.")
-        return list(clean), 0, len(mism)
-    keep, n_art, n_gen = list(clean), 0, 0
-    for r in mism:
-        # served_all counts as artifact evidence only if the requested model
-        # actually appears among the reported serving models
-        sa = r.get("served_all") or ""
-        in_served_all = any(_served_matches(mid, k) for k in sa.split(",") if k)
-        is_artifact = in_served_all or (r.get("cost_usd", 0.0) or 0.0) / median > 0.5
-        if is_artifact:
+        rec_backend = r.get("backend") or backend
+        status = verify_served(
+            rec_backend,
+            mid,
+            r.get("model_served"),
+            provider_model=r.get("provider_model"),
+        )
+        if status == "verified":
             keep.append(r)
-            n_art += 1
+        elif status == "unverified":
+            keep.append(r)
+            n_unv += 1
         else:
-            n_gen += 1
-    return keep, n_art, n_gen
+            sa = r.get("served_all") or ""
+            in_served_all = any(
+                verify_served(rec_backend, mid, k.strip()) == "verified"
+                for k in sa.split(",")
+                if k.strip()
+            )
+            if in_served_all:
+                keep.append(r)
+                n_art += 1
+            else:
+                n_gen += 1
+    return keep, n_art, n_gen, n_unv
 
 
 def require_neutral(recs: list[dict], path) -> None:
@@ -126,12 +128,15 @@ def analyze_mc(path: Path, cohort, seed, n_boot, ci):
               f"configs/models.yaml — excluded from analysis: {unknown_models}")
     model_ids = [m["id"] for m in cohort if any(r["model"] == m["id"] for r in recs)]
 
+    backends = {m["id"]: m.get("backend") or "claude_cli" for m in cohort}
     overall, by_dim, by_diff, by_axis = {}, {}, {}, {}
     per_item_for_pairwise, meta = {}, {}
     all_scoreable = []  # same exclusions everywhere, incl. item analysis
     for mid in model_ids:
         mrecs = [r for r in recs if r["model"] == mid]
-        scoreable, n_art, n_gen = _classify_served_mismatch(mrecs, mid)
+        scoreable, n_art, n_gen, n_unv = _classify_served_mismatch(
+            mrecs, mid, backend=backends.get(mid, "claude_cli")
+        )
         all_scoreable.extend(scoreable)
         n_failed = sum(1 for r in mrecs if not r.get("call_ok", True))
 
@@ -159,6 +164,8 @@ def analyze_mc(path: Path, cohort, seed, n_boot, ci):
                         "mean_within_item_sd": round(rv["mean_within_item_sd"], 4),
                         "served_mismatch_artifact": n_art,
                         "served_mismatch_genuine": n_gen,
+                        "n_unverified": n_unv,
+                        "provenance_verified": (n_gen == 0 and n_unv == 0),
                         "n_call_failed": n_failed, "n_calls": len(mrecs)}
 
         def grouped(keyidx):
@@ -225,9 +232,19 @@ def analyze_mc(path: Path, cohort, seed, n_boot, ci):
             "n_records": len(recs)}
 
 
-def analyze_open(scores_path: Path, judge_raw_path: Path, cohort, seed, n_boot, ci):
+def analyze_open(
+    scores_path: Path,
+    judge_raw_path: Path,
+    cohort,
+    seed,
+    n_boot,
+    ci,
+    *,
+    pack: Pack | None = None,
+):
     if not scores_path.exists():
         return None
+    judge_dims = list((pack or active_pack()).judge_dimensions)
     recs = load_jsonl(scores_path)
     require_neutral(recs, scores_path)
     labels = {m["id"]: m["label"] for m in cohort}
@@ -262,6 +279,8 @@ def analyze_open(scores_path: Path, judge_raw_path: Path, cohort, seed, n_boot, 
         n_missing = sum(1 for r in mrecs if r["composite_100"] is None)
         cov = [r["must_include_coverage"] for r in mrecs if r["must_include_coverage"] is not None]
         viol = [r["mean_should_not_violations"] for r in mrecs if r["mean_should_not_violations"] is not None]
+        spreads = [r["lab_spread"] for r in mrecs if r.get("lab_spread") is not None]
+        labs_seen = sorted({lab for r in mrecs for lab in (r.get("labs") or [])})
         overall[mid] = {"label": labels[mid], "tier": tiers[mid],
                         "generation": generations.get(mid), **ctx.get(mid, {}), **ci_o,
                         "mean_within_item_sd": (round(rv["mean_within_item_sd"], 2)
@@ -271,6 +290,11 @@ def analyze_open(scores_path: Path, judge_raw_path: Path, cohort, seed, n_boot, 
                         "n_unscored_records": n_missing,
                         "mean_must_include_coverage": round(sum(cov) / len(cov), 4) if cov else None,
                         "mean_should_not_violations": round(sum(viol) / len(viol), 4) if viol else None}
+        if labs_seen:
+            overall[mid]["judge_labs"] = labs_seen
+            overall[mid]["mean_lab_spread"] = (
+                round(sum(spreads) / len(spreads), 3) if spreads else None
+            )
         # By-dimension over per-item means — same sampling unit as the overall
         # CI. Bootstrapping raw run-records would treat the 3 correlated runs
         # of one item as independent (pseudo-replication -> too-narrow CIs).
@@ -315,22 +339,27 @@ def analyze_open(scores_path: Path, judge_raw_path: Path, cohort, seed, n_boot, 
     irr = None
     if judge_raw_path.exists():
         jr = load_jsonl(judge_raw_path)
-        # primary-judge verdicts only (crosscheck rows are sensitivity data)
-        jr = [r for r in jr if r.get("judge_role", "primary") == "primary"]
+        # primary or multi_panel judge verdicts (crosscheck rows are sensitivity data)
+        jr = [r for r in jr if r.get("judge_role", "primary") in ("primary", "multi_panel")]
         units = defaultdict(dict)      # key -> {persona: composite}
-        dim_units = {d: defaultdict(dict) for d in JUDGE_DIMS}
+        dim_units = {d: defaultdict(dict) for d in judge_dims}
         personas = set()
         for r in jr:
             sc = r.get("scores")
             if not sc:
                 continue
-            vals = [sc.get(d) for d in JUDGE_DIMS if isinstance(sc.get(d), (int, float))]
-            if len(vals) == len(JUDGE_DIMS):
+            vals = [sc.get(d) for d in judge_dims if isinstance(sc.get(d), (int, float))]
+            if len(vals) == len(judge_dims):
                 key = (r["model"], r["question_id"], r["run_index"])
-                units[key][r["persona"]] = sum(vals) / len(vals)
-                for d in JUDGE_DIMS:
-                    dim_units[d][key][r["persona"]] = float(sc[d])
-                personas.add(r["persona"])
+                rater = (
+                    f"{r['judge_model']}:{r['persona']}"
+                    if r.get("judge_role") == "multi_panel"
+                    else r["persona"]
+                )
+                units[key][rater] = sum(vals) / len(vals)
+                for d in judge_dims:
+                    dim_units[d][key][rater] = float(sc[d])
+                personas.add(rater)
         personas = sorted(personas)
         if len(personas) >= 2 and units:
             def alpha_of(u):
@@ -338,7 +367,7 @@ def analyze_open(scores_path: Path, judge_raw_path: Path, cohort, seed, n_boot, 
                 matrix = [[u[k].get(p) for k in ukeys] for p in personas]
                 a = stx.krippendorff_alpha_interval(matrix)
                 return round(a, 4) if a is not None else None
-            per_dim = {d: alpha_of(dim_units[d]) for d in JUDGE_DIMS}
+            per_dim = {d: alpha_of(dim_units[d]) for d in judge_dims}
             defined = [v for v in per_dim.values() if v is not None]
             irr = {"krippendorff_alpha": alpha_of(units),
                    "per_dimension_alpha": per_dim,

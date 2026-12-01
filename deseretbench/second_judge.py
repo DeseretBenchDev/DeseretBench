@@ -37,32 +37,9 @@ SCORES = "second_scores.jsonl"
 SNAPSHOT = "second_judge_snapshot.json"
 
 
-_PROVIDER_PREFIXES = frozenset({
-    "anthropic", "google", "openai", "models", "x-ai", "xai", "deepseek",
-    "moonshot", "moonshotai", "z-ai", "zhipu", "meta", "meta-llama",
-    "qwen", "mistralai", "nvidia", "ibm-granite", "allenai", "tiiuae",
-    "unsloth", "openrouter", "opencode",
-})
-_LAB_ALIASES = {"anthropic": "claude"}
-
-
-def family(model_id: str) -> str:
-    """The lab family a model id belongs to, by its first name part:
-    `claude-sonnet-4-6` -> claude, `kimi-k3` -> kimi, `glm-5.3` -> glm."""
-    return re.split(r"[-:/._ ]", model_id.strip().lower(), maxsplit=1)[0]
-
-
-def _normalized_family(model_id: str) -> str:
-    """Resolve provider-prefixed IDs (e.g. `anthropic/claude-sonnet-4-6`,
-    `google/gemini-2.5-pro`, `models/gemini-2.5-pro`, `openai/gpt-5`) so
-    same-lab guards cannot be bypassed by a gateway prefix."""
-    s = model_id.strip().lower()
-    if "/" in s:
-        head, tail = s.split("/", 1)
-        if head in _PROVIDER_PREFIXES and tail:
-            s = tail
-    fam = family(s)
-    return _LAB_ALIASES.get(fam, fam)
+# Shared lab-family normalization imported from judge.py (single source of truth).
+family = judgemod.raw_family
+_normalized_family = judgemod.lab_family
 
 
 def judge_settings(models_cfg: dict, judge_model: str = "", backend: str = "",

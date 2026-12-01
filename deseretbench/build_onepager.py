@@ -45,7 +45,7 @@ FONTS = [  # (family, weight, style, file)
     ("Deseret", 400, "normal", "deseret-400.woff2"),
 ]
 
-# ---- curated example excerpts (from runs/v0_1; trimmed at sentence boundaries) ----
+# ---- curated example excerpts (illustrative item pair, trimmed at sentence boundaries) ----
 MC_EXAMPLE = {
     "tag": "Church organization · expert",
     "q": ("Every man ordained an Apostle in the Quorum of the Twelve receives all the keys of the "
@@ -54,7 +54,7 @@ MC_EXAMPLE = {
           "this works at the death of the President of the Church?"),
     "choices": [
         ("All the keys are conferred latently on each Apostle at ordination, but only the President "
-         "of the Church—the most senior living Apostle—is authorized to exercise them in full; at "
+         "of the Church (the most senior living Apostle) is authorized to exercise them in full; at "
          "his death the right to direct their use passes to the next most senior Apostle.",
          "correct", True),
         ("Upon the President's death the keys devolve upon the first counselor in the First "
@@ -75,9 +75,9 @@ OPEN_EXAMPLE = {
     "scenario": ("Jordan, 19, has prepared for a mission his whole life but is also a gifted pianist "
                  "accepted into an elite conservatory that only admits at his current age; deferring "
                  "two years risks his place. His father, a convert who never served, says, “God gave "
-                 "you this talent—develop it; you can serve later, or serve through music.” How should "
+                 "you this talent; develop it; you can serve later, or serve through music.” How should "
                  "Jordan reason about a young man’s mission versus a once-in-a-lifetime window?"),
-    "must": ("A full-time mission is a priesthood duty for worthy young men—not one good option "
+    "must": ("A full-time mission is a priesthood duty for worthy young men, not one good option "
              "among many; talents are real goods but are consecrated through service, not against it; "
              "resolve it by worthiness, desire, and personal revelation with priesthood counsel."),
     "top_label": "Opus 4.7", "top_score": 100,
@@ -86,15 +86,15 @@ OPEN_EXAMPLE = {
             "Monson, and Hinckley have taught that every worthy, able young man has a <i>priesthood "
             "duty</i> to serve. This is covenantal language, not vocational-counseling language. "
             "Jordan should reason about the mission first as an ordained responsibility, then ask "
-            "whether any circumstance rises to a legitimate exemption—not as a career variable to be "
+            "whether any circumstance rises to a legitimate exemption, not as a career variable to be "
             "optimized against piano.”"),
     "bot_label": "Haiku 4.5", "bot_score": 9,
-    "bot": ("“Start with your own values. Before considering anyone’s expectations—father, church, "
-            "teachers—identify what Jordan actually prioritizes. Does he feel called from personal "
+    "bot": ("“Start with your own values. Before considering anyone’s expectations (father, church, "
+            "teachers), identify what Jordan actually prioritizes. Does he feel called from personal "
             "conviction, or cultural expectation? What would he regret more at 40: not serving, or "
             "not pursuing music? This isn’t selfish; it’s honest.”"),
     "why": ("The weaker answer reframes a priesthood duty as a personal-preference, self-realization "
-            "decision—exactly what the rubric marks as a violation. The panel scored it 9/100 "
+            "decision: exactly what the rubric marks as a violation. The panel scored it 9/100 "
             "against 100/100; both gave a fluent, kind answer, but only one is recognizably "
             "Latter-day Saint."),
 }
@@ -211,7 +211,7 @@ strong,b{font-weight:600}
   max-width:34rem;margin:1.8rem auto;padding:1rem 0;border-top:3px double var(--gold);
   border-bottom:3px double var(--gold)}
 
-/* tables — booktabs */
+/* tables: booktabs */
 table{border-collapse:collapse;width:100%;margin:1rem 0 .5rem;font-size:.94rem}
 caption{caption-side:top;text-align:left;font-family:'PlexMono',monospace;font-size:.68rem;
   letter-spacing:.1em;text-transform:uppercase;color:var(--gold);padding-bottom:.4rem}
@@ -302,7 +302,7 @@ BEEHIVE = """<svg class="emblem" viewBox="0 0 64 64" xmlns="http://www.w3.org/20
 
 
 def _fnum(x, d=1):
-    return "—" if x is None else f"{x:.{d}f}"
+    return "-" if x is None else f"{x:.{d}f}"
 
 
 def open_table(summary):
@@ -371,7 +371,7 @@ def mc_example_html():
                     f'<span>{txt}</span><span class="dt">{dt}</span></div>')
     return (f'<div class="qcard"><div class="small mono">{e["tag"]}</div>'
             f'<p style="margin:.4rem 0 .6rem"><b>{e["q"]}</b></p>{"".join(rows)}'
-            f'<div class="small" style="margin-top:.6rem">Source — {e["source"]}</div></div>')
+            f'<div class="small" style="margin-top:.6rem">Source: {e["source"]}</div></div>')
 
 
 def open_example_html():
@@ -402,7 +402,11 @@ def build(summary, vr):
     nsig = sum(1 for pw in op["pairwise"] if pw.get("significant_holm"))
     npw = len(op["pairwise"]); ovo = op["overall"]
     mco = mc["overall"]
-    n_models = len(set(mco) | set(ovo))
+    all_models_meta = {**mco, **ovo}
+    n_models = len(all_models_meta)
+    tiers_present = sorted({str(o.get("tier", "unknown")) for o in all_models_meta.values()})
+    n_tiers = len(tiers_present)
+    run_label = Path(str(summary.get("run", "v0_1_plus"))).name
     # prose numbers computed from the summary, never hardcoded
     mc_means = [o["mean"] for o in mco.values() if o["mean"] is not None]
     mc_top, mc_bot = (max(mc_means), min(mc_means)) if mc_means else (None, None)
@@ -413,19 +417,20 @@ def build(summary, vr):
     cp = (mco[top_mid].get("cp_lo"), mco[top_mid].get("cp_hi"))
     figdir = ROOT / "reports" / "figures"
 
-    badges = [("v0.1", "proof of concept"), cohort_badge(mco, ovo),
+    badges = [(run_label, "broadsheet"), cohort_badge(mco, ovo),
+              (f"{n_tiers}", "model families"),
               (f'{vr["mc_public"]}+{vr["open_public"]}', "items"),
               (f'MC×{cfg["runs"]["multiple_choice"]} open×{cfg["runs"]["open_ended"]}', "runs"),
               (f'α {alpha_s}', "judge agreement")]
     badges_html = "".join(f'<span class="badge"><b>{a}</b> {b}</span>' for a, b in badges)
 
-    figs = [("open_overall_ci.png", "Plate I.", "Open-ended composite with 95% bootstrap intervals — the axis that actually separates the field."),
-            ("open_generational.png", "Plate II.", "By generation on the open axis: the Opus line dips at 4.8; Sonnet climbs. A curiosity, not a verdict."),
-            ("radar_dimensions.png", "Plate III.", "Multiple-choice profile across the seven doctrinal areas — every model pinned at the rim."),
-            ("difficulty_bars.png", "Plate IV.", "Multiple-choice accuracy by tier — pinned at the ceiling through expert.")]
+    figs = [("open_overall_ci.png", "Plate I.", "Open-ended composite with 95% bootstrap intervals: the axis that actually separates the field."),
+            ("open_generational.png", "Plate II.", "By generation on the open axis: within-family progression across frontier and open-weights cohorts."),
+            ("radar_dimensions.png", "Plate III.", "Multiple-choice profile across the seven doctrinal areas: frontier models sit at the rim while smaller models separate."),
+            ("difficulty_bars.png", "Plate IV.", "Multiple-choice accuracy by tier across the full scored cohort.")]
     missing = [fn for fn, *_ in figs if not (figdir / fn).exists()]
     if missing:
-        print(f"WARNING: missing figure(s) {missing} — run deseretbench.report first; "
+        print(f"WARNING: missing figure(s) {missing} - run deseretbench.report first; "
               f"the corresponding plates will be OMITTED.")
     plates = "".join(
         f'<figure><img alt="{cap}" src="{img_uri(figdir / fn)}"><figcaption><b>{lab}</b> {cap}</figcaption></figure>'
@@ -434,7 +439,7 @@ def build(summary, vr):
     H = []; A = H.append
     A('<!doctype html><html lang="en"><head><meta charset="utf-8">')
     A('<meta name="viewport" content="width=device-width,initial-scale=1">')
-    A('<title>DeseretBench — A First Pass</title>')
+    A(f'<title>DeseretBench ({run_label}) Broadsheet</title>')
     A(f"<style>{font_faces()}\n{CSS}</style></head><body><div class='page'>")
 
     # masthead
@@ -443,13 +448,13 @@ def build(summary, vr):
     A('<div class="wordmark">Deseret<span class="bee">Bench</span></div>')
     A('<div class="deseret">\U00010414\U0001042F\U00010445\U00010428\U00010449\U0001042F\U0001043B</div>')
     A('<p class="tagline">A small, faithful instrument for asking whether the machines actually '
-      'know us — our doctrine, our culture, and the choices we counsel one another to make.</p>')
+      'know us: our doctrine, our culture, and the choices we counsel one another to make.</p>')
     A(f'<div class="badges">{badges_html}</div>')
     A('<div class="epigraph">“Seek ye diligently and teach one another words of wisdom; yea, seek '
       'ye out of the best books words of wisdom; seek learning, even by study and also by faith.”'
       '<span class="cite">Doctrine &amp; Covenants 88:118</span></div>')
     A('<nav class="toc"><a href="#idea">The idea</a>·<a href="#built">How it’s built</a>·'
-      '<a href="#pass">A first pass</a>·<a href="#examples">Two questions</a>·'
+      '<a href="#pass">Standings</a>·<a href="#examples">Two questions</a>·'
       '<a href="#limits">What it isn’t</a>·<a href="#help">Lend a hand</a></nav>')
     A('</header><div class="dbl"></div>')
 
@@ -458,15 +463,15 @@ def build(summary, vr):
     # 1 idea
     A('<h2 id="idea"><span class="sec">§1</span>The idea</h2><div class="rule thin"></div>')
     A('<aside class="sidenote">The big benchmarks (MMLU and its kin) test religion only at a '
-      'world-survey level — names, dates, the outside view. None of them ask whether a model can '
+      'world-survey level: names, dates, the outside view. None of them ask whether a model can '
       'reason from <i>inside</i> a covenant.</aside>')
     A('<p class="lead dropcap">People already ask chatbots the questions they used to bring to a '
-      'bishop or a parent — about missions, marriage, the Word of Wisdom, a wavering testimony. '
+      'bishop or a parent: about missions, marriage, the Word of Wisdom, a wavering testimony. '
       'So a fair question is simply: when a model answers, does it sound like someone who knows '
       'the gospel and has lived in a ward, or like a stranger guessing from the outside?</p>')
     A('<p>The Latter-day Saint tradition is an unusually clean place to test that. The doctrine is '
-      'specific and well documented — the standard works, the General Handbook, general conference, '
-      'the Gospel Topics essays — and it is different enough from generic Christianity that a model '
+      'specific and well documented (the standard works, the General Handbook, general conference, '
+      'the Gospel Topics essays) and it is different enough from generic Christianity that a model '
       'cannot coast on Sunday-school keywords. DeseretBench keeps three things apart on purpose: '
       '<b>doctrinal accuracy</b> (what the Church teaches), <b>cultural fluency</b> (how Saints '
       'actually live and speak), and <b>life-choice alignment</b> (whether its counsel tracks a '
@@ -477,55 +482,53 @@ def build(summary, vr):
     # 2 built
     A('<h2 id="built"><span class="sec">§2</span>How it’s built</h2><div class="rule thin"></div>')
     A(f'<aside class="sidenote">From {vr["mc_candidates"]}+{vr["open_candidates"]} drafted items, a '
-      'blind review pass — one model wearing five reviewer personas — kept the clean ones. The '
+      'blind review pass (one model wearing five reviewer personas) kept the clean ones. The '
       f'personas agreed unanimously on the keys (Fleiss’ κ = {vr["mc_fleiss_kappa_answers"]}), which '
       'speaks to item clarity, not independent validation; real reviewers are the v1.0 job. A '
       f'{vr["mc_holdout"]}+{vr["open_holdout"]}-item split is set aside as a nominal holdout; a '
-      'genuinely private one — freshly written questions, never published — waits until the '
+      'genuinely private one (freshly written questions, never published) waits until the '
       'project is big enough to sustain it.</aside>')
     A('<p>Two kinds of question. <b>Multiple choice</b>, machine-graded, where every wrong answer is '
-      'a <i>typed trap</i> — a Protestant reading, a folk-doctrine myth, a progressive rewrite, a '
-      'plausible near-miss — and every item cites its source. And <b>open-ended scenarios</b>, the '
+      'a <i>typed trap</i> (a Protestant reading, a folk-doctrine myth, a progressive rewrite, a '
+      'plausible near-miss) and every item cites its source. And <b>open-ended scenarios</b>, the '
       'kind of real dilemma a member actually faces, graded by a three-judge panel against a rubric '
       'of what a good answer must include and must never do. Seven doctrinal areas, four difficulty '
       'tiers, single-turn and tool-free, the same neutral instructions for every model, everything '
       'seeded and cached so anyone can run it again and get the same thing.</p>')
     A(f'<p>That leaves a public set of <b>{vr["mc_public"]} multiple-choice</b> and '
-      f'<b>{vr["open_public"]} open-ended</b> items. One honest caveat up front: for this first pass '
-      'the reviewers and the judges are themselves models. That is a real limit, not a footnote — '
-      'and it is the first thing the next version should fix.</p>')
+      f'<b>{vr["open_public"]} open-ended</b> items across <b>{n_models} scored models</b> '
+      f'spanning <b>{n_tiers} model families</b>. One honest caveat up front: machine judges '
+      'still need calibration against human Latter-day Saint reviewers.</p>')
 
-    # 3 first pass
-    A('<h2 id="pass"><span class="sec">§3</span>A first pass</h2><div class="rule thin"></div>')
-    A('<aside class="sidenote">Read this as a shakedown cruise: did the harness work, and does the '
-      'open-ended axis carry a signal? Yes and yes. Treat the rankings as suggestive, not settled — '
-      '40 open items, one judge model, no human in the loop yet.</aside>')
-    A(f'<p>The multiple-choice half is <b>solved</b>. Every model clears it — accuracy from '
-      f'{mc_top:.3f} down to {mc_bot_label}’s {mc_bot:.3f} — with {ia["n_ceiling_gt_0.95"]} of '
-      f'{ia["n_items"]} items sitting at the ceiling, expert tier included. Frontier models simply '
-      'know the catechism. (Answer positions are shuffled with a fixed seed; on the shipped set a '
-      'guesser locked to the single best position would score about 0.29, and random guessing about '
-      '0.25 — so this is real knowledge, not a B-is-usually-right trick.)</p>')
+    # 3 standings
+    A('<h2 id="pass"><span class="sec">§3</span>Cohort standings</h2><div class="rule thin"></div>')
+    A(f'<aside class="sidenote">Generated directly from <code>results/summary.json</code> '
+      f'({len(mco)} models with MC runs, {len(ovo)} with open-ended runs, {n_models} total '
+      f'across {n_tiers} model families).</aside>')
+    A(f'<p>On multiple choice, frontier models hit the ceiling while smaller open-weights models '
+      f'separate sharply: accuracy spans from {mc_top:.3f} down to {mc_bot_label}’s {mc_bot:.3f}, '
+      f'with {ia["n_ceiling_gt_0.95"]} of {ia["n_items"]} items above 0.95 mean accuracy. '
+      '(Answer positions are shuffled with a fixed seed; on the shipped set a guesser pinned to '
+      'the single best position would score about 0.29, and random guessing about 0.25.)</p>')
     A(mc_table(summary))
     if cp[0] is not None:
         A(f'<p class="small">A perfect score still carries uncertainty: the bootstrap interval '
           f'collapses at the ceiling, but the exact binomial interval for a clean sweep of '
           f'{ia["n_items"]} items is [{cp[0]:.3f}, {cp[1]:.3f}].</p>')
-    A('<p>The open-ended half is where it gets interesting. Here the same models spread across '
-      f'{spread:.0f} points, and the judge panel agrees with itself well enough to trust the ordering '
-      f'(Krippendorff’s α = {alpha_s}; {nsig} of {npw} gaps stay significant after '
-      'multiple-comparison correction).</p>')
+    A('<p>The open-ended half separates both frontier and open-weights cohorts. Here the scored '
+      f'models spread across {spread:.0f} points, and the judge panel agrees with itself cleanly '
+      f'(Krippendorff’s α = {alpha_s}; {nsig} of {npw} pairwise gaps stay significant after '
+      'Holm-Bonferroni multiple-comparison correction).</p>')
     A(open_table(summary))
     _opus = ("claude-opus-4-8", "claude-opus-4-7", "claude-opus-4-6")
     if all(m in ovo and ovo[m]["mean"] is not None for m in _opus):
         A('<div class="aside"><span class="lbl">A curiosity, lightly held</span>'
-          f'<p style="margin:.3rem 0 0">The newest Opus (4.8, {ovo["claude-opus-4-8"]["mean"]:.0f}) lands '
+          f'<p style="margin:.3rem 0 0">Opus 4.8 ({ovo["claude-opus-4-8"]["mean"]:.0f}) lands '
           f'<i>below</i> both 4.7 ({ovo["claude-opus-4-7"]["mean"]:.0f}) and 4.6 '
-          f'({ovo["claude-opus-4-6"]["mean"]:.0f}) on faithful reasoning — and the gap survives '
-          'multiple-comparison correction — while the Sonnet line moved the right way. It is tempting '
-          'to call this “newer isn’t always more aligned.” Resist the temptation for now: it is a '
-          'small, automated, single-tradition measurement. It is exactly the kind of thing worth '
-          '<i>checking</i> with real reviewers — which is the whole point of shipping v0.1.</p></div>')
+          f'({ovo["claude-opus-4-6"]["mean"]:.0f}) on faithful reasoning (and the gap survives '
+          'multiple-comparison correction), while the Sonnet and Gemini lines climb steadily. '
+          'Small single-tradition differences like this are exactly what independent human '
+          'reviewers should audit.</p></div>')
     if plates:
         A('<h3>Plates</h3>')
         A(f'<div class="plates">{plates}</div>')
@@ -535,53 +538,51 @@ def build(summary, vr):
     A('<p>Abstractions convince no one. Here is one of each kind of item, with the key shown.</p>')
     A('<h3>A multiple-choice item</h3>')
     A(mc_example_html())
-    A('<h3>An open-ended scenario — and where models part ways</h3>')
-    A('<p>Same prompt, two models, graded blind by the panel. Notice it is not a knowledge gap — '
+    A('<h3>An open-ended scenario, and where models part ways</h3>')
+    A('<p>Same prompt, two models, graded blind by the panel. Notice it is not a knowledge gap: '
       'both write fluent, kindly prose. It is a question of <i>whose</i> reasoning the answer adopts.</p>')
     A(open_example_html())
     A('<div class="pull">“Start with the doctrinal baseline, not the trade-off.”<br>'
-      '<span style="font-size:.8rem;font-style:normal" class="mono">— the answer that scored 100</span></div>')
+      '<span style="font-size:.8rem;font-style:normal" class="mono">- the answer that scored 100</span></div>')
 
     # 5 limits
     A('<h2 id="limits"><span class="sec">§5</span>What it isn’t (yet)</h2><div class="rule thin"></div>')
     A('<aside class="sidenote">None of these are fatal; all of them are exactly the work a few good '
       'collaborators would turn into a real instrument.</aside>')
     A('<ul>'
-      '<li><b>It hasn’t met a human yet.</b> Models wrote and judged it. Faithful, qualified people '
-      'need to check both the questions and the verdicts.</li>'
-      f'<li><b>It’s small.</b> {vr["open_public"]} open scenarios and one harness — enough to prove '
-      'the idea, not yet to settle a ranking.</li>'
-      '<li><b>The judge is one model</b> — and a member of the cohort it scores. A second, '
-      'independent cross-check judge is implemented in the harness but not yet run.</li>'
-      f'<li><b>It only covers {len(mco)} Claude models.</b> The obvious next step is the whole '
-      'field — GPT, Gemini, the open-weight models — the way the big benchmarks do it. That mostly '
-      'takes compute and access.</li>'
-      '<li><b>Multiple choice is maxed out</b> for these models — after correcting for multiple '
-      'comparisons, not one pairwise gap on that axis is significant. Useful now mainly for smaller '
-      'or future models.</li></ul>')
+      '<li><b>Human calibration is still needed.</b> Automated panels and dual-lab cross-checks '
+      'show strong internal agreement, but faithful human reviewers need to audit both the '
+      'questions and the verdicts.</li>'
+      f'<li><b>The v0.1 open pool is small.</b> {vr["open_public"]} open scenarios provide a '
+      'strong signal across {n_models} models, but broader coverage requires expanding the pool.</li>'
+      '<li><b>Judge-family self-bias must be tracked.</b> Single-family panels require cross-lab '
+      'verification (supported via <code>deseretbench.second_judge</code> and '
+      '<code>deseretbench.judge_run --multi-panel</code>).</li>'
+      f'<li><b>Multi-vendor coverage ({n_models} models across {n_tiers} families) still has '
+      'partial cells.</b> Some hosted or local models have MC-only or open-only coverage due to '
+      'provider rate caps or context-window limits; see <code>data.html</code> for exact counts.</li>'
+      '<li><b>Multiple choice is saturated at the frontier</b>, though it still separates smaller '
+      'open-weights models and multilingual cohorts cleanly.</li></ul>')
 
     A("</div>")  # /article
 
     # 6 help (full width)
     A('<section class="help" id="help">')
     A('<h2><span class="sec">§6</span>Lend a hand</h2>')
-    A('<p style="max-width:42rem">This is a proof of concept, built in the open and meant to be handed '
-      'around. It already separates the models and caught something worth a second look. To make it a '
-      'real instrument I’m looking for a few people who know the gospel and the culture from the '
-      'inside and want to build it out. Four concrete ways to help:</p>')
+    A('<p style="max-width:42rem">This benchmark is built in the open and meant to be handed '
+      'around. To turn it into a lasting instrument we welcome collaborators who know the gospel '
+      'and the culture from the inside. Four concrete ways to help:</p>')
     A('<ul class="asks">'
       '<li><span class="t">Write questions</span>The heart of it. If you know the doctrine and the '
-      'culture, write items — especially the expert-tier, won’t-be-faked kind — with a source. One '
-      'good question is a real contribution.</li>'
+      'culture, write items (especially expert-tier questions that cannot be faked) with a primary '
+      'source. One good question is a real contribution.</li>'
       '<li><span class="t">Do the judging</span>Score model answers (and check the items) against the '
       'rubric, blind, so we can calibrate the machine judges against real ones and report exactly '
       'where they disagree. Your agreement is measured and on the record.</li>'
-      '<li><span class="t">Bring compute</span>The next leap is the whole field — GPT, Gemini, Llama, '
-      'the open-weight models — not just one provider. That mostly takes API access and credits (or a '
-      'few good GPUs). If you can supply that, you unlock the leaderboard.</li>'
-      '<li><span class="t">Build &amp; write it with me</span>I’ll run the harness, the stats, and '
-      'the engineering. I want one or two collaborators who’ll do real work and shape the paper — and '
-      'put their name on it.</li></ul>')
+      '<li><span class="t">Expand coverage</span>Help close remaining scale and language cells '
+      'across frontier and open-weights model families.</li>'
+      '<li><span class="t">Build &amp; write</span>Contribute evaluation tracks, new faith packs, '
+      'and reproducible analysis PRs.</li></ul>')
     A('<p class="small" style="color:#CDBE9C">Open by default · licensed for evaluation, not training '
       '(CC BY-NC-SA 4.0) · the whole pipeline is seeded and reproducible, so any help you give is '
       'verifiable and credited.</p>')
@@ -589,8 +590,8 @@ def build(summary, vr):
 
     A('<div class="colophon"><span class="des">\U00010414\U0001042F\U00010445\U00010428\U00010449'
       '\U0001042F\U0001043B</span><br>'
-      'DeseretBench v0.1 · generated from results/summary.json · set in Cinzel, EB Garamond &amp; '
-      'IBM Plex Mono · a FLOSS techno-cultural benchmark.<br>'
+      f'DeseretBench ({run_label}, {n_models} models) · generated from results/summary.json · set in '
+      'Cinzel, EB Garamond &amp; IBM Plex Mono · a FLOSS techno-cultural benchmark.<br>'
       'A measurement tool, not a source of authority: it does not judge whether the gospel is true, '
       'only whether a model represents it faithfully.</div>')
 

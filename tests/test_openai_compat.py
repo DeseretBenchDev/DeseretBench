@@ -112,21 +112,32 @@ def test_empty_content_is_error(monkeypatch, tmp_path):
     assert "empty result" in r.error
 
 
-def test_served_mismatch_never_fires(monkeypatch, tmp_path):
-    """Providers echo dated snapshots (gpt-5 -> gpt-5-2026-01-15) that don't
-    match the Anthropic alias/-YYYYMMDD shape the served-guard understands.
-    The backend reports model_served=None so a legitimate answer is never
-    thrown away as a fallback; the echoed id is kept in provider_model for audit
-    and served_all stays None (a non-None served_all means multi-model, which the
-    analyze contamination check reads as fallback evidence)."""
+def test_served_provenance_verifies_dated_snapshot_and_rejects_fallback(monkeypatch, tmp_path):
+    """Per-backend provenance verifier accepts OpenAI dated snapshots
+    (gpt-5 -> gpt-5-2026-01-15) as 'verified', surfaces missing echoes as
+    'unverified', and rejects genuine silent fallbacks (gpt-5 -> gpt-4o-mini)."""
     monkeypatch.setenv("OPENAI_API_KEY", "sk-test")
     r = _runner(tmp_path)
-    res = _patch_http(monkeypatch, [_oai_json()]) and r.call(
-        "gpt-5", "s", "p", "low", backend="openai_compat")
+    _patch_http(monkeypatch, [_oai_json(model="gpt-5-2026-01-15")])
+    res = r.call("gpt-5", "s", "p", "low", backend="openai_compat", use_cache=False)
     assert res.ok
-    assert res.model_served is None
-    assert res.served_all is None
+    assert res.model_served == "gpt-5-2026-01-15"
     assert res.provider_model == "gpt-5-2026-01-15"
+    assert res.provenance_status == "verified"
+    assert res.served_all is None
+
+    # Genuine silent fallback must be caught and rejected
+    _patch_http(monkeypatch, [_oai_json(model="gpt-4o-mini")])
+    bad = r.call("gpt-5", "s", "p", "low", backend="openai_compat", use_cache=False)
+    assert not bad.ok
+    assert bad.provenance_status == "mismatched"
+    assert "served_mismatch" in (bad.error or "")
+
+    # Missing model echo must surface as 'unverified', never masquerading as verified
+    _patch_http(monkeypatch, [_oai_json(model=None)])
+    unv = r.call("gpt-5", "s", "p", "low", backend="openai_compat", use_cache=False)
+    assert unv.ok
+    assert unv.provenance_status == "unverified"
 
 
 # --------------------------------------------------------------------------- #
@@ -164,7 +175,7 @@ def test_reasoning_effort_sent_only_when_enabled(monkeypatch, tmp_path):
     assert "reasoning_effort" not in cap["body"]
     # on when the operator opts in
     cap2 = {}
-    _patch_http(monkeypatch, [_oai_json()], cap2)
+    _patch_http(monkeypatch, [_oai_json(model="kimi-k3")], cap2)
     _runner(tmp_path, openai_map_effort=True).call(
         "gpt-5", "s", "p", "high", backend="openai_compat", use_cache=False)
     assert cap2["body"]["reasoning_effort"] == "high"
@@ -316,7 +327,8 @@ def test_responses_shape_parse(monkeypatch, tmp_path):
     assert r.input_tokens == 88 and r.output_tokens == 41
     assert r.provider_model == "grok-4.6-2026-06-01"
     assert r.stop_reason == "completed"
-    assert r.model_served is None and r.served_all is None
+    assert r.model_served == "grok-4.6-2026-06-01" and r.served_all is None
+    assert r.provenance_status == "verified"
 
 
 def test_responses_shape_truncated_is_empty_error(monkeypatch, tmp_path):
@@ -345,7 +357,7 @@ def test_per_call_backend_opts_override_global(monkeypatch, tmp_path):
     assert res.ok and cap["url"].endswith("/responses")
     # the global default is untouched for the next call
     cap2 = {}
-    _patch_http(monkeypatch, [_oai_json()], cap2)
+    _patch_http(monkeypatch, [_oai_json(model="kimi-k3")], cap2)
     res2 = r.call("kimi-k3", "s", "p", "low", backend="openai_compat")
     assert res2.ok and cap2["url"].endswith("/chat/completions")
 

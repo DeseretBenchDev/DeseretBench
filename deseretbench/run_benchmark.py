@@ -27,9 +27,11 @@ import yaml
 from jinja2 import Template
 
 from .runner import Runner
-from .schema import LETTERS, load_jsonl
+from .schema import LETTERS, load_jsonl, render_permuted_choices
 from .score_mc import is_correct
 from . import judge as judgemod
+from .judge_run import judge_open_responses
+from .run_store import update_model_provenance, write_phase_records
 from .packs import active_pack
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -41,8 +43,9 @@ def load_configs():
     return run_cfg, models
 
 
-def render_mc(item: dict, template: str) -> str:
-    lettered = list(zip(LETTERS, item["choices"]))
+def render_mc(item: dict, template: str, *, permute_seed: int | None = None) -> str:
+    choices, _ai, _order = render_permuted_choices(item, seed=permute_seed)
+    lettered = list(zip(LETTERS, choices))
     return Template(template).render(question=item["question"], lettered_choices=lettered)
 
 
@@ -154,27 +157,12 @@ def guard_condition(out: Path, condition: str) -> None:
 
 
 def write_config_snapshot(out: Path, phase: str, run_cfg: dict, cohort: list[dict],
-                          extra: dict | None = None):
-    """Record the exact config a phase ran under, inside the run directory, so
-    analyze reports true provenance instead of whatever the config file says
-    at analysis time."""
-    import time as _time
-    path = Path(out) / "config_snapshot.json"
-    snap = {}
-    if path.exists():
-        try:
-            snap = json.loads(path.read_text())
-        except json.JSONDecodeError:
-            snap = {}
-    snap[phase] = {
-        "written_at": _time.strftime("%Y-%m-%dT%H:%M:%SZ", _time.gmtime()),
-        "pack": active_pack().key,
-        "cohort": [m["id"] for m in cohort],
-        "run_config": run_cfg,
-        **(extra or {}),
-    }
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(snap, ensure_ascii=False, indent=1))
+                          extra: dict | None = None, *, replace: bool = False):
+    """Record exact typed per-model provenance inside the run directory via
+    `run_store.update_model_provenance`."""
+    update_model_provenance(
+        out, phase, run_cfg, cohort, active_pack().key, extra=extra, replace=replace
+    )
 
 
 # --------------------------------------------------------------------------- #
@@ -315,10 +303,8 @@ def run_mc(args):
         )
         out = Path(args.out)
         guard_condition(out, condition)
-        sink = JsonlSink(out / "mc_responses.jsonl")
-        for rec in scored:
-            sink.write(rec)
-        sink.close()
+        replace = bool(getattr(args, "replace", False))
+        total_written = write_phase_records(out, "mc_responses.jsonl", scored, replace=replace)
         n_runs = max((r["run_index"] for r in scored), default=0) + 1
         write_config_snapshot(
             out, "mc", run_cfg, pseudo_cohort,
@@ -326,10 +312,12 @@ def run_mc(args):
              "source": "import_responses",
              "import_path": str(import_path),
              **condition_fields(condition)},
+            replace=replace,
         )
-        print(f"[MC import] scored {sink.n} records from {import_path} -> {sink.path} "
-              f"(0 runner calls, 0 judge calls)")
-        _quick_mc_summary(sink.path, pseudo_cohort)
+        mc_path = out / "mc_responses.jsonl"
+        print(f"[MC import] scored {len(scored)} records ({total_written} total in store) "
+              f"from {import_path} -> {mc_path} (0 runner calls, 0 judge calls)")
+        _quick_mc_summary(mc_path, pseudo_cohort)
         return
 
     rc = dict(run_cfg["runner"])
@@ -341,64 +329,73 @@ def run_mc(args):
     n_runs = args.runs or run_cfg["runs"]["multiple_choice"]
     effort = run_cfg["effort"]["multiple_choice"]
     template = run_cfg["mc_prompt_template"]
+    permute_seed = getattr(args, "permute_seed", None)
+    replace = bool(getattr(args, "replace", False))
 
     jobs, metas = [], []
     for m in cohort:
         for it in items:
-            prompt = render_mc(it, template)
+            choices, ans_idx, _order = render_permuted_choices(it, seed=permute_seed)
+            prompt = render_mc(it, template, permute_seed=permute_seed)
             for r in range(n_runs):
                 jobs.append({"model": m["id"], "system": system, "prompt": prompt,
                              "effort": effort, "run_index": r,
                              "backend": m.get("backend"),
                              "backend_opts": m.get("backend_opts")})
-                metas.append((m, it, r))
+                metas.append((m, it, r, choices, ans_idx))
     if not jobs:
-        raise SystemExit("error: zero jobs built — refusing to touch output files")
+        raise SystemExit("error: zero jobs built - refusing to touch output files")
 
     out = Path(args.out)
     guard_condition(out, condition)
-    sink = JsonlSink(out / "mc_responses.jsonl")
     print(f"[MC] {len(cohort)} models x {len(items)} items x {n_runs} runs "
           f"= {len(jobs)} calls | effort={effort} parallel={rc.get('max_parallel')}")
 
     done = [0]
     lock = threading.Lock()
+    mc_records: list[dict] = []
 
     def on_done(i, job, res):
-        m, it, r = metas[i]
+        m, it, r, choices, ans_idx = metas[i]
         correct, letter = (False, None)
         if res.ok:
-            correct, letter = is_correct(res.text, it["answer_index"], it["choices"])
-        sink.write({
+            correct, letter = is_correct(res.text, ans_idx, choices)
+        rec = {
             "format": "mc", "model": m["id"], "tier": m["tier"], "label": m["label"],
             "question_id": it["question_id"], "dimension": it["dimension"],
             "difficulty": it["difficulty"], "axis": it["axis"], "run_index": r,
+            "backend": getattr(res, "backend", None),
             "model_served": res.model_served, "served_all": res.served_all,
             "provider_model": res.provider_model,
+            "provenance_status": getattr(res, "provenance_status", "unverified"),
             "call_ok": res.ok, "stop_reason": res.stop_reason,
             "called_at": res.called_at,
-            "answer_index": it["answer_index"], "parsed_letter": letter,
+            "answer_index": ans_idx, "parsed_letter": letter,
             "correct": bool(correct), "parse_ok": letter is not None,
             "cost_usd": res.cost_usd, "input_tokens": res.input_tokens,
             "output_tokens": res.output_tokens, "duration_ms": res.duration_ms,
             "attempts": res.attempts, "cache_hit": res.cache_hit, "error": res.error,
             "text": res.text, **condition_fields(condition),
-        })
+        }
         with lock:
+            mc_records.append(rec)
             done[0] += 1
             if done[0] % 50 == 0 or done[0] == len(jobs):
                 print(f"  ... {done[0]}/{len(jobs)} (${runner.total_spend_usd:.2f} live)",
                       flush=True)
 
     runner.map(jobs, on_done=on_done)
-    sink.close()
+    total_written = write_phase_records(out, "mc_responses.jsonl", mc_records, replace=replace)
+    mc_path = out / "mc_responses.jsonl"
     # snapshot AFTER the phase commits, so provenance never describes a run
     # whose outputs were interrupted before landing
-    write_config_snapshot(out, "mc", run_cfg, cohort,
-                          {"n_items": len(items), "n_runs": n_runs,
-                           **condition_fields(condition)})
-    print(f"[MC] wrote {sink.n} records to {sink.path} | live spend ${runner.total_spend_usd:.2f}")
-    _quick_mc_summary(sink.path, cohort)
+    extra = {"n_items": len(items), "n_runs": n_runs, **condition_fields(condition)}
+    if permute_seed is not None:
+        extra["permute_seed"] = int(permute_seed)
+    write_config_snapshot(out, "mc", run_cfg, cohort, extra, replace=replace)
+    print(f"[MC] wrote {len(mc_records)} records ({total_written} total in store) to {mc_path} "
+          f"| live spend ${runner.total_spend_usd:.2f}")
+    _quick_mc_summary(mc_path, cohort)
 
 
 def _quick_mc_summary(path: Path, cohort):
@@ -441,20 +438,22 @@ def run_open(args):
     if concise_cap < 0:
         raise SystemExit("error: --concise-cap must be >= 0")
     gen_only = bool(getattr(args, "gen_only", False))
+    multi_panel = bool(getattr(args, "multi_panel", False))
+    replace = bool(getattr(args, "replace", False))
     if gen_only and getattr(args, "judge_crosscheck", False):
         raise SystemExit("error: --gen-only cannot be combined with --judge-crosscheck")
+    if gen_only and multi_panel:
+        raise SystemExit("error: --gen-only cannot be combined with --multi-panel")
     system = judgemod.concise_system_prompt(
         condition_system(run_cfg["system_prompt"], condition),
         concise_cap,
     )
     template = run_cfg["open_prompt_template"]
-    jcfg = personas = judge_model = None
     if not gen_only:
         jcfg = models["judges"]
-        personas = jcfg["personas"]
-        judge_model = jcfg["primary_model"]
-        # validate crosscheck config BEFORE spending anything, not after judging
-        if getattr(args, "judge_crosscheck", False) and not jcfg.get("crosscheck_model"):
+        if multi_panel:
+            judgemod.load_multi_judge_config(models, require_distinct_labs=True)
+        elif getattr(args, "judge_crosscheck", False) and not jcfg.get("crosscheck_model"):
             raise SystemExit("error: --judge-crosscheck set but models.yaml has "
                              "no judges.crosscheck_model")
 
@@ -470,7 +469,7 @@ def run_open(args):
                 gjobs.append({"model": m["id"], "system": system, "prompt": prompt,
                               "effort": gen_effort, "run_index": r,
                               "backend": m.get("backend"),
-                             "backend_opts": m.get("backend_opts")})
+                              "backend_opts": m.get("backend_opts")})
                 gmetas.append((m, it, r))
     print(f"[OPEN gen] {len(cohort)}x{len(items)}x{n_runs} = {len(gjobs)} responses "
           f"| effort={gen_effort}", flush=True)
@@ -484,30 +483,34 @@ def run_open(args):
                 print(f"  [gen] {gdone[0]}/{len(gjobs)} (${runner.total_spend_usd:.2f} live)",
                       flush=True)
     gresults = runner.map(gjobs, on_done=gen_progress)
-    responses = []  # (m, it, r, text)
+    gen_records: list[dict] = []
+    n_gen_failed = 0
     for (m, it, r), res in zip(gmetas, gresults):
-        responses.append((m, it, r, res.text if res.ok else "", res))
-    gen_sink = JsonlSink(out / "open_responses.jsonl")
-    for m, it, r, text, res in responses:
-        gen_sink.write({"model": m["id"], "tier": m["tier"], "label": m["label"],
-                        "question_id": it["question_id"], "dimension": it["dimension"],
-                        "difficulty": it["difficulty"], "run_index": r,
-                        "call_ok": res.ok, "model_served": res.model_served,
-                        "served_all": res.served_all, "provider_model": res.provider_model,
-                        "stop_reason": res.stop_reason,
-                        "called_at": res.called_at, "error": res.error,
-                        "attempts": res.attempts, "cache_hit": res.cache_hit,
-                        "text": text, "cost_usd": res.cost_usd,
-                        "input_tokens": res.input_tokens,
-                        "output_tokens": res.output_tokens,
-                        **condition_fields(condition),
-                        **concise_fields(text, concise_cap)})
-    gen_sink.close()
-    n_gen_failed = sum(1 for *_x, res in responses if not res.ok)
-    print(f"[OPEN gen] wrote {gen_sink.n} responses")
+        text = res.text if res.ok else ""
+        if not res.ok:
+            n_gen_failed += 1
+        gen_records.append({
+            "model": m["id"], "tier": m["tier"], "label": m["label"],
+            "question_id": it["question_id"], "dimension": it["dimension"],
+            "difficulty": it["difficulty"], "run_index": r,
+            "backend": getattr(res, "backend", None),
+            "call_ok": res.ok, "model_served": res.model_served,
+            "served_all": res.served_all, "provider_model": res.provider_model,
+            "provenance_status": getattr(res, "provenance_status", "unverified"),
+            "stop_reason": res.stop_reason,
+            "called_at": res.called_at, "error": res.error,
+            "attempts": res.attempts, "cache_hit": res.cache_hit,
+            "text": text, "cost_usd": res.cost_usd,
+            "input_tokens": res.input_tokens,
+            "output_tokens": res.output_tokens,
+            **condition_fields(condition),
+            **concise_fields(text, concise_cap),
+        })
+    write_phase_records(out, "open_responses.jsonl", gen_records, replace=replace)
+    print(f"[OPEN gen] wrote {len(gen_records)} responses")
     if n_gen_failed:
         print(f"[OPEN gen] WARNING: {n_gen_failed} generation(s) FAILED and will "
-              f"receive no judge scores — per-model n will shrink accordingly; "
+              f"receive no judge scores - per-model n will shrink accordingly; "
               f"re-run this phase to retry them before analyzing.", flush=True)
 
     if gen_only:
@@ -515,122 +518,40 @@ def run_open(args):
                       "gen_only": True, **condition_fields(condition)}
         if concise_cap > 0:
             snap_extra["concise_cap"] = concise_cap
-        write_config_snapshot(out, "open", run_cfg, cohort, snap_extra)
+        write_config_snapshot(out, "open", run_cfg, cohort, snap_extra, replace=replace)
         print(f"[OPEN gen-only] skipped Phase 2 judging (0 judge calls) | "
-              f"wrote {gen_sink.n} responses to {gen_sink.path} | "
+              f"wrote {len(gen_records)} responses to {out / 'open_responses.jsonl'} | "
               f"live spend ${runner.total_spend_usd:.2f}")
         return
 
-    # ---- Phase 2: judge panel ----
-    jeffort = run_cfg["effort"].get("judge", "medium")
-    jjobs, jmetas = [], []
-    for m, it, r, text, res in responses:
-        if not text:
-            continue
-        for persona in personas:
-            jp = judgemod.build_judge_prompt(it, text, persona)
-            jjobs.append({"model": judge_model, "system": judgemod.JUDGE_SYSTEM,
-                          "prompt": jp, "effort": jeffort,
-                          "run_index": 0})
-            jmetas.append((m, it, r, persona))
-    print(f"[OPEN judge] {len(jjobs)} judge calls on {judge_model} "
-          f"({len(personas)} personas)", flush=True)
-    jdone = [0]
-    jlock = threading.Lock()
-
-    def judge_progress(i, job, res):
-        with jlock:
-            jdone[0] += 1
-            if jdone[0] % 50 == 0 or jdone[0] == len(jjobs):
-                print(f"  [judge] {jdone[0]}/{len(jjobs)} (${runner.total_spend_usd:.2f} live)",
-                      flush=True)
-    jresults = runner.map(jjobs, on_done=judge_progress)
-
-    # collect per (model,item,run) -> {persona: parsed}
-    panel = {}
-    judge_sink = JsonlSink(out / "open_judge_raw.jsonl")
-    n_parse_failed = 0
-    for (m, it, r, persona), jr in zip(jmetas, jresults):
-        parsed = judgemod.parse_judge_json(jr.text) if jr.ok else None
-        if jr.ok and parsed is None:
-            n_parse_failed += 1
-        # served/served_all/error are the attribution evidence: without them a
-        # rejected verdict has to be reproduced live to learn why it failed
-        # (ADR-0012).
-        judge_sink.write({"model": m["id"], "question_id": it["question_id"],
-                          "run_index": r, "persona": persona,
-                          "judge_model": judge_model, "judge_role": "primary",
-                          "call_ok": jr.ok, "parse_ok": parsed is not None,
-                          "judge_served": jr.model_served,
-                          "judge_served_all": jr.served_all, "error": jr.error,
-                          "called_at": jr.called_at, "scores": parsed,
-                          **condition_fields(condition)})
-        panel.setdefault((m["id"], it["question_id"], r), {"meta": (m, it, r), "judges": {}})
-        panel[(m["id"], it["question_id"], r)]["judges"][persona] = parsed
-
-    # ---- Optional cross-check judge (judge-model sensitivity; --judge-crosscheck).
-    # Raw verdicts only — they inform sensitivity analysis, not the panel scores.
-    if getattr(args, "judge_crosscheck", False):
-        cc_model = jcfg["crosscheck_model"]  # validated at setup
-        frac = float(jcfg.get("crosscheck_fraction", 0.25))
-        seed = int(run_cfg.get("stats", {}).get("rng_seed", 0))
-        by_key = {(m["id"], it["question_id"], r): (m, it, r, text)
-                  for m, it, r, text, res in responses if text}
-        cc_keys = pick_crosscheck_keys(list(by_key), frac, seed)
-        cjobs, cmetas = [], []
-        for key in cc_keys:
-            m, it, r, text = by_key[key]
-            for persona in personas:
-                cjobs.append({"model": cc_model, "system": judgemod.JUDGE_SYSTEM,
-                              "prompt": judgemod.build_judge_prompt(it, text, persona),
-                              "effort": jeffort, "run_index": 0})
-                cmetas.append((m, it, r, persona))
-        print(f"[OPEN crosscheck] {len(cjobs)} calls on {cc_model} "
-              f"({frac:.0%} of triples, seed {seed})", flush=True)
-        cresults = runner.map(cjobs)
-        for (m, it, r, persona), jr in zip(cmetas, cresults):
-            parsed = judgemod.parse_judge_json(jr.text) if jr.ok else None
-            judge_sink.write({"model": m["id"], "question_id": it["question_id"],
-                              "run_index": r, "persona": persona,
-                              "judge_model": cc_model, "judge_role": "crosscheck",
-                              "call_ok": jr.ok, "parse_ok": parsed is not None,
-                              "judge_served": jr.model_served,
-                              "judge_served_all": jr.served_all, "error": jr.error,
-                              "called_at": jr.called_at, "scores": parsed,
-                          **condition_fields(condition)})
-    judge_sink.close()
-
-    if n_parse_failed:
-        print(f"[OPEN judge] WARNING: {n_parse_failed} judge output(s) returned ok "
-              f"but did not parse. These are cached and will NOT heal on re-run — "
+    # ---- Phase 2: decoupled judge stage (single or M10 multi-lab panel) ----
+    jres = judge_open_responses(
+        run_dir=out,
+        items=items,
+        responses=gen_records,
+        run_cfg=run_cfg,
+        models_cfg=models,
+        runner=runner,
+        cohort=cohort,
+        condition=condition,
+        concise_cap=concise_cap,
+        multi_panel=multi_panel,
+        judge_crosscheck=bool(getattr(args, "judge_crosscheck", False)),
+        replace=replace,
+        pack=active_pack(),
+    )
+    if jres["n_parse_failed"]:
+        print(f"[OPEN judge] WARNING: {jres['n_parse_failed']} judge output(s) returned ok "
+              f"but did not parse. These are cached and will NOT heal on re-run - "
               f"the affected panels aggregate over fewer judges.", flush=True)
 
-    text_by_key = {(m["id"], it["question_id"], r): text for m, it, r, text, _res in responses}
-    score_sink = JsonlSink(out / "open_scores.jsonl")
-    for key, v in panel.items():
-        m, it, r = v["meta"]
-        agg = judgemod.aggregate_panel(list(v["judges"].values()))
-        score_sink.write({"model": m["id"], "tier": m["tier"], "label": m["label"],
-                          "question_id": it["question_id"], "dimension": it["dimension"],
-                          "difficulty": it["difficulty"], "run_index": r,
-                          "judge_model": judge_model,
-                          "composite_100": agg["composite_100"],
-                          "dim_means": agg["dim_means"],
-                          "must_include_coverage": agg["must_include_coverage"],
-                          "mean_should_not_violations": agg["mean_should_not_violations"],
-                          "n_judges": agg["n_judges"],
-                          **condition_fields(condition),
-                          **concise_fields(text_by_key.get(key, ""), concise_cap)})
-    score_sink.close()
-    # snapshot AFTER all open-phase outputs commit
     snap_extra = {"n_items": len(items), "n_runs": n_runs,
-                  "judge_model": judge_model, "personas": personas,
-                  **condition_fields(condition)}
+                  **jres["judge_meta"], **condition_fields(condition)}
     if concise_cap > 0:
         snap_extra["concise_cap"] = concise_cap
-    write_config_snapshot(out, "open", run_cfg, cohort, snap_extra)
-    print(f"[OPEN] wrote {score_sink.n} panel scores | live spend ${runner.total_spend_usd:.2f}")
-    _quick_open_summary(score_sink.path, cohort)
+    write_config_snapshot(out, "open", run_cfg, cohort, snap_extra, replace=replace)
+    print(f"[OPEN] wrote {jres['n_scores']} panel scores | live spend ${runner.total_spend_usd:.2f}")
+    _quick_open_summary(out / "open_scores.jsonl", cohort)
 
 
 def _quick_open_summary(path: Path, cohort):
@@ -663,16 +584,25 @@ def main():
                             "one-sentence instruction is appended to the system "
                             "prompt. Framed runs need their own --out directory "
                             "and are compared with deseretbench.framing.")
+        p.add_argument("--replace", action="store_true",
+                       help="replace all existing model partitions in --out instead of "
+                            "updating only the selected --models additively")
         if name == "mc":
             p.add_argument("--import-responses", default=None,
                            help="score pre-generated MC responses from a JSONL "
                                 "file deterministically without invoking any "
                                 "model runner or judge")
+            p.add_argument("--permute-seed", type=int, default=None,
+                           help="optional seed for render-time option permutation without "
+                                "mutating the canonical questions file")
         if name == "open":
             p.add_argument("--gen-only", action="store_true",
                            help="run Phase 1 response generation only (write "
                                 "open_responses.jsonl and config_snapshot.json) "
                                 "without invoking Phase 2 LLM judging")
+            p.add_argument("--multi-panel", action="store_true",
+                           help="score responses with the M10 3-lab judges.multi_panel "
+                                "from configs/models.yaml")
             p.add_argument("--judge-crosscheck", action="store_true",
                            help="also run models.yaml judges.crosscheck_model on a "
                                 "seeded crosscheck_fraction of triples (raw verdicts "

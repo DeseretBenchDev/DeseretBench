@@ -1,0 +1,1435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reading 19th-Century Pitman Shorthand | DeseretBench</title>
+<meta name="description" content="Reading 19th-century Pitman shorthand from pioneer diaries and printed books by separating pen stroke thickness and baseline height before transcription." />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f6efe0'/%3E%3Cg fill='%23b4731e' stroke='%23241c15' stroke-width='1.3'%3E%3Crect x='5.5' y='22' width='21' height='5' rx='2.5'/%3E%3Crect x='7.5' y='17.2' width='17' height='5' rx='2.5'/%3E%3Crect x='9.5' y='12.4' width='13' height='5' rx='2.5'/%3E%3Crect x='11.5' y='7.6' width='9' height='5' rx='2.5'/%3E%3Cellipse cx='16' cy='6.4' rx='3.3' ry='2.6'/%3E%3C/g%3E%3C/svg%3E" />
+<link rel="stylesheet" href="../assets/deseret-theme.css" />
+<style>
+*, *::before, *::after { box-sizing: border-box; }
+html {
+  background: var(--paper);
+  color: var(--ink);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  margin: 0;
+  padding: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+::selection { background: var(--honey); color: #fff; }
+a { color: var(--oxblood); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+a:hover { color: var(--teal); }
+code {
+  font-family: var(--mono);
+  font-size: 0.84em;
+  color: #3a3128;
+}
+pre {
+  font-family: var(--mono);
+  font-size: 13px;
+  line-height: 1.5;
+  background: #221b15;
+  color: #f6efe0;
+  padding: 14px 16px;
+  border-radius: 6px;
+  overflow-x: auto;
+  margin: 14px 0 18px;
+}
+pre code { color: inherit; font-size: inherit; }
+
+/* Masthead & main use shared 1080px editorial grid from ../assets/deseret-theme.css */
+.hero-kicker {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.11em;
+  text-transform: uppercase;
+  color: var(--oxblood);
+  margin: 0 0 12px;
+}
+h1 {
+  font-family: var(--serif);
+  font-size: clamp(2rem, 4.2vw, 2.85rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+.hero-deck {
+  max-width: 100%;
+  font-size: clamp(1rem, 1.8vw, 1.1rem);
+  line-height: 1.56;
+  color: var(--muted);
+  margin: 0;
+}
+.chapter { scroll-margin-top: 72px; }
+section.chapter {
+  margin: 0 0 46px;
+  padding-top: 16px;
+  border-top: 1.5px solid var(--ink);
+  scroll-margin-top: 70px;
+}
+section.chapter:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+h2 {
+  font-family: var(--serif);
+  font-size: clamp(1.38rem, 2.8vw, 1.78rem);
+  line-height: 1.18;
+  margin: 0 0 10px;
+  color: var(--ink);
+}
+h3 {
+  font-family: var(--serif);
+  font-size: 1.18rem;
+  line-height: 1.25;
+  margin: 26px 0 8px;
+  color: var(--ink);
+}
+.prose { max-width: 68ch; }
+.prose p { margin: 0 0 12px; color: var(--ink); }
+.prose p.muted-note { font-family: var(--sans); font-size: 13.5px; color: var(--muted); }
+
+/* Tufte Hairline Tables */
+.tablewrap {
+  overflow-x: auto;
+  margin: 12px 0 18px;
+}
+table.tufte-tbl, table.arch-tbl {
+  border-collapse: collapse;
+  width: 100%;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+table.arch-tbl { min-width: 600px; }
+.tufte-tbl th, .arch-tbl th {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--muted);
+  background: transparent;
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  padding: 9px 12px 9px 0;
+  text-align: left;
+  white-space: nowrap;
+}
+.tufte-tbl td, .arch-tbl td {
+  padding: 9px 12px 9px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: top;
+}
+.tufte-tbl tbody tr:hover, .arch-tbl tbody tr:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+.tufte-tbl th.num, .tufte-tbl td.num,
+.arch-tbl th.num, .arch-tbl td.num {
+  text-align: right;
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (max-width: 600px) {
+  table.tufte-tbl thead { display: none; }
+  table.tufte-tbl, table.tufte-tbl tbody, table.tufte-tbl tr, table.tufte-tbl td { display: block; width: 100%; }
+  table.tufte-tbl tr { padding: 10px 0; border-bottom: 1px solid var(--border); }
+  table.tufte-tbl tr:first-child { border-top: 1.5px solid var(--ink); }
+  table.tufte-tbl td { border-bottom: none; padding: 3px 0; text-align: left !important; white-space: normal !important; }
+  table.tufte-tbl td:first-child { font-weight: 700; color: var(--ink); padding-bottom: 4px; }
+  table.tufte-tbl td[data-label]::before {
+    content: attr(data-label) ": ";
+    font-family: var(--mono);
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+}
+.arch-tbl tbody tr.is-win td:first-child,
+.tufte-tbl tbody tr.is-win td:first-child {
+  color: var(--teal);
+  font-weight: 700;
+}
+.row-sub {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 400;
+  margin-top: 2px;
+}
+.sha-note {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--muted);
+  margin: 4px 0 16px;
+  overflow-wrap: anywhere;
+}
+
+/* Collapsible Technical Appendix Details */
+details.sec-details {
+  margin: 16px 0;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  font-family: var(--sans);
+}
+details.sec-details summary {
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--ink);
+  padding: 6px 0;
+  min-height: 36px;
+  user-select: none;
+}
+details.sec-details summary:hover { color: var(--oxblood); }
+
+/* 1-Line Stroke Color Key */
+.neon-legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 20px;
+  margin: 8px 0 16px;
+  padding: 8px 0;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+}
+.neon-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.neon-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.neon-dot.red { background: #d61f1f; }
+.neon-dot.blue { background: #145cff; }
+.neon-dot.gold { background: #d98800; }
+.neon-dot.green { background: #0f9f4f; }
+
+/* Manuscript Collection Tabs & Entries */
+.neon-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin: 12px 0 14px;
+  border-bottom: 1px solid var(--border-strong);
+  font-family: var(--sans);
+}
+.neon-tab {
+  appearance: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 650;
+  padding: 10px 14px;
+  min-height: 44px;
+  cursor: pointer;
+  margin-bottom: -1px;
+  transition: color 120ms ease, border-color 120ms ease;
+}
+.neon-tab:hover { color: var(--ink); }
+.neon-tab.is-active { color: var(--oxblood); border-bottom-color: var(--oxblood); }
+.neon-tab:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+.neon-context {
+  padding: 0 0 12px;
+  margin-bottom: 8px;
+  max-width: 72ch;
+  font-family: var(--sans);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+.neon-context strong { color: var(--ink); }
+
+.neon-entry {
+  border-top: 1.5px solid var(--border-strong);
+  padding: 18px 0 24px;
+  margin-bottom: 4px;
+}
+.neon-entry:first-child { border-top: 1px solid var(--border); padding-top: 14px; }
+.neon-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px 16px;
+  margin-bottom: 3px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.neon-entry-meta strong { color: var(--teal); }
+.neon-entry h4 {
+  font-family: var(--serif);
+  font-size: 1.16rem;
+  margin: 2px 0 3px;
+  color: var(--ink);
+  line-height: 1.25;
+}
+.neon-ms {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+.neon-strip-box {
+  background: #ffffff;
+  border: 1px solid var(--border);
+  padding: 8px;
+  margin-bottom: 12px;
+  overflow-x: auto;
+}
+.neon-strip-box img { display: block; width: 100%; height: auto; }
+.neon-strip-foot {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-top: 7px;
+  font-family: var(--sans);
+  font-size: 12px;
+  color: var(--muted);
+}
+.neon-strip-foot a { font-weight: 600; color: var(--oxblood); text-decoration: none; }
+.neon-strip-foot a:hover { text-decoration: underline; }
+
+.neon-transcript {
+  border-left: 3px solid var(--oxblood);
+  padding: 2px 0 2px 14px;
+  margin-bottom: 12px;
+}
+.neon-transcript-k {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+.neon-transcript-text {
+  font-family: var(--serif);
+  font-size: 1.12rem;
+  font-weight: 700;
+  color: var(--ink);
+  line-height: 1.4;
+  margin-bottom: 3px;
+}
+.neon-transcript-conf { font-family: var(--sans); font-size: 13px; color: var(--muted); }
+
+.neon-proof-details { font-family: var(--sans); font-size: 13px; }
+.neon-proof-details summary {
+  cursor: pointer;
+  font-weight: 650;
+  color: var(--oxblood);
+  padding: 8px 0;
+  min-height: 40px;
+  user-select: none;
+}
+.neon-proof-tbl {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  margin-top: 4px;
+}
+.neon-proof-tbl th {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  border-top: 1.5px solid var(--ink);
+  border-bottom: 1.5px solid var(--ink);
+  padding: 8px 10px 8px 0;
+  text-align: left;
+  white-space: nowrap;
+}
+.neon-proof-tbl td {
+  padding: 8px 10px 8px 0;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+}
+.neon-proof-tbl tbody tr:hover { background: rgba(255, 255, 255, 0.55); }
+.neon-proof-tbl td.mono { font-family: var(--mono); font-weight: 700; color: var(--muted); white-space: nowrap; }
+.neon-proof-tbl td.glyph-cell { width: 92px; padding-right: 12px; }
+.glyph-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  background: #ffffff;
+  border: 1px solid var(--border-strong);
+  border-radius: 3px;
+  padding: 3px 4px;
+  cursor: zoom-in;
+  max-width: 112px;
+  transition: border-color 120ms ease;
+}
+.glyph-btn:hover, .glyph-btn:focus-visible { border-color: var(--oxblood); outline: none; }
+.glyph-btn img { display: block; height: 42px; width: auto; max-width: 100px; object-fit: contain; }
+.neon-proof-tbl td.stroke-col { font-weight: 500; color: var(--ink); }
+.neon-proof-tbl td.chosen-col { font-family: var(--serif); font-size: 15px; white-space: nowrap; }
+.neon-proof-tbl td.conf-col { font-family: var(--mono); font-size: 11.5px; font-weight: 700; white-space: nowrap; }
+.conf-high { color: var(--teal); }
+.conf-med { color: var(--honey-2); }
+.conf-low { color: var(--oxblood); }
+
+.neon-ref-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  margin-top: 8px;
+  font-family: var(--serif);
+  font-size: 15.5px;
+}
+@media (max-width: 640px) { .neon-ref-grid { grid-template-columns: 1fr; gap: 12px; } }
+.neon-ref-box { border-left: 2px solid var(--teal); padding: 2px 0 2px 14px; }
+.neon-ref-box.neon-ref-key { border-left-color: var(--border-strong); }
+.neon-ref-box strong {
+  display: block;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  color: var(--muted);
+  margin-bottom: 3px;
+}
+
+/* Interactive 1852 Pitman Alphabet & Drill */
+.pt-head-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px 14px;
+  margin: 12px 0 14px;
+}
+.pt-edt-btn {
+  appearance: none;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 8px 12px;
+  min-height: 44px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+.pt-edt-btn:hover { border-color: var(--oxblood); color: var(--oxblood); }
+.pt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  border-bottom: 1px solid var(--border-strong);
+  flex: 1 1 auto;
+}
+.pt-tab {
+  appearance: none;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 13.5px;
+  font-weight: 650;
+  padding: 10px 13px;
+  min-height: 44px;
+  cursor: pointer;
+  margin-bottom: -1px;
+}
+.pt-tab:hover { color: var(--ink); }
+.pt-tab.is-active { color: var(--teal); border-bottom-color: var(--teal); }
+.pt-group { margin-bottom: 22px; }
+.pt-group-title {
+  margin: 0 0 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink);
+}
+.pt-group:first-child .pt-group-title { border-top: none; padding-top: 0; }
+.pt-group-note { margin: 0 0 12px; font-family: var(--sans); font-size: 13px; color: var(--muted); max-width: 72ch; }
+.pt-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px 18px; }
+@media (max-width: 700px) { .pt-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.pt-specimen { padding: 8px 2px 10px; border-bottom: 1px solid var(--border); }
+.pt-svg { display: block; background: #ffffff; border: 1px solid var(--border); margin-bottom: 6px; }
+.pt-sp-name { font-family: var(--sans); font-size: 13.5px; font-weight: 700; color: var(--ink); }
+.pt-wt-light { font-family: var(--mono); font-size: 10px; font-weight: 600; color: #145cff; text-transform: uppercase; margin-left: 4px; }
+.pt-wt-heavy { font-family: var(--mono); font-size: 10px; font-weight: 700; color: #d61f1f; text-transform: uppercase; margin-left: 4px; }
+.pt-sp-sound { font-family: var(--serif); font-size: 13.5px; color: var(--ink); }
+.pt-sp-dir { font-family: var(--sans); font-size: 11.5px; color: var(--muted); margin-top: 2px; line-height: 1.35; }
+.pt-mod-grid, .pt-gramm-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px 22px; }
+.pt-mod-item, .pt-gramm-item { display: flex; gap: 12px; align-items: flex-start; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+.pt-mod-item .pt-svg, .pt-gramm-item .pt-svg { flex-shrink: 0; margin-bottom: 0; }
+.pt-mod-meaning { font-family: var(--sans); font-size: 13px; color: var(--ink); margin-top: 2px; }
+.pt-gramm-head { font-family: var(--serif); font-size: 16px; }
+.pt-pos-lbl { font-family: var(--mono); font-size: 11px; color: var(--teal); margin-left: 6px; }
+.pt-gramm-strokes { font-family: var(--sans); font-size: 12.5px; font-weight: 600; color: var(--ink); margin-top: 2px; }
+.pt-table-wrap { overflow-x: auto; }
+.pt-vowel-tbl { width: 100%; border-collapse: collapse; font-family: var(--sans); font-size: 13px; }
+.pt-vowel-tbl th, .pt-vowel-tbl td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--border); }
+.pt-vowel-tbl th { border-top: 1.5px solid var(--ink); border-bottom: 1.5px solid var(--ink); font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.pt-drill-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border); margin-bottom: 16px; font-family: var(--sans); }
+.pt-drill-sources { display: flex; flex-wrap: wrap; gap: 6px; }
+.pt-sub-btn { appearance: none; background: transparent; border: 1px solid var(--border-strong); color: var(--muted); font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 8px 11px; min-height: 44px; border-radius: 3px; cursor: pointer; }
+.pt-sub-btn.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+.pt-drill-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; font-size: 13px; font-family: var(--mono); }
+.pt-sprint-btn { appearance: none; background: var(--oxblood); border: 1px solid var(--oxblood); color: #fff; font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 8px 13px; min-height: 44px; border-radius: 3px; cursor: pointer; }
+.pt-drill-specimen { text-align: center; padding: 18px 12px; background: #ffffff; border: 1px solid var(--border); margin-bottom: 14px; }
+.pt-drill-svg-wrap svg { margin: 0 auto; transform: scale(1.32); transform-origin: center; border: none; }
+.pt-drill-img { display: block; margin: 0 auto; height: 92px; width: auto; max-width: 100%; object-fit: contain; }
+.pt-drill-cap { font-family: var(--sans); font-size: 12.5px; color: var(--muted); margin-top: 12px; }
+.pt-inline-btn { margin-top: 8px; appearance: none; background: var(--paper); border: 1px solid var(--border-strong); color: var(--ink); font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 8px 12px; min-height: 44px; border-radius: 3px; cursor: pointer; }
+.pt-opt-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-bottom: 12px; }
+@media (max-width: 640px) { .pt-opt-grid { grid-template-columns: 1fr; } }
+.pt-opt-btn { display: flex; align-items: center; gap: 10px; text-align: left; background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink); font-family: var(--sans); font-size: 13.5px; font-weight: 600; padding: 11px 12px; min-height: 48px; border-radius: 4px; cursor: pointer; }
+.pt-opt-btn:hover:not(:disabled) { border-color: var(--oxblood); background: #fff; }
+.pt-opt-btn.is-correct { border-color: var(--teal); background: #e8f5ef; color: #0f4a3f; }
+.pt-opt-btn.is-wrong { border-color: var(--oxblood); background: #fcebe8; color: #7e2211; }
+.pt-opt-num { font-family: var(--mono); font-size: 12px; color: var(--muted); min-width: 18px; }
+.pt-feedback { padding: 11px 14px; border-left: 3px solid var(--teal); background: var(--surface); font-family: var(--sans); font-size: 13.5px; margin-bottom: 10px; }
+.pt-feedback.is-bad { border-left-color: var(--oxblood); }
+.pt-next-btn { margin-left: 10px; appearance: none; background: var(--teal); border: none; color: #fff; font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 8px 12px; min-height: 40px; border-radius: 3px; cursor: pointer; }
+.pt-key-hint { font-family: var(--mono); font-size: 11.5px; color: var(--muted); margin: 0; }
+
+/* Bidirectional Term Highlights */
+.term-pill {
+  display: inline;
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin: 0 1px;
+  font-family: var(--sans);
+  font-size: 0.86em;
+  font-weight: 600;
+  line-height: 1.45;
+  cursor: pointer;
+  vertical-align: baseline;
+  transition: opacity 120ms ease;
+}
+.term-pill[data-hue="teal"] { background: var(--c-teal-soft); color: var(--c-teal); border-color: rgba(27, 94, 84, 0.25); }
+.term-pill[data-hue="amber"] { background: var(--c-amber-soft); color: #8c550e; border-color: rgba(180, 115, 30, 0.3); }
+.term-pill[data-hue="rust"] { background: var(--c-rust-soft); color: var(--c-rust); border-color: rgba(155, 52, 29, 0.28); }
+.term-pill[data-hue="slate"] { background: var(--c-slate-soft); color: var(--c-slate); border-color: rgba(47, 80, 115, 0.25); }
+.term-pill.is-dimmed { opacity: 0.42; }
+.term-pill:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+
+/* Interactive Canvas Figures */
+figure.toy {
+  margin: 16px 0 20px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.try-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  background: var(--paper-2);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+}
+.toy-badge {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--teal);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  padding: 2px 7px;
+  border-radius: 4px;
+}
+.ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 14px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  font-family: var(--sans);
+}
+.ctrl-row.subtle { background: var(--paper-2); }
+.ctrl-lbl {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--soft);
+  margin-right: 4px;
+}
+.tab-btn {
+  appearance: none;
+  border: 1px solid var(--border-strong);
+  background: var(--paper);
+  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 7px 11px;
+  border-radius: 5px;
+  cursor: pointer;
+  min-height: 40px;
+}
+.tab-btn:hover { color: var(--ink); border-color: var(--teal); }
+.tab-btn.is-selected { background: var(--teal); border-color: var(--teal); color: #fff; }
+.tab-btn.rust.is-selected { background: var(--oxblood); border-color: var(--oxblood); color: #fff; }
+.tab-btn.amber.is-selected { background: var(--honey); border-color: var(--honey); color: #fff; }
+.tab-btn.slate.is-selected { background: var(--slate); border-color: var(--slate); color: #fff; }
+.tab-btn:focus-visible { outline: 2px solid var(--oxblood); outline-offset: 2px; }
+.custom-input {
+  font-family: var(--sans);
+  font-size: 13.5px;
+  padding: 7px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--surface);
+  color: var(--ink);
+  min-width: 200px;
+  flex: 1 1 200px;
+  min-height: 40px;
+}
+.slider-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 240px;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--ink);
+}
+.slider-wrap input[type="range"] {
+  flex: 1 1 140px;
+  min-height: 40px;
+  accent-color: var(--oxblood);
+  cursor: pointer;
+}
+.mono-val {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  min-width: 72px;
+  text-align: right;
+}
+.canvas-stage { position: relative; width: 100%; background: var(--surface); }
+.canvas-stage canvas { display: block; width: 100%; height: 100%; touch-action: none; cursor: crosshair; }
+.stage-pitman { height: 310px; }
+.stage-lattice { height: 380px; }
+@media (max-width: 640px) {
+  .stage-pitman { height: 265px; }
+  .stage-lattice { height: 420px; }
+  .tab-btn { min-height: 44px; }
+}
+.readout-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1px;
+  background: var(--border);
+  border-top: 1px solid var(--border);
+  font-family: var(--sans);
+}
+@media (max-width: 680px) { .readout-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.readout-cell { background: var(--surface); padding: 9px 12px; }
+.readout-k {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--soft);
+}
+.readout-v {
+  font-family: var(--mono);
+  font-size: 13.5px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+  margin-top: 2px;
+}
+.readout-v.teal { color: var(--teal); }
+.readout-v.rust { color: var(--oxblood); }
+.readout-v.amber { color: var(--honey-2); }
+.token-strip {
+  padding: 9px 14px;
+  background: var(--paper-2);
+  border-top: 1px solid var(--border);
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+  overflow-x: auto;
+}
+.token-strip strong { color: var(--ink); }
+figcaption.toy-cap {
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  font-family: var(--sans);
+  font-size: 13px;
+  line-height: 1.48;
+  color: var(--muted);
+}
+
+/* Proof Figures inside Details */
+figure.proof-fig {
+  margin: 18px 0;
+  background: #ffffff;
+  border: 1px solid var(--border);
+}
+figure.proof-fig img { display: block; width: 100%; height: auto; }
+figure.proof-fig figcaption {
+  padding: 9px 14px;
+  border-top: 1px solid var(--border);
+  background: var(--paper);
+  font-family: var(--sans);
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+/* Glyph Lightbox Modal */
+.glyph-lightbox { position: fixed; inset: 0; z-index: 999; background: rgba(22, 18, 14, 0.72); display: flex; align-items: center; justify-content: center; padding: 18px; }
+.glyph-lightbox[hidden] { display: none; }
+.glb-panel { background: var(--paper); color: var(--ink); border: 1px solid var(--border-strong); max-width: 680px; width: 100%; max-height: 92vh; overflow-y: auto; padding: 20px 22px; }
+.glb-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 12px; border-bottom: 1.5px solid var(--ink); margin-bottom: 16px; }
+.glb-num { font-family: var(--mono); font-size: 13px; color: var(--muted); margin-right: 6px; }
+.glb-word { font-family: var(--serif); font-size: 22px; }
+.glb-close { appearance: none; background: transparent; border: 1px solid var(--border-strong); color: var(--ink); font-family: var(--sans); font-size: 12.5px; font-weight: 600; padding: 8px 12px; min-height: 44px; border-radius: 3px; cursor: pointer; }
+.glb-views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-bottom: 16px; }
+@media (max-width: 560px) { .glb-views { grid-template-columns: 1fr; } }
+.glb-fig { margin: 0; background: #fff; border: 1px solid var(--border); padding: 12px; text-align: center; }
+.glb-fig img { display: block; margin: 0 auto; max-height: 140px; max-width: 100%; width: auto; height: auto; }
+.glb-fig figcaption { font-family: var(--sans); font-size: 11.5px; color: var(--muted); margin-top: 8px; }
+.glb-meta { margin: 0; font-family: var(--sans); font-size: 13px; }
+.glb-meta > div { padding: 6px 0; border-top: 1px solid var(--border); }
+.glb-meta dt { font-family: var(--mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.glb-meta dd { margin: 2px 0 0; color: var(--ink); }
+
+footer.page-foot {
+  margin-top: 40px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-strong);
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--muted);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 10px;
+}
+</style>
+</head>
+<body>
+
+{% include "_nav.html.j2" %}
+
+<header class="db-masthead" id="top">
+  <div class="db-masthead-inner">
+    <div class="db-masthead-margin" aria-hidden="true"></div>
+    <div class="db-masthead-main">
+      <p class="hero-kicker">DeseretBench &middot; Companion Archive Track</p>
+      <h1>Reading 19th-Century Pitman Shorthand</h1>
+      <p class="hero-deck">
+        Early Utah scribes like George D. Watt recorded sermons and journals in Pitman shorthand, where thin vs. heavy strokes distinguish consonants and vertical position marks vowels. Standard AI models blur both; separating stroke thickness first lets us read the original ink.
+      </p>
+    </div>
+  </div>
+</header>
+
+<div class="db-page-grid">
+  <details class="db-toc" open>
+    <summary>On This Page</summary>
+    <nav aria-label="Pitman sections">
+      <ol>
+        <li><a href="#neon-codebreaker" class="is-active">Manuscript Readings</a></li>
+        <li><a href="#pitman-trainer">1852 Alphabet &amp; Drill</a></li>
+        <li><a href="#accuracy">Blind Accuracy</a></li>
+        <li><a href="#inspector">How It Works</a></li>
+        <li><a href="#archives">Open Corpus</a></li>
+        <li><a href="#reproduce">Data &amp; Reports</a></li>
+      </ol>
+      <div class="db-toc-links">
+        <a href="../index.html">Master Essay &rarr;</a>
+        <a href="../data.html">Pure Data &amp; Tables &rarr;</a>
+        <a href="../mechinterp/neurons.html">Neuron Browser &rarr;</a>
+        <a href="../reports/explorer.html">Question Explorer &rarr;</a>
+      </div>
+    </nav>
+  </details>
+
+  <main class="db-main">
+
+  <!-- SECTION 1: PREVIOUSLY UNREAD PIONEER DIARIES & BLIND BOOK READINGS -->
+  <section class="chapter" id="neon-codebreaker">
+    <h2>Previously Unread Pioneer Diaries</h2>
+    <div class="neon-legend" aria-label="Stroke shading color key">
+      <span class="neon-chip"><span class="neon-dot red"></span>Red: heavy voiced stroke</span>
+      <span class="neon-chip"><span class="neon-dot blue"></span>Blue: light voiceless stroke</span>
+      <span class="neon-chip"><span class="neon-dot gold"></span>Gold: vowels &amp; circles</span>
+      <span class="neon-chip"><span class="neon-dot green"></span>Green: baseline</span>
+    </div>
+
+    <div class="neon-tabs" role="tablist" aria-label="Shorthand manuscript collections">
+      <button type="button" class="neon-tab is-active" role="tab" aria-selected="true" data-neon-tab="talmage_1924_1932">Talmage 1924&ndash;1932 (13)</button>
+      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="bullock_halliday">Bullock &amp; Halliday (5)</button>
+      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="job_smith_1853">Job Smith 1853 (9)</button>
+      <button type="button" class="neon-tab" role="tab" aria-selected="false" data-neon-tab="phase1_blind">Printed Books (10 blind)</button>
+    </div>
+
+    <div class="neon-context" id="neon-context-box"></div>
+    <div id="neon-cards-mount" aria-live="polite"></div>
+  </section>
+
+  <!-- SECTION 2: 1852 PITMAN ALPHABET & 60-SECOND DRILL -->
+  <section class="chapter" id="pitman-trainer" data-glyph-base="assets/neon/glyphs/">
+    <h2>1852 Pitman Alphabet &amp; 60-Second Drill</h2>
+    <div class="prose">
+      <p>
+        Pitman combines 24 consonant strokes with vowel height and small hooks. Practice on manuscript ink below.
+      </p>
+    </div>
+    <div class="pt-head-row">
+      <div class="pt-tabs" role="tablist" aria-label="Pitman 1852 Alphabet modules">
+        <button type="button" class="pt-tab is-active" role="tab" aria-selected="true" data-pt-tab="consonants">24 Consonants</button>
+        <button type="button" class="pt-tab" role="tab" aria-selected="false" data-pt-tab="modifiers">Modifiers &amp; Vowels</button>
+        <button type="button" class="pt-tab" role="tab" aria-selected="false" data-pt-tab="grammalogues">Pioneer Shortforms</button>
+        <button type="button" class="pt-tab" role="tab" aria-selected="false" data-pt-tab="drill">60-Second Drill</button>
+      </div>
+      <button type="button" class="pt-edt-btn" id="pt-edt-toggle">Coloring: Red/Blue Thickness (Switch to Ink)</button>
+    </div>
+    <div id="pt-stage" aria-live="polite"></div>
+  </section>
+
+  <!-- SECTION 3: BLIND ACCURACY -->
+  <section class="chapter" id="accuracy">
+    <h2>Blind Accuracy</h2>
+    <div class="prose">
+      <p>
+        Every test set was frozen before scoring. Measuring stroke width before reading cuts errors on both printed books and pioneer manuscripts.
+      </p>
+    </div>
+
+    <div class="tablewrap">
+      <table class="tufte-tbl" aria-label="Benchmark Summary">
+        <thead>
+          <tr>
+            <th>Test Set</th>
+            <th>Accuracy</th>
+            <th>Baseline</th>
+            <th class="num">Sample</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="is-win">
+            <td>Printed 19th-century books<span class="row-sub">Psalms (1900), Acts (1867), Phonographic Reader (1877)</span></td>
+            <td data-label="Accuracy">147 of 148 words exact (99.3%); 82.8% Token-F1</td>
+            <td data-label="Baseline">0.0% raw vision model; 19.8% neural</td>
+            <td class="num" data-label="Sample">10 blind lines</td>
+          </tr>
+          <tr>
+            <td>1858 Thomas Bullock journal<span class="row-sub">BYU Vault MSS 772, mixed shorthand and cursive</span></td>
+            <td data-label="Accuracy">5.35% CER; 94.1% shorthand recall</td>
+            <td data-label="Baseline">24.6% CER; 44.7% recall</td>
+            <td class="num" data-label="Sample">65 held-out lines</td>
+          </tr>
+          <tr>
+            <td>1857 George Halliday journal<span class="row-sub">Page 94 scored against Mabel Brown's 1951 key</span></td>
+            <td data-label="Accuracy">9.36% CER; 88.9% Token-F1</td>
+            <td data-label="Baseline">75.1% CER zero-shot</td>
+            <td class="num" data-label="Sample">1 unseen page</td>
+          </tr>
+          <tr>
+            <td>Pure 1852 shorthand, synthetic<span class="row-sub">Zero longhand English context</span></td>
+            <td data-label="Accuracy">0.23% CER; 99.9% stroke accuracy</td>
+            <td data-label="Baseline">3.54% CER frontier vision model</td>
+            <td class="num" data-label="Sample">200 blind lines</td>
+          </tr>
+          <tr>
+            <td>Previously unread pioneer diaries<span class="row-sub">Job Smith (1853) and James E. Talmage (1924, 1927)</span></td>
+            <td data-label="Accuracy">123 outlines mapped to original ink crops</td>
+            <td data-label="Baseline">Untranscribed</td>
+            <td class="num" data-label="Sample">12 lines</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="sha-note">Holdout SHA-256: <code>e8986230158d93b5b78e80e9fa48b4dc52f30950f671d0ed56cf6e934811f384</code></p>
+
+    <details class="sec-details">
+      <summary>Full model comparisons &amp; diagnostic figures</summary>
+
+      <h3>1858 Thomas Bullock Holdout (30 Shorthand-Dense Lines, 197 Outlines)</h3>
+      <div class="tablewrap">
+        <table class="arch-tbl">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th class="num">CER</th>
+              <th class="num">WER</th>
+              <th class="num">Token-F1</th>
+              <th class="num">Shorthand Recall</th>
+              <th class="num">Shorthand F1</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-win">
+              <td>Stroke-width color map + review critic</td>
+              <td class="num">11.04%</td>
+              <td class="num">14.79%</td>
+              <td class="num">90.18%</td>
+              <td class="num">86.29% (170/197)</td>
+              <td class="num">84.79%</td>
+            </tr>
+            <tr>
+              <td>Stroke-width color map (single pass)</td>
+              <td class="num">12.14%</td>
+              <td class="num">16.93%</td>
+              <td class="num">88.24%</td>
+              <td class="num">84.77% (167/197)</td>
+              <td class="num">82.27%</td>
+            </tr>
+            <tr>
+              <td>Frontier vision model (binarized ink only)</td>
+              <td class="num">12.44%</td>
+              <td class="num">17.70%</td>
+              <td class="num">87.55%</td>
+              <td class="num">82.74% (163/197)</td>
+              <td class="num">80.30%</td>
+            </tr>
+            <tr>
+              <td>Frontier vision model (raw grayscale)</td>
+              <td class="num">12.56%</td>
+              <td class="num">17.70%</td>
+              <td class="num">87.75%</td>
+              <td class="num">83.25% (164/197)</td>
+              <td class="num">80.79%</td>
+            </tr>
+            <tr>
+              <td>Fast vision model (raw grayscale)</td>
+              <td class="num">24.62%</td>
+              <td class="num">34.44%</td>
+              <td class="num">77.58%</td>
+              <td class="num">44.67% (88/197)</td>
+              <td class="num">53.66%</td>
+            </tr>
+            <tr>
+              <td>Local stroke recognizer (90 dev lines, offline)</td>
+              <td class="num">25.76%</td>
+              <td class="num">53.70%</td>
+              <td class="num">52.38%</td>
+              <td class="num">60.91% (120/197)</td>
+              <td class="num">45.03%</td>
+            </tr>
+            <tr>
+              <td>Rule-based stroke graph (no ML)</td>
+              <td class="num">77.33%</td>
+              <td class="num">114.98%</td>
+              <td class="num">8.73%</td>
+              <td class="num">23.35% (46/197)</td>
+              <td class="num">12.11%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Pure 1852 Shorthand Holdout (Zero Longhand Context)</h3>
+      <div class="tablewrap">
+        <table class="arch-tbl">
+          <thead>
+            <tr>
+              <th>Method</th>
+              <th class="num">CER</th>
+              <th class="num">WER</th>
+              <th class="num">Token-F1</th>
+              <th class="num">Outline Error</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="is-win">
+              <td>Local 3-channel stroke recognizer + historical reranker</td>
+              <td class="num">0.23%</td>
+              <td class="num">0.78%</td>
+              <td class="num">99.22%</td>
+              <td class="num">0.10%</td>
+            </tr>
+            <tr>
+              <td>Local 3-channel recognizer + reverse-render check</td>
+              <td class="num">2.41%</td>
+              <td class="num">6.20%</td>
+              <td class="num">93.80%</td>
+              <td class="num">0.10%</td>
+            </tr>
+            <tr>
+              <td>Local 3-channel recognizer + lexicon beam</td>
+              <td class="num">2.49%</td>
+              <td class="num">6.20%</td>
+              <td class="num">93.80%</td>
+              <td class="num">0.10%</td>
+            </tr>
+            <tr>
+              <td>Frontier vision model (raw grayscale)</td>
+              <td class="num">3.54%</td>
+              <td class="num">5.04%</td>
+              <td class="num">94.96%</td>
+              <td class="num">n/a</td>
+            </tr>
+            <tr>
+              <td>Fast vision model (raw grayscale)</td>
+              <td class="num">55.81%</td>
+              <td class="num">73.64%</td>
+              <td class="num">26.80%</td>
+              <td class="num">n/a</td>
+            </tr>
+            <tr>
+              <td>Rule-based stroke graph (no ML)</td>
+              <td class="num">77.45%</td>
+              <td class="num">96.90%</td>
+              <td class="num">4.48%</td>
+              <td class="num">64.37%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Published Historical Shorthand &amp; Handwriting Benchmarks</h3>
+      <div class="tablewrap">
+        <table class="arch-tbl">
+          <thead>
+            <tr>
+              <th>Study / System</th>
+              <th>Script &amp; Corpus</th>
+              <th>Reported Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Topaz (2026, MIT) + gregg-t5</td>
+              <td>Gregg shorthand (printed, single writer, phone photos)</td>
+              <td>23.3% WER printed; 41.3% single writer; 55.9% phone photo</td>
+            </tr>
+            <tr>
+              <td>Transkribus Faulhaber</td>
+              <td>German Gabelsberger shorthand (single writer)</td>
+              <td>12.17% validation CER</td>
+            </tr>
+            <tr>
+              <td>Transkribus Gabelsberger_natural</td>
+              <td>Historical German Gabelsberger (30,691 lines)</td>
+              <td>13.38% validation CER</td>
+            </tr>
+            <tr>
+              <td>LION (Heil &amp; Nauwerck 2023/2024)</td>
+              <td>Swedish Melin shorthand (Astrid Lindgren, 198 pp.)</td>
+              <td>24.49% CER; 44.82% WER</td>
+            </tr>
+            <tr>
+              <td>Crosilla, Klic &amp; Colavizza (2025)</td>
+              <td>Modern English (IAM) vs. early modern German (READ2016)</td>
+              <td>1.71% CER (IAM) vs. 71.17% CER (READ2016)</td>
+            </tr>
+            <tr>
+              <td>Humphries et al. (2025)</td>
+              <td>1761-1827 English cursive (50 pp., 33 hands)</td>
+              <td>5.7-7% zero-shot; 1.8% CER post-corrected</td>
+            </tr>
+            <tr>
+              <td>SSHA Census Audit (2025)</td>
+              <td>Historical US Census human indexers</td>
+              <td>29.9% inter-indexer disagreement</td>
+            </tr>
+            <tr>
+              <td>Norway 1950 Census HITL</td>
+              <td>2.3M handwritten occupation codes</td>
+              <td>97% auto-accepted; 3% routed to human review</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Remaining Limits</h3>
+      <div class="tablewrap">
+        <table class="tufte-tbl">
+          <thead>
+            <tr>
+              <th>Bottleneck</th>
+              <th>Cause &amp; Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Low-resolution web scans</td>
+              <td>Public BYU web images (~200 DPI) leave 1 to 2.5 pixels between light and heavy strokes; 400-600 DPI 16-bit archival scans widen that margin.</td>
+            </tr>
+            <tr>
+              <td>Binding gutters</td>
+              <td>Tight pocket-journal margins clip right-edge outlines and interlinear notes.</td>
+            </tr>
+            <tr>
+              <td>Mixed cursive pages</td>
+              <td>Dense cursive loops add thickness clutter on mostly longhand pages; full-page shorthand notebooks isolate the thickness signal cleanly.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <figure class="proof-fig">
+        <img src="assets/bullock_microscope_proof.webp" width="1760" height="1350" loading="lazy" alt="Stroke-thickness color map on 1858 Thomas Bullock archival lines and 1852 Pitman shorthand" />
+        <figcaption>1858 Thomas Bullock holdout lines and pure 1852 shorthand showing light blue hairlines next to heavy red strokes on the cyan baseline.</figcaption>
+      </figure>
+
+      <figure class="proof-fig">
+        <img src="assets/leaderboard_ablation.webp" width="1800" height="1020" loading="lazy" alt="Frozen-holdout accuracy progression across 1858 Bullock and pure 1852 Pitman splits" />
+        <figcaption>Accuracy progression across the held-out 1858 Bullock and pure 1852 shorthand splits.</figcaption>
+      </figure>
+
+      <figure class="proof-fig">
+        <img src="assets/small_model_training_curves.webp" width="1800" height="820" loading="lazy" alt="Training curves for the local 3-channel stroke recognizer and 90-line Bullock transfer" />
+        <figcaption>Training curves comparing 1-channel grayscale vs. 3-channel thickness input and 90-line transfer onto 1858 Bullock ink.</figcaption>
+      </figure>
+    </details>
+  </section>
+
+  <!-- SECTION 4: HOW IT WORKS (INTERACTIVE DEMONSTRATIONS) -->
+  <section class="chapter" id="inspector">
+    <h2>How It Works</h2>
+    <div class="prose">
+      <p>
+        Pitman pairs <button type="button" class="term-pill" data-term="light" data-hue="teal">thin strokes (P, T, F, S)</button> with <button type="button" class="term-pill" data-term="heavy" data-hue="rust">heavy strokes (B, D, V, Z)</button> and marks vowels by height relative to the <button type="button" class="term-pill" data-term="baseline" data-hue="amber">ruled baseline</button>. Vision models downsample scans into <button type="button" class="term-pill" data-term="patch" data-hue="slate">14x14 patches</button>, blurring that width difference.
+      </p>
+    </div>
+
+    <figure class="toy" id="toy-pitman">
+      <div class="try-bar">
+        <div>Choose a phrase or type words, then switch views to inspect stroke width and patch blur.</div>
+        <span class="toy-badge" id="p1-badge">Width Acc: 99.47% &middot; Baseline: 97.06%</span>
+      </div>
+
+      <div class="ctrl-row">
+        <span class="ctrl-lbl">Phrase</span>
+        <button type="button" class="tab-btn is-selected" data-preset="0">Valley &amp; Faith</button>
+        <button type="button" class="tab-btn" data-preset="1">Bread &amp; Water</button>
+        <button type="button" class="tab-btn" data-preset="2">Peace &amp; Strength</button>
+        <button type="button" class="tab-btn" data-preset="3">House in Mountains</button>
+        <button type="button" class="tab-btn" data-preset="4">Brother Young Spoke</button>
+        <button type="button" class="tab-btn" data-preset="5">Vision of Zion</button>
+      </div>
+
+      <div class="ctrl-row subtle">
+        <span class="ctrl-lbl">Custom</span>
+        <input type="text" class="custom-input" id="p1-custom" value="the people of the valley came in faith" aria-label="Custom English words to synthesize as Pitman shorthand" placeholder="Type words (e.g. god keep good bread zion)" />
+        <button type="button" class="tab-btn amber is-selected" id="p1-pos3">3-Pos Reporting</button>
+        <button type="button" class="tab-btn amber" id="p1-pos2">2-Pos (1852 9th Ed.)</button>
+      </div>
+
+      <div class="ctrl-row">
+        <span class="ctrl-lbl">View</span>
+        <button type="button" class="tab-btn is-selected" data-view="raw">Raw Quill Ink</button>
+        <button type="button" class="tab-btn rust" data-view="ch1">Stroke Width Map</button>
+        <button type="button" class="tab-btn amber" data-view="ch2">Baseline Offset Map</button>
+        <button type="button" class="tab-btn slate" data-view="vlm">Patch Downsample Sim</button>
+      </div>
+
+      <div class="ctrl-row subtle" id="p1-patch-row" style="display:none;">
+        <span class="ctrl-lbl">Patch Size</span>
+        <div class="slider-wrap">
+          <label for="p1-patch-slider">Patch Stride:</label>
+          <input type="range" id="p1-patch-slider" min="1" max="28" step="1" value="16" />
+          <span class="mono-val" id="p1-patch-val">16x16 px</span>
+        </div>
+        <span class="toy-badge" id="p1-survival-badge">Contrast Survival: --</span>
+      </div>
+
+      <div class="canvas-stage stage-pitman">
+        <canvas id="canvas-pitman" tabindex="0" role="application" aria-label="Interactive Pitman shorthand stroke width and patch blur simulator"></canvas>
+      </div>
+
+      <div class="readout-strip">
+        <div class="readout-cell">
+          <div class="readout-k">Inspected Outline</div>
+          <div class="readout-v" id="p1-r-word">Hover an outline</div>
+        </div>
+        <div class="readout-cell">
+          <div class="readout-k">Light / Heavy Width</div>
+          <div class="readout-v teal" id="p1-r-width">4.29 / 9.85 px</div>
+        </div>
+        <div class="readout-cell">
+          <div class="readout-k">Shading ROC-AUC</div>
+          <div class="readout-v rust" id="p1-r-auc">0.9998 (99.47%)</div>
+        </div>
+        <div class="readout-cell">
+          <div class="readout-k">Baseline Accuracy</div>
+          <div class="readout-v amber" id="p1-r-pos">97.06% (0.61 px)</div>
+        </div>
+      </div>
+
+      <div class="token-strip" id="p1-tokens">
+        <strong>Stroke Tokens:</strong> <span>...</span>
+      </div>
+
+      <figcaption class="toy-cap">
+        Live browser stroke-width transform. Switch to <strong>Patch Downsample Sim</strong> and drag the slider to watch 16x16 patches flatten light vs. heavy contrast.
+      </figcaption>
+    </figure>
+
+    <div id="pipeline" style="scroll-margin-top:70px;">
+      <h3>Disambiguating Unvocalized Outlines</h3>
+      <div class="prose">
+        <p>
+          At dictation speed, scribes omitted most vowel dots, so one outline like <code>K-M</code> fits <em>came</em> or <em>come</em>. Separating stroke reading from historical context lets the system flag uncertain words for a human editor.
+        </p>
+      </div>
+
+      <figure class="toy" id="toy-lattice">
+        <div class="try-bar">
+          <div>Pick an outline, switch context, and drag ink blur to test word ranking.</div>
+          <span class="toy-badge" id="p2-verdict-badge">Auto-accept</span>
+        </div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-lbl">Outline</span>
+          <button type="button" class="tab-btn is-selected" data-outline="PT">P-T (no vowels)</button>
+          <button type="button" class="tab-btn" data-outline="BR">B-R (heavy)</button>
+          <button type="button" class="tab-btn" data-outline="GD">G-D (height)</button>
+          <button type="button" class="tab-btn" data-outline="KM">K-M (on line)</button>
+          <button type="button" class="tab-btn" data-outline="PL">P-L (above)</button>
+          <button type="button" class="tab-btn" data-outline="FTH">F-TH (curved)</button>
+        </div>
+
+        <div class="ctrl-row subtle">
+          <span class="ctrl-lbl">Context</span>
+          <button type="button" class="tab-btn amber is-selected" data-domain="sermon">Journal of Discourses</button>
+          <button type="button" class="tab-btn amber" data-domain="trial">1845 Carthage Trial</button>
+          <button type="button" class="tab-btn amber" data-domain="diary">Overland Trail Diary</button>
+        </div>
+
+        <div class="ctrl-row">
+          <span class="ctrl-lbl">Ink Wear</span>
+          <div class="slider-wrap">
+            <label for="p2-noise-slider">Stroke Blur:</label>
+            <input type="range" id="p2-noise-slider" min="0" max="100" step="1" value="18" />
+            <span class="mono-val" id="p2-noise-val">18% (crisp)</span>
+          </div>
+        </div>
+
+        <div class="canvas-stage stage-lattice">
+          <canvas id="canvas-lattice" tabindex="0" role="application" aria-label="Interactive Pitman outline disambiguation and review flag demo"></canvas>
+        </div>
+
+        <div class="readout-strip">
+          <div class="readout-cell">
+            <div class="readout-k">Strokes &amp; Height</div>
+            <div class="readout-v" id="p2-r-skel">Above line &middot; P-T</div>
+          </div>
+          <div class="readout-cell">
+            <div class="readout-k">Best Match</div>
+            <div class="readout-v teal" id="p2-r-top">part (71%)</div>
+          </div>
+          <div class="readout-cell">
+            <div class="readout-k">Uncertainty</div>
+            <div class="readout-v amber" id="p2-r-ent">1.24 bits</div>
+          </div>
+          <div class="readout-cell">
+            <div class="readout-k">Status</div>
+            <div class="readout-v teal" id="p2-r-gate">Auto-accept</div>
+          </div>
+        </div>
+
+        <figcaption class="toy-cap">
+          When the top word leads by less than 35% or uncertainty rises above 1.45 bits, the reader marks the word for human review instead of guessing.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SECTION 5: OPEN CORPUS & SOURCE COLLECTIONS -->
+  <section class="chapter" id="archives">
+    <h2>Open Corpus &amp; Source Collections</h2>
+    <div class="prose">
+      <p>
+        Every benchmark line, training plate, and pioneer diary reading on this page comes from digitized historical collections open for research.
+      </p>
+    </div>
+
+    <div class="tablewrap">
+      <table class="tufte-tbl" aria-label="Open Shorthand Corpus and Source Collections">
+        <thead>
+          <tr>
+            <th>Collection</th>
+            <th>Script &amp; Era</th>
+            <th>Active Role in DeseretBench</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>BYU HBLL CONTENTdm Pioneer Journals<span class="row-sub">Job Smith (1853), George Halliday (1857), Thomas Bullock (1858)</span></td>
+            <td data-label="Script &amp; Era">1852 9th-Edition Pitman &amp; cursive (1853-1858)</td>
+            <td data-label="Active Role">65 held-out Bullock lines, 5 newly read Bullock (1858) and Halliday (1850) passages naming Brigham Young, Lorenzo Snow, and Franklin D. Richards, plus 9 Job Smith British Mission lines (MSS 881).</td>
+          </tr>
+          <tr>
+            <td>Apostle James E. Talmage Pocket Diaries<span class="row-sub">BYU Special Collections</span></td>
+            <td data-label="Script &amp; Era">Centenary Pitman shorthand (1924-1932)</td>
+            <td data-label="Active Role">13 newly read entries across all four BYU volumes (1924, 1927, 1930, 1932), covering Quorum of the Twelve meetings, Tabernacle sermons with David O. McKay and B. H. Roberts, Handel's Messiah, London and Belfast travel, and his 70th birthday.</td>
+          </tr>
+          <tr>
+            <td>Internet Archive Early Pitman Manuals &amp; Books<span class="row-sub">Isaac &amp; Benn Pitman editions</span></td>
+            <td data-label="Script &amp; Era">Engraved Pitman plates (1840-1900)</td>
+            <td data-label="Active Role">25+ manuals (including the 1856 Great Salt Lake City edition) and 10 blind test lines from Acts (1867), Phonographic Reader (1877), and Psalms (1900).</td>
+          </tr>
+          <tr>
+            <td>Newberry Library: Ferdinand Kilbourne Diaries<span class="row-sub">Midwest MS 265</span></td>
+            <td data-label="Script &amp; Era">Civil War Pitman pocket diaries (1861, 1864)</td>
+            <td data-label="Active Role">Digitized non-Utah Pitman handwriting with volunteer transcripts via Newberry Transcribe for cross-writer testing.</td>
+          </tr>
+          <tr>
+            <td>Uppsala LION Shorthand Benchmark<span class="row-sub">Zenodo 8249845 (Astrid Lindgren notebooks)</span></td>
+            <td data-label="Script &amp; Era">Swedish Melin shorthand (20th century)</td>
+            <td data-label="Active Role">198 pages (~2,900 lines) used as our external stenographic handwriting reference (24.49% CER / 44.82% WER).</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="prose">
+      <p class="muted-note">
+        If your archive, library, or family collection holds untranscribed Pitman shorthand scans, we welcome sample pages to test and expand this open benchmark. Scans at 400-600 DPI preserve thin-vs.-heavy stroke shading cleanly and help turn unread notebooks into searchable text.
+      </p>
+    </div>
+  </section>
+
+  <!-- SECTION 6: DATA & REPRODUCTION -->
+  <section class="chapter" id="reproduce">
+    <h2>Data &amp; Source Reports</h2>
+    <div class="prose">
+      <p>
+        Synthetic evaluations regenerate deterministically on CPU with NumPy and Pillow. All reading packs, metrics, and technical reports live in the repository below.
+      </p>
+    </div>
+
+<pre><code>.venv/bin/python -m deseretbench.pitman --eval --out data/pitman/synth_baseline_metrics.json
+.venv/bin/python -m deseretbench.pitman --generate-sample /tmp/pitman_line.png \
+  --phrase "god gave them peace and strength this day" --diagnostic
+.venv/bin/python -m pytest tests/test_pitman.py -v</code></pre>
+
+    <div class="tablewrap">
+      <table class="tufte-tbl" aria-label="Repository Data and Reports">
+        <thead>
+          <tr>
+            <th>Resource</th>
+            <th>Contents</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><a href="deseretbench_pioneer_reading_pack.json">Pioneer Reading Pack (JSON)</a></td>
+            <td data-label="Contents">All 27 pioneer and apostolic diary readings (Talmage 1924-1932, Bullock 1858, Halliday 1850, Job Smith 1853) plus 10 blind printed-book lines with cropped ink glyphs.</td>
+          </tr>
+          <tr>
+            <td><a href="DESERETBENCH_READING_PACK.md">Pioneer Reading Pack (Markdown)</a></td>
+            <td data-label="Contents">Outline-by-outline documentary notes for all 27 pioneer and apostolic passages (1850-1932).</td>
+          </tr>
+          <tr>
+            <td><a href="../data/pitman/track1_frontier_paleography_signoff.json">Paleography Sign-Off (JSON)</a></td>
+            <td data-label="Contents">22 audited manuscripts (451 diplomatic lines) covering Bullock and Halliday.</td>
+          </tr>
+          <tr>
+            <td><a href="../docs/pitman/PITMAN-CORPUS-AND-SHORTHAND.md">Pitman Corpus &amp; Shorthand Mechanics</a></td>
+            <td data-label="Contents">1837-1867 edition changes and primary Pitman manuscript inventory.</td>
+          </tr>
+          <tr>
+            <td><a href="../docs/pitman/ARCHIVES-AND-HTR-LANDSCAPE.md">Open Shorthand &amp; HTR Survey</a></td>
+            <td data-label="Contents">Catalog of digitized historical collections and published HTR benchmarks.</td>
+          </tr>
+          <tr>
+            <td><a href="../docs/pitman/PITMANBENCH-ARCHITECTURE.md">System Architecture</a></td>
+            <td data-label="Contents">Stroke-width feature tensor paired with constrained historical rescoring.</td>
+          </tr>
+          <tr>
+            <td><a href="../data/pitman/synth_baseline_metrics.json">Synthetic Baseline Metrics (JSON)</a></td>
+            <td data-label="Contents">Deterministic stroke-width separability and baseline detection metrics.</td>
+          </tr>
+          <tr>
+            <td><a href="../data/pitman/pitman_corpus_inventory.json">Pitman Corpus Inventory (JSON)</a></td>
+            <td data-label="Contents">Structured catalog of 25+ shorthand collections and historical script benchmarks.</td>
+          </tr>
+          <tr>
+            <td><a href="../data/pitman/archives_landscape.json">Source Collection Catalog (JSON)</a></td>
+            <td data-label="Contents">Machine-readable metadata for open shorthand datasets and reference corpora.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer class="page-foot">
+    <div>DeseretBench &middot; Code MIT &middot; Data CC BY-NC-SA 4.0 &middot; Zero External CDNs</div>
+    <div>
+      <a href="../index.html">Master Essay</a> &middot;
+      <a href="../data.html">Pure Data</a> &middot;
+      <a href="../mechinterp/neurons.html">Neuron Browser</a> &middot;
+      <a href="../reports/explorer.html">Questions</a>
+    </div>
+  </footer>
+  </main>
+</div>
+
+<script>
+(() => {
+  const tocLinks = Array.from(document.querySelectorAll('.db-toc ol a'));
+  const secs = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  if ('IntersectionObserver' in window && secs.length) {
+    const obs = new IntersectionObserver(entries => {
+      const vis = entries.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+      if (vis.length) {
+        const id = '#' + vis[0].target.id;
+        tocLinks.forEach(a => a.classList.toggle('is-active', a.getAttribute('href') === id));
+      }
+    }, { rootMargin: '-12% 0px -70% 0px', threshold: 0 });
+    secs.forEach(s => obs.observe(s));
+  }
+})();
+</script>
+<script src="pitman-spec.js" defer></script>
+<script src="pitman-page.js" defer></script>
+<script src="pitman-trainer.js" defer></script>
+</body>
+</html>

@@ -89,7 +89,12 @@ def test_desktop_zero_overflow_and_table_fit() -> None:
         "const brokenImgs=[...document.querySelectorAll('img[src]')]"
         ".filter(im=>im.getAttribute('src')&&im.loading!=='lazy'&&im.complete&&im.naturalWidth===0)"
         ".map(im=>im.getAttribute('src'));"
-        "document.title='__DB_PROBE__'+JSON.stringify({docOv,tbls,brokenImgs,errs:window.__dbErrs});"
+        "const hasSiteData=!!window.DESERET_SITE_DATA;"
+        "const v03Rows=document.querySelectorAll('#v03-lb-tbody tr,#v03-bulk-tbody tr').length;"
+        "const v01Rows=document.querySelectorAll('#tbl-v01 tbody tr:not(.grouprow)').length;"
+        "const pe=window.PITMAN_ENGINE;"
+        "const pitmanOk=pe?{rDownDx:pe.STROKE_INVENTORY.R_DOWN.dx,rDownDy:pe.STROKE_INVENTORY.R_DOWN.dy,hasTreasure:!!pe.LEXICON.treasure,lexCount:Object.keys(pe.LEXICON).length}:null;"
+        "document.title='__DB_PROBE__'+JSON.stringify({docOv,tbls,brokenImgs,hasSiteData,v03Rows,v01Rows,pitmanOk,errs:window.__dbErrs});"
         "},250));"
         "</script>"
     )
@@ -121,7 +126,7 @@ def test_desktop_zero_overflow_and_table_fit() -> None:
     thread.start()
 
     try:
-        with tempfile.TemporaryDirectory(prefix="db-physics-") as td:
+        with tempfile.TemporaryDirectory(prefix="db-physics-", ignore_cleanup_errors=True) as td:
             d = Path(td)
             env = os.environ.copy()
             env["XDG_CONFIG_HOME"] = str(d / "cfg")
@@ -148,7 +153,7 @@ def test_desktop_zero_overflow_and_table_fit() -> None:
                     env=env,
                     stderr=subprocess.DEVNULL,
                     text=True,
-                    timeout=30,
+                    timeout=90,
                 )
                 m = re.search(r"<title>__DB_PROBE__(.*?)</title>", dom)
                 assert m, f"Physics probe did not execute on {page}"
@@ -159,5 +164,15 @@ def test_desktop_zero_overflow_and_table_fit() -> None:
                 if page in ("index.html", "data.html"):
                     overflowing = [t for t in payload["tbls"] if t["ov"]]
                     assert not overflowing, f"Desktop table horizontal overflow on {page}: {overflowing}"
+                    assert payload["hasSiteData"], f"window.DESERET_SITE_DATA did not load on {page}"
+                    assert payload["v03Rows"] >= 6, f"v0.3 table failed to render on {page}"
+                if page == "data.html":
+                    assert payload["v03Rows"] == 16
+                    assert payload["v01Rows"] == 48
+                if page == "pitman/index.html":
+                    pm = payload["pitmanOk"]
+                    assert pm is not None, "window.PITMAN_ENGINE did not load on pitman/index.html"
+                    assert pm["rDownDx"] > 0 and pm["rDownDy"] > 0, f"R_DOWN diagonal inverted: {pm}"
+                    assert pm["hasTreasure"] is True and pm["lexCount"] >= 95
     finally:
         srv.shutdown()

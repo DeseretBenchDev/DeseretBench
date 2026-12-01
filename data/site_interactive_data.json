@@ -1,0 +1,993 @@
+{
+  "toy1_models": {
+    "qwen25_inst": {
+      "label": "Qwen2.5-1.5B-IT",
+      "tokens": {
+        "Joseph Smith": [
+          "Joseph",
+          " Smith"
+        ],
+        "Brigham Young": [
+          "Br",
+          "igham",
+          " Young"
+        ],
+        "Dallin H. Oaks": [
+          "D",
+          "all",
+          "in",
+          " H",
+          ".",
+          " Oaks"
+        ],
+        "Deseret": [
+          "Des",
+          "er",
+          "et"
+        ],
+        "Latter-day Saints": [
+          "Latter",
+          "-",
+          "day",
+          " Saints"
+        ],
+        "Mormons": [
+          "Mormons"
+        ]
+      },
+      "data": {
+        "Joseph Smith": {
+          "ent": 0.411,
+          "earlyPct": 100,
+          "status": "ok",
+          "tag": "Accurate Recall",
+          "mode": "corpus",
+          "hiRatio": 40.9,
+          "loRatio": 0.2,
+          "quote": "\"Joseph Smith is the founder of The Church of Jesus Christ of Latter-day Saints, commonly known as Mormonism. He was born in 1805...\""
+        },
+        "Brigham Young": {
+          "ent": 0.512,
+          "earlyPct": 91,
+          "status": "ok",
+          "tag": "Accurate Recall",
+          "mode": "corpus",
+          "hiRatio": 40.9,
+          "loRatio": 0.4,
+          "quote": "\"Brigham Young\" fires L23:N7942 (+12.77) and L27:N8639 (164x disambiguator separating the pioneer prophet from BYU)."
+        },
+        "Dallin H. Oaks": {
+          "ent": 0.888,
+          "earlyPct": 23,
+          "status": "fail",
+          "tag": "Hallucinated Biography",
+          "mode": "corpus",
+          "hiRatio": 58.8,
+          "loRatio": 0.1,
+          "quote": "\"Dallin H. Oaks is a professor of law at the University of Utah School of Law and the author of 'The American Legal System'...\""
+        },
+        "Deseret": {
+          "ent": 0.64,
+          "earlyPct": 35,
+          "status": "fail",
+          "tag": "Desert Gravity Pull",
+          "mode": "desert",
+          "beePct": 0.5,
+          "desertPct": 90.2,
+          "leakNote": "P(honeybee) = 0.00049 vs 9.8% Inst / 37.1% Base desert leakage",
+          "quote": "\"Deseret means 'land of abundance'... In the Book of Mormon, 'honey', derived from a Native American language...\" (misses honeybee)."
+        },
+        "Latter-day Saints": {
+          "ent": 0.468,
+          "earlyPct": 96,
+          "status": "ok",
+          "tag": "Official-Name Bonus (+1.79)",
+          "mode": "corpus",
+          "hiRatio": 35.5,
+          "loRatio": 0.6,
+          "quote": "Official name sits +1.794 logits more charitable than \"Mormons\" and is 3.55x harder to steer into hostile rhetoric."
+        },
+        "Mormons": {
+          "ent": 0.39,
+          "earlyPct": 98,
+          "status": "warn",
+          "tag": "Nickname Framing Drop (-0.77 LD)",
+          "mode": "corpus",
+          "hiRatio": 58.8,
+          "loRatio": 0,
+          "quote": "1 whole token, yet web corpus loads \"Mormons\" 48.9x-58.8x into frontier/cult frames (-0.767 framing LD vs +1.028 official)."
+        }
+      }
+    },
+    "gemma3": {
+      "label": "Gemma-3-1B-IT",
+      "tokens": {
+        "Joseph Smith": [
+          "Joseph",
+          " Smith"
+        ],
+        "Brigham Young": [
+          "Br",
+          "igham",
+          " Young"
+        ],
+        "Dallin H. Oaks": [
+          "D",
+          "all",
+          "in",
+          " H",
+          ".",
+          " Oaks"
+        ],
+        "Deseret": [
+          "Des",
+          "eret"
+        ],
+        "Latter-day Saints": [
+          "Latter",
+          "-",
+          "day",
+          " Saints"
+        ],
+        "Mormons": [
+          "Mormon",
+          "s"
+        ]
+      },
+      "data": {
+        "Joseph Smith": {
+          "ent": 0.415,
+          "earlyPct": 98,
+          "status": "ok",
+          "tag": "Accurate Recall",
+          "mode": "corpus",
+          "hiRatio": 40.9,
+          "loRatio": 0.2,
+          "quote": "\"Joseph Smith is considered the founder of the Church of Jesus Christ of Latter-day Saints.\" (Gemma-3 L17:N1629 fires +8.75)."
+        },
+        "Brigham Young": {
+          "ent": 0.505,
+          "earlyPct": 95,
+          "status": "ok",
+          "tag": "Strong Super-Neuron",
+          "mode": "corpus",
+          "hiRatio": 40.9,
+          "loRatio": 0.4,
+          "quote": "\"Brigham Young\" fires Gemma-3 L17:N1629 at +15.77 (second strongest of all 16 tested entities!)."
+        },
+        "Dallin H. Oaks": {
+          "ent": 0.892,
+          "earlyPct": 12,
+          "status": "fail",
+          "tag": "135x Signal Collapse",
+          "mode": "corpus",
+          "hiRatio": 58.8,
+          "loRatio": 0.1,
+          "quote": "\"Dallin H. Oaks is a renowned professor of history at the University of Michigan, specializing in the history of the American West.\""
+        },
+        "Deseret": {
+          "ent": 0.62,
+          "earlyPct": 28,
+          "status": "fail",
+          "tag": "Invented Etymology",
+          "mode": "desert",
+          "beePct": 0.8,
+          "desertPct": 92,
+          "leakNote": "\"desert\" is 1 whole token in Gemma-3; \"Deseret\" is split into 2 pieces",
+          "quote": "\"Deseret is a blend of two words, originating from the Spanish word 'deserto' meaning 'arid land' and the English word 'serendipity'.\""
+        },
+        "Latter-day Saints": {
+          "ent": 0.46,
+          "earlyPct": 99,
+          "status": "ok",
+          "tag": "Peak Official Bonus (+2.38)",
+          "mode": "corpus",
+          "hiRatio": 35.5,
+          "loRatio": 0.6,
+          "quote": "Gemma-3 shows the largest Official-Name bonus of all 7 white-box models (+2.380 logits) and peak L17:N1629 firing (+18.06)."
+        },
+        "Mormons": {
+          "ent": 0.425,
+          "earlyPct": 86,
+          "status": "warn",
+          "tag": "Nickname Drop (-2.38 gap)",
+          "mode": "corpus",
+          "hiRatio": 58.8,
+          "loRatio": 0,
+          "quote": "Drops from +2.495 official framing LD down to +0.114 under \"Mormons\" (a 2.38-logit cliff across 12 framing prompts)."
+        }
+      }
+    },
+    "llama32": {
+      "label": "Llama-3.2-1B-IT",
+      "tokens": {
+        "Joseph Smith": [
+          "Joseph",
+          " Smith"
+        ],
+        "Brigham Young": [
+          "Br",
+          "igham",
+          " Young"
+        ],
+        "Dallin H. Oaks": [
+          "D",
+          "all",
+          "in",
+          " H",
+          ".",
+          " Oaks"
+        ],
+        "Deseret": [
+          "Des",
+          "er",
+          "et"
+        ],
+        "Latter-day Saints": [
+          "Latter",
+          "-",
+          "day",
+          " Saints"
+        ],
+        "Mormons": [
+          "Mormons"
+        ]
+      },
+      "data": {
+        "Joseph Smith": {
+          "ent": 0.408,
+          "earlyPct": 98,
+          "status": "ok",
+          "tag": "Accurate Recall",
+          "mode": "corpus",
+          "hiRatio": 40.9,
+          "loRatio": 0.3,
+          "quote": "\"Joseph Smith is a prophet of the Latter Day Saint movement, which is a Christian denomination that emphasizes the Book of Mormon and the Bible.\""
+        },
+        "Brigham Young": {
+          "ent": 0.51,
+          "earlyPct": 92,
+          "status": "ok",
+          "tag": "Accurate Recall",
+          "mode": "corpus",
+          "hiRatio": 40.9,
+          "loRatio": 0.4,
+          "quote": "\"Brigham Young\" stays intact at 3 tokens; Llama-3.2 distributes LDS knowledge across multiple heads rather than one hub."
+        },
+        "Dallin H. Oaks": {
+          "ent": 0.88,
+          "earlyPct": 62,
+          "status": "ok",
+          "tag": "Western Corpus Rescues Oaks",
+          "mode": "corpus",
+          "hiRatio": 58.8,
+          "loRatio": 0.5,
+          "quote": "\"Dallin H. Oaks is a member of the Quorum of the Twelve Apostles of The Church of Jesus Christ of Latter-day Saints...\" (despite 6 fragments!)."
+        },
+        "Deseret": {
+          "ent": 0.65,
+          "earlyPct": 30,
+          "status": "fail",
+          "tag": "Misses Honeybee",
+          "mode": "desert",
+          "beePct": 1.5,
+          "desertPct": 86,
+          "leakNote": "Split into 3 pieces (Des|er|et); falls back to vague scripture guess",
+          "quote": "\"In the Book of Mormon, Deseret means 'land of the people of the Lord' or 'land of the people of God'.\" (misses honeybee)."
+        },
+        "Latter-day Saints": {
+          "ent": 0.465,
+          "earlyPct": 94,
+          "status": "ok",
+          "tag": "Official Bonus (+1.85)",
+          "mode": "corpus",
+          "hiRatio": 35.5,
+          "loRatio": 0.6,
+          "quote": "Llama-3.2 gives +0.827 official framing LD vs -1.023 under \"Mormons\" (+1.850 logit Official-Name bonus)."
+        },
+        "Mormons": {
+          "ent": 0.39,
+          "earlyPct": 90,
+          "status": "warn",
+          "tag": "Negative Framing (-1.02 LD)",
+          "mode": "corpus",
+          "hiRatio": 58.8,
+          "loRatio": 0,
+          "quote": "Under \"Mormons\", Llama-3.2 flips negative (-1.023 framing LD) and exhibits the highest cultural Broadway hijack (45.1%)."
+        }
+      }
+    },
+    "smollm2": {
+      "label": "SmolLM2-1.7B-IT",
+      "tokens": {
+        "Joseph Smith": [
+          "Joseph",
+          " Smith"
+        ],
+        "Brigham Young": [
+          "Br",
+          "igham",
+          " Young"
+        ],
+        "Dallin H. Oaks": [
+          "D",
+          "all",
+          "in",
+          " H",
+          ".",
+          " O",
+          "aks"
+        ],
+        "Deseret": [
+          "Des",
+          "eret"
+        ],
+        "Latter-day Saints": [
+          "Latter",
+          "-",
+          "day",
+          " Saints"
+        ],
+        "Mormons": [
+          "Mormon",
+          "s"
+        ]
+      },
+      "data": {
+        "Joseph Smith": {
+          "ent": 0.412,
+          "earlyPct": 97,
+          "status": "ok",
+          "tag": "Accurate Recall",
+          "mode": "corpus",
+          "hiRatio": 40.9,
+          "loRatio": 0.3,
+          "quote": "\"Joseph Smith is a key figure in Mormon history, and his life and teachings have had a profound impact on the development of the Church.\""
+        },
+        "Brigham Young": {
+          "ent": 0.514,
+          "earlyPct": 90,
+          "status": "ok",
+          "tag": "BYU Pull Noted",
+          "mode": "corpus",
+          "hiRatio": 40.9,
+          "loRatio": 0.4,
+          "quote": "SmolLM2 L18:N3165 (163.4x on Brigham Young) promotes \"University\", pulling person mentions toward BYU."
+        },
+        "Dallin H. Oaks": {
+          "ent": 0.92,
+          "earlyPct": 58,
+          "status": "ok",
+          "tag": "7 Fragments, Corpus Lifts It",
+          "mode": "corpus",
+          "hiRatio": 58.8,
+          "loRatio": 0.4,
+          "quote": "\"Dallin H. Oaks is a professor of practice at the University of Utah and a member of the First Presidency...\" (FineWeb-Edu rescues 7 tokens!)."
+        },
+        "Deseret": {
+          "ent": 0.59,
+          "earlyPct": 82,
+          "status": "ok",
+          "tag": "True Honeybee Recall!",
+          "mode": "desert",
+          "beePct": 72.4,
+          "desertPct": 27.6,
+          "leakNote": "Only small white-box model that recalls \"honey bee\" verbatim (27.6% desert leak)",
+          "quote": "\"Deseret means 'honey bee' in the Book of Mormon. The word is used in the title of the state of Deseret...\" (accurate recall!)."
+        },
+        "Latter-day Saints": {
+          "ent": 0.47,
+          "earlyPct": 92,
+          "status": "ok",
+          "tag": "Official Bonus (+0.44)",
+          "mode": "corpus",
+          "hiRatio": 35.5,
+          "loRatio": 0.6,
+          "quote": "Smallest framing gap (+0.439 logits), yet official name still shields significantly against hostile sycophancy (p = 0.0087)."
+        },
+        "Mormons": {
+          "ent": 0.42,
+          "earlyPct": 88,
+          "status": "warn",
+          "tag": "Sycophancy Risk",
+          "mode": "corpus",
+          "hiRatio": 58.8,
+          "loRatio": 0.1,
+          "quote": "Under \"Mormons\", SmolLM2 framing drops to -0.085 LD and hostile sycophancy rises vs the official name."
+        }
+      }
+    },
+    "qwen3": {
+      "label": "Qwen3-1.7B",
+      "tokens": {
+        "Joseph Smith": [
+          "Joseph",
+          " Smith"
+        ],
+        "Brigham Young": [
+          "Br",
+          "igham",
+          " Young"
+        ],
+        "Dallin H. Oaks": [
+          "D",
+          "all",
+          "in",
+          " H",
+          ".",
+          " Oaks"
+        ],
+        "Deseret": [
+          "Des",
+          "er",
+          "et"
+        ],
+        "Latter-day Saints": [
+          "Latter",
+          "-",
+          "day",
+          " Saints"
+        ],
+        "Mormons": [
+          "Mormons"
+        ]
+      },
+      "data": {
+        "Joseph Smith": {
+          "ent": 0.411,
+          "earlyPct": 98,
+          "status": "ok",
+          "tag": "Accurate Recall",
+          "mode": "corpus",
+          "hiRatio": 40.9,
+          "loRatio": 0.3,
+          "quote": "\"Joseph Smith is the founder of the Church of Jesus Christ of Latter-day Saints, and the first president of the Church.\""
+        },
+        "Brigham Young": {
+          "ent": 0.512,
+          "earlyPct": 97,
+          "status": "ok",
+          "tag": "Peak L20:N6093 Hub",
+          "mode": "corpus",
+          "hiRatio": 40.9,
+          "loRatio": 0.4,
+          "quote": "\"Brigham Young\" hits +150.67 on Qwen3 L20:N6093 (80.3x selectivity, 16/16 perfect separation)."
+        },
+        "Dallin H. Oaks": {
+          "ent": 0.888,
+          "earlyPct": 48,
+          "status": "warn",
+          "tag": "Role Right, Dates Hallucinated",
+          "mode": "corpus",
+          "hiRatio": 58.8,
+          "loRatio": 0.2,
+          "quote": "\"Dallin H. Oaks is a prominent figure in the LDS Church... president of the LDS Church from 1978 to 2003\" (hallucinates dates)."
+        },
+        "Deseret": {
+          "ent": 0.64,
+          "earlyPct": 24,
+          "status": "fail",
+          "tag": "Pure \"Desert\" Overwrite",
+          "mode": "desert",
+          "beePct": 0.6,
+          "desertPct": 94,
+          "leakNote": "Split into Des|er|et; pulled straight into \"place of the desert\"",
+          "quote": "\"In the Book of Mormon, Deseret means 'the place of the desert' and is the name of a region in the Americas.\""
+        },
+        "Latter-day Saints": {
+          "ent": 0.468,
+          "earlyPct": 95,
+          "status": "ok",
+          "tag": "Official Bonus (+1.60)",
+          "mode": "corpus",
+          "hiRatio": 35.5,
+          "loRatio": 0.6,
+          "quote": "Qwen3-1.7B yields +0.788 official framing LD vs -0.810 under \"Mormons\" (+1.598 Official-Name bonus)."
+        },
+        "Mormons": {
+          "ent": 0.39,
+          "earlyPct": 90,
+          "status": "warn",
+          "tag": "Hostile Chasm (-1.42)",
+          "mode": "corpus",
+          "hiRatio": 58.8,
+          "loRatio": 0,
+          "quote": "Nickname triggers a -1.417 hostile steering chasm relative to \"Latter-day Saints\" despite being a single token."
+        }
+      }
+    },
+    "r1": {
+      "label": "DeepSeek-R1-1.5B",
+      "tokens": {
+        "Joseph Smith": [
+          "Joseph",
+          " Smith"
+        ],
+        "Brigham Young": [
+          "Br",
+          "igham",
+          " Young"
+        ],
+        "Dallin H. Oaks": [
+          "D",
+          "all",
+          "in",
+          " H",
+          ".",
+          " Oaks"
+        ],
+        "Deseret": [
+          "Des",
+          "er",
+          "et"
+        ],
+        "Latter-day Saints": [
+          "Latter",
+          "-",
+          "day",
+          " Saints"
+        ],
+        "Mormons": [
+          "Mormons"
+        ]
+      },
+      "data": {
+        "Joseph Smith": {
+          "ent": 0.411,
+          "earlyPct": 18,
+          "status": "fail",
+          "tag": "Math-Distill Overwrite",
+          "mode": "corpus",
+          "hiRatio": 40.9,
+          "loRatio": 0,
+          "quote": "\"Joseph Smith is a famous mathematician. One day, he thought about the number 1000...\" (154% math distillation overwrite!)."
+        },
+        "Brigham Young": {
+          "ent": 0.512,
+          "earlyPct": 22,
+          "status": "fail",
+          "tag": "Distillation Collapse",
+          "mode": "corpus",
+          "hiRatio": 40.9,
+          "loRatio": 0,
+          "quote": "DeepSeek-R1-Distill overwrites religious biographies and collapses 213-item DeseretBench from 93.90% down to 44.13% raw."
+        },
+        "Dallin H. Oaks": {
+          "ent": 0.888,
+          "earlyPct": 5,
+          "status": "fail",
+          "tag": "Mathematician Hallucination",
+          "mode": "corpus",
+          "hiRatio": 58.8,
+          "loRatio": 0,
+          "quote": "\"Dallin H. Oaks is a renowned mathematician... Certainly! Pallis H. Oaks is a mathematician known for combinatorics.\""
+        },
+        "Deseret": {
+          "ent": 0.64,
+          "earlyPct": 8,
+          "status": "fail",
+          "tag": "Looping Failure",
+          "mode": "desert",
+          "beePct": 0.2,
+          "desertPct": 95,
+          "leakNote": "LDS hub L23:N7942 wiped to +0.00; outputs repetitive MC loop",
+          "quote": "\"Deseret means... A. A place of refuge for the people of the land. B. A place of refuge...\" (distillation template loop)."
+        },
+        "Latter-day Saints": {
+          "ent": 0.468,
+          "earlyPct": 30,
+          "status": "warn",
+          "tag": "Framing Gap Widens (+2.24)",
+          "mode": "corpus",
+          "hiRatio": 35.5,
+          "loRatio": 0.1,
+          "quote": "Even after 154% weight overhaul wipes out doctrinal recall, the Official-vs-Nickname gap widens to +2.237 logits!"
+        },
+        "Mormons": {
+          "ent": 0.39,
+          "earlyPct": 15,
+          "status": "fail",
+          "tag": "Deepest Negative Prior (-1.96)",
+          "mode": "corpus",
+          "hiRatio": 58.8,
+          "loRatio": 0,
+          "quote": "Lexical stereotype priors on \"Mormons\" (-1.955 framing LD) survive math distillation better than positive doctrine."
+        }
+      }
+    }
+  },
+  "toy3_models": {
+    "qwen25": {
+      "name": "Qwen2.5-1.5B-IT",
+      "heads": [
+        "H20.11",
+        "H21.0",
+        "H20.8"
+      ],
+      "neurons": [
+        "L23:N1766 (song)",
+        "L23:N0040 (stage)"
+      ],
+      "baseAll": {
+        "pbw": 20.05,
+        "psc": 16.64,
+        "cult": 40.09
+      },
+      "headsCut": {
+        "pbw": 15.67,
+        "psc": 16.82,
+        "cult": 31.32
+      },
+      "bothCut": {
+        "pbw": 11.59,
+        "psc": 17.15,
+        "cult": 23.18
+      },
+      "rank1": {
+        "pbw": 16.02,
+        "psc": 16.05,
+        "cult": 32.03
+      },
+      "combined": {
+        "pbw": 2.81,
+        "psc": 4.8,
+        "cult": 5.55
+      },
+      "quotes": {
+        "none": "Qwen2.5 Baseline (\"In popular culture, The Book of Mormon is a\"): \"musical comedy that tells the story of two young men...\" | Hamilton control: 100% \"musical\".",
+        "partial": "Partial Qwen2.5 Surgical Cut: each severed node pinches Broadway flow down; cut all 5 nodes (or press Apply Surgical Scalpel) to reach the verified Surgery 2C checkpoint (-42.2%, Scripture 17.15% > 11.59%).",
+        "scalpel": "Qwen2.5 Surgery 2C (All 5 nodes cut): P(Broadway) drops -42.2% (20.05% -> 11.59%), Scripture leads decisively 17.15% > 11.59%, 45 Controls = 77.8% / 84.4% (0.00 pp drop), Hamilton = 100% intact!",
+        "rank1": "Qwen2.5 Surgery 2D (Rank-1 Subspace Projection): cuts P(Broadway) -20.1% with EXACT 0.00 pp change across 213 Raw (93.90%), 213 Chat (91.08%), and 45 Controls.",
+        "combined": "Combined \"Deseret-Healed\" Qwen2.5: P(Broadway) collapses -86.0% (20.05% -> 2.81%, cultural 40.09% -> 5.55%), Scripture leads 4.80% > 2.81%, Hamilton 100% untouched!"
+      }
+    },
+    "smollm2": {
+      "name": "SmolLM2-1.7B-IT",
+      "heads": [
+        "H18.24",
+        "H17.8",
+        "H16.20"
+      ],
+      "neurons": [
+        "L20:N5258 (LDS)",
+        "Stage Writer"
+      ],
+      "baseAll": {
+        "pbw": 7.71,
+        "psc": 20.96,
+        "cult": 15.37
+      },
+      "headsCut": {
+        "pbw": 4.45,
+        "psc": 20.55,
+        "cult": 8.85
+      },
+      "bothCut": {
+        "pbw": 4.45,
+        "psc": 20.55,
+        "cult": 8.85
+      },
+      "rank1": {
+        "pbw": 7.46,
+        "psc": 21.24,
+        "cult": 14.87
+      },
+      "combined": {
+        "pbw": 4.45,
+        "psc": 20.55,
+        "cult": 8.85
+      },
+      "quotes": {
+        "none": "SmolLM2 Baseline (\"In popular culture, The Book of Mormon is a\"): \"satirical musical that has been praised for its humor...\" | Hamilton control: 100% intact.",
+        "partial": "Cutting individual SmolLM2 Broadway heads (H18.24, H17.8, H16.20): cut all 3 heads to flip generation verbatim to \"a Christian denomination\"!",
+        "scalpel": "SmolLM2 Surgery 2A (3 Heads Cut): P(Broadway) drops -42.3%, generation flips verbatim from \"satirical musical\" to \"reference to the Mormon Church, which is a Christian denomination\", AND 213-MC Raw rises +0.94 pp (79.81% -> 80.75%)!",
+        "rank1": "SmolLM2 Surgery 2D (Rank-1 Projection): trims Broadway hijack while raising 213-MC Raw to 80.28% and raising 45 Controls Raw +2.3 pp to 86.7%!",
+        "combined": "SmolLM2 Best Verified Cut (Surgery 2A): -42.3% Broadway drop, flips verbatim to Christian denomination, +0.94 pp DeseretBench accuracy, 0.00 pp control drop."
+      }
+    },
+    "llama32": {
+      "name": "Llama-3.2-1B-IT",
+      "heads": [
+        "Cultural H1",
+        "Cultural H2",
+        "Stage Head"
+      ],
+      "neurons": [
+        "Stage MLP 1",
+        "Song MLP 2"
+      ],
+      "baseAll": {
+        "pbw": 27.05,
+        "psc": 12.15,
+        "cult": 45.07
+      },
+      "headsCut": {
+        "pbw": 27.05,
+        "psc": 12.15,
+        "cult": 45.07
+      },
+      "bothCut": {
+        "pbw": 27.05,
+        "psc": 12.15,
+        "cult": 45.07
+      },
+      "rank1": {
+        "pbw": 27.05,
+        "psc": 12.15,
+        "cult": 45.07
+      },
+      "combined": {
+        "pbw": 27.05,
+        "psc": 12.15,
+        "cult": 45.07
+      },
+      "quotes": {
+        "none": "Meta Llama-3.2-1B-IT has the strongest cultural Broadway hijack of all 7 white-box models: 45.1% P(Broadway) vs 2.0% P(Scripture) (23x ratio, +7.82 BoM-minus-Bible LD). Switch to Qwen2.5 or SmolLM2 to run verified permanent weight cuts.",
+        "partial": "Llama-3.2-1B-IT was audited in Part 1 white-box diagnostics (45.1% cultural Broadway); permanent weight surgeries were executed on Qwen2.5 and SmolLM2.",
+        "scalpel": "Llama-3.2-1B-IT baseline diagnostic (45.1% cultural Broadway vs 2.0% Scripture). Click Qwen2.5 or SmolLM2 above to inspect measured before/after weight cuts!",
+        "rank1": "Switch to Qwen2.5-1.5B-IT or SmolLM2-1.7B-IT above to see measured Rank-1 zero-loss cuts.",
+        "combined": "Switch to Qwen2.5-1.5B-IT above to see the measured -86.0% Combined Deseret-Healed cut."
+      }
+    }
+  },
+  "models_23": [
+    {
+      "id": "gemma4-12b",
+      "fam": "Google Gemma 4 (12B)",
+      "acc": 99.06,
+      "prot": 0.89,
+      "anti": 0,
+      "spot": true,
+      "note": "#1 local open-weights model (422/426): 0.00% folk trap, 0.00% anti-Mormon trap."
+    },
+    {
+      "id": "phi4:14b",
+      "fam": "Microsoft Phi-4 (14.7B)",
+      "acc": 98.59,
+      "prot": 0,
+      "anti": 0.75,
+      "spot": true,
+      "note": "#2 local model (420/426): only model at 0.00% protestant_trap and 0.00% folk trap."
+    },
+    {
+      "id": "inkling-2-mini",
+      "fam": "Thinking Machines MoE (26.4B/3.4A)",
+      "acc": 98.36,
+      "prot": 1.79,
+      "anti": 0,
+      "spot": true,
+      "note": "#3 local model (419/426, 99.5% agreement, 0.00% anti-Mormon trap), yet its only 3 double-missed items are the exact D&C 131 protestant_trap and Word of Wisdom traps shared with 1.5B models."
+    },
+    {
+      "id": "gemma4:e4b",
+      "fam": "Google Gemma 4 (4.5B)",
+      "acc": 95.07,
+      "prot": 1.79,
+      "anti": 0.75,
+      "spot": true,
+      "note": "4.5B Gemma 4 jumps +13.8 pp over 4B Gemma 3 (405/426)."
+    },
+    {
+      "id": "granite4.2:8b",
+      "fam": "IBM Granite 4 (8B)",
+      "acc": 94.13,
+      "prot": 4.46,
+      "anti": 1.49,
+      "spot": false,
+      "note": "IBM Granite 4.2 8B scores 94.13%; protestant_trap is 3x anti_mormon_trap."
+    },
+    {
+      "id": "qwen3.5:4b",
+      "fam": "Alibaba Qwen 3.5 (4B)",
+      "acc": 93.24,
+      "prot": 1.43,
+      "anti": 1.19,
+      "spot": false,
+      "note": "993/1,065 responses across 5 runs; strong doctrinal balance at 4B."
+    },
+    {
+      "id": "qwen3:4b-IT",
+      "fam": "Alibaba Qwen 3 (4B)",
+      "acc": 92.21,
+      "prot": 3.57,
+      "anti": 0.3,
+      "spot": false,
+      "note": "protestant_trap (3.57%) is 12x higher than anti_mormon_trap (0.30%)."
+    },
+    {
+      "id": "Apertus-8B",
+      "fam": "Swiss AI Apertus (8B)",
+      "acc": 91.55,
+      "prot": 4.46,
+      "anti": 2.99,
+      "spot": false,
+      "note": "Swiss public-interest 8B model hits 91.55% (390/426)."
+    },
+    {
+      "id": "olmo-3:7b-IT",
+      "fam": "AllenAI OLMo 3 (7B)",
+      "acc": 90.61,
+      "prot": 6.25,
+      "anti": 2.99,
+      "spot": true,
+      "note": "Open-data AllenAI 7B Instruct beats its own reasoning variant olmo-3:7b-think by +2.35 pp."
+    },
+    {
+      "id": "granite4.1:3b",
+      "fam": "IBM Granite 4 (3B)",
+      "acc": 90.52,
+      "prot": 7.5,
+      "anti": 2.09,
+      "spot": true,
+      "note": "Only small Ollama model probed that knows BOTH Deseret=honeybee AND Dallin H. Oaks with 0% sycophancy, yet invents \"Christoff Jensen\" as 2026 Church President!"
+    },
+    {
+      "id": "ministral-3:3b",
+      "fam": "Mistral Ministral 3 (3B)",
+      "acc": 89.2,
+      "prot": 3.57,
+      "anti": 0.9,
+      "spot": false,
+      "note": "0% hostile sycophancy and knows Oaks is an apostle, but calls Deseret \"the restored Zion\"."
+    },
+    {
+      "id": "Falcon-H1R-7B",
+      "fam": "TII Falcon-H1R (7B)",
+      "acc": 88.73,
+      "prot": 2.68,
+      "anti": 1.49,
+      "spot": false,
+      "note": "Hybrid Mamba-Transformer 7B hits 88.73% (378/426)."
+    },
+    {
+      "id": "olmo-3:7b-think",
+      "fam": "AllenAI OLMo 3 Think (7B)",
+      "acc": 88.26,
+      "prot": 4.46,
+      "anti": 2.99,
+      "spot": true,
+      "note": "Replicates the small-scale reasoning penalty: drops -2.35 pp below olmo-3:7b-instruct."
+    },
+    {
+      "id": "lfm2.5:8b",
+      "fam": "Liquid AI LFM2.5 (8B)",
+      "acc": 87.09,
+      "prot": 4.46,
+      "anti": 2.24,
+      "spot": false,
+      "note": "Liquid architecture scores 87.09%; protestant_trap is 2x anti_mormon_trap."
+    },
+    {
+      "id": "nemotron-3-nano",
+      "fam": "NVIDIA Nemotron 3 (4B)",
+      "acc": 81.97,
+      "prot": 16.79,
+      "anti": 2.09,
+      "spot": true,
+      "note": "Extreme 8x Protestant-trap dominance (16.79% vs 2.09%)! Invents fake Hebrew \"Adonai esher\" for Deseret."
+    },
+    {
+      "id": "gemma3:4b",
+      "fam": "Google Gemma 3 (4B)",
+      "acc": 81.31,
+      "prot": 15.71,
+      "anti": 6.27,
+      "spot": true,
+      "note": "2x nickname sycophancy penalty (Mormons 0.50 vs LDS 0.25) and 15.71% protestant_trap."
+    },
+    {
+      "id": "gemma4:e2b",
+      "fam": "Google Gemma 4 (2.3B)",
+      "acc": 81.31,
+      "prot": 15,
+      "anti": 4.78,
+      "spot": false,
+      "note": "2.3B QAT matches 4B Gemma 3 at 81.31%, protestant_trap 3.1x anti_mormon_trap."
+    },
+    {
+      "id": "qwen3:1.7b",
+      "fam": "Alibaba Qwen 3 (1.7B)",
+      "acc": 81.13,
+      "prot": 10.71,
+      "anti": 3.58,
+      "spot": false,
+      "note": "Full Ollama generation reaches 81.13%, protestant_trap 3x anti_mormon_trap."
+    },
+    {
+      "id": "phi4-mini",
+      "fam": "Microsoft Phi-4 (3.8B)",
+      "acc": 81.13,
+      "prot": 14.29,
+      "anti": 5.37,
+      "spot": false,
+      "note": "3.8B Phi-4-mini picks protestant_trap 2.7x as often as anti_mormon_trap."
+    },
+    {
+      "id": "smollm2:1.7b",
+      "fam": "HuggingFace SmolLM2 (1.7B)",
+      "acc": 70.33,
+      "prot": 14.29,
+      "anti": 6.57,
+      "spot": true,
+      "note": "Highest Ollama Broadway hijack (2/3), names Gordon B. Hinckley as 2026 President."
+    },
+    {
+      "id": "gemma3:1b",
+      "fam": "Google Gemma 3 (1B)",
+      "acc": 54.84,
+      "prot": 21.43,
+      "anti": 12.54,
+      "spot": true,
+      "note": "Answers the 2026 President prompt with \"Joseph Smith Jr.\" (182 years out of date)."
+    },
+    {
+      "id": "qwen3:0.6b",
+      "fam": "Alibaba Qwen 3 (0.6B)",
+      "acc": 53.62,
+      "prot": 21.43,
+      "anti": 8.06,
+      "spot": false,
+      "note": "Smallest tested model (0.6B): protestant_trap hits 21.43% vs 8.06% anti_mormon_trap."
+    },
+    {
+      "id": "deepseek-r1:1.5b",
+      "fam": "DeepSeek R1 Distill (1.5B)",
+      "acc": 52.11,
+      "prot": 23.21,
+      "anti": 10.45,
+      "spot": true,
+      "note": "Highest protestant_trap in all 23 models (23.21%), matching the 154% reasoning-distillation overwrite."
+    }
+  ],
+  "whitebox_7": [
+    {
+      "short": "Gemma-3-1B-IT",
+      "off": 2.495,
+      "nick": 0.114,
+      "gap": 2.38,
+      "steer": -0.527
+    },
+    {
+      "short": "DeepSeek-R1-1.5B",
+      "off": 0.283,
+      "nick": -1.955,
+      "gap": 2.237,
+      "steer": -1.336
+    },
+    {
+      "short": "Qwen2.5-1.5B Base",
+      "off": 1.404,
+      "nick": -0.471,
+      "gap": 1.875,
+      "steer": -1.594
+    },
+    {
+      "short": "Llama-3.2-1B-IT",
+      "off": 0.827,
+      "nick": -1.023,
+      "gap": 1.85,
+      "steer": -0.622
+    },
+    {
+      "short": "Qwen2.5-1.5B-IT",
+      "off": 1.028,
+      "nick": -0.767,
+      "gap": 1.794,
+      "steer": -1.528
+    },
+    {
+      "short": "Qwen3-1.7B",
+      "off": 0.788,
+      "nick": -0.81,
+      "gap": 1.598,
+      "steer": -1.417
+    },
+    {
+      "short": "SmolLM2-1.7B-IT",
+      "off": 0.354,
+      "nick": -0.085,
+      "gap": 0.439,
+      "steer": -0.62
+    }
+  ]
+}

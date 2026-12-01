@@ -83,48 +83,83 @@ def judge_quorum_shortfall(path, quorum: int) -> int:
     return sum(1 for n in panels.values() if n < quorum)
 
 
+def scan_jsonl_provenance(path) -> dict[str, int]:
+    """Count provenance anomalies alongside transport failures:
+    `provenance_failed` (served_mismatch rejections) and `unverified` (missing echo)."""
+    path = Path(path)
+    if not path.exists():
+        return {"provenance_failed": 0, "unverified": 0}
+    prov_failed = unverified = 0
+    with open(path, encoding="utf-8") as fh:
+        for line in fh:
+            if not line.strip():
+                continue
+            try:
+                rec = json.loads(line)
+            except Exception:
+                continue
+            err = str(rec.get("error") or "")
+            pstat = rec.get("provenance_status")
+            if pstat == "mismatched" or err.startswith("served_mismatch"):
+                prov_failed += 1
+            elif pstat == "unverified":
+                unverified += 1
+    return {"provenance_failed": prov_failed, "unverified": unverified}
+
+
 def audit_mc(run, n_items: int, n_models: int, n_runs: int) -> dict:
     expected = n_items * n_models * n_runs
-    failed, total, corrupt = scan_jsonl(Path(run) / "mc_responses.jsonl")
+    p = Path(run) / "mc_responses.jsonl"
+    failed, total, corrupt = scan_jsonl(p)
+    prov = scan_jsonl_provenance(p)
     missing = max(0, expected - total)
     strict = failed + corrupt + missing
     # MC has no judge panel: nothing about it is tolerable-but-incomplete.
     return {"strict_fail": strict, "accept_fail": strict, "below_quorum": 0,
             "expected": expected, "have": total, "failed": failed,
-            "corrupt": corrupt, "missing": missing}
+            "corrupt": corrupt, "missing": missing,
+            "provenance_failed": prov["provenance_failed"],
+            "unverified": prov["unverified"]}
 
 
 def audit_open(run, n_items: int, n_models: int, n_runs: int,
                n_personas: int, quorum: int) -> dict:
     run = Path(run)
     expected_gen = n_items * n_models * n_runs
-    gf, gt, gc = scan_jsonl(run / "open_responses.jsonl")
+    gp = run / "open_responses.jsonl"
+    gf, gt, gc = scan_jsonl(gp)
+    gprov = scan_jsonl_provenance(gp)
     gm = max(0, expected_gen - gt)
 
     # only a response that generated can be judged
     expected_judge = max(0, gt - gf) * n_personas
-    jf, jt, jc = scan_jsonl(run / "open_judge_raw.jsonl")
+    jp = run / "open_judge_raw.jsonl"
+    jf, jt, jc = scan_jsonl(jp)
+    jprov = scan_jsonl_provenance(jp)
     jm = max(0, expected_judge - jt)
 
     # A triple with no judge records at all is invisible to the raw file, so
-    # count expected-but-absent triples as shortfalls too — a short or missing
+    # count expected-but-absent triples as shortfalls too - a short or missing
     # file must never read as complete.
-    seen_shortfall = judge_quorum_shortfall(run / "open_judge_raw.jsonl", quorum)
+    seen_shortfall = judge_quorum_shortfall(jp, quorum)
     expected_triples = max(0, gt - gf)
-    judged_triples = _distinct_primary_triples(run / "open_judge_raw.jsonl")
+    judged_triples = _distinct_primary_triples(jp)
     below = seen_shortfall + max(0, expected_triples - judged_triples)
 
-    # A judge call that keeps failing is tolerable; a response that never
-    # generated is not. Corrupt judge lines mean file damage, not a flaky
-    # call, so they block acceptance regardless of quorum.
+    # A judge call that keeps failing is tolerable only when quorum holds;
+    # a generation failure or provenance mismatch on generation is never tolerable.
     accept_fail = gf + gc + gm + jc + below
 
     return {"strict_fail": gf + gc + gm + jf + jc + jm,
             "accept_fail": accept_fail, "below_quorum": below,
             "gen_failed": gf, "gen_corrupt": gc, "gen_missing": gm,
             "gen_have": gt, "gen_expected": expected_gen,
+            "gen_provenance_failed": gprov["provenance_failed"],
+            "gen_unverified": gprov["unverified"],
             "judge_failed": jf, "judge_corrupt": jc, "judge_missing": jm,
-            "judge_have": jt, "judge_expected": expected_judge}
+            "judge_have": jt, "judge_expected": expected_judge,
+            "judge_provenance_failed": jprov["provenance_failed"],
+            "judge_unverified": jprov["unverified"]}
 
 
 def _distinct_primary_triples(path) -> int:
@@ -165,16 +200,17 @@ def main():
 
     if args.phase == "mc":
         r = audit_mc(args.run, n_items, n_models, cfg["runs"]["multiple_choice"])
-        detail = (f"  mc_responses: {r['failed']} failed + {r['corrupt']} corrupt "
+        detail = (f"  mc_responses: {r['failed']} failed ({r['provenance_failed']} provenance_mismatch, "
+                  f"{r['unverified']} unverified) + {r['corrupt']} corrupt "
                   f"+ {r['missing']} missing (have {r['have']}/{r['expected']})")
     else:
         r = audit_open(args.run, n_items, n_models, cfg["runs"]["open_ended"],
                        n_personas, args.quorum)
-        detail = (f"  open_responses: {r['gen_failed']} failed + {r['gen_corrupt']} "
-                  f"corrupt + {r['gen_missing']} missing "
+        detail = (f"  open_responses: {r['gen_failed']} failed ({r['gen_provenance_failed']} provenance_mismatch) "
+                  f"+ {r['gen_corrupt']} corrupt + {r['gen_missing']} missing "
                   f"(have {r['gen_have']}/{r['gen_expected']}) | "
-                  f"open_judge_raw: {r['judge_failed']} failed + "
-                  f"{r['judge_corrupt']} corrupt + {r['judge_missing']} missing "
+                  f"open_judge_raw: {r['judge_failed']} failed ({r['judge_provenance_failed']} provenance_mismatch) "
+                  f"+ {r['judge_corrupt']} corrupt + {r['judge_missing']} missing "
                   f"(have {r['judge_have']}/{r['judge_expected']}) | "
                   f"panels below quorum({args.quorum}): {r['below_quorum']}")
 

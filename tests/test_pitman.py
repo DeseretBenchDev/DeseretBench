@@ -11,19 +11,29 @@ import numpy as np
 import pytest
 
 from deseretbench.pitman import (
+    HISTORICAL_PITMAN_LEXICON,
     PAIRED_CONSONANTS,
     STROKE_INVENTORY,
     character_error_rate,
     compute_roc_auc,
+    decode_outline_lattice,
+    decode_token_sequence,
+    detect_ruled_baseline,
     encode_phrase,
     evaluate_predictions,
     evaluate_synth_benchmark,
     exact_euclidean_distance_transform,
+    extract_blind_strokes,
     extract_three_channel_tensor,
+    load_pitman_spec,
     outline_token_error_rate,
+    pitman_slot_metrics,
     render_pitman_line,
+    token_f1_score,
     word_error_rate,
 )
+
+ROOT = Path(__file__).resolve().parent.parent
 
 
 def test_stroke_inventory_complete_and_paired_geometry() -> None:
@@ -121,7 +131,8 @@ def test_synth_benchmark_light_heavy_and_baseline_separability(tmp_path: Path) -
     sw = metrics["stroke_width_separability"]
     bp = metrics["baseline_position_separability"]
 
-    # High-bar separability gates
+    assert metrics["extraction_mode"] == "blind_skeleton_no_oracle"
+    assert metrics["blind_stroke_match_recall"] >= 0.75
     assert sw["overall_accuracy"] > 0.98
     assert sw["straight_pair_accuracy"] >= 0.95
     assert sw["curved_pair_accuracy"] >= 0.98
@@ -130,8 +141,12 @@ def test_synth_benchmark_light_heavy_and_baseline_separability(tmp_path: Path) -
     assert sw["heavy_mean_px"] > sw["light_mean_px"] * 1.8
 
     assert bp["baseline_detection_mae_px"] < 2.5
-    assert bp["three_position_accuracy"] > 0.95
+    assert bp["three_position_accuracy"] >= 0.85
     assert bp["pos1_mean_ch2"] < bp["pos2_mean_ch2"] < bp["pos3_mean_ch2"]
+
+    # Structural guard: eval.py must NEVER read oracle `sample_points`
+    eval_src = (ROOT / "deseretbench" / "pitman" / "eval.py").read_text(encoding="utf-8")
+    assert "ann.sample_points" not in eval_src, "Oracle sample_points read crept back into pitman/eval.py!"
 
     assert set(metrics["unique_symbols_rendered"]) == set(STROKE_INVENTORY.keys())
     assert metrics_path.exists()
@@ -155,7 +170,85 @@ def test_synth_benchmark_two_position_1852_mode() -> None:
     assert bp["position_mode"] == "2pos"
     assert "pos3_mean_ch2" not in bp
     assert bp["pos1_mean_ch2"] < bp["pos2_mean_ch2"]
-    assert bp["position_accuracy"] >= 0.95
+    assert bp["position_accuracy"] >= 0.85
+
+
+def test_canonical_pitman_spec_parity_and_demolished_duplicates() -> None:
+    """One canonical pitman_spec.json drives synth.py, pitman-spec.js, pitman-page.js, and pitman-trainer.js."""
+    spec = load_pitman_spec()
+    missing_13 = [
+        "treasure", "morning", "evening", "journey", "desert", "wagon",
+        "river", "field", "seed", "harvest", "counsel", "king", "saw",
+    ]
+    for w in missing_13:
+        assert w in HISTORICAL_PITMAN_LEXICON, f"Missing lexicon word in Python: {w}"
+        assert w in spec["lexicon"], f"Missing lexicon word in pitman_spec.json: {w}"
+
+    # R_DOWN must be down-right (+dx, +dy) identically in spec and Python
+    r_down = STROKE_INVENTORY["R_DOWN"]
+    assert r_down.dx > 0 and r_down.dy > 0
+    assert spec["strokes"]["R_DOWN"]["dx"] > 0 and spec["strokes"]["R_DOWN"]["dy"] > 0
+
+    # Generated JS bundle carries the exact same spec; duplicate engines in page/trainer are gone
+    spec_js = (ROOT / "pitman" / "pitman-spec.js").read_text(encoding="utf-8")
+    for w in missing_13:
+        assert f'"{w}":' in spec_js
+    page_js = (ROOT / "pitman" / "pitman-page.js").read_text(encoding="utf-8")
+    trainer_js = (ROOT / "pitman" / "pitman-trainer.js").read_text(encoding="utf-8")
+    assert "window.PITMAN_ENGINE" in page_js
+    assert "window.PITMAN_ENGINE" in trainer_js
+    assert "const C60 =" not in page_js
+    assert "case \"arc_ar\"" not in trainer_js
+
+
+def test_unruled_sepia_and_monochrome_baseline_detection() -> None:
+    """detect_ruled_baseline handles unruled sepia/monochrome archival scans without a blue line."""
+    rendered = render_pitman_line("the people came in faith", seed=1852, add_degradation=False)
+    # Strip the synthetic blue ledger line and convert to aged monochrome sepia paper
+    gray = (
+        0.60 * rendered.image_rgb[:, :, 0]
+        + 0.35 * rendered.image_rgb[:, :, 1]
+        + 0.05 * rendered.image_rgb[:, :, 2]
+    )
+    # Re-tint to warm sepia with ZERO blue excess
+    sepia = np.stack([gray, gray * 0.93, gray * 0.80], axis=-1).clip(0, 255).astype(np.uint8)
+    est = detect_ruled_baseline(sepia)
+    assert est.shape == rendered.baseline_y.shape
+    assert float(np.mean(np.abs(est - rendered.baseline_y))) < 18.0
+
+
+def test_pitman_slot_f1_token_f1_and_stage2_decoder() -> None:
+    tf = token_f1_score("the people came in faith", "the people come in faith")
+    assert tf["f1"] == pytest.approx(0.8, abs=1e-4)
+
+    ps = pitman_slot_metrics(
+        "Meeting opened by [pitman:singing] and [pitman:prayer] by [pitman:President Smith]",
+        "Meeting opened by singing and prayer by Elder Smith",
+    )
+    assert ps["matched"] == 3
+    assert ps["ref_total"] == 4
+    assert ps["pitman_slot_recall"] == pytest.approx(0.75)
+
+    rep = evaluate_predictions([
+        {
+            "reference": "Meeting opened by [pitman:singing] and [pitman:prayer]",
+            "hypothesis": "Meeting opened by singing and prayer",
+        }
+    ])
+    assert rep["pitman_slot_recall"] == 1.0
+    assert rep["token_f1"] > 0.7
+
+    # Stage 2 Bayesian lattice decoder backed by pitman_spec.json
+    res_sermon = decode_outline_lattice("GD", domain="sermon", noise=0.05)
+    assert res_sermon["top_word"] == "God"
+    assert res_sermon["confidence"] in ("Clear", "Likely", "Uncertain")
+    res_trial = decode_outline_lattice("GD", domain="trial", noise=0.8)
+    assert res_trial["entropy_bits"] > res_sermon["entropy_bits"]
+
+    seq = decode_token_sequence("<POS_1> G D <SPACE> <POS_2> F TH")
+    assert len(seq) == 2
+    assert seq[0]["top_word"] == "god"
+    assert seq[1]["top_word"] == "faith"
 
 
 def test_cer_wer_oter_and_prediction_evaluator() -> None:

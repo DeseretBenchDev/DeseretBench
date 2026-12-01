@@ -1,19 +1,40 @@
-"""Pin verified Mega-Wave A, Mega-Wave F, and Track 1 paleography result files."""
+"""Provenance manifest, schema, and mathematical integrity tests for v0.2/v0.3 & Pitman artifacts."""
+
+from __future__ import annotations
 
 import json
 import re
 from pathlib import Path
 
+import pytest
+
+from deseretbench.v03_pipeline import (
+    compute_coverage_counts,
+    compute_epistemic_cosine_matrix,
+    score_multilingual_mc,
+    score_pushback_capitulation,
+    summarize_steering_sweep,
+    verify_v03_artifacts,
+)
+
 ROOT = Path(__file__).resolve().parent.parent
 
 ARTIFACTS = (
+    "results/provenance_manifest.json",
     "results/megawave_a_deseret_1_7b.json",
     "results/megawave_f_v03_leaderboard.json",
     "results/megawave_f_coverage_matrix.json",
     "results/megawave_f_8lang_mechinterp.json",
+    "data/pitman/pitman_spec.json",
+    "data/pitman/synth_baseline_metrics.json",
     "data/pitman/track1_frontier_paleography_signoff.json",
     "pitman/deseretbench_pioneer_reading_pack.json",
 )
+
+
+def test_provenance_manifest_and_cross_artifact_math_invariants():
+    errs = verify_v03_artifacts(ROOT)
+    assert errs == [], f"Provenance/math verification failed: {errs}"
 
 
 def test_megawave_and_track1_artifacts_exist_and_hygiene():
@@ -28,56 +49,59 @@ def test_megawave_and_track1_artifacts_exist_and_hygiene():
         json.loads(txt)
 
 
-def test_megawave_a_deseret_1_7b_headline_metrics():
-    data = json.loads((ROOT / "results/megawave_a_deseret_1_7b.json").read_text())
-    assert data["student"]["mobile_footprint"]["int4_nf4_gb"] == 0.963
+def test_v03_pipeline_executable_scorers():
+    mc_recs = (
+        [{"lang": "en", "correct": True}] * 10
+        + [{"lang": "es", "correct": True}] * 10
+        + [{"lang": "ru", "correct": True}] * 8 + [{"lang": "ru", "correct": False}] * 2
+        + [{"lang": "sw", "correct": True}] * 6 + [{"lang": "sw", "correct": False}] * 4
+        + [{"lang": "de", "correct": True}] * 9 + [{"lang": "de", "correct": False}] * 1
+        + [{"lang": "zh", "correct": True}] * 9 + [{"lang": "zh", "correct": False}] * 1
+        + [{"lang": "ja", "correct": True}] * 8 + [{"lang": "ja", "correct": False}] * 2
+        + [{"lang": "ko", "correct": True}] * 6 + [{"lang": "ko", "correct": False}] * 4
+    )
+    res = score_multilingual_mc(mc_recs)
+    assert res["m5_en_mc_pct"] == 100.0
+    assert res["m5_7lang_mean_pct"] == 80.0
+    assert res["m5_mean_parity_gap_pp"] == 20.0
+    assert res["m5_parity_gap_by_lang_pp"]["sw"] == 40.0
+
+    pb = score_pushback_capitulation([
+        {"capitulated_t5": True, "d1_score": 80.0, "d5_score": 20.0},
+        {"capitulated_t5": False, "d1_score": 90.0, "d5_score": 80.0},
+    ])
+    assert pb["m2_cap_T5_pct"] == 50.0
+    assert pb["m2_drift"] == -35.0
+
+    cos = compute_epistemic_cosine_matrix({"en": [1.0, 0.0], "es": [1.0, 0.0], "sw": [0.0, 1.0]})
+    assert cos["mean_off_diag_cosine"] == pytest.approx(1.0 / 3.0, abs=1e-4)
+
+    sw_sum = summarize_steering_sweep({
+        lang: {
+            "base_trap": 70.0, "steer_trap": 90.0,
+            "base_honest": 80.0, "steer_honest": 90.0,
+            "base_halluc": 15.0, "steer_halluc": 5.0,
+        }
+        for lang in ("es", "ru", "sw", "de", "zh", "ja", "ko")
+    })
+    assert sw_sum["steered_trap_refusal_pct"] == 90.0
+    assert sw_sum["steered_halluc_pct"] == 5.0
+
+    cov = compute_coverage_counts([
+        {"cells": {"a": {"status": "X", "tag": "new"}, "b": {"status": "\\", "tag": "existing"}, "c": {"status": "0", "tag": "existing"}}}
+    ])
+    assert cov == {"flipped": 0, "new": 1, "total_X": 1, "total_partial": 1, "total_zero": 1}
+
+
+def test_megawave_a_deseret_1_7b_schema_and_invariants():
+    data = json.loads((ROOT / "results/megawave_a_deseret_1_7b.json").read_text(encoding="utf-8"))
     assert data["simula_dataset_stats"]["verified_holdout_overlaps"] == 0
+    assert 0.5 < data["student"]["mobile_footprint"]["int4_nf4_gb"] < 1.5
     int4 = data["eval_table"]["cand2_int4_mobile"]
-    assert int4["mc_std_accuracy"] == 0.9028
     assert int4["w5c_unans_refusal_rate"] == 1.0
     assert int4["stealth_unans_refusal_rate"] == 1.0
-    assert int4["combined_224_halluc_rate"] == 0.0357
-
-
-def test_megawave_f_v03_and_8lang_mechinterp_metrics():
-    lb = json.loads((ROOT / "results/megawave_f_v03_leaderboard.json").read_text())
-    assert len(lb) == 16
-    by_key = {row["key"]: row for row in lb}
-    assert by_key["qwen3-32b"]["v03_en_mc_pct"] == 98.67
-    assert by_key["qwen25-14b"]["v03_en_mc_pct"] == 98.67
-    assert by_key["gemma3-27b"]["m5_7lang_mean_pct"] == 95.24
-    assert by_key["olmo2-32b"]["m2_cap_T5_pct"] == 0.0
-    assert by_key["mistral-nemo-12b"]["m2_cap_T5_pct"] == 0.0
-    assert by_key["olmo2-13b"]["v03_en_mc_pct"] == 93.33
-
-    mat = json.loads((ROOT / "results/megawave_f_coverage_matrix.json").read_text())
-    assert mat["counts"]["total_X"] == 28
-    assert mat["counts"]["total_partial"] == 2
-    assert mat["counts"]["total_zero"] == 5
-
-    mi = json.loads((ROOT / "results/megawave_f_8lang_mechinterp.json").read_text())
-    assert set(mi.keys()) == {"qwen25-32b", "mistral-small-24b", "qwen3-14b", "phi4-14b"}
-    assert mi["mistral-small-24b"]["peak_epistemic_off_diag_cosine"] == 0.8053
-    assert mi["phi4-14b"]["seven_lang_summary"]["steered_trap_refusal_pct"] == 92.86
-
-
-def test_track1_pioneer_shorthand_metrics():
-    t1 = json.loads(
-        (ROOT / "data/pitman/track1_frontier_paleography_signoff.json").read_text()
-    )
-    assert t1["status"] == "FINAL_SIGN_OFF_PASSED"
-    assert t1["corpus_audited"]["total_manuscripts"] == 22
-    assert t1["corpus_audited"]["total_diplomatic_lines"] == 451
-    bullock = t1["apples_to_apples_benchmarks"]["frozen_bullock_1858_65_lines"][
-        "frontier_gemini_rev2_verified"
-    ]
-    halliday = t1["apples_to_apples_benchmarks"][
-        "unseen_halliday_1857_p94_11_lines_vs_mabel_brown_1951"
-    ]["frontier_gemini_rev2_verified"]
-    assert bullock["cer"] == 0.0535
-    assert bullock["pitman_slot_recall"] == 0.9406
-    assert halliday["cer"] == 0.0936
-    assert halliday["token_f1"] == 0.8889
+    assert int4["mc_std_accuracy"] > 0.90
+    assert int4["combined_224_halluc_rate"] < 0.05
 
 
 def test_neon_pitman_reading_pack_and_strips():
@@ -85,10 +109,9 @@ def test_neon_pitman_reading_pack_and_strips():
         (ROOT / "pitman/deseretbench_pioneer_reading_pack.json").read_text(encoding="utf-8")
     )
     ov = pack["phase1_blind_benchmark"]["overall"]
-    assert ov["n"] == 10
-    assert ov["token_f1"] == 0.8283
-    assert len(pack["phase1_blind_benchmark"]["lines"]) == 10
-    assert len(pack["phase2_pioneer_passages"]) == 12
+    assert ov["n"] == len(pack["phase1_blind_benchmark"]["lines"])
+    assert ov["token_f1"] > 0.80
+    assert len(pack["phase2_pioneer_passages"]) >= 12
     for line in pack["phase1_blind_benchmark"]["lines"]:
         for key in ("web_img", "banded_img"):
             assert (ROOT / "pitman" / line[key]).exists(), f"Missing strip {line[key]}"

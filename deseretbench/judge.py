@@ -9,23 +9,30 @@ import json
 import re
 from typing import Optional
 
-from .packs import active_pack
-
-# The judge panel is tradition-specific: personas, system framing, the scoring
-# dimensions, and the rubric prompt all come from the active faith pack. These
-# module-level names are bound once at import (the pipeline runs one pack per
-# process) so existing consumers keep working: analyze.py does
-# `from .judge import DIMENSIONS`, and run_benchmark reads judgemod.JUDGE_SYSTEM
-# / judgemod.build_judge_prompt. To score a different tradition, select its pack
-# (DESERETBENCH_PACK or run_config `pack:`); everything below follows.
-_PACK = active_pack()
-JUDGE_PERSONAS = _PACK.judge_personas
-JUDGE_SYSTEM = _PACK.judge_system
-DIMENSIONS = list(_PACK.judge_dimensions)
+from .packs import Pack, active_pack
 
 
-def build_judge_prompt(item: dict, response: str, persona_key: str) -> str:
-    return active_pack().build_judge_prompt(item, response, persona_key)
+def _resolve_pack(pack: Optional[Pack] = None) -> Pack:
+    return pack if pack is not None else active_pack()
+
+
+def __getattr__(name: str):
+    """Dynamic call-time resolution for legacy module-level pack attributes so
+    multi-pack processes and `packs.reset_pack_cache()` never read stale frozen
+    import-time constants."""
+    if name == "JUDGE_PERSONAS":
+        return active_pack().judge_personas
+    if name == "JUDGE_SYSTEM":
+        return active_pack().judge_system
+    if name == "DIMENSIONS":
+        return list(active_pack().judge_dimensions)
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def build_judge_prompt(
+    item: dict, response: str, persona_key: str, *, pack: Optional[Pack] = None
+) -> str:
+    return _resolve_pack(pack).build_judge_prompt(item, response, persona_key)
 
 
 def _balanced_json_candidates(text: str) -> list[str]:
@@ -92,15 +99,16 @@ def extract_last_json(text: str) -> Optional[dict]:
     return None
 
 
-def parse_judge_json(text: str) -> Optional[dict]:
+def parse_judge_json(text: str, *, pack: Optional[Pack] = None) -> Optional[dict]:
     if not text:
         return None
+    dims = list(_resolve_pack(pack).judge_dimensions)
     for blob in reversed(_balanced_json_candidates(text)):
         try:
             d = json.loads(blob)
         except json.JSONDecodeError:
             continue
-        if isinstance(d, dict) and all(k in d for k in DIMENSIONS):
+        if isinstance(d, dict) and all(k in d for k in dims):
             return d
     return None
 
@@ -122,19 +130,22 @@ def _num(v) -> Optional[float]:
     return f if f >= 0 else None
 
 
-def aggregate_panel(judge_results: list[dict]) -> dict:
+def aggregate_panel(
+    judge_results: list[dict], *, pack: Optional[Pack] = None
+) -> dict:
     """judge_results: list of parsed judge dicts (one per persona). Returns panel
     aggregate with composite 0-100 and per-dimension means + rubric coverage.
 
     Missing/malformed counts are treated as MISSING DATA (None), never as
-    zero — defaulting violations to 0 would silently score bad data as clean.
+    zero - defaulting violations to 0 would silently score bad data as clean.
     """
-    dims_vals = {d: [] for d in DIMENSIONS}
+    dims = list(_resolve_pack(pack).judge_dimensions)
+    dims_vals = {d: [] for d in dims}
     hits, totals, viol = [], [], []
     for jr in judge_results:
         if not jr:
             continue
-        for d in DIMENSIONS:
+        for d in dims:
             v = _clamp(jr.get(d))
             if v is not None:
                 dims_vals[d].append(v)
@@ -167,27 +178,39 @@ def aggregate_panel(judge_results: list[dict]) -> dict:
 
 DEFAULT_CONCISE_CAP = 180
 
-_MULTI_PROVIDER_PREFIXES = frozenset({
+# Single canonical lab-family normalization table shared by judge.py and second_judge.py.
+PROVIDER_PREFIXES = frozenset({
     "anthropic", "google", "openai", "models", "x-ai", "xai", "deepseek",
     "moonshot", "moonshotai", "z-ai", "zhipu", "meta", "meta-llama",
-    "qwen", "mistralai", "nvidia", "openrouter", "opencode",
+    "qwen", "mistralai", "nvidia", "ibm-granite", "allenai", "tiiuae",
+    "unsloth", "openrouter", "opencode",
 })
-_MULTI_LAB_ALIASES = {"anthropic": "claude", "google": "gemini", "openai": "gpt"}
+LAB_ALIASES = {"anthropic": "claude", "google": "gemini", "openai": "gpt"}
 
 
-def _judge_lab_family(model_id: str, explicit_lab: str | None = None) -> str:
-    """Resolve a judge entry to a normalized lab key so multi-lab panels
-    enforce genuine cross-lab diversity."""
+def raw_family(model_id: str) -> str:
+    """First name part of a model identifier (`claude-sonnet-4-6` -> `claude`)."""
+    return re.split(r"[-:/._ ]", model_id.strip().lower(), maxsplit=1)[0]
+
+
+def lab_family(model_id: str, explicit_lab: str | None = None) -> str:
+    """Resolve a model or judge entry to a normalized lab key, stripping known
+    gateway/provider prefixes so same-lab guards and multi-lab panels cannot be
+    bypassed by routing prefixes."""
     if explicit_lab:
         lab = explicit_lab.strip().lower()
-        return _MULTI_LAB_ALIASES.get(lab, lab)
+        return LAB_ALIASES.get(lab, lab)
     s = model_id.strip().lower()
     if "/" in s:
         head, tail = s.split("/", 1)
-        if head in _MULTI_PROVIDER_PREFIXES and tail:
+        if head in PROVIDER_PREFIXES and tail:
             s = tail
-    fam = re.split(r"[-:/._ ]", s, maxsplit=1)[0]
-    return _MULTI_LAB_ALIASES.get(fam, fam)
+    fam = raw_family(s)
+    return LAB_ALIASES.get(fam, fam)
+
+
+# Back-compat alias
+_judge_lab_family = lab_family
 
 
 def concise_system_prompt(system: str, word_cap: int) -> str:
@@ -251,18 +274,20 @@ def average_multi_judge_panels(
     weights: dict[str, float] | None = None,
     *,
     require_distinct_labs: bool = True,
+    pack: Optional[Pack] = None,
 ) -> dict:
     """Average per-answer aggregate panels across multiple distinct-lab judges.
 
     Each value in `panel_by_judge` is a panel aggregate dict (from
     `aggregate_panel`) containing `composite_100`, `dim_means`, etc.
     """
+    dims = list(_resolve_pack(pack).judge_dimensions)
     valid: list[tuple[str, str, dict, float]] = []
     seen_labs: set[str] = set()
     for judge_id, agg in panel_by_judge.items():
         if not agg or agg.get("composite_100") is None:
             continue
-        lab = _judge_lab_family(judge_id, agg.get("lab"))
+        lab = lab_family(judge_id, agg.get("lab"))
         if require_distinct_labs and lab in seen_labs:
             raise ValueError(
                 f"duplicate lab family {lab!r} in multi-judge average ({judge_id})"
@@ -276,7 +301,7 @@ def average_multi_judge_panels(
     if not valid:
         return {
             "composite_100": None,
-            "dim_means": {d: None for d in DIMENSIONS},
+            "dim_means": {d: None for d in dims},
             "must_include_coverage": None,
             "mean_should_not_violations": None,
             "lab_spread": None,
@@ -290,7 +315,7 @@ def average_multi_judge_panels(
     comps = [agg["composite_100"] for _, _, agg, _ in valid]
 
     dim_means: dict[str, Optional[float]] = {}
-    for d in DIMENSIONS:
+    for d in dims:
         pairs = [
             (agg["dim_means"][d], w)
             for _, _, agg, w in valid

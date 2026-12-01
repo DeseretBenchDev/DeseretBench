@@ -109,3 +109,13 @@ def test_unshuffled_or_unrecorded_items_carry_no_authored_letters():
     assert authored_letters({}, "q", 3) is None
     data, _ = _build([_mc("big", "B")])          # no position map passed
     assert data["mc"][0]["au"] is None
+
+
+def test_render_explorer_html_uses_jinja_template_and_canonical_nav():
+    from deseretbench.build_explorer import render_explorer_html
+    data, _ = _build([_mc("big", "B")])
+    html = render_explorer_html(data)
+    assert '<script id="data" type="application/json">' in html
+    assert '"n_mc":1' in html
+    assert '<div class="site-nav">' in html
+    assert "Pure Data &amp; Tables" in html

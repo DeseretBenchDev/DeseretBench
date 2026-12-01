@@ -19,8 +19,13 @@ from . import schema as _schema
 from .packs import active_pack
 
 ROOT = Path(__file__).resolve().parent.parent
-DATA = ROOT / active_pack().data_dir   # data/ for LDS, data/<key> otherwise
-RAW = DATA / "raw"
+def __getattr__(name: str):
+    data_dir = ROOT / active_pack().data_dir
+    if name == "DATA":
+        return data_dir
+    if name == "RAW":
+        return data_dir / "raw"
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
 
 
 def _tolerant_lines(path: Path):
@@ -57,8 +62,11 @@ def _norm_stem(item: dict) -> str:
     return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()[:160]
 
 
-def assemble() -> dict:
-    files = sorted(glob.glob(str(RAW / "*.jsonl")))
+def assemble(pack=None) -> dict:
+    p = pack or active_pack()
+    data_dir = ROOT / p.data_dir
+    raw_dir = data_dir / "raw"
+    files = sorted(glob.glob(str(raw_dir / "*.jsonl")))
     raw_items, n_lines = [], 0
     for f in files:
         for obj in _tolerant_lines(Path(f)):
@@ -68,7 +76,7 @@ def assemble() -> dict:
     seen_hash, seen_stem = set(), set()
     mc, open_, dropped = [], [], []
     for src, it in raw_items:
-        errs = validate_item(it)
+        errs = validate_item(it, pack=p)
         if errs:
             dropped.append((src, errs, _norm_stem(it)[:60]))
             continue
@@ -81,8 +89,8 @@ def assemble() -> dict:
         seen_stem.add(stem)
         (mc if it["format"] == "mc" else open_).append(it)
 
-    _schema.dump_jsonl(mc, DATA / "candidates_mc.jsonl")
-    _schema.dump_jsonl(open_, DATA / "candidates_open.jsonl")
+    _schema.dump_jsonl(mc, data_dir / "candidates_mc.jsonl")
+    _schema.dump_jsonl(open_, data_dir / "candidates_open.jsonl")
 
     # breakdowns
     def breakdown(items):

@@ -14,7 +14,7 @@ import pytest
 
 from deseretbench import framing, run_benchmark as rb
 from deseretbench.analyze import analyze_mc, analyze_open
-from deseretbench.merge_runs import merge_runs
+from deseretbench.run_store import import_runs
 from deseretbench.packs import active_pack
 from deseretbench.runner import _cache_key
 
@@ -133,7 +133,7 @@ def test_merge_refuses_framed_records(tmp_path):
     _write(tmp_path / "a" / "mc_responses.jsonl", [_mc("model-a", "q1", 0, True)])
     _write(tmp_path / "b" / "mc_responses.jsonl", [_mc("model-b", "q1", 0, True, "framed")])
     with pytest.raises(ValueError):
-        merge_runs([tmp_path / "a", tmp_path / "b"], tmp_path / "out")
+        import_runs([tmp_path / "a", tmp_path / "b"], tmp_path / "out")
 
 
 def _two_runs(tmp_path):

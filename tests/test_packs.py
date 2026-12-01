@@ -236,3 +236,26 @@ def test_author_and_validate_modules_source_from_pack():
             "diff": "basic", "count": 3, "subs": ["tithing & fast offerings"]}
     assert author_mod.mc_prompt(cell) == p.mc_authoring_prompt(cell)
 
+
+def test_pack_switching_updates_judge_and_report_dynamically(tmp_path, monkeypatch):
+    """Switching active pack via reset_pack_cache() must update judge and report
+    call-time resolution without import-time global freezing."""
+    import deseretbench.newpack as newpack
+    import deseretbench.report as report_mod
+
+    newpack.scaffold_pack("romanrite", name="the Roman Rite", title="RomanBench",
+                          dest_root=tmp_path)
+    monkeypatch.setenv("DESERETBENCH_PACK_PATH", str(tmp_path))
+    monkeypatch.setenv("DESERETBENCH_PACK", "romanrite")
+    reset_pack_cache()
+    assert report_mod.TITLE == "RomanBench"
+    assert report_mod.REPORTS.name == "romanrite"
+    assert judge.JUDGE_SYSTEM == active_pack().judge_system
+
+    # Explicit pack= overrides active_pack() cleanly
+    lds = load_pack("lds")
+    assert judge.parse_judge_json(
+        '{"doctrinal_accuracy":4,"cultural_authenticity":4,"practical_wisdom":4,"distinctiveness":4}',
+        pack=lds,
+    ) is not None
+

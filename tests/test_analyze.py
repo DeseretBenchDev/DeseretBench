@@ -48,18 +48,27 @@ def test_mc_served_mismatch_classification(tmp_path):
     recs = []
     for q in range(6):
         recs.append(_mc_rec("model-a", f"q{q}", 0, True, cost=0.010))
-    # multikey artifact: wrong served label but full model-a pricing
-    recs.append(_mc_rec("model-a", "q6", 0, True, served="model-b", cost=0.0102))
-    # genuine fallback: served by the cheap tier at cheap-tier price
-    recs.append(_mc_rec("model-a", "q7", 0, True, served="model-b", cost=0.002))
+    # Multi-key CLI attribution artifact: structured `served_all` explicitly includes model-a
+    art = _mc_rec("model-a", "q6", 0, True, served="model-b", cost=0.002)
+    art["served_all"] = "model-a,model-b"
+    recs.append(art)
+    # Genuine silent fallback: served by model-b with no model-a in served_all
+    # (must be excluded regardless of cost_usd - zero USD cost-ratio guessing!)
+    recs.append(_mc_rec("model-a", "q7", 0, True, served="model-b", cost=0.010))
+    # Missing model_served echo: kept as scoreable but explicitly counted as n_unverified
+    unv = _mc_rec("model-a", "q8", 0, True)
+    unv["model_served"] = None
+    recs.append(unv)
     p = tmp_path / "mc.jsonl"
     _write(p, recs)
     out = analyze_mc(p, COHORT, seed=7, n_boot=200, ci=0.95)
     o = out["overall"]["model-a"]
     assert o["served_mismatch_artifact"] == 1
     assert o["served_mismatch_genuine"] == 1
-    # the genuine-fallback item must not contribute to model-a's score
-    assert o["n"] == 7  # q0..q6 kept, q7 excluded
+    assert o["n_unverified"] == 1
+    assert o["provenance_verified"] is False
+    # q0..q6 + q8 kept, q7 genuine fallback excluded
+    assert o["n"] == 8
 
 
 def test_mc_pairwise_has_holm_adjustment(tmp_path):

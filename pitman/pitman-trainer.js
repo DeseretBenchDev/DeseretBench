@@ -13,28 +13,11 @@
   }
 
   /* =========================================================================
-     1. VECTOR SVG PITMAN STROKE ENGINE
+     1. VECTOR SVG PITMAN STROKE ENGINE (delegated to canonical pitman-spec.js)
      ========================================================================= */
-  function strokeColor(weight, edtMode, gold) {
-    if (gold) return edtMode ? "#d98800" : "#1f1b16";
-    if (!edtMode) return "#1f1b16";
-    return weight === "heavy" ? "#d61f1f" : "#145cff";
-  }
-
-  function strokeWidth(weight) {
-    return weight === "heavy" ? 5.0 : 1.9;
-  }
-
-  function arrowHead(x, y, angDeg, color) {
-    var rad = (angDeg * Math.PI) / 180;
-    var len = 5.5;
-    var a1 = rad + Math.PI * 0.82;
-    var a2 = rad - Math.PI * 0.82;
-    var x1 = (x + len * Math.cos(a1)).toFixed(1);
-    var y1 = (y + len * Math.sin(a1)).toFixed(1);
-    var x2 = (x + len * Math.cos(a2)).toFixed(1);
-    var y2 = (y + len * Math.sin(a2)).toFixed(1);
-    return '<path d="M' + x1 + "," + y1 + " L" + x.toFixed(1) + "," + y.toFixed(1) + " L" + x2 + "," + y2 + '" fill="none" stroke="' + color + '" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round" opacity="0.72"/>';
+  var ENGINE = window.PITMAN_ENGINE;
+  if (!ENGINE) {
+    throw new Error("pitman-spec.js must load before pitman-trainer.js");
   }
 
   function renderBaseline(y, w) {
@@ -45,135 +28,8 @@
     );
   }
 
-  // Render any of the 24 core consonants in a 76x64 SVG box
-  function consonantSVG(spec, edtMode) {
-    var c = strokeColor(spec.weight, edtMode, false);
-    var sw = strokeWidth(spec.weight);
-    var body = "";
-    var arr = "";
-    switch (spec.geom) {
-      case "down60r": // Pee / Bee (\)
-        body = '<line x1="27" y1="12" x2="49" y2="50" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
-        arr = arrowHead(54, 48, 60, "#6c6257");
-        break;
-      case "down90": // Tee / Dee (|)
-        body = '<line x1="38" y1="11" x2="38" y2="52" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
-        arr = arrowHead(48, 49, 90, "#6c6257");
-        break;
-      case "down60l": // Chay / Jay (/)
-        body = '<line x1="49" y1="12" x2="27" y2="50" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
-        arr = arrowHead(21, 48, 120, "#6c6257");
-        break;
-      case "horiz": // Kay / Gay (--)
-        body = '<line x1="16" y1="34" x2="60" y2="34" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
-        arr = arrowHead(58, 25, 0, "#6c6257");
-        break;
-      case "arc_f": // Ef / Vee (\ curve)
-        body = '<path d="M22,15 Q26,42 54,48" fill="none" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
-        arr = arrowHead(55, 40, 22, "#6c6257");
-        break;
-      case "arc_th": // Ith / Thee ( ( )
-        body = '<path d="M44,12 Q24,32 44,52" fill="none" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
-        arr = arrowHead(48, 48, 70, "#6c6257");
-        break;
-      case "arc_s": // Ess / Zee ( ) )
-        body = '<path d="M32,12 Q52,32 32,52" fill="none" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
-        arr = arrowHead(27, 48, 110, "#6c6257");
-        break;
-      case "arc_sh": // Ish / Zhee (/ curve)
-        body = '<path d="M54,15 Q50,42 22,48" fill="none" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
-        arr = arrowHead(21, 41, 158, "#6c6257");
-        break;
-      case "arch_m": // Em (top arch)
-        body = '<path d="M16,42 Q38,20 60,42" fill="none" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
-        arr = arrowHead(60, 32, 22, "#6c6257");
-        break;
-      case "dish_n": // En / Ing (bottom dish)
-        body = '<path d="M16,24 Q38,46 60,24" fill="none" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
-        arr = arrowHead(60, 34, -22, "#6c6257");
-        break;
-      case "arc_l": // El (upward curve)
-        body = '<path d="M22,48 Q26,22 54,16" fill="none" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
-        arr = arrowHead(56, 22, -25, "#6c6257");
-        break;
-      case "arc_ar": // Ar (downward R curve)
-        body = '<path d="M54,16 Q26,22 22,48" fill="none" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
-        arr = arrowHead(28, 50, 115, "#6c6257");
-        break;
-      case "up30": // Ray (30 deg upward straight)
-        body = '<line x1="16" y1="46" x2="60" y2="21" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
-        arr = arrowHead(58, 14, -30, "#6c6257");
-        break;
-      case "hook_way": // Way (initial right hook + up30)
-        body = '<path d="M25,47 A5,5 0 1,1 18,43 L59,20" fill="none" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/>';
-        arr = arrowHead(58, 13, -30, "#6c6257");
-        break;
-      case "hook_yay": // Yay (initial left hook + up30)
-        body = '<path d="M17,37 A5,5 0 1,0 24,44 L59,21" fill="none" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round" stroke-linejoin="round"/>';
-        arr = arrowHead(58, 14, -30, "#6c6257");
-        break;
-      case "circ_hay": // Hay (initial circle + up30)
-        body = '<circle cx="21" cy="45" r="5.2" fill="none" stroke="' + c + '" stroke-width="' + sw + '"/>' +
-               '<line x1="25" y1="42" x2="59" y2="20" stroke="' + c + '" stroke-width="' + sw + '" stroke-linecap="round"/>';
-        arr = arrowHead(58, 13, -30, "#6c6257");
-        break;
-      default:
-        body = '<line x1="18" y1="32" x2="58" y2="32" stroke="' + c + '" stroke-width="' + sw + '"/>';
-    }
-    return (
-      '<svg class="pt-svg" viewBox="0 0 76 64" width="76" height="64" aria-hidden="true">' +
-      '<line x1="8" y1="52" x2="68" y2="52" stroke="#0f9f4f" stroke-width="1" opacity="0.55"/>' +
-      body +
-      arr +
-      "</svg>"
-    );
-  }
-
-  var CONSONANT_GROUPS = [
-    {
-      title: "Straight Explodents (8 strokes: 4 angles, light vs. heavy)",
-      note: "Paired voiceless (light) and voiced (heavy) consonants share identical angle and stroke direction.",
-      items: [
-        { name: "Pee", sound: "p (pay)", weight: "light", geom: "down60r", dir: "Down 60 deg (\\)" },
-        { name: "Bee", sound: "b (bay)", weight: "heavy", geom: "down60r", dir: "Down 60 deg (\\)" },
-        { name: "Tee", sound: "t (tea)", weight: "light", geom: "down90", dir: "Down 90 deg (|)" },
-        { name: "Dee", sound: "d (day)", weight: "heavy", geom: "down90", dir: "Down 90 deg (|)" },
-        { name: "Chay", sound: "ch (chew)", weight: "light", geom: "down60l", dir: "Down 60 deg (/)" },
-        { name: "Jay", sound: "j (jaw)", weight: "heavy", geom: "down60l", dir: "Down 60 deg (/)" },
-        { name: "Kay", sound: "k (key)", weight: "light", geom: "horiz", dir: "Right 0 deg (--)" },
-        { name: "Gay", sound: "g (gay)", weight: "heavy", geom: "horiz", dir: "Right 0 deg (--)" }
-      ]
-    },
-    {
-      title: "Curved Continuants (8 strokes: quarter-circle arcs)",
-      note: "Fricatives and sibilants form symmetric shallow quarter-circle arcs, light for voiceless and heavy for voiced.",
-      items: [
-        { name: "Ef", sound: "f (fee)", weight: "light", geom: "arc_f", dir: "Down-right curve" },
-        { name: "Vee", sound: "v (vie)", weight: "heavy", geom: "arc_f", dir: "Down-right curve" },
-        { name: "Ith", sound: "th (thin)", weight: "light", geom: "arc_th", dir: "Down left-curve (" },
-        { name: "Thee", sound: "dh (thy)", weight: "heavy", geom: "arc_th", dir: "Down left-curve (" },
-        { name: "Ess", sound: "s (see)", weight: "light", geom: "arc_s", dir: "Down right-curve )" },
-        { name: "Zee", sound: "z (zeal)", weight: "heavy", geom: "arc_s", dir: "Down right-curve )" },
-        { name: "Ish", sound: "sh (she)", weight: "light", geom: "arc_sh", dir: "Down-left curve" },
-        { name: "Zhee", sound: "zh (vision)", weight: "heavy", geom: "arc_sh", dir: "Down-left curve" }
-      ]
-    },
-    {
-      title: "Nasals, Liquids, Coalescents & Aspirate (9 strokes including dual R)",
-      note: "R has two forms: downward curved Ar and 30-degree upward straight Ray (shallower than downward 60-degree Chay).",
-      items: [
-        { name: "Em", sound: "m (may)", weight: "light", geom: "arch_m", dir: "Right upper arch" },
-        { name: "En", sound: "n (no)", weight: "light", geom: "dish_n", dir: "Right lower dish" },
-        { name: "Ing", sound: "ng (sing)", weight: "heavy", geom: "dish_n", dir: "Heavy lower dish" },
-        { name: "El", sound: "l (lay)", weight: "light", geom: "arc_l", dir: "Up-right curve" },
-        { name: "Ar", sound: "r (air)", weight: "light", geom: "arc_ar", dir: "Down-left curve" },
-        { name: "Ray", sound: "r (ray)", weight: "light", geom: "up30", dir: "Up 30 deg straight" },
-        { name: "Way", sound: "w (way)", weight: "light", geom: "hook_way", dir: "Up 30 deg + hook" },
-        { name: "Yay", sound: "y (yea)", weight: "light", geom: "hook_yay", dir: "Up 30 deg + hook" },
-        { name: "Hay", sound: "h (hay)", weight: "light", geom: "circ_hay", dir: "Up 30 deg + circle" }
-      ]
-    }
-  ];
+  var consonantSVG = ENGINE.renderConsonantSVG;
+  var CONSONANT_GROUPS = ENGINE.CONSONANT_GROUPS;
 
   /* =========================================================================
      2. MODIFIERS & 1852 VOWELS DATA

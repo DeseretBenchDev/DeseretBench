@@ -155,8 +155,11 @@ def test_agy_cli_flags_stdin_prompt_and_response_parse(tmp_path, monkeypatch):
     assert cmd[cmd.index("--model") + 1] == "gemini-4-carbon-medium"
     assert "--effort" not in cmd  # opt-in only (models often pin -medium)
 
-    # Prompt is attached explicitly to -p= so it cannot be confused with flags
-    assert f"-p=Follow instructions.\n\n{evil_prompt}" in cmd
+    # Prompt goes over stdin, never argv (keeps prompt out of `ps` and CLI parser)
+    assert "-p" in cmd
+    assert evil_prompt not in " ".join(cmd)
+    assert cap["kwargs"]["input"] == f"Follow instructions.\n\n{evil_prompt}"
+    assert r.provenance_status == "verified"
 
 
 def test_agy_opt_in_effort_flag(tmp_path, monkeypatch):
@@ -285,9 +288,10 @@ def test_opencode_ndjson_parse_flags_and_stdin(tmp_path, monkeypatch):
     assert r.text == "Thinking... ANSWER: D"
     assert r.backend == "opencode"
     assert r.model_requested == "opencode/qwen4-max-free"
-    # model_served stays None so bare echoed id does not trip served_mismatch
-    assert r.model_served is None
+    # Per-backend provenance verifier accepts opencode/ prefix stripping as verified
+    assert r.model_served == "qwen4-max-free"
     assert r.provider_model == "qwen4-max-free"
+    assert r.provenance_status == "verified"
     assert r.input_tokens == 95
     assert r.output_tokens == 22
     assert r.cache_read_input_tokens == 15
@@ -332,6 +336,18 @@ def test_opencode_errors_transient_vs_permanent(tmp_path, monkeypatch):
     r = _runner(tmp_path).call("opencode/nope", "s", "p", "low",
                                backend="opencode", use_cache=False)
     assert not r.ok and calls["n"] == 1
+
+    # Genuine silent fallback on opencode must be caught as served_mismatch
+    bad_ndjson = "\n".join([
+        json.dumps({"type": "text", "part": {"text": "ANSWER: A"}}),
+        json.dumps({"type": "step_finish", "part": {"reason": "stop", "model": "flint-40b"}}),
+    ])
+    calls = _patch_subproc(monkeypatch, [_Proc(stdout=bad_ndjson)])
+    r_bad = _runner(tmp_path, max_retries=3).call(
+        "opencode/qwen4-max-free", "s", "p", "low", backend="opencode", use_cache=False
+    )
+    assert not r_bad.ok and "served_mismatch" in (r_bad.error or "") and calls["n"] == 1
+    assert r_bad.provenance_status == "mismatched"
 
     # Timeout -> transient (retried)
     calls = _patch_subproc(monkeypatch, [subprocess.TimeoutExpired(cmd=["opencode"], timeout=10)])

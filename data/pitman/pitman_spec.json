@@ -1,0 +1,1520 @@
+{
+  "version": "pitman_1852_canonical_v1",
+  "strokes": {
+    "P": {
+      "kind": "straight",
+      "weight": "light",
+      "dx": 0.5,
+      "dy": 0.8660254,
+      "bulge": 0.0,
+      "direction": "down",
+      "pair_mate": "B",
+      "name": "Pee",
+      "sound": "p (pay)",
+      "dir_label": "Down 60 deg (\\)",
+      "group": "straight"
+    },
+    "B": {
+      "kind": "straight",
+      "weight": "heavy",
+      "dx": 0.5,
+      "dy": 0.8660254,
+      "bulge": 0.0,
+      "direction": "down",
+      "pair_mate": "P",
+      "name": "Bee",
+      "sound": "b (bay)",
+      "dir_label": "Down 60 deg (\\)",
+      "group": "straight"
+    },
+    "T": {
+      "kind": "straight",
+      "weight": "light",
+      "dx": 0.0,
+      "dy": 1.0,
+      "bulge": 0.0,
+      "direction": "down",
+      "pair_mate": "D",
+      "name": "Tee",
+      "sound": "t (tea)",
+      "dir_label": "Down 90 deg (|)",
+      "group": "straight"
+    },
+    "D": {
+      "kind": "straight",
+      "weight": "heavy",
+      "dx": 0.0,
+      "dy": 1.0,
+      "bulge": 0.0,
+      "direction": "down",
+      "pair_mate": "T",
+      "name": "Dee",
+      "sound": "d (day)",
+      "dir_label": "Down 90 deg (|)",
+      "group": "straight"
+    },
+    "CH": {
+      "kind": "straight",
+      "weight": "light",
+      "dx": -0.5,
+      "dy": 0.8660254,
+      "bulge": 0.0,
+      "direction": "down",
+      "pair_mate": "J",
+      "name": "Chay",
+      "sound": "ch (chew)",
+      "dir_label": "Down 60 deg (/)",
+      "group": "straight"
+    },
+    "J": {
+      "kind": "straight",
+      "weight": "heavy",
+      "dx": -0.5,
+      "dy": 0.8660254,
+      "bulge": 0.0,
+      "direction": "down",
+      "pair_mate": "CH",
+      "name": "Jay",
+      "sound": "j (jaw)",
+      "dir_label": "Down 60 deg (/)",
+      "group": "straight"
+    },
+    "K": {
+      "kind": "straight",
+      "weight": "light",
+      "dx": 1.0,
+      "dy": 0.0,
+      "bulge": 0.0,
+      "direction": "horiz",
+      "pair_mate": "G",
+      "name": "Kay",
+      "sound": "k (key)",
+      "dir_label": "Right 0 deg (--)",
+      "group": "straight"
+    },
+    "G": {
+      "kind": "straight",
+      "weight": "heavy",
+      "dx": 1.0,
+      "dy": 0.0,
+      "bulge": 0.0,
+      "direction": "horiz",
+      "pair_mate": "K",
+      "name": "Gay",
+      "sound": "g (gay)",
+      "dir_label": "Right 0 deg (--)",
+      "group": "straight"
+    },
+    "F": {
+      "kind": "arc",
+      "weight": "light",
+      "dx": 0.70710678,
+      "dy": 0.70710678,
+      "bulge": 0.27,
+      "direction": "down",
+      "pair_mate": "V",
+      "name": "Ef",
+      "sound": "f (fee)",
+      "dir_label": "Down-right curve",
+      "group": "curved"
+    },
+    "V": {
+      "kind": "arc",
+      "weight": "heavy",
+      "dx": 0.70710678,
+      "dy": 0.70710678,
+      "bulge": 0.27,
+      "direction": "down",
+      "pair_mate": "F",
+      "name": "Vee",
+      "sound": "v (vie)",
+      "dir_label": "Down-right curve",
+      "group": "curved"
+    },
+    "TH": {
+      "kind": "arc",
+      "weight": "light",
+      "dx": 0.0,
+      "dy": 1.0,
+      "bulge": 0.27,
+      "direction": "down",
+      "pair_mate": "DH",
+      "name": "Ith",
+      "sound": "th (thin)",
+      "dir_label": "Down left-curve (",
+      "group": "curved"
+    },
+    "DH": {
+      "kind": "arc",
+      "weight": "heavy",
+      "dx": 0.0,
+      "dy": 1.0,
+      "bulge": 0.27,
+      "direction": "down",
+      "pair_mate": "TH",
+      "name": "Thee",
+      "sound": "dh (thy)",
+      "dir_label": "Down left-curve (",
+      "group": "curved"
+    },
+    "S": {
+      "kind": "arc",
+      "weight": "light",
+      "dx": 0.0,
+      "dy": 1.0,
+      "bulge": -0.27,
+      "direction": "down",
+      "pair_mate": "Z",
+      "name": "Ess",
+      "sound": "s (see)",
+      "dir_label": "Down right-curve )",
+      "group": "curved"
+    },
+    "Z": {
+      "kind": "arc",
+      "weight": "heavy",
+      "dx": 0.0,
+      "dy": 1.0,
+      "bulge": -0.27,
+      "direction": "down",
+      "pair_mate": "S",
+      "name": "Zee",
+      "sound": "z (zeal)",
+      "dir_label": "Down right-curve )",
+      "group": "curved"
+    },
+    "SH": {
+      "kind": "arc",
+      "weight": "light",
+      "dx": -0.70710678,
+      "dy": 0.70710678,
+      "bulge": 0.27,
+      "direction": "down",
+      "pair_mate": "ZH",
+      "name": "Ish",
+      "sound": "sh (she)",
+      "dir_label": "Down-left curve",
+      "group": "curved"
+    },
+    "ZH": {
+      "kind": "arc",
+      "weight": "heavy",
+      "dx": -0.70710678,
+      "dy": 0.70710678,
+      "bulge": 0.27,
+      "direction": "down",
+      "pair_mate": "SH",
+      "name": "Zhee",
+      "sound": "zh (vision)",
+      "dir_label": "Down-left curve",
+      "group": "curved"
+    },
+    "M": {
+      "kind": "arc",
+      "weight": "light",
+      "dx": 1.0,
+      "dy": 0.0,
+      "bulge": -0.27,
+      "direction": "horiz",
+      "pair_mate": null,
+      "name": "Em",
+      "sound": "m (may)",
+      "dir_label": "Right upper arch",
+      "group": "sonorant"
+    },
+    "N": {
+      "kind": "arc",
+      "weight": "light",
+      "dx": 1.0,
+      "dy": 0.0,
+      "bulge": 0.27,
+      "direction": "horiz",
+      "pair_mate": "NG",
+      "name": "En",
+      "sound": "n (no)",
+      "dir_label": "Right lower dish",
+      "group": "sonorant"
+    },
+    "NG": {
+      "kind": "arc",
+      "weight": "heavy",
+      "dx": 1.0,
+      "dy": 0.0,
+      "bulge": 0.27,
+      "direction": "horiz",
+      "pair_mate": "N",
+      "name": "Ing",
+      "sound": "ng (sing)",
+      "dir_label": "Heavy lower dish",
+      "group": "sonorant"
+    },
+    "L": {
+      "kind": "arc",
+      "weight": "light",
+      "dx": 0.70710678,
+      "dy": -0.70710678,
+      "bulge": 0.27,
+      "direction": "up",
+      "pair_mate": null,
+      "name": "El",
+      "sound": "l (lay)",
+      "dir_label": "Up-right curve",
+      "group": "sonorant"
+    },
+    "R_DOWN": {
+      "kind": "arc",
+      "weight": "light",
+      "dx": 0.70710678,
+      "dy": 0.70710678,
+      "bulge": -0.27,
+      "direction": "down",
+      "pair_mate": null,
+      "name": "Ar",
+      "sound": "r (air)",
+      "dir_label": "Down-right curve",
+      "group": "sonorant"
+    },
+    "R_UP": {
+      "kind": "straight",
+      "weight": "light",
+      "dx": 0.8660254,
+      "dy": -0.5,
+      "bulge": 0.0,
+      "direction": "up",
+      "pair_mate": null,
+      "name": "Ray",
+      "sound": "r (ray)",
+      "dir_label": "Up 30 deg straight",
+      "group": "sonorant"
+    },
+    "W": {
+      "kind": "hook_straight",
+      "weight": "light",
+      "dx": 0.8660254,
+      "dy": -0.5,
+      "bulge": -0.14,
+      "direction": "up",
+      "pair_mate": null,
+      "name": "Way",
+      "sound": "w (way)",
+      "dir_label": "Up 30 deg + hook",
+      "group": "sonorant"
+    },
+    "Y": {
+      "kind": "hook_straight",
+      "weight": "light",
+      "dx": 0.8660254,
+      "dy": -0.5,
+      "bulge": 0.14,
+      "direction": "up",
+      "pair_mate": null,
+      "name": "Yay",
+      "sound": "y (yea)",
+      "dir_label": "Up 30 deg + hook",
+      "group": "sonorant"
+    },
+    "H": {
+      "kind": "circle_straight",
+      "weight": "light",
+      "dx": 0.8660254,
+      "dy": -0.5,
+      "bulge": 0.0,
+      "direction": "up",
+      "pair_mate": null,
+      "name": "Hay",
+      "sound": "h (hay)",
+      "dir_label": "Up 30 deg + circle",
+      "group": "sonorant"
+    },
+    "S_CIRCLE": {
+      "kind": "circle",
+      "weight": "light",
+      "dx": 0.0,
+      "dy": 0.0,
+      "bulge": 0.0,
+      "direction": "attach",
+      "pair_mate": null,
+      "name": "Ess Circle",
+      "sound": "s/z (attached)",
+      "dir_label": "Small circle attachment",
+      "group": null
+    }
+  },
+  "paired_consonants": [
+    [
+      "P",
+      "B"
+    ],
+    [
+      "T",
+      "D"
+    ],
+    [
+      "CH",
+      "J"
+    ],
+    [
+      "K",
+      "G"
+    ],
+    [
+      "F",
+      "V"
+    ],
+    [
+      "TH",
+      "DH"
+    ],
+    [
+      "S",
+      "Z"
+    ],
+    [
+      "SH",
+      "ZH"
+    ],
+    [
+      "N",
+      "NG"
+    ]
+  ],
+  "trainer_groups": [
+    {
+      "key": "straight",
+      "title": "Straight Explodents (8 strokes: 4 angles, light vs. heavy)",
+      "note": "Paired voiceless (light) and voiced (heavy) consonants share identical angle and stroke direction.",
+      "symbols": [
+        "P",
+        "B",
+        "T",
+        "D",
+        "CH",
+        "J",
+        "K",
+        "G"
+      ]
+    },
+    {
+      "key": "curved",
+      "title": "Curved Continuants (8 strokes: quarter-circle arcs)",
+      "note": "Fricatives and sibilants form symmetric shallow quarter-circle arcs, light for voiceless and heavy for voiced.",
+      "symbols": [
+        "F",
+        "V",
+        "TH",
+        "DH",
+        "S",
+        "Z",
+        "SH",
+        "ZH"
+      ]
+    },
+    {
+      "key": "sonorant",
+      "title": "Nasals, Liquids, Coalescents & Aspirate (9 strokes including dual R)",
+      "note": "R has two forms: downward curved Ar (down-right) and 30-degree upward straight Ray (shallower than downward 60-degree Chay).",
+      "symbols": [
+        "M",
+        "N",
+        "NG",
+        "L",
+        "R_DOWN",
+        "R_UP",
+        "W",
+        "Y",
+        "H"
+      ]
+    }
+  ],
+  "lexicon": {
+    "the": [
+      2,
+      [
+        "DH"
+      ]
+    ],
+    "of": [
+      1,
+      [
+        "V"
+      ]
+    ],
+    "to": [
+      3,
+      [
+        "T"
+      ]
+    ],
+    "in": [
+      1,
+      [
+        "N"
+      ]
+    ],
+    "and": [
+      1,
+      [
+        "N",
+        "D"
+      ]
+    ],
+    "a": [
+      2,
+      [
+        "K"
+      ]
+    ],
+    "we": [
+      1,
+      [
+        "W"
+      ]
+    ],
+    "they": [
+      2,
+      [
+        "DH"
+      ]
+    ],
+    "them": [
+      2,
+      [
+        "DH",
+        "M"
+      ]
+    ],
+    "this": [
+      2,
+      [
+        "DH",
+        "S_CIRCLE"
+      ]
+    ],
+    "that": [
+      1,
+      [
+        "DH",
+        "T"
+      ]
+    ],
+    "with": [
+      1,
+      [
+        "W",
+        "TH"
+      ]
+    ],
+    "at": [
+      1,
+      [
+        "T"
+      ]
+    ],
+    "on": [
+      1,
+      [
+        "N"
+      ]
+    ],
+    "for": [
+      2,
+      [
+        "F",
+        "R_DOWN"
+      ]
+    ],
+    "by": [
+      1,
+      [
+        "B"
+      ]
+    ],
+    "from": [
+      2,
+      [
+        "F",
+        "R_DOWN",
+        "M"
+      ]
+    ],
+    "is": [
+      1,
+      [
+        "S_CIRCLE",
+        "Z"
+      ]
+    ],
+    "was": [
+      2,
+      [
+        "W",
+        "Z"
+      ]
+    ],
+    "shall": [
+      2,
+      [
+        "SH"
+      ]
+    ],
+    "will": [
+      1,
+      [
+        "L"
+      ]
+    ],
+    "have": [
+      2,
+      [
+        "V"
+      ]
+    ],
+    "had": [
+      3,
+      [
+        "D"
+      ]
+    ],
+    "came": [
+      2,
+      [
+        "K",
+        "M"
+      ]
+    ],
+    "come": [
+      2,
+      [
+        "K",
+        "M"
+      ]
+    ],
+    "gave": [
+      2,
+      [
+        "G",
+        "V"
+      ]
+    ],
+    "give": [
+      1,
+      [
+        "G",
+        "V"
+      ]
+    ],
+    "spoke": [
+      2,
+      [
+        "S_CIRCLE",
+        "P",
+        "K"
+      ]
+    ],
+    "speak": [
+      1,
+      [
+        "S_CIRCLE",
+        "P",
+        "K"
+      ]
+    ],
+    "bring": [
+      1,
+      [
+        "B",
+        "R_UP",
+        "NG"
+      ]
+    ],
+    "build": [
+      3,
+      [
+        "B",
+        "L",
+        "D"
+      ]
+    ],
+    "walk": [
+      1,
+      [
+        "W",
+        "K"
+      ]
+    ],
+    "stand": [
+      1,
+      [
+        "S_CIRCLE",
+        "T",
+        "N",
+        "D"
+      ]
+    ],
+    "judge": [
+      2,
+      [
+        "J",
+        "J"
+      ]
+    ],
+    "teach": [
+      1,
+      [
+        "T",
+        "CH"
+      ]
+    ],
+    "vision": [
+      1,
+      [
+        "V",
+        "ZH",
+        "N"
+      ]
+    ],
+    "measure": [
+      2,
+      [
+        "M",
+        "ZH",
+        "R_DOWN"
+      ]
+    ],
+    "people": [
+      1,
+      [
+        "P",
+        "P",
+        "L"
+      ]
+    ],
+    "valley": [
+      1,
+      [
+        "V",
+        "L"
+      ]
+    ],
+    "faith": [
+      2,
+      [
+        "F",
+        "TH"
+      ]
+    ],
+    "bread": [
+      2,
+      [
+        "B",
+        "R_UP",
+        "D"
+      ]
+    ],
+    "water": [
+      1,
+      [
+        "W",
+        "T",
+        "R_DOWN"
+      ]
+    ],
+    "camp": [
+      1,
+      [
+        "K",
+        "M",
+        "P"
+      ]
+    ],
+    "god": [
+      1,
+      [
+        "G",
+        "D"
+      ]
+    ],
+    "lord": [
+      1,
+      [
+        "L",
+        "R_DOWN",
+        "D"
+      ]
+    ],
+    "peace": [
+      1,
+      [
+        "P",
+        "S_CIRCLE"
+      ]
+    ],
+    "strength": [
+      2,
+      [
+        "S_CIRCLE",
+        "T",
+        "R_UP",
+        "NG",
+        "TH"
+      ]
+    ],
+    "day": [
+      2,
+      [
+        "D"
+      ]
+    ],
+    "house": [
+      3,
+      [
+        "H",
+        "S_CIRCLE"
+      ]
+    ],
+    "mountains": [
+      3,
+      [
+        "M",
+        "N",
+        "T",
+        "N",
+        "S_CIRCLE"
+      ]
+    ],
+    "brother": [
+      2,
+      [
+        "B",
+        "R_UP",
+        "DH",
+        "R_DOWN"
+      ]
+    ],
+    "young": [
+      2,
+      [
+        "Y",
+        "NG"
+      ]
+    ],
+    "saints": [
+      2,
+      [
+        "S_CIRCLE",
+        "N",
+        "T",
+        "S_CIRCLE"
+      ]
+    ],
+    "noon": [
+      3,
+      [
+        "N",
+        "N"
+      ]
+    ],
+    "church": [
+      2,
+      [
+        "CH",
+        "R_DOWN",
+        "CH"
+      ]
+    ],
+    "truth": [
+      3,
+      [
+        "T",
+        "R_UP",
+        "TH"
+      ]
+    ],
+    "zion": [
+      1,
+      [
+        "Z",
+        "N"
+      ]
+    ],
+    "earth": [
+      2,
+      [
+        "R_DOWN",
+        "TH"
+      ]
+    ],
+    "heaven": [
+      2,
+      [
+        "H",
+        "V",
+        "N"
+      ]
+    ],
+    "spirit": [
+      1,
+      [
+        "S_CIRCLE",
+        "P",
+        "R_UP",
+        "T"
+      ]
+    ],
+    "heart": [
+      1,
+      [
+        "H",
+        "R_DOWN",
+        "T"
+      ]
+    ],
+    "hand": [
+      1,
+      [
+        "H",
+        "N",
+        "D"
+      ]
+    ],
+    "land": [
+      1,
+      [
+        "L",
+        "N",
+        "D"
+      ]
+    ],
+    "song": [
+      1,
+      [
+        "S_CIRCLE",
+        "NG"
+      ]
+    ],
+    "path": [
+      1,
+      [
+        "P",
+        "TH"
+      ]
+    ],
+    "voice": [
+      1,
+      [
+        "V",
+        "S_CIRCLE"
+      ]
+    ],
+    "joy": [
+      1,
+      [
+        "J"
+      ]
+    ],
+    "gold": [
+      2,
+      [
+        "G",
+        "L",
+        "D"
+      ]
+    ],
+    "good": [
+      3,
+      [
+        "G",
+        "D"
+      ]
+    ],
+    "bad": [
+      1,
+      [
+        "B",
+        "D"
+      ]
+    ],
+    "book": [
+      3,
+      [
+        "B",
+        "K"
+      ]
+    ],
+    "page": [
+      2,
+      [
+        "P",
+        "J"
+      ]
+    ],
+    "chief": [
+      1,
+      [
+        "CH",
+        "F"
+      ]
+    ],
+    "bishop": [
+      1,
+      [
+        "B",
+        "SH",
+        "P"
+      ]
+    ],
+    "zeal": [
+      1,
+      [
+        "Z",
+        "L"
+      ]
+    ],
+    "treasure": [
+      2,
+      [
+        "T",
+        "R_UP",
+        "ZH",
+        "R_DOWN"
+      ]
+    ],
+    "morning": [
+      1,
+      [
+        "M",
+        "R_DOWN",
+        "N",
+        "NG"
+      ]
+    ],
+    "evening": [
+      1,
+      [
+        "V",
+        "N",
+        "NG"
+      ]
+    ],
+    "journey": [
+      2,
+      [
+        "J",
+        "R_DOWN",
+        "N"
+      ]
+    ],
+    "desert": [
+      2,
+      [
+        "D",
+        "Z",
+        "R_DOWN",
+        "T"
+      ]
+    ],
+    "wagon": [
+      1,
+      [
+        "W",
+        "G",
+        "N"
+      ]
+    ],
+    "river": [
+      1,
+      [
+        "R_UP",
+        "V",
+        "R_DOWN"
+      ]
+    ],
+    "field": [
+      1,
+      [
+        "F",
+        "L",
+        "D"
+      ]
+    ],
+    "seed": [
+      1,
+      [
+        "S_CIRCLE",
+        "D"
+      ]
+    ],
+    "harvest": [
+      1,
+      [
+        "H",
+        "R_DOWN",
+        "V",
+        "S_CIRCLE",
+        "T"
+      ]
+    ],
+    "counsel": [
+      3,
+      [
+        "K",
+        "N",
+        "S_CIRCLE",
+        "L"
+      ]
+    ],
+    "king": [
+      1,
+      [
+        "K",
+        "NG"
+      ]
+    ],
+    "deep": [
+      3,
+      [
+        "D",
+        "P"
+      ]
+    ],
+    "keep": [
+      1,
+      [
+        "K",
+        "P"
+      ]
+    ],
+    "food": [
+      3,
+      [
+        "F",
+        "D"
+      ]
+    ],
+    "wood": [
+      3,
+      [
+        "W",
+        "D"
+      ]
+    ],
+    "youth": [
+      3,
+      [
+        "Y",
+        "TH"
+      ]
+    ],
+    "see": [
+      1,
+      [
+        "S"
+      ]
+    ],
+    "say": [
+      2,
+      [
+        "S"
+      ]
+    ],
+    "saw": [
+      1,
+      [
+        "S"
+      ]
+    ]
+  },
+  "fallback_digraphs": {
+    "ch": "CH",
+    "sh": "SH",
+    "th": "TH",
+    "ng": "NG",
+    "zh": "ZH",
+    "ph": "F"
+  },
+  "fallback_map": {
+    "p": "P",
+    "b": "B",
+    "t": "T",
+    "d": "D",
+    "k": "K",
+    "c": "K",
+    "g": "G",
+    "f": "F",
+    "v": "V",
+    "s": "S_CIRCLE",
+    "z": "Z",
+    "j": "J",
+    "m": "M",
+    "n": "N",
+    "l": "L",
+    "r": "R_UP",
+    "w": "W",
+    "y": "Y",
+    "h": "H",
+    "q": "K",
+    "x": "K"
+  },
+  "stage2_lattice": {
+    "PT": {
+      "pos": 1,
+      "strokes": [
+        "P",
+        "T"
+      ],
+      "altStrokes": [
+        "B",
+        "D"
+      ],
+      "label": "Above line · P-T",
+      "altLabel": "Heavy pair · B-D",
+      "candidates": [
+        {
+          "word": "part",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.44,
+            "trial": 0.36,
+            "diary": 0.4
+          }
+        },
+        {
+          "word": "pit",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.14,
+            "trial": 0.08,
+            "diary": 0.16
+          }
+        },
+        {
+          "word": "pat",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.06,
+            "trial": 0.09,
+            "diary": 0.12
+          }
+        },
+        {
+          "word": "put",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.28,
+            "trial": 0.35,
+            "diary": 0.25
+          }
+        },
+        {
+          "word": "body",
+          "fromAlt": true,
+          "priors": {
+            "sermon": 0.22,
+            "trial": 0.46,
+            "diary": 0.18
+          }
+        }
+      ]
+    },
+    "BR": {
+      "pos": 2,
+      "strokes": [
+        "B",
+        "R_UP"
+      ],
+      "altStrokes": [
+        "P",
+        "R_UP"
+      ],
+      "label": "On line · B-R",
+      "altLabel": "Light pair · P-R",
+      "candidates": [
+        {
+          "word": "bear",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.46,
+            "trial": 0.28,
+            "diary": 0.34
+          }
+        },
+        {
+          "word": "brother",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.36,
+            "trial": 0.16,
+            "diary": 0.38
+          }
+        },
+        {
+          "word": "bar",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.05,
+            "trial": 0.42,
+            "diary": 0.07
+          }
+        },
+        {
+          "word": "bore",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.1,
+            "trial": 0.12,
+            "diary": 0.18
+          }
+        },
+        {
+          "word": "prayer",
+          "fromAlt": true,
+          "priors": {
+            "sermon": 0.52,
+            "trial": 0.1,
+            "diary": 0.44
+          }
+        }
+      ]
+    },
+    "GD": {
+      "pos": 1,
+      "strokes": [
+        "G",
+        "D"
+      ],
+      "altStrokes": [
+        "K",
+        "T"
+      ],
+      "label": "Above line · G-D",
+      "altLabel": "Below line · G-D",
+      "candidates": [
+        {
+          "word": "God",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.78,
+            "trial": 0.26,
+            "diary": 0.52
+          }
+        },
+        {
+          "word": "guide",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.11,
+            "trial": 0.12,
+            "diary": 0.24
+          }
+        },
+        {
+          "word": "guard",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.06,
+            "trial": 0.54,
+            "diary": 0.14
+          }
+        },
+        {
+          "word": "good",
+          "fromAlt": true,
+          "priors": {
+            "sermon": 0.38,
+            "trial": 0.24,
+            "diary": 0.42
+          }
+        },
+        {
+          "word": "court",
+          "fromAlt": true,
+          "priors": {
+            "sermon": 0.06,
+            "trial": 0.56,
+            "diary": 0.05
+          }
+        }
+      ]
+    },
+    "KM": {
+      "pos": 2,
+      "strokes": [
+        "K",
+        "M"
+      ],
+      "altStrokes": [
+        "G",
+        "M"
+      ],
+      "label": "On line · K-M",
+      "altLabel": "Above line · K-M",
+      "candidates": [
+        {
+          "word": "came",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.38,
+            "trial": 0.54,
+            "diary": 0.56
+          }
+        },
+        {
+          "word": "come",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.52,
+            "trial": 0.28,
+            "diary": 0.26
+          }
+        },
+        {
+          "word": "comb",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.02,
+            "trial": 0.02,
+            "diary": 0.05
+          }
+        },
+        {
+          "word": "camp",
+          "fromAlt": true,
+          "priors": {
+            "sermon": 0.14,
+            "trial": 0.16,
+            "diary": 0.58
+          }
+        },
+        {
+          "word": "game",
+          "fromAlt": true,
+          "priors": {
+            "sermon": 0.04,
+            "trial": 0.08,
+            "diary": 0.14
+          }
+        }
+      ]
+    },
+    "PL": {
+      "pos": 1,
+      "strokes": [
+        "P",
+        "L"
+      ],
+      "altStrokes": [
+        "B",
+        "L"
+      ],
+      "label": "Above line · P-L",
+      "altLabel": "Heavy pair · B-L",
+      "candidates": [
+        {
+          "word": "people",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.68,
+            "trial": 0.48,
+            "diary": 0.44
+          }
+        },
+        {
+          "word": "apply",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.14,
+            "trial": 0.22,
+            "diary": 0.12
+          }
+        },
+        {
+          "word": "pillar",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.12,
+            "trial": 0.05,
+            "diary": 0.1
+          }
+        },
+        {
+          "word": "pile",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.04,
+            "trial": 0.09,
+            "diary": 0.22
+          }
+        },
+        {
+          "word": "ball",
+          "fromAlt": true,
+          "priors": {
+            "sermon": 0.06,
+            "trial": 0.62,
+            "diary": 0.18
+          }
+        }
+      ]
+    },
+    "FTH": {
+      "pos": 2,
+      "strokes": [
+        "F",
+        "TH"
+      ],
+      "altStrokes": [
+        "V",
+        "DH"
+      ],
+      "label": "On line · F-TH",
+      "altLabel": "Heavy pair · V-DH",
+      "candidates": [
+        {
+          "word": "faith",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.74,
+            "trial": 0.22,
+            "diary": 0.54
+          }
+        },
+        {
+          "word": "fifth",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.06,
+            "trial": 0.34,
+            "diary": 0.18
+          }
+        },
+        {
+          "word": "father",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.16,
+            "trial": 0.38,
+            "diary": 0.24
+          }
+        },
+        {
+          "word": "forth",
+          "fromAlt": false,
+          "priors": {
+            "sermon": 0.08,
+            "trial": 0.12,
+            "diary": 0.1
+          }
+        },
+        {
+          "word": "vow",
+          "fromAlt": true,
+          "priors": {
+            "sermon": 0.24,
+            "trial": 0.14,
+            "diary": 0.12
+          }
+        }
+      ]
+    }
+  }
+}

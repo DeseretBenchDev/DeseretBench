@@ -48,6 +48,9 @@ def test_content_hash_id_stable():
     it = {"format": "mc", "dimension": "doctrine_scripture", "difficulty": "basic",
           "question": "Q?", "choices": ["a", "b", "c", "d"]}
     assert content_hash_id(it) == content_hash_id(dict(it))
+    # Order-invariant under choice permutation (position balancing keeps ID identical)
+    reordered = dict(it, choices=["c", "a", "d", "b"])
+    assert content_hash_id(it) == content_hash_id(reordered)
     it2 = dict(it, question="Different?")
     assert content_hash_id(it) != content_hash_id(it2)
 

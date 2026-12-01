@@ -27,87 +27,22 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 
 
+from deseretbench.pitman.spec import (
+    StrokeSpec,
+    build_lexicon,
+    build_paired_consonants,
+    build_stroke_inventory,
+    load_pitman_spec,
+)
+
+
 # ---------------------------------------------------------------------------
-# 1. Pitman 1840s-1850s Phonographic Stroke Inventory
+# 1. Pitman 1840s-1850s Phonographic Stroke Inventory (loaded from pitman_spec.json)
 # ---------------------------------------------------------------------------
 
-@dataclass(frozen=True)
-class StrokeSpec:
-    """Geometric specification of a single Pitman consonant stroke."""
-
-    symbol: str
-    kind: str  # "straight", "arc", "hook_straight", "circle_straight", "circle"
-    weight: str  # "light" or "heavy"
-    dx: float  # unit chord delta x (right = +)
-    dy: float  # unit chord delta y (down = +)
-    bulge: float = 0.0  # signed perpendicular sagitta (+ = right of direction vector)
-    direction: str = "down"  # "down", "up", "horiz", "attach"
-    pair_mate: Optional[str] = None
-
-
-def _build_stroke_inventory() -> Dict[str, StrokeSpec]:
-    """Build the Pitman consonant inventory in unit stroke-length coordinates.
-
-    Geometry follows Isaac Pitman's 1840s-1850s Phonography editions:
-    - Straight strokes at 60 deg down-right (P/B), 90 deg vertical (T/D),
-      60 deg down-left (CH/J), 0 deg horizontal (K/G), 30 deg up-right (R_UP).
-    - Curved quarter-circle arcs with sagitta ratio 0.27 for crisp shorthand legibility.
-    """
-    c60 = math.cos(math.radians(60.0))
-    s60 = math.sin(math.radians(60.0))
-    c30 = math.cos(math.radians(30.0))
-    s30 = math.sin(math.radians(30.0))
-    d45 = math.sqrt(0.5)
-    sag = 0.27
-
-    specs = [
-        # 8 paired straight strokes (4 light/heavy voicing pairs)
-        StrokeSpec("P", "straight", "light", c60, s60, 0.0, "down", "B"),
-        StrokeSpec("B", "straight", "heavy", c60, s60, 0.0, "down", "P"),
-        StrokeSpec("T", "straight", "light", 0.0, 1.0, 0.0, "down", "D"),
-        StrokeSpec("D", "straight", "heavy", 0.0, 1.0, 0.0, "down", "T"),
-        StrokeSpec("CH", "straight", "light", -c60, s60, 0.0, "down", "J"),
-        StrokeSpec("J", "straight", "heavy", -c60, s60, 0.0, "down", "CH"),
-        StrokeSpec("K", "straight", "light", 1.0, 0.0, 0.0, "horiz", "G"),
-        StrokeSpec("G", "straight", "heavy", 1.0, 0.0, 0.0, "horiz", "K"),
-        # 8 paired curved strokes (4 light/heavy voicing pairs)
-        StrokeSpec("F", "arc", "light", d45, d45, sag, "down", "V"),
-        StrokeSpec("V", "arc", "heavy", d45, d45, sag, "down", "F"),
-        StrokeSpec("TH", "arc", "light", 0.0, 1.0, sag, "down", "DH"),
-        StrokeSpec("DH", "arc", "heavy", 0.0, 1.0, sag, "down", "TH"),
-        StrokeSpec("S", "arc", "light", 0.0, 1.0, -sag, "down", "Z"),
-        StrokeSpec("Z", "arc", "heavy", 0.0, 1.0, -sag, "down", "S"),
-        StrokeSpec("SH", "arc", "light", -d45, d45, sag, "down", "ZH"),
-        StrokeSpec("ZH", "arc", "heavy", -d45, d45, sag, "down", "SH"),
-        # Sonorants, liquids, nasals, aspirates
-        StrokeSpec("M", "arc", "light", 1.0, 0.0, -sag, "horiz", None),
-        StrokeSpec("N", "arc", "light", 1.0, 0.0, sag, "horiz", "NG"),
-        StrokeSpec("NG", "arc", "heavy", 1.0, 0.0, sag, "horiz", "N"),
-        StrokeSpec("L", "arc", "light", d45, -d45, sag, "up", None),
-        StrokeSpec("R_DOWN", "arc", "light", d45, d45, -sag, "down", None),
-        StrokeSpec("R_UP", "straight", "light", c30, -s30, 0.0, "up", None),
-        StrokeSpec("W", "hook_straight", "light", c30, -s30, -0.14, "up", None),
-        StrokeSpec("Y", "hook_straight", "light", c30, -s30, 0.14, "up", None),
-        StrokeSpec("H", "circle_straight", "light", c30, -s30, 0.0, "up", None),
-        # Small S-circle attachment
-        StrokeSpec("S_CIRCLE", "circle", "light", 0.0, 0.0, 0.0, "attach", None),
-    ]
-    return {spec.symbol: spec for spec in specs}
-
-
-STROKE_INVENTORY: Dict[str, StrokeSpec] = _build_stroke_inventory()
-
-PAIRED_CONSONANTS: List[Tuple[str, str]] = [
-    ("P", "B"),
-    ("T", "D"),
-    ("CH", "J"),
-    ("K", "G"),
-    ("F", "V"),
-    ("TH", "DH"),
-    ("S", "Z"),
-    ("SH", "ZH"),
-    ("N", "NG"),
-]
+_CANONICAL_SPEC = load_pitman_spec()
+STROKE_INVENTORY: Dict[str, StrokeSpec] = build_stroke_inventory(_CANONICAL_SPEC)
+PAIRED_CONSONANTS: List[Tuple[str, str]] = build_paired_consonants(_CANONICAL_SPEC)
 
 
 # ---------------------------------------------------------------------------
@@ -117,103 +52,9 @@ PAIRED_CONSONANTS: List[Tuple[str, str]] = [
 # Reporting-style lexicon mapping lowercase English words -> (position 1|2|3, strokes).
 # Position 1 = above line, 2 = on line, 3 = through/below line.
 # In 1852 9th-edition 2-position mode ("2pos"), position 3 folds onto position 2 (on line).
-HISTORICAL_PITMAN_LEXICON: Dict[str, Tuple[int, Tuple[str, ...]]] = {
-    "the": (2, ("DH",)),
-    "of": (1, ("V",)),
-    "to": (3, ("T",)),
-    "in": (1, ("N",)),
-    "and": (1, ("N", "D")),
-    "a": (2, ("K",)),
-    "we": (1, ("W",)),
-    "they": (2, ("DH",)),
-    "them": (2, ("DH", "M")),
-    "this": (2, ("DH", "S_CIRCLE")),
-    "that": (1, ("DH", "T")),
-    "with": (1, ("W", "TH")),
-    "at": (1, ("T",)),
-    "on": (1, ("N",)),
-    "for": (2, ("F", "R_DOWN")),
-    "by": (1, ("B",)),
-    "from": (2, ("F", "R_DOWN", "M")),
-    "is": (1, ("S_CIRCLE", "Z")),
-    "was": (2, ("W", "Z")),
-    "shall": (2, ("SH",)),
-    "will": (1, ("L",)),
-    "have": (2, ("V",)),
-    "had": (3, ("D",)),
-    "came": (2, ("K", "M")),
-    "come": (2, ("K", "M")),
-    "gave": (2, ("G", "V")),
-    "give": (1, ("G", "V")),
-    "spoke": (2, ("S_CIRCLE", "P", "K")),
-    "speak": (1, ("S_CIRCLE", "P", "K")),
-    "bring": (1, ("B", "R_UP", "NG")),
-    "build": (3, ("B", "L", "D")),
-    "walk": (1, ("W", "K")),
-    "stand": (1, ("S_CIRCLE", "T", "N", "D")),
-    "judge": (2, ("J", "J")),
-    "teach": (1, ("T", "CH")),
-    "vision": (1, ("V", "ZH", "N")),
-    "measure": (2, ("M", "ZH", "R_DOWN")),
-    "people": (1, ("P", "P", "L")),
-    "valley": (1, ("V", "L")),
-    "faith": (2, ("F", "TH")),
-    "bread": (2, ("B", "R_UP", "D")),
-    "water": (1, ("W", "T", "R_DOWN")),
-    "camp": (1, ("K", "M", "P")),
-    "god": (1, ("G", "D")),
-    "lord": (1, ("L", "R_DOWN", "D")),
-    "peace": (1, ("P", "S_CIRCLE")),
-    "strength": (2, ("S_CIRCLE", "T", "R_UP", "NG", "TH")),
-    "day": (2, ("D",)),
-    "house": (3, ("H", "S_CIRCLE")),
-    "mountains": (3, ("M", "N", "T", "N", "S_CIRCLE")),
-    "brother": (2, ("B", "R_UP", "DH", "R_DOWN")),
-    "young": (2, ("Y", "NG")),
-    "saints": (2, ("S_CIRCLE", "N", "T", "S_CIRCLE")),
-    "noon": (3, ("N", "N")),
-    "church": (2, ("CH", "R_DOWN", "CH")),
-    "truth": (3, ("T", "R_UP", "TH")),
-    "zion": (1, ("Z", "N")),
-    "earth": (2, ("R_DOWN", "TH")),
-    "heaven": (2, ("H", "V", "N")),
-    "spirit": (1, ("S_CIRCLE", "P", "R_UP", "T")),
-    "heart": (1, ("H", "R_DOWN", "T")),
-    "hand": (1, ("H", "N", "D")),
-    "land": (1, ("L", "N", "D")),
-    "song": (1, ("S_CIRCLE", "NG")),
-    "path": (1, ("P", "TH")),
-    "voice": (1, ("V", "S_CIRCLE")),
-    "joy": (1, ("J",)),
-    "gold": (2, ("G", "L", "D")),
-    "good": (3, ("G", "D")),
-    "bad": (1, ("B", "D")),
-    "book": (3, ("B", "K")),
-    "page": (2, ("P", "J")),
-    "chief": (1, ("CH", "F")),
-    "bishop": (1, ("B", "SH", "P")),
-    "zeal": (1, ("Z", "L")),
-    "treasure": (2, ("T", "R_UP", "ZH", "R_DOWN")),
-    "morning": (1, ("M", "R_DOWN", "N", "NG")),
-    "evening": (1, ("V", "N", "NG")),
-    "journey": (2, ("J", "R_DOWN", "N")),
-    "desert": (2, ("D", "Z", "R_DOWN", "T")),
-    "wagon": (1, ("W", "G", "N")),
-    "river": (1, ("R_UP", "V", "R_DOWN")),
-    "field": (1, ("F", "L", "D")),
-    "seed": (1, ("S_CIRCLE", "D")),
-    "harvest": (1, ("H", "R_DOWN", "V", "S_CIRCLE", "T")),
-    "counsel": (3, ("K", "N", "S_CIRCLE", "L")),
-    "king": (1, ("K", "NG")),
-    "deep": (3, ("D", "P")),
-    "keep": (1, ("K", "P")),
-    "food": (3, ("F", "D")),
-    "wood": (3, ("W", "D")),
-    "youth": (3, ("Y", "TH")),
-    "see": (1, ("S",)),
-    "say": (2, ("S",)),
-    "saw": (1, ("S",)),
-}
+HISTORICAL_PITMAN_LEXICON: Dict[str, Tuple[int, Tuple[str, ...]]] = build_lexicon(
+    _CANONICAL_SPEC
+)
 
 
 def fallback_word_to_outline(word: str) -> Tuple[int, Tuple[str, ...]]:
@@ -713,10 +554,17 @@ def _edt_1d(f: np.ndarray) -> np.ndarray:
 def exact_euclidean_distance_transform(binary_fg: np.ndarray) -> np.ndarray:
     """Compute exact 2D Euclidean distance from foreground (True) to nearest background (False).
 
-    Runs in O(HW) using separable Felzenszwalb-Huttenlocher parabola envelopes.
+    Uses SciPy's C-accelerated exact O(HW) Euclidean distance transform when available,
+    falling back to the separable Felzenszwalb-Huttenlocher parabola envelope implementation.
     Returns float32 array of shape (H, W).
     """
     fg = binary_fg.astype(bool)
+    try:
+        from scipy.ndimage import distance_transform_edt
+
+        return distance_transform_edt(fg).astype(np.float32)
+    except Exception:
+        pass
     h, w = fg.shape
     inf_val = float(h * h + w * w + 1)
     grid = np.where(fg, inf_val, 0.0)
@@ -742,35 +590,103 @@ def _estimate_paper_background(gray: np.ndarray, kernel_size: int = 31) -> np.nd
 
 
 def detect_ruled_baseline(image_rgb: np.ndarray) -> np.ndarray:
-    """Estimate the ruled baseline y(x) directly from an RGB manuscript line scan."""
+    """Estimate the baseline y(x) from an RGB, monochrome, or aged sepia line scan.
+
+    Supports three archival regimes automatically:
+      1. Blue-ruled ledger paper (prominent blue-minus-red row peak).
+      2. Monochrome/sepia ruled ledger paper (thin horizontal dark rule spanning
+         >55% of columns after background normalization).
+      3. Unruled or faded manuscripts (blind tiled ink-anchor projection fit).
+    """
     h, w, _ = image_rgb.shape
     rgb = image_rgb.astype(np.float32)
-    blue_excess = rgb[:, :, 2] - 0.85 * rgb[:, :, 0]
-    row_score = np.median(blue_excess, axis=1)
-
     y_min = int(h * 0.25)
     y_max = int(h * 0.78)
-    best_y = y_min + int(np.argmax(row_score[y_min:y_max]))
+    xs = np.arange(w, dtype=np.float32)
 
+    # Regime 1: blue-ruled ledger line detection (check statistical prominence)
+    blue_excess = rgb[:, :, 2] - 0.85 * rgb[:, :, 0]
+    row_score = np.median(blue_excess, axis=1)
+    band = row_score[y_min:y_max]
+    band_med = float(np.median(band))
+    band_mad = float(np.median(np.abs(band - band_med))) + 1e-4
+    peak_idx = int(np.argmax(band))
+    peak_val = float(band[peak_idx])
+    blue_prominence = (peak_val - band_med) / band_mad
+
+    if blue_prominence > 6.0 and (peak_val - band_med) > 4.0:
+        best_y = y_min + peak_idx
+        n_tiles = 4
+        tile_xs: List[float] = []
+        tile_ys: List[float] = []
+        for t in range(n_tiles):
+            x0 = (t * w) // n_tiles
+            x1 = ((t + 1) * w) // n_tiles
+            local_score = np.median(
+                blue_excess[max(0, best_y - 8) : min(h, best_y + 9), x0:x1], axis=1
+            )
+            if local_score.size > 0:
+                dy = int(np.argmax(local_score))
+                tile_xs.append(0.5 * (x0 + x1))
+                tile_ys.append(float(max(0, best_y - 8) + dy))
+        if len(tile_xs) >= 2:
+            coeffs = np.polyfit(np.array(tile_xs), np.array(tile_ys), deg=1)
+            return (coeffs[0] * xs + coeffs[1]).astype(np.float32)
+        return np.full(w, float(best_y), dtype=np.float32)
+
+    # Regime 2: monochrome or sepia ruled line (paper-normalized horizontal rule)
+    gray = 0.299 * rgb[:, :, 0] + 0.587 * rgb[:, :, 1] + 0.114 * rgb[:, :, 2]
+    bg = _estimate_paper_background(gray, kernel_size=31)
+    norm_dark = np.clip((bg - gray) / np.maximum(bg, 40.0), 0.0, 1.0)
+    row_cov = np.mean(norm_dark >= 0.06, axis=1)
+    cov_band = row_cov[y_min:y_max]
+    cov_med = float(np.median(cov_band))
+    cov_peak_idx = int(np.argmax(cov_band))
+    cov_peak = float(cov_band[cov_peak_idx])
+    if cov_peak >= 0.55 and (cov_peak - cov_med) >= 0.25:
+        best_y = y_min + cov_peak_idx
+        n_tiles = 4
+        tile_xs = []
+        tile_ys = []
+        for t in range(n_tiles):
+            x0 = (t * w) // n_tiles
+            x1 = ((t + 1) * w) // n_tiles
+            local_cov = np.mean(
+                norm_dark[max(0, best_y - 8) : min(h, best_y + 9), x0:x1] >= 0.06,
+                axis=1,
+            )
+            if local_cov.size > 0:
+                dy = int(np.argmax(local_cov))
+                tile_xs.append(0.5 * (x0 + x1))
+                tile_ys.append(float(max(0, best_y - 8) + dy))
+        if len(tile_xs) >= 2:
+            coeffs = np.polyfit(np.array(tile_xs), np.array(tile_ys), deg=1)
+            return (coeffs[0] * xs + coeffs[1]).astype(np.float32)
+        return np.full(w, float(best_y), dtype=np.float32)
+
+    # Regime 3: unruled monochrome / sepia manuscript: blind ink vertical anchor regression
+    ink_mask = norm_dark >= 0.24
     n_tiles = 4
-    tile_xs: List[float] = []
-    tile_ys: List[float] = []
+    tile_xs = []
+    tile_ys = []
     for t in range(n_tiles):
         x0 = (t * w) // n_tiles
         x1 = ((t + 1) * w) // n_tiles
-        local_score = np.median(
-            blue_excess[max(0, best_y - 8) : min(h, best_y + 9), x0:x1], axis=1
-        )
-        if local_score.size > 0:
-            dy = int(np.argmax(local_score))
+        ys_ink, _ = np.where(ink_mask[:, x0:x1])
+        if ys_ink.size >= 12:
+            # In Pitman shorthand, resting strokes sit near the 70th percentile of ink y
             tile_xs.append(0.5 * (x0 + x1))
-            tile_ys.append(float(max(0, best_y - 8) + dy))
-
-    xs = np.arange(w, dtype=np.float32)
+            tile_ys.append(float(np.percentile(ys_ink, 70.0)))
     if len(tile_xs) >= 2:
         coeffs = np.polyfit(np.array(tile_xs), np.array(tile_ys), deg=1)
-        return (coeffs[0] * xs + coeffs[1]).astype(np.float32)
-    return np.full(w, float(best_y), dtype=np.float32)
+        est = np.clip(coeffs[0] * xs + coeffs[1], float(y_min), float(y_max))
+        return est.astype(np.float32)
+    if len(tile_xs) == 1:
+        return np.full(w, float(np.clip(tile_ys[0], y_min, y_max)), dtype=np.float32)
+    return np.full(w, float(0.55 * h), dtype=np.float32)
+
+
+detect_baseline = detect_ruled_baseline
 
 
 @dataclass

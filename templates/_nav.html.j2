@@ -1,0 +1,26 @@
+<nav class="site-topbar" aria-label="Primary site navigation">
+  <div class="site-topbar-inner">
+    <a class="site-brand" href="{{ rel_root }}index.html">
+      <svg class="site-brand-hive" viewBox="0 0 32 32" aria-hidden="true">
+  <rect width="32" height="32" rx="6" fill="#efe5d0" stroke="#c4ae82" />
+  <g fill="#b4731e" stroke="#241c15" stroke-width="1.2">
+    <rect x="6" y="21.5" width="20" height="4.8" rx="2.4" />
+    <rect x="8" y="16.8" width="16" height="4.8" rx="2.4" />
+    <rect x="10" y="12.1" width="12" height="4.8" rx="2.4" />
+    <rect x="12" y="7.5" width="8" height="4.6" rx="2.3" />
+    <ellipse cx="16" cy="6.2" rx="3" ry="2.3" />
+  </g>
+</svg>
+      <span>DeseretBench</span>
+      <span class="site-brand-des" title="Deseret (honeybee, Ether 2:3)">&#x10414;&#x1042F;&#x10446;&#x10432;&#x10449;&#x1042F;&#x1043B;</span>
+    </a>
+    <div class="site-nav">
+      <a class="site-nav-link{% if current_tab == 'essay' %} is-current" aria-current="page{% endif %}" href="{{ rel_root }}index.html">Master Essay</a>
+      <a class="site-nav-link{% if current_tab == 'data' %} is-current" aria-current="page{% endif %}" href="{{ rel_root }}data.html">Pure Data &amp; Tables</a>
+      <a class="site-nav-link{% if current_tab == 'pitman' %} is-current" aria-current="page{% endif %}" href="{{ rel_root }}pitman/index.html">Pitman Shorthand</a>
+      <a class="site-nav-link is-accent{% if current_tab == 'neurons' %} is-current" aria-current="page{% endif %}" href="{{ rel_root }}mechinterp/neurons.html">Neuron Browser</a>
+      <a class="site-nav-link{% if current_tab == 'explorer' %} is-current" aria-current="page{% endif %}" href="{{ rel_root }}reports/explorer.html">Questions</a>
+      <a class="site-nav-link" href="https://github.com/DeseretBenchDev/DeseretBench">GitHub</a>
+    </div>
+  </div>
+</nav>

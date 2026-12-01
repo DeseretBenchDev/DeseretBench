@@ -53,10 +53,9 @@ while :; do
     break
   fi
   if [ "$wave" -ge "$GRACE_WAVES" ] && [ "${ACCEPT:-1}" -eq 0 ]; then
-    echo "[resilient $PHASE] CLEAN (quorum) after $wave wave(s) at $(date '+%H:%M:%S %Z'):" \
-         "$STRICT call(s) did not heal in $GRACE_WAVES waves; every panel still holds" \
-         "$QUORUM+ judges, so the phase is scoreable. Dropped verdicts are never" \
-         "recorded under the wrong model."
+    echo "[resilient $PHASE] COMPLETE WITH QUORUM WARNING after $wave wave(s) at $(date '+%H:%M:%S %Z'):" \
+         "$STRICT non-blocking judge call(s) did not heal in $GRACE_WAVES waves; every panel holds" \
+         "$QUORUM+ verified judges. Inspect audit provenance counts before publishing."
     break
   fi
   if [ "$wave" -ge "$MAXWAVES" ]; then

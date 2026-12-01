@@ -67,6 +67,7 @@ class CallResult:
     cache_hit: bool = False
     served_all: Optional[str] = None       # comma-joined modelUsage keys when >1 model reported
     provider_model: Optional[str] = None   # id a non-Anthropic provider echoed (openai_compat)
+    provenance_status: str = "unverified"  # "verified" | "mismatched" | "unverified"
     called_at: Optional[str] = None        # UTC wall-clock of the live call (audit vs alias repoints)
     raw: Optional[dict] = None
 
@@ -555,19 +556,14 @@ def _call_openai_compat(model: str, system: str, prompt: str, effort: str,
         text = (msg_obj.get("content") or "").strip()
         finish = choices[0].get("finish_reason") if choices else None
         in_tok, out_tok = usage.get("prompt_tokens", 0), usage.get("completion_tokens", 0)
+    echoed = d.get("model")
     return CallResult(
         ok=bool(text),
         text=text,
         model_requested=model,
-        # Deliberately None. Providers echo dated snapshots (gpt-5 ->
-        # gpt-5-2026-01-15) that don't fit the Anthropic alias/-YYYYMMDD shape
-        # the served-guard tolerates, and a false mismatch would discard a good
-        # answer. The echoed id goes in provider_model for provenance — NOT in
-        # served_all, whose non-None value means "multiple models reported" and
-        # is read as contamination evidence by analyze._classify_served_mismatch.
-        model_served=None,
+        model_served=echoed,
         served_all=None,
-        provider_model=d.get("model"),
+        provider_model=echoed,
         effort=effort,
         input_tokens=int(in_tok or 0),
         output_tokens=int(out_tok or 0),
@@ -675,12 +671,14 @@ def _call_agy(model: str, system: str, prompt: str, effort: str,
     ]
     if opts.get("agy_map_effort") and effort:
         cmd.extend(["--effort", effort])
-    cmd.append(f"-p={payload}")
+    # Prompt goes over stdin, never argv: prevents CLI flag injection, avoids
+    # argv length limits, and keeps item text out of `ps` output.
+    cmd.append("-p")
     cwd = _neutral_workdir(opts.get("neutral_cwd"))
     t0 = time.monotonic()
     try:
         proc = subprocess.run(
-            cmd, capture_output=True, text=True,
+            cmd, input=payload, capture_output=True, text=True,
             timeout=timeout, cwd=cwd,
         )
     except subprocess.TimeoutExpired:
@@ -935,10 +933,7 @@ def _call_opencode(model: str, system: str, prompt: str, effort: str,
         ok=error is None and bool(text),
         text=text,
         model_requested=model,
-        # Deliberately None (like openai_compat): opencode model ids carry a
-        # provider prefix (`opencode/...`) while events may echo the bare id.
-        # Record the echoed id in provider_model for provenance.
-        model_served=None,
+        model_served=provider_model,
         served_all=None,
         provider_model=provider_model,
         effort=effort,
@@ -1004,25 +999,94 @@ def _is_permanent_error(err) -> bool:
 
 
 _DATED_SUFFIX = re.compile(r"-\d{8}$")
+_ISO_DATE_SUFFIX = re.compile(r"-\d{4}-\d{2}-\d{2}$")
+_GATEWAY_PREFIXES = frozenset({
+    "anthropic", "google", "openai", "models", "x-ai", "xai", "deepseek",
+    "moonshot", "moonshotai", "z-ai", "zhipu", "meta", "meta-llama",
+    "qwen", "mistralai", "nvidia", "ibm-granite", "allenai", "tiiuae",
+    "unsloth", "openrouter", "opencode",
+})
 
 
-def _served_matches(requested: str, served: Optional[str]) -> bool:
-    """True unless the serving model is genuinely different.
+def _strip_gateway_prefix(model_id: str) -> str:
+    s = model_id.strip()
+    if "/" in s:
+        head, tail = s.split("/", 1)
+        if head.lower() in _GATEWAY_PREFIXES and tail:
+            return tail
+    return s
 
-    Tolerates ONLY alias<->dated-snapshot resolution (claude-opus-4-8 vs
-    claude-opus-4-8-YYYYMMDD, either direction). Any other suffix variant —
-    a '-fast' tier, a different generation sharing a prefix — counts as a
-    mismatch: those are exactly the silent fallbacks this guard exists for.
-    """
-    if not served:
-        return True  # unknown, not provably mismatched
-    if served == requested:
+
+def _matches_dated_alias(a: str, b: str, *, allow_iso_date: bool = False) -> bool:
+    if a == b:
         return True
-    if served.startswith(requested) and _DATED_SUFFIX.fullmatch(served[len(requested):]):
-        return True  # requested the alias, served the dated snapshot
-    if requested.startswith(served) and _DATED_SUFFIX.fullmatch(requested[len(served):]):
-        return True  # requested the dated snapshot, served reports the alias
+    patterns = (_DATED_SUFFIX, _ISO_DATE_SUFFIX) if allow_iso_date else (_DATED_SUFFIX,)
+    for pat in patterns:
+        if b.startswith(a) and pat.fullmatch(b[len(a):]):
+            return True
+        if a.startswith(b) and pat.fullmatch(a[len(b):]):
+            return True
     return False
+
+
+def verify_served(
+    backend: str,
+    requested: str,
+    served: Optional[str],
+    *,
+    provider_model: Optional[str] = None,
+) -> str:
+    """Per-backend served-model provenance verifier.
+
+    Returns one of three explicit states:
+      - ``"verified"``: echoed model matches ``requested`` under backend rules.
+      - ``"mismatched"``: echoed model proves a silent fallback to another model.
+      - ``"unverified"``: backend omitted model attribution (never masquerades as verified).
+    """
+    echoed = served or provider_model
+    if not echoed:
+        return "unverified"
+
+    be = (backend or "claude_cli").strip().lower()
+    req = requested.strip()
+    srv = echoed.strip()
+
+    if be in ("claude_cli", "anthropic_api"):
+        return "verified" if _matches_dated_alias(req, srv, allow_iso_date=False) else "mismatched"
+
+    if be == "openai_compat":
+        req_n = _strip_gateway_prefix(req)
+        srv_n = _strip_gateway_prefix(srv)
+        if _matches_dated_alias(req_n, srv_n, allow_iso_date=True):
+            return "verified"
+        if _matches_dated_alias(req, srv, allow_iso_date=True):
+            return "verified"
+        return "mismatched"
+
+    if be == "opencode":
+        req_n = _strip_gateway_prefix(req)
+        srv_n = _strip_gateway_prefix(srv)
+        if _matches_dated_alias(req_n, srv_n, allow_iso_date=True):
+            return "verified"
+        # OpenCode free tier routes `opencode/<model>-free` while events may echo `<model>`
+        if req_n.endswith("-free") and _matches_dated_alias(req_n[:-5], srv_n, allow_iso_date=True):
+            return "verified"
+        return "mismatched"
+
+    if be == "ollama":
+        req_n = req[:-7] if req.endswith(":latest") else req
+        srv_n = srv[:-7] if srv.endswith(":latest") else srv
+        return "verified" if req_n == srv_n else "mismatched"
+
+    if be == "agy":
+        return "verified" if _matches_dated_alias(req, srv, allow_iso_date=True) else "mismatched"
+
+    return "verified" if _matches_dated_alias(req, srv, allow_iso_date=True) else "mismatched"
+
+
+def _served_matches(requested: str, served: Optional[str], backend: str = "claude_cli") -> bool:
+    """True unless the serving model is provably different under backend rules."""
+    return verify_served(backend, requested, served) != "mismatched"
 
 
 # --------------------------------------------------------------------------- #
@@ -1087,14 +1151,20 @@ class Runner:
                 # Reject entries served by the wrong model (silent-fallback
                 # artifacts cached before this guard existed) so resumes
                 # re-run them instead of laundering the contamination.
-                if d.get("ok") and _served_matches(d.get("model_requested") or model,
-                                                   d.get("model_served")):
+                prov = verify_served(
+                    be,
+                    d.get("model_requested") or model,
+                    d.get("model_served"),
+                    provider_model=d.get("provider_model"),
+                )
+                if d.get("ok") and prov != "mismatched":
                     r = CallResult(**{k: v for k, v in d.items()
                                       if k in CallResult.__dataclass_fields__})
+                    r.provenance_status = prov
                     r.cache_hit = True
                     return r
             except Exception:
-                pass  # corrupt cache entry — recompute
+                pass  # corrupt cache entry - recompute
 
         last: Optional[CallResult] = None
         for attempt in range(1, self.max_retries + 1):
@@ -1103,9 +1173,16 @@ class Runner:
             r.called_at = time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime())
             with self._lock:
                 self._spend += r.cost_usd  # every attempt costs real money
-            if r.ok and not _served_matches(model, r.model_served):
+            prov = verify_served(
+                be, model, r.model_served, provider_model=r.provider_model
+            )
+            r.provenance_status = prov
+            if r.ok and prov == "mismatched":
                 r.ok = False
-                r.error = f"served_mismatch: requested {model}, served {r.model_served}"
+                r.error = (
+                    f"served_mismatch: requested {model}, "
+                    f"served {r.model_served or r.provider_model}"
+                )
             last = r
             if r.ok:
                 break
@@ -1153,7 +1230,7 @@ class Runner:
         return self._calls
 
 
-if __name__ == "__main__":  # ad-hoc smoke test
+if __name__ == "__main__":  # ad-hoc CLI check
     import argparse
     ap = argparse.ArgumentParser()
     ap.add_argument("--backend", default="claude_cli", choices=sorted(_BACKENDS))

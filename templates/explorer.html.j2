@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeseretBench: Question Explorer</title>
+<meta name="description" content="Browse and review every DeseretBench question and model answer by subject, difficulty, and model. Built for reviewers: find ambiguous questions, weak distractors, and wrong answer keys.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='5' fill='%23f4ead6'/%3E%3Cg fill='%23c1852a' stroke='%232a2018' stroke-width='1.3'%3E%3Crect x='5.5' y='22' width='21' height='5' rx='2.5'/%3E%3Crect x='7.5' y='17.2' width='17' height='5' rx='2.5'/%3E%3Crect x='9.5' y='12.4' width='13' height='5' rx='2.5'/%3E%3Crect x='11.5' y='7.6' width='9' height='5' rx='2.5'/%3E%3Cellipse cx='16' cy='6.4' rx='3.3' ry='2.6'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/deseret-theme.css" />
+<style>
+:root{--paper:#f6efe0;--paper2:#fffdf8;--paper3:#efe5d0;--ink:#241c15;--ink2:#5b4d3e;--ink3:#7a6a56;
+--oxblood:#9b341d;--oxblood2:#762513;--honey:#b4731e;--honey2:#8e5913;--sage:#6c7a53;--good:#4a7a3f;
+--rule:#d9c49b;--rule2:#caae7c;
+--serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Palatino,Charter,Georgia,serif;
+--mono:"SF Mono",ui-monospace,"DejaVu Sans Mono",Menlo,Consolas,monospace;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:17px;line-height:1.5;-webkit-text-size-adjust:100%;font-variant-numeric:oldstyle-figures}
+a{color:var(--oxblood)}
+header.ex-masthead{padding:36px 0 24px;border-bottom:1.5px solid var(--ink);background:var(--paper)}
+.ex-masthead-inner{max-width:1080px;margin:0 auto;padding:0 28px}
+.ex-kicker{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--oxblood);margin:0 0 10px}
+.ex-masthead h1{font-family:var(--serif);font-size:clamp(1.9rem,4vw,2.65rem);line-height:1.1;letter-spacing:-.02em;margin:0 0 10px;color:var(--ink)}
+.ex-deck{max-width:740px;color:var(--ink2);font-size:1rem;line-height:1.56;margin:0 0 8px}
+main{max-width:1080px;margin:0 auto;padding:22px 28px 64px}
+details.help{margin-top:6px;font-size:.9rem;color:var(--ink2);max-width:740px}
+details.help>summary{cursor:pointer;font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--oxblood);padding:.3rem 0;font-weight:600}
+/* filters */
+.filters{position:sticky;top:45px;z-index:20;background:rgba(246,239,224,.97);backdrop-filter:blur(6px);padding:.7rem 0;border-bottom:1px solid var(--rule);margin-bottom:1rem}
+.frow{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--rule2);border-radius:3px;overflow:hidden}
+.seg button{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;padding:.38rem .7rem;border:0;background:transparent;color:var(--ink2);cursor:pointer}
+.seg button.on{background:var(--oxblood);color:var(--paper)}
+select,input[type=search]{font-family:var(--serif);font-size:.9rem;padding:.38rem .55rem;border:1px solid var(--rule2);border-radius:3px;background:var(--paper2);color:var(--ink);max-width:100%}
+input[type=search]{flex:1;min-width:9rem}
+label.chk{font-family:var(--mono);font-size:.72rem;letter-spacing:.03em;color:var(--ink2);display:inline-flex;align-items:center;gap:.35rem;cursor:pointer}
+.count{font-family:var(--mono);font-size:.75rem;color:var(--ink3);margin:.4rem 0 .6rem}
+/* open-paper editorial item rows (zero card-soup or pill-chips) */
+.card{border:none;border-bottom:1px solid var(--rule);border-radius:0;background:transparent;margin:0;overflow:hidden}
+.card:first-child{border-top:1.5px solid var(--ink)}
+.card>.head{padding:.85rem .2rem;cursor:pointer;display:flex;gap:1rem;align-items:flex-start}
+.card>.head:hover{background:rgba(180,115,30,.05)}
+.badges{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin-bottom:.28rem;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink3)}
+.badge{padding:0;border:none;border-radius:0;background:transparent;color:var(--ink3)}
+.badge+.badge::before{content:"\00b7";margin-right:.45rem;color:var(--rule2)}
+.badge.mc{color:#2f5073;font-weight:700}
+.badge.open{color:var(--honey2);font-weight:700}
+.badge.warn{color:var(--oxblood);font-weight:700}
+.stem{flex:1;min-width:0}
+.stem .q{font-size:.98rem;line-height:1.4}
+.metric{flex:none;width:3.6rem;text-align:right;font-family:var(--mono);font-size:.72rem;color:var(--ink3)}
+.pbar{height:5px;border-radius:3px;background:#e3d4b4;margin-top:.3rem;overflow:hidden}
+.pbar i{display:block;height:100%;background:linear-gradient(90deg,var(--oxblood),var(--honey))}
+.detail{border-top:1px solid var(--rule);padding:.9rem .85rem;display:none;background:var(--paper)}
+.card.open-d .detail{display:block}
+.qfull{font-size:1.02rem;line-height:1.5;margin:.2rem 0 .8rem}
+/* choices */
+.choice{border:1px solid var(--rule);border-radius:5px;padding:.5rem .65rem;margin:.35rem 0;background:var(--paper2);display:flex;gap:.55rem;align-items:flex-start}
+.choice.correct{border-color:var(--good);background:#eef4e9}
+.choice .ltr{font-family:var(--mono);font-weight:700;color:var(--ink2)}
+.choice.correct .ltr{color:var(--good)}
+.choice .au{display:block;font-family:var(--mono);font-size:.62rem;color:var(--ink2);opacity:.75;margin-top:.15rem;white-space:nowrap}
+.choice .ctext{flex:1;min-width:0;font-size:.94rem}
+.choice .dt{font-family:var(--mono);font-size:.6rem;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);margin-top:.2rem}
+.choice.correct .dt{color:var(--good)}
+.cdist{font-family:var(--mono);font-size:.68rem;color:var(--ink3);white-space:nowrap;text-align:right}
+.cdist .db{display:inline-block;height:6px;background:var(--honey);border-radius:2px;vertical-align:middle;margin-right:.3rem}
+.meta-block{margin-top:.7rem;font-size:.86rem;color:var(--ink2)}
+.meta-block .lab{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--oxblood);display:block;margin-top:.5rem}
+.missed-chips{display:flex;gap:.25rem;flex-wrap:wrap;margin-top:.3rem}
+.mchip{font-family:var(--mono);font-size:.62rem;padding:.1rem .35rem;border-radius:3px;background:#f3ddd6;color:var(--oxblood);border:1px solid #d9a08e}
+/* open answers */
+.rubric{background:var(--paper2);border:1px solid var(--rule);border-radius:5px;padding:.55rem .7rem;font-size:.86rem;margin:.4rem 0 .8rem}
+.rubric li{margin:.15rem 0}
+.mpick{display:flex;gap:.3rem;flex-wrap:wrap;margin:.5rem 0}
+.mpick button{font-family:var(--mono);font-size:.68rem;padding:.25rem .5rem;border-radius:4px;border:1.5px solid var(--rule2);background:var(--paper2);color:var(--ink2);cursor:pointer}
+.mpick button.on{background:var(--sage);color:#fff;border-color:var(--sage)}
+.answer{border:1px solid var(--rule2);border-radius:6px;padding:.7rem .8rem;background:var(--paper2);margin-top:.4rem}
+.answer .scores{display:flex;gap:.5rem;flex-wrap:wrap;font-family:var(--mono);font-size:.68rem;color:var(--ink2);margin-bottom:.5rem;padding-bottom:.5rem;border-bottom:1px dashed var(--rule)}
+.answer .scores b{color:var(--oxblood)}
+.answer .atext{font-size:.95rem;line-height:1.55;white-space:pre-wrap;word-wrap:break-word}
+.idrow{display:flex;gap:.5rem;align-items:center;margin-top:.9rem;flex-wrap:wrap}
+.idrow code{font-family:var(--mono);font-size:.7rem;background:var(--paper3);padding:.15rem .4rem;border-radius:3px;border:1px solid var(--rule);word-break:break-all}
+.idrow button{font-family:var(--mono);font-size:.64rem;letter-spacing:.04em;text-transform:uppercase;padding:.25rem .5rem;border-radius:3px;border:1px solid var(--rule2);background:var(--paper2);color:var(--ink2);cursor:pointer}
+.empty{color:var(--ink3);font-style:italic;padding:2rem 0;text-align:center}
+.loading{color:var(--ink3);font-style:italic;padding:.5rem 0}
+/* dashboard / charts */
+.dash{background:transparent;border:none;border-bottom:1px solid var(--rule);border-radius:0;padding:.4rem 0 1.1rem;margin-bottom:1rem}
+.dstats{font-family:var(--mono);font-size:.74rem;color:var(--ink2);margin-bottom:.65rem;display:flex;gap:.9rem;flex-wrap:wrap;align-items:center}
+.dstats b{color:var(--oxblood);font-size:1rem}
+.charts{display:grid;gap:1.1rem;grid-template-columns:1fr}
+@media(min-width:600px){.charts{grid-template-columns:1fr 1fr}}
+.ctitle{font-family:var(--mono);font-size:.63rem;letter-spacing:.09em;text-transform:uppercase;color:var(--oxblood);margin-bottom:.45rem}
+.barlist{display:flex;flex-direction:column;gap:.3rem}
+.brow{display:flex;align-items:center;gap:.5rem;cursor:pointer}
+.brow:hover .blabel{color:var(--oxblood)}.brow:hover .bfill{filter:brightness(1.08)}
+.blabel{flex:none;width:6.6rem;font-size:.75rem;color:var(--ink2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.btrack{flex:1;height:15px;background:#e6d7b7;border-radius:3px;overflow:hidden}
+.bfill{height:100%;border-radius:3px;transition:width .25s}
+.bval{flex:none;width:2.7rem;font-family:var(--mono);font-size:.71rem;color:var(--ink3);text-align:right}
+.bandchip{display:inline-flex;gap:.3rem;font-family:var(--mono);font-size:.68rem;background:#f3ddd6;color:var(--oxblood);border:1px solid #d9a08e;border-radius:3px;padding:.15rem .45rem;cursor:pointer}
+@media(max-width:560px){body{font-size:16px}.metric{width:3rem}.bar h1{font-size:1rem}.blabel{width:5.4rem;font-size:.72rem}}
+</style></head><body>
+{% include "_nav.html.j2" %}
+<header class="ex-masthead"><div class="ex-masthead-inner">
+  <p class="ex-kicker">DeseretBench &middot; Item Bank (213 MC &amp; 40 Open-Ended)</p>
+  <h1>Question &amp; Answer Explorer</h1>
+  <p class="ex-deck">Inspect every v0.1 multiple-choice distractor, scoring rubric, and model response. Filter by <strong>frontier missed</strong> to audit the hardest items, or copy any item link to report an ambiguous prompt or answer-key issue on <a href="https://github.com/DeseretBenchDev/DeseretBench/issues">GitHub</a>.</p>
+  <details class="help"><summary>How to read an item</summary>
+    Each multiple-choice item shows all choices with the <b>correct answer in green</b>, each choice's
+    <b>distractor type</b>, and a bar for <b>how many model answers picked it</b>. Open-ended items show the prompt, the scoring rubric, and each model's full written answer with its judge scores. The percentage on the right shows item difficulty: <b>% of model answers correct</b> for MC, or <b>mean judge score /100</b> for open prompts.</details>
+</div></header>
+<main>
+
+  <div class="filters">
+    <div class="frow">
+      <span class="seg" id="track"><button data-v="all" class="on">All</button><button data-v="mc">MC</button><button data-v="open">Open</button></span>
+      <select id="dim"><option value="">All subjects</option></select>
+      <select id="diff"><option value="">All difficulty</option></select>
+      <select id="model"><option value="">Focus model…</option></select>
+    </div>
+    <div class="frow" style="margin-top:.4rem">
+      <input type="search" id="q" placeholder="Search question, prompt, notes…">
+      <select id="sort"><option value="def">Sort: default</option><option value="hard">Hardest first</option><option value="low">Lowest score</option></select>
+      <label class="chk"><input type="checkbox" id="fmiss"> ⚠ frontier missed</label>
+    </div>
+  </div>
+  <div class="dash" id="dash"></div>
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+</main>
+<script id="data" type="application/json">{{ data_json | safe }}</script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+const MODELS=D.models, MID2LABEL=Object.fromEntries(MODELS.map(m=>[m.id,m.label]));
+const FRONTIER=new Set(D.frontier);
+let TEXTS=null, textsLoading=null;
+const ALL=[...D.mc,...D.open];
+const LTR="ABCDEFGH";
+const esc=s=>String(s==null?'':s).replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const titl=s=>String(s||'').replace(/_/g,' ').replace(/\b\w/g,c=>c.toUpperCase());
+const dimLabel=s=>titl(s.replace(/_open$/,'').replace('_',' '));
+
+// populate selects
+const dims=[...new Set(ALL.map(i=>i.dim))].sort();
+const diffs=['basic','intermediate','advanced','expert'].filter(d=>ALL.some(i=>i.diff===d));
+dims.forEach(d=>dim.appendChild(new Option(dimLabel(d),d)));
+diffs.forEach(d=>diff.appendChild(new Option(titl(d),d)));
+MODELS.forEach(m=>model.appendChild(new Option(m.label,m.id)));
+
+const state={track:'all',dim:'',diff:'',model:'',q:'',sort:'def',fmiss:false,band:null};
+document.querySelectorAll('#track button').forEach(b=>b.onclick=()=>{state.track=b.dataset.v;document.querySelectorAll('#track button').forEach(x=>x.classList.toggle('on',x===b));render();});
+dim.onchange=e=>{state.dim=e.target.value;render();};
+diff.onchange=e=>{state.diff=e.target.value;render();};
+model.onchange=e=>{state.model=e.target.value;render();};
+sort.onchange=e=>{state.sort=e.target.value;render();};
+fmiss.onchange=e=>{state.fmiss=e.target.checked;render();};
+let qt;q.oninput=e=>{clearTimeout(qt);qt=setTimeout(()=>{state.q=e.target.value.toLowerCase();render();},150);};
+
+function match(it){
+  if(state.track!=='all'&&it.track!==state.track)return false;
+  if(state.dim&&it.dim!==state.dim)return false;
+  if(state.diff&&it.diff!==state.diff)return false;
+  if(state.fmiss&&!(it.track==='mc'&&it.fmiss))return false;
+  if(state.model){
+    if(it.track==='mc'){if(!(it.missed&&state.model in it.missed))return false;}
+    else{if(!(it.models&&state.model in it.models))return false;}
+  }
+  if(state.q){const hay=(it.q||it.prompt||'')+' '+(it.notes||'')+' '+it.id;if(!hay.toLowerCase().includes(state.q))return false;}
+  return true;
+}
+function sortItems(a){
+  if(state.sort==='hard')return a.slice().sort((x,y)=>(x.track==='mc'?x.p:x.cavg/100)-(y.track==='mc'?y.p:y.cavg/100));
+  if(state.sort==='low')return a.slice().sort((x,y)=>(x.track==='mc'?x.p:x.cavg/100)-(y.track==='mc'?y.p:y.cavg/100));
+  return a;
+}
+function card(it){
+  const metric=it.track==='mc'?Math.round(it.p*100)+'%':it.cavg;
+  const pct=it.track==='mc'?it.p*100:it.cavg;
+  const warn=(it.track==='mc'&&it.fmiss)?'<span class="badge warn">frontier missed</span>':'';
+  const stem=esc((it.q||it.prompt).slice(0,240))+((it.q||it.prompt).length>240?'…':'');
+  return `<div class="card" id="c-${it.id}" data-id="${it.id}">
+    <div class="head" onclick="toggle('${it.id}')">
+      <div class="stem"><div class="badges">
+        <span class="badge ${it.track}">${it.track==='mc'?'Multiple choice':'Open-ended'}</span>
+        <span class="badge">${esc(dimLabel(it.dim))}</span>
+        <span class="badge">${esc(titl(it.diff))}</span>${warn}
+      </div><div class="q">${stem}</div></div>
+      <div class="metric">${metric}<div class="pbar"><i style="width:${pct}%"></i></div></div>
+    </div>
+    <div class="detail" id="d-${it.id}"></div></div>`;
+}
+function render(){
+  const base=sortItems(ALL.filter(match));   // dashboard reflects everything except the band pick
+  renderDash(base);
+  let items=base;
+  if(state.band){const[lo,hi]=state.band;items=items.filter(i=>{const v=itemMetric(i);return v>=lo&&v<hi;});}
+  count.textContent=`${items.length} item${items.length===1?'':'s'}`+(state.model?` · focus: ${MID2LABEL[state.model]}`:'');
+  list.innerHTML=items.length?items.map(card).join(''):'<div class="empty">No items match these filters.</div>';
+}
+function itemMetric(it){return it.track==='mc'?it.p*100:it.cavg;}
+function modelMetric(it,mid){
+  if(it.track==='mc')return (it.missed&&mid in it.missed)?it.missed[mid]*100:100;
+  return it.models&&it.models[mid]?it.models[mid].mean:null;
+}
+function colorFor(pct){return pct<55?'var(--oxblood)':pct<78?'var(--honey)':'var(--sage)';}
+function unit(){return state.track==='open'?'':'%';}
+function renderDash(items){
+  const dash=document.getElementById('dash');
+  if(!items.length){dash.innerHTML='';return;}
+  const vals=items.map(itemMetric).filter(v=>v!=null).sort((a,b)=>a-b);
+  const median=vals.length?Math.round(vals[Math.floor(vals.length/2)]):0;
+  const fmissN=items.filter(i=>i.track==='mc'&&i.fmiss).length;
+  let stats=`<span><b>${items.length}</b> items</span><span>median <b>${median}</b>${state.track==='open'?'/100':'%'} ${state.track==='open'?'score':'correct'}</span>`;
+  if(state.track!=='open'&&fmissN)stats+=`<span><b>${fmissN}</b> frontier-missed</span>`;
+  if(state.band)stats+=`<span class="bandchip" onclick="clearBand()">${state.band[0]}–${state.band[1]===101?100:state.band[1]}${unit()} only ✕</span>`;
+  // difficulty spread (counts per band)
+  const bands=[[0,50],[50,70],[70,85],[85,95],[95,101]];
+  const brows=bands.map(([lo,hi])=>({lo,hi,c:items.filter(i=>{const v=itemMetric(i);return v>=lo&&v<hi;}).length,label:(hi===101?'95–100':`${lo}–${hi}`)}));
+  const maxC=Math.max(1,...brows.map(r=>r.c));
+  const diffChart=brows.map(r=>`<div class="brow" onclick="setBand(${r.lo},${r.hi})">
+    <div class="blabel" title="${r.label}${unit()} correct">${r.label}${unit()}</div>
+    <div class="btrack"><div class="bfill" style="width:${Math.max(r.c?4:0,r.c/maxC*100)}%;background:${colorFor((r.lo+Math.min(r.hi,100))/2)}"></div></div>
+    <div class="bval">${r.c}</div></div>`).join('');
+  // by subject (cohort, or the focus model's own metric)
+  const useModel=!!state.model, dm={};
+  items.forEach(i=>{const v=useModel?modelMetric(i,state.model):itemMetric(i);if(v==null)return;(dm[i.dim]=dm[i.dim]||[]).push(v);});
+  const srows=Object.entries(dm).map(([d,vs])=>({d,avg:vs.reduce((a,b)=>a+b,0)/vs.length,n:vs.length})).sort((a,b)=>a.avg-b.avg);
+  const subjChart=srows.map(r=>`<div class="brow" onclick="setDim('${r.d}')">
+    <div class="blabel" title="${dimLabel(r.d)} (${r.n} items)">${dimLabel(r.d)}</div>
+    <div class="btrack"><div class="bfill" style="width:${Math.max(2,r.avg)}%;background:${colorFor(r.avg)}"></div></div>
+    <div class="bval">${Math.round(r.avg)}${unit()}</div></div>`).join('');
+  const subjTitle=useModel?`${MID2LABEL[state.model]}: weakest subject first`:'By subject: weakest first';
+  dash.innerHTML=`<div class="dstats">${stats}</div><div class="charts">
+    <div class="chart"><div class="ctitle">Difficulty spread (tap a band to filter)</div><div class="barlist">${diffChart}</div></div>
+    <div class="chart"><div class="ctitle">${subjTitle} (tap to drill in)</div><div class="barlist">${subjChart}</div></div></div>`;
+}
+function setBand(lo,hi){state.band=(state.band&&state.band[0]===lo&&state.band[1]===hi)?null:[lo,hi];render();}
+function clearBand(){state.band=null;render();}
+function setDim(d){state.dim=(state.dim===d)?'':d;document.getElementById('dim').value=state.dim;render();}
+function toggle(id){
+  const c=document.getElementById('c-'+id);
+  if(c.classList.contains('open-d')){c.classList.remove('open-d');return;}
+  const it=ALL.find(x=>x.id===id);
+  document.getElementById('d-'+id).innerHTML=it.track==='mc'?mcDetail(it):openDetail(it);
+  c.classList.add('open-d');
+}
+function mcDetail(it){
+  const maxd=Math.max(1,...it.dist);
+  const choices=it.choices.map((ch,i)=>{
+    const cor=i===it.ans, dt=it.dt[i]||'';
+    const cnt=it.dist[i]||0, w=Math.round(cnt/maxd*40);
+    const au=it.au&&it.au[i]!==LTR[i]?`<span class="au" title="letter when the item was written; the author notes use it">authored ${it.au[i]}</span>`:'';
+    return `<div class="choice ${cor?'correct':''}"><span class="ltr">${LTR[i]}</span>${au}
+      <div class="ctext">${esc(ch)}${dt&&dt!=='correct'?`<div class="dt">${esc(titl(dt))}</div>`:cor?'<div class="dt">✓ correct answer</div>':''}</div>
+      <div class="cdist"><span class="db" style="width:${w}px"></span>${cnt}</div></div>`;
+  }).join('');
+  const missed=Object.entries(it.missed||{}).sort((a,b)=>a[1]-b[1])
+    .map(([m,f])=>`<span class="mchip">${esc(MID2LABEL[m]||m)} ${Math.round(f*100)}%</span>`).join('');
+  return `<div class="qfull">${esc(it.q)}</div>${choices}
+    <div class="meta-block">
+      <span class="lab">Answer distribution</span> ${it.n} model-answers · ${Math.round(it.p*100)}% correct
+      ${missed?`<span class="lab">Models that missed it</span><div class="missed-chips">${missed}</div>`:''}
+      ${it.src?`<span class="lab">Source</span>${esc(it.src)}`:''}
+      ${it.notes?`<span class="lab">Author notes${it.au?' (letters as authored; see each option)':''}</span>${esc(it.notes)}`:''}
+    </div>${idrow(it.id)}`;
+}
+function openDetail(it){
+  const mids=Object.keys(it.models);
+  const rub=it.rubric||{};
+  const mi=(rub.must_include||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  const sn=(rub.should_not_violate||rub.should_not||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+  const def=mids[0];
+  const picks=mids.map(m=>`<button onclick="pickModel('${it.id}','${m}',this)" class="${m===def?'on':''}">${esc(MID2LABEL[m]||m)} · ${it.models[m].mean}</button>`).join('');
+  return `<div class="qfull">${esc(it.prompt)}</div>
+    ${mi||sn?`<div class="rubric">${mi?`<b>Should include</b><ul>${mi}</ul>`:''}${sn?`<b>Should not do</b><ul>${sn}</ul>`:''}</div>`:''}
+    <div class="meta-block"><span class="lab">Model answers</span> mean composite ${it.cavg}/100 · tap a model to read its answer</div>
+    <div class="mpick" id="mp-${it.id}">${picks}</div>
+    <div id="ans-${it.id}"><div class="loading">Loading answers…</div></div>
+    ${idrow(it.id)}`;
+}
+async function ensureTexts(){
+  if(TEXTS)return TEXTS;
+  if(!textsLoading)textsLoading=fetch('explorer_texts.json').then(r=>r.json()).then(j=>{TEXTS=j;return j;});
+  return textsLoading;
+}
+async function pickModel(qid,mid,btn){
+  if(btn){btn.parentElement.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===btn));}
+  const box=document.getElementById('ans-'+qid); box.innerHTML='<div class="loading">Loading…</div>';
+  const t=await ensureTexts();
+  const it=ALL.find(x=>x.id===qid), sc=it.models[mid], txt=(t[qid]&&t[qid][mid])||'(no answer recorded)';
+  const dims=Object.entries(sc.dims).map(([k,v])=>`${titl(k.replace('_',' '))} <b>${v}</b>`).join(' · ');
+  box.innerHTML=`<div class="answer"><div class="scores">composite <b>${sc.comp}</b>/100 · ${dims}${sc.cov!=null?` · must-include <b>${Math.round(sc.cov*100)}%</b>`:''}</div><div class="atext">${esc(txt)}</div></div>`;
+}
+// auto-load first model's answer when an open card opens
+const _toggle=toggle;
+toggle=function(id){_toggle(id);const c=document.getElementById('c-'+id);const it=ALL.find(x=>x.id===id);
+  if(c.classList.contains('open-d')&&it.track==='open'){const first=Object.keys(it.models)[0];if(first)pickModel(id,first,null);}
+  if(c.classList.contains('open-d'))history.replaceState(null,'','#'+id);};
+function idrow(id){return `<div class="idrow"><code>${esc(id)}</code>
+  <button onclick="copy('${id}')">Copy ID</button>
+  <button onclick="copyLink('${id}')">Copy link</button></div>`;}
+function copy(t){navigator.clipboard&&navigator.clipboard.writeText(t);}
+function copyLink(id){const u=location.origin+location.pathname+'#'+id;navigator.clipboard&&navigator.clipboard.writeText(u);}
+render();
+if(location.hash){const id=location.hash.slice(1);if(ALL.some(x=>x.id===id)){setTimeout(()=>{const c=document.getElementById('c-'+id);if(c){toggle(id);c.scrollIntoView({behavior:'smooth',block:'center'});}},60);}}
+</script>
+</body></html>
